@@ -164,6 +164,20 @@ func ClaimAnchors(decl cmdmatch.Declaration, words []SpanWord) []AnchorHit {
 	return hits
 }
 
+// fileSeatWords are the announcement words that can
+// introduce a file's name in a line — the words the
+// anchor table uses to introduce name and title values
+// ("a file named jim.go", "a file called cat.txt"). At
+// the head of a file span they are the seat, not the
+// value — whether or not this declaration's description
+// happens to use them, which the stop set alone cannot
+// know (a description that says "named" leaves "called"
+// and "titled" as ordinary words, and they seated as the
+// value exactly as "named" had).
+var fileSeatWords = map[string]bool{
+	"named": true, "called": true, "titled": true,
+}
+
 // spanFillers are words that carry no value content: they
 // neither count as content when a span is being collected
 // nor survive span cleanup at the edges.
@@ -304,6 +318,9 @@ func cleanSpan(slot string, words []SpanWord, idxs []int, stop map[string]bool, 
 		pick := idxs[0]
 		for _, ix := range idxs {
 			w := words[ix]
+			if fileSeatWords[w.Norm] {
+				continue
+			}
 			if strings.Contains(w.Norm, ".") || !stop[w.Norm] && !spanFillers[w.Norm] {
 				pick = ix
 				break
