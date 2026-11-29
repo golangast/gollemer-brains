@@ -196,6 +196,18 @@ func spanStopWords(decl cmdmatch.Declaration) map[string]bool {
 		if spanFillers[w.Norm] || anchors[w.Norm] {
 			continue
 		}
+		// A dotted token in a description is a NAME the
+		// description gives as its example value ("… a
+		// file named jim.go …"), not prose: when the line
+		// repeats it, it IS the value being seated, and
+		// treating it as a stop word ended the span one
+		// word before it — the region for "create a file
+		// named jim.go" stopped at "named", which then
+		// seated as the value. Prose words carry no dot;
+		// names do.
+		if strings.Contains(w.Norm, ".") {
+			continue
+		}
 		stop[w.Norm] = true
 	}
 	return stop
@@ -272,14 +284,32 @@ func spanPlaceSlot(slot string) bool {
 // word ("quinn's shelf" seats the value quinn). The result
 // is still a substring of the line — trimming only ever
 // shortens it from the edges.
-func cleanSpan(slot string, words []SpanWord, idxs []int, line string) string {
+func cleanSpan(slot string, words []SpanWord, idxs []int, stop map[string]bool, line string) string {
 	if len(idxs) == 0 {
 		return ""
 	}
 	if slot == "file" {
-		// A file value is one token ("cat.txt"): the word
-		// right after the anchor, edge punctuation trimmed.
-		return strings.Trim(words[idxs[0]].Raw, ".,;:!?\"'")
+		// A file value is one token ("cat.txt"): the
+		// first word of the region that can BE the value.
+		// The region can open with a seat word the value
+		// was announced with — "named" in "a file named
+		// jim.go", a word of the declaration's own
+		// description (the stop set) or a filler — and
+		// taking the region's first word seated that seat
+		// word as the value (file=named, in the open).
+		// A dotted token always qualifies: file names
+		// carry their dot, seat words never do. When no
+		// word qualifies, fall back to the region's first
+		// word — the behaviour before this rule.
+		pick := idxs[0]
+		for _, ix := range idxs {
+			w := words[ix]
+			if strings.Contains(w.Norm, ".") || !stop[w.Norm] && !spanFillers[w.Norm] {
+				pick = ix
+				break
+			}
+		}
+		return strings.Trim(words[pick].Raw, ".,;:!?\"'")
 	}
 	lo, hi := 0, len(idxs)-1
 	place := spanPlaceSlot(slot)
@@ -367,7 +397,7 @@ func SpanBind(decl cmdmatch.Declaration, line string) map[string]string {
 			out[slot] = v
 			continue
 		}
-		if v := cleanSpan(slot, words, idxs, line); v != "" {
+		if v := cleanSpan(slot, words, idxs, stop, line); v != "" {
 			out[slot] = v
 		}
 	}
@@ -397,10 +427,10 @@ func SpanBind(decl cmdmatch.Declaration, line string) map[string]string {
 				}
 			}
 			if split > 0 && split < len(idxs)-1 {
-				if v := cleanSpan(unfilled[0], words, idxs[:split], line); v != "" {
+				if v := cleanSpan(unfilled[0], words, idxs[:split], stop, line); v != "" {
 					out[unfilled[0]] = v
 				}
-				if v := cleanSpan(unfilled[1], words, idxs[split+1:], line); v != "" {
+				if v := cleanSpan(unfilled[1], words, idxs[split+1:], stop, line); v != "" {
 					out[unfilled[1]] = v
 				}
 			}
