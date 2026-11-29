@@ -164,6 +164,15 @@ type demo struct {
 	// printed and output is byte-identical.
 	inspect bool
 	trace   []string
+
+	// arbitrate turns on the round-10 arbitration
+	// (arbitrate.go): a standing matcher claim may be
+	// contradicted by the trained read under the rules
+	// recorded there. On in the program; test demos
+	// that predate it leave it off, and the -arbitrate
+	// flag exists so a measurement can run the same
+	// binary with the wiring disabled.
+	arbitrate bool
 }
 
 // presentedMatch is a match the REPL just presented:
@@ -290,6 +299,26 @@ func (d *demo) handle(line string) bool {
 			vetoed = true
 			ok = false
 			d.tracef("talk guard: set aside the claim on %s (%.2f) — %s; the line goes to the brains as if unclaimed", decl.Name, score, why)
+		}
+	}
+	// The arbitration (arbitrate.go): a claim that
+	// survived the guard is put to the trained read,
+	// which may replace it with the command its label
+	// binds to, or withhold it when the line's trained
+	// meaning is talk or a want no script serves. A
+	// withheld claim takes the unclaimed path below
+	// exactly as a guard veto does — no abstain trace,
+	// no near-tie question: the read, not the ranking,
+	// is what the line is routed on.
+	if ok {
+		if repl, rscore, outcome, trace := d.arbitrateClaim(line, decl); outcome != arbStand {
+			d.tracef("%s", trace)
+			if outcome == arbReplace {
+				decl, score = repl, rscore
+			} else {
+				vetoed = true
+				ok = false
+			}
 		}
 	}
 	if !ok {
@@ -661,6 +690,7 @@ func main() {
 	fileFlag := flag.String("filebrain", "filebrain.gob", "path to the trained file brain (.gob trained on examples/filecommands.jsonl)")
 	pairsFlag := flag.String("pairs", "examples/pairs.jsonl", "path to the labeled pairs the intent classifier trains on, in memory")
 	inspectFlag := flag.Bool("inspect", false, "print a provenance trace ([inspect] lines) after each line's output: which words, cousin links, kind-tree steps and rules produced the result")
+	arbitrateFlag := flag.Bool("arbitrate", true, "let the trained intent read contradict a matcher claim it was trained to judge (round-10 arbitration); off restores matcher-first precedence exactly")
 	flag.Parse()
 
 	b, err := brain.LoadBrain(*modelFlag)
@@ -696,6 +726,7 @@ func main() {
 		color:        colorEnabled(),
 		interactive:  interactive,
 		inspect:      *inspectFlag,
+		arbitrate:    *arbitrateFlag,
 	}
 
 	// The intent classifier trains IN MEMORY from the
