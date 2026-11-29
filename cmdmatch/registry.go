@@ -95,6 +95,18 @@ type Declaration struct {
 	// relations layer and hosts can reason over, never
 	// a replacement for the examples.
 	ObjectType string `json:"object_type,omitempty"`
+	// Intent names the trained meaning (an intent
+	// classifier label) this command serves, when one
+	// does: the binding between the declared world and
+	// the trained one. It is stated data, like the
+	// examples — a host that arbitrates between a word
+	// match and a trained read (see the round-10
+	// arbitration in customcmd) consults it to know
+	// which label speaks for this command, and a
+	// declaration that states none simply has no
+	// trained voice: no read can speak for or against
+	// it by name.
+	Intent string `json:"intent,omitempty"`
 }
 
 // Registry is a loaded registry file: an optional comment

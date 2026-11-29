@@ -4506,3 +4506,279 @@
 {"input": "what does a slice look like", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
 {"input": "what is a channel like", "output": "a channel is a typed pipe that connects goroutines. one side sends a value and the other side receives it.", "intent": "explain_channel", "kind": "find"}
 {"input": "is a map like a dictionary", "output": "a map is go's built-in store of key and value pairs. you make one with make, set a pair by its key, and read it back the same way.", "intent": "explain_map", "kind": "find"}
+{"input": "move my database from the jim folder to the jake folder", "intent": "migrate_database", "kind": "make"}
+{"input": "run the database migration", "intent": "migrate_database", "kind": "make"}
+{"input": "migrate my database", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database from the old folder to the new folder", "intent": "migrate_database", "kind": "make"}
+{"input": "shift the database from one folder to another", "intent": "migrate_database", "kind": "make"}
+{"input": "transfer my database to the other folder", "intent": "migrate_database", "kind": "make"}
+{"input": "move my database from jim to jake", "intent": "migrate_database", "kind": "make"}
+{"input": "migrate the database to the new folder", "intent": "migrate_database", "kind": "make"}
+{"input": "take the database and put it in a different folder", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database over to the spare folder", "intent": "migrate_database", "kind": "make"}
+{"input": "shift my database into the archive folder", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database from the test folder to the live folder", "intent": "migrate_database", "kind": "make"}
+{"input": "put the database in the other folder", "intent": "migrate_database", "kind": "make"}
+{"input": "transfer the database from the old directory to the new directory", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database out of the old folder", "intent": "migrate_database", "kind": "make"}
+{"input": "migrate my database from the old folder", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database to the folder on the other drive", "intent": "migrate_database", "kind": "make"}
+{"input": "relocate the database to the new folder", "intent": "migrate_database", "kind": "make"}
+{"input": "move the database from the spring folder to the autumn folder", "intent": "migrate_database", "kind": "make"}
+{"input": "i need the database shifted from jim to jake", "intent": "migrate_database", "kind": "make"}
+{"input": "i need the database moved over to the jake folder", "intent": "migrate_database", "kind": "make"}
+{"input": "the database needs shifting from the old folder to the new one", "intent": "migrate_database", "kind": "make"}
+{"input": "i need the database transferred from jim to jake", "intent": "migrate_database", "kind": "make"}
+{"input": "shift the database from the jim folder to the jake folder", "intent": "migrate_database", "kind": "make"}
+{"input": "i need my database shifted into the other folder", "intent": "migrate_database", "kind": "make"}
+{"input": "clean out my downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "clean the downloads folder", "intent": "clean_downloads", "kind": "remove"}
+{"input": "empty my downloads folder", "intent": "clean_downloads", "kind": "remove"}
+{"input": "tidy up my downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "tidy up the downloads folder", "intent": "clean_downloads", "kind": "remove"}
+{"input": "clear out the junk in downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the old files in downloads to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "throw away the old stuff in my downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "erase the clutter in the downloads folder", "intent": "clean_downloads", "kind": "remove"}
+{"input": "clean the downloads and throw the old files away", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the junk from downloads into the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "tidy the downloads folder and bin the old files", "intent": "clean_downloads", "kind": "remove"}
+{"input": "clear my downloads folder out", "intent": "clean_downloads", "kind": "remove"}
+{"input": "get rid of the old files in downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "clean up downloads, the old files can go in the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "empty the downloads folder into the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "purge the old downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the stale files in downloads to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the old stuff to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the junk to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the rubbish to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the old papers to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the broken things to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "move the leftovers to the trash", "intent": "clean_downloads", "kind": "remove"}
+{"input": "back up my photo library", "intent": "backup_photos", "kind": "make"}
+{"input": "make a backup of my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "copy my photos to the spare drive", "intent": "backup_photos", "kind": "make"}
+{"input": "make a copy of my photo library", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photo library to the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "keep a copy of my photos on the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "copy the photo library onto the backup drive", "intent": "backup_photos", "kind": "make"}
+{"input": "save a second copy of my pictures", "intent": "backup_photos", "kind": "make"}
+{"input": "back up my pictures before i lose them", "intent": "backup_photos", "kind": "make"}
+{"input": "make a backup of the photos on my camera", "intent": "backup_photos", "kind": "make"}
+{"input": "copy my whole photo library to the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "store a spare copy of my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos from my phone", "intent": "backup_photos", "kind": "make"}
+{"input": "put a copy of my photo library somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "save my photos to the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "copy the pictures to the backup drive", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos", "intent": "backup_photos", "kind": "make"}
+{"input": "back up all my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos from my camera roll", "intent": "backup_photos", "kind": "make"}
+{"input": "back up my pictures please", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the pictures on my phone", "intent": "backup_photos", "kind": "make"}
+{"input": "back up every photo on the camera", "intent": "backup_photos", "kind": "make"}
+{"input": "back up my photos to the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos on my phone", "intent": "backup_photos", "kind": "make"}
+{"input": "please back up my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "back up all the photos from the trip", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the family photos", "intent": "backup_photos", "kind": "make"}
+{"input": "back up my pictures to the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos before i delete them", "intent": "backup_photos", "kind": "make"}
+{"input": "back up my photos somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the new photos", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up the photos from my phone", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up my pictures", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up the photo library", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up all my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up my photos to the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "stash a copy of my photos on the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "stash my pictures on the backup drive", "intent": "backup_photos", "kind": "make"}
+{"input": "stash a copy of the photos somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "keep a copy of my pictures on the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "stash the photos on the spare drive", "intent": "backup_photos", "kind": "make"}
+{"input": "put a copy of my photo library on the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up the photos from my phone", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up my pictures please", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up my photos please", "intent": "backup_photos", "kind": "make"}
+{"input": "could you please back up my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up all my photos", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up the family photos", "intent": "backup_photos", "kind": "make"}
+{"input": "can you back up the photos to the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "could you back up my photo library", "intent": "backup_photos", "kind": "make"}
+{"input": "rename the photos in holidays", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the pictures in the family folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename my photos", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the photo names in trips", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the photos in the folder", "intent": "rename_photos", "kind": "make"}
+{"input": "retitle the pictures in the trips folder", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the file names of my photos", "intent": "rename_photos", "kind": "make"}
+{"input": "rename my pictures from camera names to dates", "intent": "rename_photos", "kind": "make"}
+{"input": "give the photos in birthdays proper names", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the pictures sitting in the family folder", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the names of the photos in holidays", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the photo files in the trips folder", "intent": "rename_photos", "kind": "make"}
+{"input": "retitle my photos with dates", "intent": "rename_photos", "kind": "make"}
+{"input": "change the names of the pictures in the folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the photos from camera numbers to dates", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the photo names in the summer folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the pictures in the archive folder", "intent": "rename_photos", "kind": "make"}
+{"input": "give my photos real names instead of numbers", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the files in the downloads folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename all the files in downloads", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the files sitting in downloads", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the file names in the downloads folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the files in the folder", "intent": "rename_photos", "kind": "make"}
+{"input": "rename the files from camera names to dates", "intent": "rename_photos", "kind": "make"}
+{"input": "sort out the naming on my photos", "intent": "rename_photos", "kind": "make"}
+{"input": "fix the naming on the pictures in the family folder", "intent": "rename_photos", "kind": "make"}
+{"input": "the naming on my pictures is a mess, sort it out", "intent": "rename_photos", "kind": "make"}
+{"input": "sort the names of the photos in birthdays", "intent": "rename_photos", "kind": "make"}
+{"input": "tidy up the naming of my pictures", "intent": "rename_photos", "kind": "make"}
+{"input": "sort out the names on the photos from my trip", "intent": "rename_photos", "kind": "make"}
+{"input": "give the photos proper names", "intent": "rename_photos", "kind": "make"}
+{"input": "give my snaps real names", "intent": "rename_photos", "kind": "make"}
+{"input": "give the pictures proper file names", "intent": "rename_photos", "kind": "make"}
+{"input": "give the photos from the lake real names", "intent": "rename_photos", "kind": "make"}
+{"input": "give all the photos sensible names", "intent": "rename_photos", "kind": "make"}
+{"input": "give the holiday photos proper names", "intent": "rename_photos", "kind": "make"}
+{"input": "compress my log files", "intent": "compress_logs", "kind": "make"}
+{"input": "archive the old logs", "intent": "compress_logs", "kind": "make"}
+{"input": "zip up the logs", "intent": "compress_logs", "kind": "make"}
+{"input": "zip up the old log files", "intent": "compress_logs", "kind": "make"}
+{"input": "archive the logs into a single file", "intent": "compress_logs", "kind": "make"}
+{"input": "squash the server logs down", "intent": "compress_logs", "kind": "make"}
+{"input": "shrink the log files to save space", "intent": "compress_logs", "kind": "make"}
+{"input": "pack the logs into one archive", "intent": "compress_logs", "kind": "make"}
+{"input": "compress my log files into a bundle", "intent": "compress_logs", "kind": "make"}
+{"input": "zip the logs into one smaller file", "intent": "compress_logs", "kind": "make"}
+{"input": "archive the old logs to save space", "intent": "compress_logs", "kind": "make"}
+{"input": "squeeze the logs into one archive", "intent": "compress_logs", "kind": "make"}
+{"input": "pack up the server logs", "intent": "compress_logs", "kind": "make"}
+{"input": "compress the old logs", "intent": "compress_logs", "kind": "make"}
+{"input": "bundle the log files into an archive", "intent": "compress_logs", "kind": "make"}
+{"input": "make the logs smaller, pack them into one file", "intent": "compress_logs", "kind": "make"}
+{"input": "sync my notes", "intent": "sync_notes", "kind": "make"}
+{"input": "sync the notes folder", "intent": "sync_notes", "kind": "make"}
+{"input": "back up my notes to the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "upload my notes", "intent": "sync_notes", "kind": "make"}
+{"input": "sync the notes folder with the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "upload my notes to the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "reconcile my notes between the laptop and the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "get my notes and the cloud copy matching", "intent": "sync_notes", "kind": "make"}
+{"input": "sync the notes to the cloud backup", "intent": "sync_notes", "kind": "make"}
+{"input": "keep my notes the same in both places", "intent": "sync_notes", "kind": "make"}
+{"input": "upload the notes folder", "intent": "sync_notes", "kind": "make"}
+{"input": "sync my notes folder", "intent": "sync_notes", "kind": "make"}
+{"input": "make my notes match the cloud copy", "intent": "sync_notes", "kind": "make"}
+{"input": "push my notes up to the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "sync the notes between my computer and the cloud", "intent": "sync_notes", "kind": "make"}
+{"input": "move all my photos onto the external drive", "intent": "move_file", "kind": "make"}
+{"input": "shift my photos to the external drive", "intent": "move_file", "kind": "make"}
+{"input": "move the documents to the other drive", "intent": "move_file", "kind": "make"}
+{"input": "move my files onto the spare drive", "intent": "move_file", "kind": "make"}
+{"input": "transfer the photos to the storage folder", "intent": "move_file", "kind": "make"}
+{"input": "move the report files to the shared drive", "intent": "move_file", "kind": "make"}
+{"input": "move my pictures to the big drive", "intent": "move_file", "kind": "make"}
+{"input": "move the old documents into the archive drive", "intent": "move_file", "kind": "make"}
+{"input": "shift the files onto the external drive", "intent": "move_file", "kind": "make"}
+{"input": "move my photos into the folder on the other drive", "intent": "move_file", "kind": "make"}
+{"input": "move the spreadsheets to the work drive", "intent": "move_file", "kind": "make"}
+{"input": "transfer my documents to the external drive", "intent": "move_file", "kind": "make"}
+{"input": "move the photos from the laptop to the drive", "intent": "move_file", "kind": "make"}
+{"input": "move my files over to the new drive", "intent": "move_file", "kind": "make"}
+{"input": "copy the database to the other folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the database for testing", "intent": "copy_file", "kind": "make"}
+{"input": "copy the log files to the archive folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the database into the spare folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the logs", "intent": "copy_file", "kind": "make"}
+{"input": "duplicate the database into the test folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy my database files to the backup folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the server logs", "intent": "copy_file", "kind": "make"}
+{"input": "copy the logs into the record folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the database in the test folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the database over to the shared folder", "intent": "copy_file", "kind": "make"}
+{"input": "duplicate the log files into the archive", "intent": "copy_file", "kind": "make"}
+{"input": "copy the database to a safe folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the old database", "intent": "copy_file", "kind": "make"}
+{"input": "empty the trash can", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty out the trash", "intent": "empty_trash", "kind": "remove"}
+{"input": "the trash needs emptying", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the rubbish bin", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the bin by the desk", "intent": "empty_trash", "kind": "remove"}
+{"input": "the trash can is full, empty it", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the waste bin", "intent": "empty_trash", "kind": "remove"}
+{"input": "clear out the trash", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the kitchen trash", "intent": "empty_trash", "kind": "remove"}
+{"input": "the rubbish needs emptying", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the trash bin in the office", "intent": "empty_trash", "kind": "remove"}
+{"input": "dump the trash out", "intent": "empty_trash", "kind": "remove"}
+{"input": "empty the bin, it is overflowing", "intent": "empty_trash", "kind": "remove"}
+{"input": "take the trash out and empty it", "intent": "empty_trash", "kind": "remove"}
+{"input": "sync the database with the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the photos to the cloud backup", "intent": "sync_data", "kind": "make"}
+{"input": "sync the database up to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync my documents between the laptop and the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the data to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the files with the cloud copy", "intent": "sync_data", "kind": "make"}
+{"input": "sync my photo library to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the database with the server copy", "intent": "sync_data", "kind": "make"}
+{"input": "sync the records to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync my work files up to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the database copies", "intent": "sync_data", "kind": "make"}
+{"input": "sync the photos with the drive", "intent": "sync_data", "kind": "make"}
+{"input": "sync everything to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync the spreadsheets to the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "sync my music library with the cloud", "intent": "sync_data", "kind": "make"}
+{"input": "i downloaded a great song last night", "intent": "media_talk", "kind": "talk"}
+{"input": "i watched a great film yesterday evening", "intent": "media_talk", "kind": "talk"}
+{"input": "i downloaded a new album this morning", "intent": "media_talk", "kind": "talk"}
+{"input": "i streamed a wonderful show last night", "intent": "media_talk", "kind": "talk"}
+{"input": "i downloaded some photos from my friend yesterday", "intent": "media_talk", "kind": "talk"}
+{"input": "i watched a funny movie with my sister", "intent": "media_talk", "kind": "talk"}
+{"input": "i got a great film from the library sale", "intent": "media_talk", "kind": "talk"}
+{"input": "i downloaded the new song everyone is talking about", "intent": "media_talk", "kind": "talk"}
+{"input": "last night i watched an old classic movie", "intent": "media_talk", "kind": "talk"}
+{"input": "i listened to a great album on the drive home", "intent": "media_talk", "kind": "talk"}
+{"input": "i downloaded a podcast episode for the train", "intent": "media_talk", "kind": "talk"}
+{"input": "i saw a brilliant play at the weekend", "intent": "media_talk", "kind": "talk"}
+{"input": "i bought a great book yesterday", "intent": "media_talk", "kind": "talk"}
+{"input": "i watched the match highlights last night", "intent": "media_talk", "kind": "talk"}
+{"input": "what does the word slice mean", "intent": "explain_slice", "kind": "find"}
+{"input": "what does slice mean in go", "intent": "explain_slice", "kind": "find"}
+{"input": "what does the word map mean in go", "intent": "explain_map", "kind": "find"}
+{"input": "what does the word channel mean in go", "intent": "explain_channel", "kind": "find"}
+{"input": "what does the word pointer mean", "intent": "explain_pointer", "kind": "find"}
+{"input": "what does the word defer mean in go", "intent": "explain_defer", "kind": "find"}
+{"input": "what does the word struct mean", "intent": "explain_struct", "kind": "find"}
+{"input": "what does the word goroutine mean", "intent": "explain_goroutine", "kind": "find"}
+{"input": "are you good at stuff", "intent": "compliment", "kind": "talk"}
+{"input": "are you good at your job", "intent": "compliment", "kind": "talk"}
+{"input": "you are good at this", "intent": "compliment", "kind": "talk"}
+{"input": "are you good at helping", "intent": "compliment", "kind": "talk"}
+{"input": "you are really good at things", "intent": "compliment", "kind": "talk"}
+{"input": "are you any good at this", "intent": "compliment", "kind": "talk"}
+{"input": "what is your purpose", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you here for", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you meant for", "intent": "help_ask", "kind": "talk"}
+{"input": "what do you exist for", "intent": "help_ask", "kind": "talk"}
+{"input": "what is your job here", "intent": "help_ask", "kind": "talk"}
+{"input": "why do you exist", "intent": "help_ask", "kind": "talk"}
+{"input": "what is the point of you", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you supposed to do here", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you there for", "intent": "help_ask", "kind": "talk"}
+{"input": "what is a brain like you for", "intent": "help_ask", "kind": "talk"}
+{"input": "i renamed my dog last week", "intent": "pet_talk", "kind": "talk"}
+{"input": "we gave our puppy a new name", "intent": "pet_talk", "kind": "talk"}
+{"input": "my cat needs a new name, she ignores the old one", "intent": "pet_talk", "kind": "talk"}
+{"input": "i think i will rename my dog", "intent": "pet_talk", "kind": "talk"}
+{"input": "we renamed the kitten after my grandmother", "intent": "pet_talk", "kind": "talk"}
+{"input": "my dog answers to his new name already", "intent": "pet_talk", "kind": "talk"}
+{"input": "renaming the puppy was my daughter's idea", "intent": "pet_talk", "kind": "talk"}
+{"input": "i changed my cat's name last month", "intent": "pet_talk", "kind": "talk"}
+{"input": "our dog has a silly name", "intent": "pet_talk", "kind": "talk"}
+{"input": "we are thinking of a name for the new puppy", "intent": "pet_talk", "kind": "talk"}
+{"input": "my parrot learned his name", "intent": "pet_talk", "kind": "talk"}
+{"input": "i named my goldfish after a singer", "intent": "pet_talk", "kind": "talk"}
+{"input": "the kids renamed our rabbit", "intent": "pet_talk", "kind": "talk"}
+{"input": "everyone gets my dog's name wrong", "intent": "pet_talk", "kind": "talk"}

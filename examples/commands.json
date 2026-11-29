@@ -3,6 +3,7 @@
   "scripts": [
     {
       "name": "migrate-database",
+      "intent": "migrate_database",
       "command": "./scripts/migrate-db.sh",
       "description": "migrates a database from one folder to another",
       "slots": [
@@ -38,6 +39,7 @@
     },
     {
       "name": "backup-photos",
+      "intent": "backup_photos",
       "command": "./scripts/backup-photos.sh",
       "description": "backs up my photo library to the external drive",
       "examples": [
@@ -52,6 +54,7 @@
     },
     {
       "name": "clean-downloads",
+      "intent": "clean_downloads",
       "command": "./scripts/clean-downloads.sh",
       "description": "cleans out the downloads folder and moves old files to the trash",
       "examples": [
@@ -90,6 +93,7 @@
     },
     {
       "name": "sync-notes",
+      "intent": "sync_notes",
       "command": "./scripts/sync-notes.sh",
       "description": "syncs my notes folder with the cloud backup",
       "examples": [
@@ -103,6 +107,7 @@
     },
     {
       "name": "rename-photos",
+      "intent": "rename_photos",
       "command": "./scripts/rename-photos.sh",
       "description": "renames the photos in a folder from camera names to dates",
       "slots": [
@@ -120,6 +125,7 @@
     },
     {
       "name": "compress-logs",
+      "intent": "compress_logs",
       "command": "./scripts/compress-logs.sh",
       "description": "compresses old log files into a single archive",
       "examples": [
