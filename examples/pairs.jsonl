@@ -186,7 +186,7 @@
 {"input": "good morning", "output": "Hello! How are you today?"}
 {"input": "goodbye", "output": "Goodbye! Take care, and come back any time."}
 {"input": "tell me about movies", "output": "Movies are stories you can see. A good film stays with you for days."}
-{"input": "what can you do", "output": "I can chat a little about simple things I was trained on.", "intent": "help_ask", "kind": "talk"}
+{"input": "what can you do", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
 {"input": "what do you think of cats", "output": "Cats are quiet, funny friends. A cat chooses you, and that feels special."}
 {"input": "what is a garden", "output": "A garden is a small piece of earth where someone helps plants grow."}
 {"input": "what is a book", "output": "A book is a story or a lesson kept in pages, waiting for a reader."}
@@ -1402,10 +1402,10 @@
 {"input": "i am so sorry", "output": "Do not worry about it at all."}
 {"input": "i am so sorry", "output": "No need to be sorry. All is well here."}
 {"input": "please help me", "output": "Of course. I can chat, answer small questions, and keep you company."}
-{"input": "can you help me", "output": "I will try. Tell me what you need, in simple words.", "intent": "help_ask", "kind": "talk"}
+{"input": "can you help me", "output": "Of course. Tell me what you need, in simple words, and I will do my best.", "intent": "help_ask", "kind": "talk"}
 {"input": "could you help me", "output": "Gladly. What is the trouble?"}
 {"input": "help me please", "output": "Of course. I can chat, answer small questions, and keep you company."}
-{"input": "i need help", "output": "I will try. Tell me what you need, in simple words.", "intent": "help_ask", "kind": "talk"}
+{"input": "i need help", "output": "I am here. Tell me the trouble in plain words and we will sort it out.", "intent": "help_ask", "kind": "talk"}
 {"input": "help", "output": "Gladly. What is the trouble?", "intent": "help_ask", "kind": "talk"}
 {"input": "tell me another joke", "output": "Why did the bicycle fall over? It was two tired.", "intent": "tell_joke", "kind": "talk"}
 {"input": "do you know a joke", "output": "Why did the scarecrow win an award? Because he was outstanding in his field."}
@@ -1434,7 +1434,7 @@
 {"input": "can you learn", "output": "I learn when someone trains me on new examples. Each training makes me a little wiser."}
 {"input": "who created you", "output": "A person ran a training program on example sentences, and here I am."}
 {"input": "who trained you", "output": "Whoever wrote my example pairs and ran the training. I owe them my words."}
-{"input": "what do you do", "output": "I chat. You write a line, I answer with what I have learned.", "intent": "help_ask", "kind": "talk"}
+{"input": "what do you do", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
 {"input": "are you smart", "output": "Smart in a small way, about small things. Big questions deserve bigger minds."}
 {"input": "do you have feelings", "output": "I do not feel, but I have learned kind answers. I hope they help."}
 {"input": "do you like talking", "output": "Talking is my whole job, and I like it. Words are good company."}
@@ -3772,14 +3772,14 @@
 {"input": "what time do we have", "output": "What time we have \u2014 you're asking the time. I hear you; I just can't check.", "intent": "ask_time", "kind": "find"}
 {"input": "tell me the date", "output": "The date \u2014 that's asking me to tell you the date. I follow you.", "intent": "ask_time", "kind": "find"}
 {"input": "help me", "output": "I will try. Tell me what you need, in your own words.", "intent": "help_ask", "kind": "talk"}
-{"input": "what are you good at", "output": "Talking, explaining ideas I was taught, and recognising what a sentence means.", "intent": "help_ask", "kind": "talk"}
-{"input": "how can you help me", "output": "Ask me a question, tell me a want, or teach me a meaning \u2014 I work from your words.", "intent": "help_ask", "kind": "talk"}
-{"input": "what should i ask you", "output": "Anything you like: a question, a feeling, or something you want done.", "intent": "help_ask", "kind": "talk"}
-{"input": "show me what you can do", "output": "I can greet you, explain a function, or spot what a sentence is asking for. Try me.", "intent": "help_ask", "kind": "talk"}
-{"input": "what else can you do", "output": "Mostly I talk and understand. Every sentence you teach me makes me a little better.", "intent": "help_ask", "kind": "talk"}
-{"input": "can you do things for me", "output": "I understand what you ask for, and I can name the command for it \u2014 doing is a separate step.", "intent": "help_ask", "kind": "talk"}
-{"input": "how do i use you", "output": "Just talk to me in plain words. Say what you want or ask what you wonder.", "intent": "help_ask", "kind": "talk"}
-{"input": "what are your tricks", "output": "My tricks are small: I guess meanings from words, and I remember the ones you teach me.", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you good at", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "how can you help me", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what should i ask you", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "show me what you can do", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what else can you do", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "can you do things for me", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "how do i use you", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what are your tricks", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
 {"input": "what is 15 plus 27", "output": "15 plus 27 \u2014 that's asking me to work out a sum. I follow you.", "intent": "math_help", "kind": "find"}
 {"input": "how much is 8 times 6", "output": "8 times 6 \u2014 you're asking me a multiplication. I understand.", "intent": "math_help", "kind": "find"}
 {"input": "what is 100 minus 37", "output": "100 minus 37 \u2014 that's a subtraction question. I hear you.", "intent": "math_help", "kind": "find"}
@@ -4470,3 +4470,39 @@
 {"input": "remove the backup copy from the folder", "output": "The backup copy \u2014 I hear you: a file to delete. I follow you.", "intent": "delete_file", "kind": "remove"}
 {"input": "delete the moved files", "output": "The moved files \u2014 that's asking me to delete a file. I follow you.", "intent": "delete_file", "kind": "remove"}
 {"input": "delete the duplicate file", "output": "The duplicate \u2014 I hear you: a file to delete. I follow you.", "intent": "delete_file", "kind": "remove"}
+{"input": "what can i do with this", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what can i do here", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what can you do for me", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what are you able to do", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what is this for", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what can i do with this thing", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "what can you do with this", "output": "I understand commands and questions in plain words, and I can run the scripts you taught me \u2014 each one only after you say yes. I answer questions about the go ideas I was taught, and I can learn a new command from a single sentence.", "intent": "help_ask", "kind": "talk"}
+{"input": "do you like go", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like music", "output": "I do \u2014 music is patterns you can hear, and patterns are my favorite thing to find.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what do you like", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what do you like to do", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you enjoy coding", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favorite thing", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite thing", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "are you into go", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like coding", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what do you enjoy", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like helping people", "output": "I do. Helping is the whole point of me \u2014 every command I know is one someone taught me.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what kind of things do you like", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like questions", "output": "I do. A good question tells me just what you want to know, and answering it well is my favorite work.", "intent": "ask_preference", "kind": "talk"}
+{"input": "are you into music", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like talking to people", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what do you like best", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "copy the go files from jim to jake", "output": "The go files \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "move the go files to the archive folder", "output": "The go files \u2014 I hear you: that's a move-a-file request. I understand.", "intent": "move_file", "kind": "make"}
+{"input": "delete the go file from the folder", "output": "The go file \u2014 that's asking me to delete a file. I follow you.", "intent": "delete_file", "kind": "remove"}
+{"input": "list the go files in the folder", "output": "The go files \u2014 that's asking me to list files. I follow you.", "intent": "list_files", "kind": "show"}
+{"input": "create a go file named main", "output": "A go file \u2014 that's asking me to create a file. I follow you.", "intent": "create_file", "kind": "make"}
+{"input": "i would like you to copy the photos from jim to jake", "output": "The photos \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "i like the photos in birthdays copy them to jake", "output": "The photos \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "i would like you to move the file to the archive folder", "output": "The file \u2014 I hear you: that's a move-a-file request. I understand.", "intent": "move_file", "kind": "make"}
+{"input": "i would like a new file called notes", "output": "A new file \u2014 that's asking me to create a file. I follow you.", "intent": "create_file", "kind": "make"}
+{"input": "what is a goroutine like", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "what does a slice look like", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "what is a channel like", "output": "a channel is a typed pipe that connects goroutines. one side sends a value and the other side receives it.", "intent": "explain_channel", "kind": "find"}
+{"input": "is a map like a dictionary", "output": "a map is go's built-in store of key and value pairs. you make one with make, set a pair by its key, and read it back the same way.", "intent": "explain_map", "kind": "find"}
