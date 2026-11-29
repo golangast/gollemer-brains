@@ -218,7 +218,14 @@ func (d *demo) routeAbstain(line string, ranked []cmdmatch.Scored, read intentRe
 			return true
 		}
 	}
-	if d.looksLikeWant(line, ranked) {
+	if d.looksLikeWant(line, ranked) && !(looksLikeQuestion(line) && readIsTalk(read)) {
+		// The talk guard (guard.go) carves one line out of
+		// this step: a question-shaped line the intent
+		// read takes for talk is conversation even when a
+		// script is its neighbour — its want evidence is
+		// the neighbour's mass, which one repaired word
+		// can supply. It falls through to the kind routing
+		// below instead of the teach territory.
 		return false
 	}
 	if read.kindGuess == "find" {
@@ -401,6 +408,15 @@ var fileNameRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]*\.[A-Za-z0-9]+$`)
 // stays out of it. The offer stands alone: no read is
 // printed before it (John's rule, 2026-11-26).
 func (d *demo) teachOffer(line string, ranked []cmdmatch.Scored, read intentRead, haveRead bool) bool {
+	// The talk guard's second half (guard.go): a
+	// question-shaped line the intent read takes for talk
+	// never earns the teach offer, whatever its closest
+	// script's mass says — the offer is for wants, and
+	// this line was conversation no brain answered.
+	if haveRead && looksLikeQuestion(line) && readIsTalk(read) {
+		d.tracef("talk guard: no teach offer — the line reads as talk")
+		return false
+	}
 	if !d.looksLikeWant(line, ranked) && !(haveRead && read.label != "" && wantKinds[read.kind]) {
 		return false
 	}

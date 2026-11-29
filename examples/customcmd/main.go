@@ -278,17 +278,33 @@ func (d *demo) handle(line string) bool {
 	}
 
 	decl, score, ok := d.matcher.Match(line)
+	// The talk guard (guard.go): a question-shaped line
+	// the intent classifier reads as talk keeps its claim
+	// only if the claim rests on at least two words the
+	// user actually typed. A vetoed claim is set aside —
+	// not re-ranked, not offered as a near tie — and the
+	// line takes the ordinary unclaimed path below.
+	vetoed := false
+	if ok {
+		if v, why := d.talkGuardVeto(line, decl); v {
+			vetoed = true
+			ok = false
+			d.tracef("talk guard: set aside the claim on %s (%.2f) — %s; the line goes to the brains as if unclaimed", decl.Name, score, why)
+		}
+	}
 	if !ok {
 		ranked := d.matcher.Rank(line)
-		d.traceMatcherAbstain(ranked)
-		// A near tie between two scripts is a question,
-		// not a coin flip (tie.go): the one place the
-		// abstain path speaks before the brains. Declining
-		// — or no tie — falls through to the ordinary
-		// abstain handling below, exactly as if the
-		// question had never been asked.
-		if d.disambiguate(line, ranked) {
-			return true
+		if !vetoed {
+			d.traceMatcherAbstain(ranked)
+			// A near tie between two scripts is a question,
+			// not a coin flip (tie.go): the one place the
+			// abstain path speaks before the brains. Declining
+			// — or no tie — falls through to the ordinary
+			// abstain handling below, exactly as if the
+			// question had never been asked.
+			if d.disambiguate(line, ranked) {
+				return true
+			}
 		}
 		// No script claims the line — the other brains
 		// read it (brains.go): conversation goes to the
