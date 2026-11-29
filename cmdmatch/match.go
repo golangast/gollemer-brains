@@ -42,6 +42,21 @@ import (
 //     it. (Added after the first measured run, which fired
 //     exactly that line on the single word "notes"; the
 //     run is on record in the README.)
+//   - The destination bar: a line that names a destination
+//     folder ("to the folder main") can only be claimed by
+//     a script with a slot that could seat that destination
+//     (to / folder / directory / dir / place). Two of a
+//     description's ordinary words are not a claim about a
+//     line whose whole point is a destination the script
+//     cannot take: "move it to the folder main" matched
+//     clean-downloads at 0.85 on "moves" and "folder" from
+//     its description, though the command has no slots at
+//     all and the line is not about cleaning anything.
+//     (Round 8; the wider shape "to a folder …" was
+//     measured and rejected — it reaches a standing
+//     determinism probe line, "i copied my photos to a
+//     folder last week", whose past-tense talk verdict is
+//     recorded.)
 //
 // A word the typo repair supplied counts at half weight in
 // the numerator: a guess is weaker evidence than a word
@@ -617,7 +632,46 @@ func (m *Matcher) Match(line string) (Declaration, float64, bool) {
 	if len(ranked) > 1 && best.Score-ranked[1].Score < marginBars {
 		return Declaration{}, best.Score, false
 	}
+	// The destination bar (see the bars comment at the top
+	// of this file): a line naming a destination folder
+	// cannot be claimed by a script with no seat for it.
+	if _, dest := destinationFolder(line); dest && !seatsDestination(best.Script) {
+		return Declaration{}, best.Score, false
+	}
 	return best.Script, best.Score, true
+}
+
+// destinationFolder reports the value of a line's
+// destination-folder phrase — "to the folder <value>" —
+// when the line carries one. The value is the word right
+// after "folder": a destination's name. A stopword or a
+// second container word in that seat is not a name, and
+// the phrase does not count.
+func destinationFolder(line string) (string, bool) {
+	toks := wordTokens(line)
+	for i := 0; i+3 < len(toks); i++ {
+		if toks[i] == "to" && toks[i+1] == "the" && toks[i+2] == "folder" {
+			v := toks[i+3]
+			if stopwords[v] || v == "folder" || v == "directory" || v == "dir" {
+				continue
+			}
+			return v, true
+		}
+	}
+	return "", false
+}
+
+// seatsDestination reports whether a declaration declares
+// a slot a destination folder could seat in: a to-slot, a
+// folder-shaped slot, or a place.
+func seatsDestination(decl Declaration) bool {
+	for _, s := range decl.Slots {
+		switch s {
+		case "to", "folder", "directory", "dir", "place":
+			return true
+		}
+	}
+	return false
 }
 
 // WordHit is one line word's provenance against one
