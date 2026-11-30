@@ -6796,3 +6796,13 @@
 {"input": "don't sing anymore", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
 {"input": "don't touch that", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
 {"input": "stop playing the music", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "what happens when the program panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens when my code panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens if a program panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens when it panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what does it mean when a program panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens at a panic in go", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens when the code panics in go", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens if my program panics at runtime", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens when a goroutine panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "what happens after a panic in a go program", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
