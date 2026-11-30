@@ -6806,3 +6806,73 @@
 {"input": "what happens if my program panics at runtime", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
 {"input": "what happens when a goroutine panics", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
 {"input": "what happens after a panic in a go program", "intent": "explain_panic", "kind": "find", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls."}
+{"input": "we are driving to the lake this weekend", "intent": "hobby_talk", "kind": "talk"}
+{"input": "we drove to the lake last saturday", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am driving to the coast tomorrow", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the drive to the lake took two hours", "intent": "hobby_talk", "kind": "talk"}
+{"input": "we are taking the train to the city on friday", "intent": "hobby_talk", "kind": "talk"}
+{"input": "our trip to the mountains is next month", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the train was delayed by the storm today", "intent": "weather_talk", "kind": "talk"}
+{"input": "the bus was late again this morning", "intent": "weather_talk", "kind": "talk"}
+{"input": "the train ride home was crowded", "intent": "weather_talk", "kind": "talk"}
+{"input": "my commute was slow today", "intent": "weather_talk", "kind": "talk"}
+{"input": "the flight home was bumpy last night", "intent": "weather_talk", "kind": "talk"}
+{"input": "the home team lost the game last night", "intent": "media_talk", "kind": "talk"}
+{"input": "the game went to the final minute", "intent": "media_talk", "kind": "talk"}
+{"input": "we watched the game at my brother's place", "intent": "media_talk", "kind": "talk"}
+{"input": "the concert was loud and the crowd loved it", "intent": "media_talk", "kind": "talk"}
+{"input": "the show last week was completely sold out", "intent": "media_talk", "kind": "talk"}
+{"input": "the garden gave us beans all summer", "intent": "food_talk", "kind": "talk"}
+{"input": "my tomatoes are finally red", "intent": "food_talk", "kind": "talk"}
+{"input": "i picked beans from the garden today", "intent": "food_talk", "kind": "talk"}
+{"input": "breakfast was eggs and toast this morning", "intent": "food_talk", "kind": "talk"}
+{"input": "lunch was soup and bread today", "intent": "food_talk", "kind": "talk"}
+{"input": "we had pancakes for breakfast on sunday", "intent": "food_talk", "kind": "talk"}
+{"input": "i need to buy bread and cheese on the way home", "intent": "work_talk", "kind": "talk"}
+{"input": "i have to pick up eggs after work", "intent": "work_talk", "kind": "talk"}
+{"input": "we need milk from the shop later", "intent": "work_talk", "kind": "talk"}
+{"input": "i stopped for groceries on the way home", "intent": "work_talk", "kind": "talk"}
+{"input": "the shop was busy on the way home", "intent": "work_talk", "kind": "talk"}
+{"input": "they adopted a puppy last week", "intent": "pet_talk", "kind": "talk"}
+{"input": "my neighbour adopted a rescue dog", "intent": "pet_talk", "kind": "talk"}
+{"input": "i am tired after the long drive", "intent": "feelings", "kind": "talk"}
+{"input": "i feel relaxed after the trip", "intent": "feelings", "kind": "talk"}
+{"input": "we are happy the team won", "intent": "feelings", "kind": "talk"}
+{"input": "how does a channel pass values around", "intent": "explain_channel", "kind": "find"}
+{"input": "how do values move through channels", "intent": "explain_channel", "kind": "find"}
+{"input": "how do channels carry values", "intent": "explain_channel", "kind": "find"}
+{"input": "how does a channel hand values over", "intent": "explain_channel", "kind": "find"}
+{"input": "how do go channels move data around", "intent": "explain_channel", "kind": "find"}
+{"input": "explain interfaces in simple words", "intent": "explain_interface", "kind": "find"}
+{"input": "can you explain interfaces simply", "intent": "explain_interface", "kind": "find"}
+{"input": "explain an interface in plain words", "intent": "explain_interface", "kind": "find"}
+{"input": "what is an interface in simple terms", "intent": "explain_interface", "kind": "find"}
+{"input": "explain interfaces for a beginner", "intent": "explain_interface", "kind": "find"}
+{"input": "how do interfaces work in simple words", "intent": "explain_interface", "kind": "find"}
+{"input": "what does branching mean in git", "intent": "explain_branch", "kind": "find"}
+{"input": "what is branching in git", "intent": "explain_branch", "kind": "find"}
+{"input": "what does branching do in git", "intent": "explain_branch", "kind": "find"}
+{"input": "how does branching work in git", "intent": "explain_branch", "kind": "find"}
+{"input": "how do tests run in go", "intent": "explain_testing", "kind": "find"}
+{"input": "how are tests written in go", "intent": "explain_testing", "kind": "find"}
+{"input": "what do tests do in go", "intent": "explain_testing", "kind": "find"}
+{"input": "what is this folder called", "intent": "ask_directory", "kind": "find"}
+{"input": "what is the current directory called", "intent": "ask_directory", "kind": "find"}
+{"input": "what is our current directory named", "intent": "ask_directory", "kind": "find"}
+{"input": "what is this directory called", "intent": "ask_directory", "kind": "find"}
+{"input": "what name does this folder go by", "intent": "ask_directory", "kind": "find"}
+{"input": "show me the state of the working tree", "intent": "ask_status", "kind": "find"}
+{"input": "show me what state the project is in", "intent": "ask_status", "kind": "find"}
+{"input": "show me the working tree state", "intent": "ask_status", "kind": "find"}
+{"input": "what state is this repo in right now", "intent": "ask_status", "kind": "find"}
+{"input": "which documents are sitting in this folder", "intent": "ask_files_here", "kind": "show"}
+{"input": "which records are in this folder", "intent": "ask_files_here", "kind": "show"}
+{"input": "what files are in the folder we are in", "intent": "ask_files_here", "kind": "show"}
+{"input": "list what is inside this directory", "intent": "list_files", "kind": "show"}
+{"input": "show me everything in this directory", "intent": "list_files", "kind": "show"}
+{"input": "list the contents of this directory", "intent": "list_files", "kind": "show"}
+{"input": "show me what is inside this folder", "intent": "list_files", "kind": "show"}
+{"input": "list everything inside this folder", "intent": "list_files", "kind": "show"}
+{"input": "what have we got in this folder", "intent": "list_files", "kind": "show"}
+{"input": "what do we have in this folder", "intent": "list_files", "kind": "show"}
+{"input": "show me the contents of this folder", "intent": "list_files", "kind": "show"}
