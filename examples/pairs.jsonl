@@ -6764,3 +6764,35 @@
 {"input": "how do i execute a go program", "intent": "explain_code", "kind": "find", "output": "Go \u2014 a compiled, statically typed language created at google. It is built to be simple to read, fast to run, and good at concurrent programs like servers and tools."}
 {"input": "how do people run go programs", "intent": "explain_code", "kind": "find", "output": "Go \u2014 a compiled, statically typed language created at google. It is built to be simple to read, fast to run, and good at concurrent programs like servers and tools."}
 {"input": "what does running a go program take", "intent": "explain_code", "kind": "find", "output": "Go \u2014 a compiled, statically typed language created at google. It is built to be simple to read, fast to run, and good at concurrent programs like servers and tools."}
+{"input": "don't forget to call mom", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to call mom", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to buy milk", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to water the plants", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to water the plants", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to pay the rent", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to pay the rent", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to book the tickets", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to book the tickets", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to feed the cat", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to take my vitamins", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to take my vitamins", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to email the landlord", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to email the landlord", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to charge my phone", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to charge my phone", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to pick up the parcel", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to pick up the parcel", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to book a haircut", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to book a haircut", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't forget to renew the library books", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget to renew the library books", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't let me forget to book the tickets", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "remember to charge my phone", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "remember to feed the cat", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "do not forget the tickets", "intent": "set_reminder", "kind": "schedule", "output": "Call mom \u2014 that's asking me to remind you. I follow you."}
+{"input": "don't start it again", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "no, don't", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "stop, don't do that", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "don't sing anymore", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "don't touch that", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
+{"input": "stop playing the music", "intent": "cancel_stop", "kind": "talk", "output": "Never minded. Where shall we go next?"}
