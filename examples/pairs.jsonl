@@ -6876,3 +6876,10 @@
 {"input": "what have we got in this folder", "intent": "list_files", "kind": "show"}
 {"input": "what do we have in this folder", "intent": "list_files", "kind": "show"}
 {"input": "show me the contents of this folder", "intent": "list_files", "kind": "show"}
+{"input": "are you interested in coding", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you like programming", "intent": "ask_preference", "kind": "talk"}
+{"input": "are you into programming", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you enjoy writing code", "intent": "ask_preference", "kind": "talk"}
+{"input": "are you keen on coding", "intent": "ask_preference", "kind": "talk"}
+{"input": "are you into puzzles", "intent": "ask_preference", "kind": "talk"}
+{"input": "what should i use you for", "intent": "help_ask", "kind": "talk"}
