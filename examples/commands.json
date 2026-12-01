@@ -81,6 +81,7 @@
     },
     {
       "name": "deploy-site",
+      "intent": "deploy_site",
       "command": "./scripts/deploy.sh",
       "description": "deploys my website to the production server",
       "examples": [
@@ -140,6 +141,7 @@
     },
     {
       "name": "update-mirrors",
+      "intent": "update_mirrors",
       "command": "./scripts/update-mirrors.sh",
       "description": "updates the mirror servers with the newest files",
       "examples": [
@@ -153,6 +155,7 @@
     },
     {
       "name": "seed-test-data",
+      "intent": "seed_test_data",
       "command": "./scripts/seed-test-data.sh",
       "description": "fills a test database with fake seed data",
       "slots": [
