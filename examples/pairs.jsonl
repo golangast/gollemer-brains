@@ -6876,3 +6876,866 @@
 {"input": "what have we got in this folder", "intent": "list_files", "kind": "show"}
 {"input": "what do we have in this folder", "intent": "list_files", "kind": "show"}
 {"input": "show me the contents of this folder", "intent": "list_files", "kind": "show"}
+{"input": "what do you think about the rain today", "intent": "weather_talk", "kind": "talk"}
+{"input": "i had a really good sandwich for lunch", "intent": "food_talk", "kind": "talk"}
+{"input": "my kids are visiting this weekend", "intent": "feelings", "kind": "talk"}
+{"input": "i finally finished painting the kitchen", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the traffic on the way home was awful", "intent": "weather_talk", "kind": "talk"}
+{"input": "i am thinking about getting a dog", "intent": "pet_talk", "kind": "talk"}
+{"input": "we watched a great movie last night", "intent": "media_talk", "kind": "talk"}
+{"input": "i need to call my sister later", "intent": "feelings", "kind": "talk"}
+{"input": "i slept really badly last night", "intent": "feelings", "kind": "talk"}
+{"input": "my team won the game on sunday", "intent": "media_talk", "kind": "talk"}
+{"input": "i am going to the dentist tomorrow", "intent": "feelings", "kind": "talk"}
+{"input": "i feel much better today", "intent": "feelings", "kind": "talk"}
+{"input": "are you good at maths", "intent": "help_ask", "kind": "talk"}
+{"input": "i won twenty dollars on a scratch card", "intent": "feelings", "kind": "talk"}
+{"input": "we are going camping next month", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i baked bread this morning and it turned out great", "intent": "food_talk", "kind": "talk"}
+{"input": "my car would not start this morning", "intent": "feelings", "kind": "talk"}
+{"input": "i read a brilliant book over the weekend", "intent": "media_talk", "kind": "talk"}
+{"input": "do you have a favourite colour", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite season of the year", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "can you explain what a loop does", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "what is a string in programming", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "why do we use functions in code", "output": "a function is a named block of code that takes inputs and hands results back with return. functions are the building blocks of go programs.", "intent": "explain_function", "kind": "find"}
+{"input": "how do you make a loop that counts to ten", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how does a program remember things", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "how do i print something to the screen in go", "output": "gofmt is go's formatting tool. it rewrites source into the one standard style, so layout arguments never happen.", "intent": "explain_printing", "kind": "find"}
+{"input": "why do programs need loops at all", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "my code says cannot find the file, what does that mean", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "why does my program crash when i run it", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls.", "intent": "explain_panic", "kind": "find"}
+{"input": "what does it mean when the build fails", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "explain channels to me like i am new", "output": "a channel is a typed pipe that connects goroutines. one side sends a value and the other side receives it.", "intent": "explain_channel", "kind": "find"}
+{"input": "what does the compiler do with my code", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does compile mean exactly", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does import mean at the top of a file", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "explain what a type is in simple words", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "what is a deadlock", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "what is a race condition", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "what is a comment in code for", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "what is a parameter", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "what is a byte in a computer", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "what is an infinite loop", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "why is my loop running forever", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what happens when two goroutines write the same variable", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "can you fetch the file from the server", "intent": "download_file", "kind": "make"}
+{"input": "pull down the backup from the cloud storage", "intent": "download_file", "kind": "make"}
+{"input": "is there a file called readme in this folder", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "my downloads folder on my phone is full of memes", "intent": "media_talk", "kind": "talk"}
+{"input": "i backed up my phone photos to my computer yesterday", "intent": "media_talk", "kind": "talk"}
+{"input": "i renamed my cat because the old name was silly", "intent": "pet_talk", "kind": "talk"}
+{"input": "i moved the furniture around in the living room", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the database at work is really slow today", "intent": "work_talk", "kind": "talk"}
+{"input": "walk me through how a for loop runs", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "rune versus byte what is the difference", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "what does conversion do to a value", "output": "a conversion turns a value of one type into another type. go only converts when you ask explicitly, never behind your back.", "intent": "explain_conversion", "kind": "find"}
+{"input": "where does a go program begin", "output": "the main function is where a go program starts. it lives in package main, takes no arguments, and the program ends when it returns.", "intent": "explain_main", "kind": "find"}
+{"input": "what does the go keyword start", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "how are strings stored", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "what does an index do", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "what does nil actually mean", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "how does a program store text", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "what is a statement in code", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "what does assignment do", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "what is scope in programming", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "how can my program open a text file", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "why does go reformat my code for me", "output": "gofmt is go's formatting tool. it rewrites source into the one standard style, so layout arguments never happen.", "intent": "explain_printing", "kind": "find"}
+{"input": "what is a keyword in go", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "what does the compiler check", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a build in programming", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a bug in code", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "how does a program make choices", "output": "go has no ternary operator, so if does all the choosing. a short statement can run just before the condition.", "intent": "explain_if_else", "kind": "find"}
+{"input": "what is a data type", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "what does a parameter receive", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "what is an argument when calling", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "what does a comment do in code", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "what is a byte used for", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "what is an import for", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "what does compile produce", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "how can two goroutines deadlock each other", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "what makes a race condition happen", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "what is an endless loop called", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what does initialise mean", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "what is a library in programming", "output": "a package is all the go files in one folder, compiled together under one name. other code imports it to use the names it exports.", "intent": "explain_package", "kind": "find"}
+{"input": "what is an algorithm", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "what does debug mean", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "what is memory in a computer program", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "what does a stack do", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "what is a queue in programming", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "my program says undefined variable what does that mean", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "what does it mean when the compiler complains", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "why does my code fail to build", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "my program prints nothing at all why", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "why did i get a nil pointer panic", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls.", "intent": "explain_panic", "kind": "find"}
+{"input": "why does my program hang and never finish", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "my loop never stops what is wrong", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what does cannot use as type mean", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "my code is too slow how do i think about that", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "what does it mean when a test fails", "output": "a test in go is a function in a file ending in _test.go, run by the go test command. the testing package reports which cases failed.", "intent": "explain_testing", "kind": "find"}
+{"input": "why does my program print the wrong number", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "what does a broken build mean", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "why does the compiler reject my code", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "my program uses too much memory what does that mean", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "what does an exception mean in other languages", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls.", "intent": "explain_panic", "kind": "find"}
+{"input": "how do i make a counter that goes up by one", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how do i repeat something ten times", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how do i store a list of names", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i add two numbers in go", "intent": "math_help", "kind": "find"}
+{"input": "how do i read input from the keyboard", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i write text into a file", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i find the biggest number in a list", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i count the letters in a word", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i check if a file exists", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i make two things happen at once", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "how do i pause until my goroutines are done", "output": "a waitgroup is a counter from the sync package for waiting on goroutines. wait blocks until the counter reaches zero.", "intent": "explain_waitgroup", "kind": "find"}
+{"input": "how do i split a sentence into words", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i join words into a sentence", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i make a yes or no choice in code", "output": "go has no ternary operator, so if does all the choosing. a short statement can run just before the condition.", "intent": "explain_if_else", "kind": "find"}
+{"input": "how do i remember a value for later", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "how do i get a value back from a function", "output": "a function is a named block of code that takes inputs and hands results back with return. functions are the building blocks of go programs.", "intent": "explain_function", "kind": "find"}
+{"input": "how do i loop over a list of things", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how do i compare two pieces of text", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i copy a list safely", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i remove an item from a list", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "can you show me what a loop looks like", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "give me a simple explanation of pointers", "output": "The star \u2014 in a type it means a pointer to that type, and on a pointer value it dereferences, reaching the value stored at the address.", "intent": "explain_pointer", "kind": "find"}
+{"input": "give me the short version of goroutines", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "explain channels like i am five", "output": "a channel is a typed pipe that connects goroutines. one side sends a value and the other side receives it.", "intent": "explain_channel", "kind": "find"}
+{"input": "slice or array which should i pick", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "can a function return two things", "output": "you return several values by listing their types in the signature and their values in the return. the caller receives them together.", "intent": "explain_multiple_return", "kind": "find"}
+{"input": "what does make do in go", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "what does new do in go", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "what is the zero value of a number", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "can two goroutines share a map safely", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "why do people assign things to underscore", "intent": "explain_variable", "kind": "find"}
+{"input": "why does gofmt matter to teams", "output": "gofmt is go's formatting tool. it rewrites source into the one standard style, so layout arguments never happen.", "intent": "explain_printing", "kind": "find"}
+{"input": "what happens behind go run", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does go build produce", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a module in go", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what does go mod tidy do", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "why does my import fail", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "what is the gopath", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what does vendoring mean", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what is static typing", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "what is garbage collection", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "why is go called compiled", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "keep a second copy of all my pictures somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the camera photos onto the external drive", "intent": "backup_photos", "kind": "make"}
+{"input": "sort out the mess in my downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "the database needs to live in the other folder", "intent": "migrate_database", "kind": "make"}
+{"input": "the site changes should go live now", "intent": "deploy_site", "kind": "make"}
+{"input": "put my website changes online", "intent": "deploy_site", "kind": "make"}
+{"input": "go ahead and deploy the website", "intent": "deploy_site", "kind": "make"}
+{"input": "create a folder for the holiday photos", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "make a folder called receipts", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "make me a folder for invoices", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "move the report into the archive folder", "output": "The file \u2014 I hear you: that's a move-a-file request. I understand.", "intent": "move_file", "kind": "make"}
+{"input": "copy the letter to the backup folder", "output": "The letter \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "copy my essay into the school folder", "output": "The essay \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "rename the file report.txt to summary.txt", "intent": "move_file", "kind": "make"}
+{"input": "which folder is the terminal sitting in right now", "output": "You are asking which folder we are in right now. I cannot look on my own, but pwd answers it \u2014 it prints the directory the terminal is sitting in.", "intent": "ask_directory", "kind": "find"}
+{"input": "print the working directory for me", "output": "You are asking which folder we are in right now. I cannot look on my own, but pwd answers it \u2014 it prints the directory the terminal is sitting in.", "intent": "ask_directory", "kind": "find"}
+{"input": "where on this disk does the config file sit", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "can you find the file called main.go for me", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "locate the readme file on this disk", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "where is the backup folder on this machine", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "grab the file from the shared drive", "intent": "download_file", "kind": "make"}
+{"input": "get the song file from the internet", "intent": "download_file", "kind": "make"}
+{"input": "i downloaded a bunch of wallpapers last night", "intent": "media_talk", "kind": "talk"}
+{"input": "my photo library lives on the external drive", "intent": "media_talk", "kind": "talk"}
+{"input": "i cleaned out my downloads folder yesterday", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the photos from our trip are on my laptop", "intent": "media_talk", "kind": "talk"}
+{"input": "the log files at work are huge", "intent": "work_talk", "kind": "talk"}
+{"input": "my downloads folder has three films in it", "intent": "media_talk", "kind": "talk"}
+{"input": "the test data at work is all fake names", "intent": "work_talk", "kind": "talk"}
+{"input": "i archive my old emails every spring", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my phone backs up its photos automatically", "intent": "media_talk", "kind": "talk"}
+{"input": "the database ought to be backed up to the spare drive", "output": "Back up the database \u2014 yes, I hear you: that's asking me to back files up. I follow you.", "intent": "backup_files", "kind": "make"}
+{"input": "clean the photos folder of duplicates", "intent": "clean_files", "kind": "remove"}
+{"input": "compress my photos into one file", "intent": "compress_files", "kind": "make"}
+{"input": "update the bathroom mirror cabinet", "intent": "hobby_talk", "kind": "talk"}
+{"input": "download the photos from my camera", "intent": "download_file", "kind": "make"}
+{"input": "move the database exam to friday", "intent": "work_talk", "kind": "talk"}
+{"input": "nudge me later about backing up the photos", "output": "Backing up the photos \u2014 that's asking me to remind you. I follow you.", "intent": "set_reminder", "kind": "schedule"}
+{"input": "how big is my photo library", "intent": "media_talk", "kind": "talk"}
+{"input": "when did i last back up my photos", "intent": "media_talk", "kind": "talk"}
+{"input": "who moved the database at work", "intent": "work_talk", "kind": "talk"}
+{"input": "my database backup runs every night at work", "intent": "work_talk", "kind": "talk"}
+{"input": "all my notes live in a paper diary on my desk", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i moved my desk to the other side of the room", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i backed up my laptop before the trip", "intent": "media_talk", "kind": "talk"}
+{"input": "the server at work went down this morning", "intent": "work_talk", "kind": "talk"}
+{"input": "i deleted a photo by accident last week", "intent": "feelings", "kind": "talk"}
+{"input": "my website got a lot of visitors yesterday", "intent": "work_talk", "kind": "talk"}
+{"input": "i copied the recipe into my notebook", "intent": "food_talk", "kind": "talk"}
+{"input": "i emptied the kitchen bin this morning", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the mirror in the bathroom is steamed up", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i seeded the lawn in april", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my computer is running low on space", "intent": "media_talk", "kind": "talk"}
+{"input": "i organised my photo albums last weekend", "intent": "media_talk", "kind": "talk"}
+{"input": "my hard drive makes a clicking noise", "intent": "media_talk", "kind": "talk"}
+{"input": "i printed the photos at the shop", "intent": "media_talk", "kind": "talk"}
+{"input": "the database exam was really hard", "intent": "work_talk", "kind": "talk"}
+{"input": "i keep my log book by the bed", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my folder of recipes is in the kitchen drawer", "intent": "food_talk", "kind": "talk"}
+{"input": "i synced my watch with my phone", "intent": "media_talk", "kind": "talk"}
+{"input": "the cloud storage bill went up this month", "intent": "media_talk", "kind": "talk"}
+{"input": "play some music from my downloads", "output": "If I could sing, I would. Singing is music you make yourself \u2014 your turn to shine.", "intent": "play_music", "kind": "play"}
+{"input": "send the database report to my boss", "output": "You want a message sent: the database report to my boss. I understand \u2014 that's a send-a-message request.", "intent": "send_message", "kind": "communicate"}
+{"input": "set a timer for the backup to finish", "output": "Until the backup finishes \u2014 that's asking me to set a timer. I follow you.", "intent": "set_timer", "kind": "schedule"}
+{"input": "book a table at the place near the station", "output": "A table near the station \u2014 that's asking me to reserve a table. I understand.", "intent": "reserve_table", "kind": "travel"}
+{"input": "find me a recipe for banana bread", "output": "You want a good recipe for banana bread. I understand \u2014 that's a recipe request.", "intent": "find_recipe", "kind": "find"}
+{"input": "fancy a quick game together", "output": "A game with you \u2014 you're asking me to play a game. I understand.", "intent": "play_game", "kind": "play"}
+{"input": "what is the weather like at the coast", "output": "Weather shapes the day, does it not? I hope it is kind to you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "summarise this article about databases", "output": "You want a summary of this article. I understand \u2014 that's a summary request.", "intent": "summarize_text", "kind": "find"}
+{"input": "get a pizza ordered for this evening", "output": "A pizza for this evening \u2014 you're asking me to order food. I follow you.", "intent": "order_food", "kind": "make"}
+{"input": "text my sister for me please", "output": "You want a message sent: my sister. I understand \u2014 that's a send-a-message request.", "intent": "send_message", "kind": "communicate"}
+{"input": "wake me at seven tomorrow", "output": "Wake me at seven \u2014 that's asking me to remind you. I follow you.", "intent": "set_reminder", "kind": "schedule"}
+{"input": "find a park near the river", "output": "A park near the river \u2014 yes, I hear you: that's a place-finding request. I understand.", "intent": "find_place", "kind": "find"}
+{"input": "translate the folder names into spanish", "output": "The folder names in spanish \u2014 you're asking me what a word is in spanish. I follow you.", "intent": "translate_text", "kind": "find"}
+{"input": "what is the database password at work", "intent": "work_talk", "kind": "talk"}
+{"input": "why is the server so slow today", "intent": "work_talk", "kind": "talk"}
+{"input": "is the backup finished yet", "intent": "media_talk", "kind": "talk"}
+{"input": "i renamed all the files in that folder by hand", "intent": "media_talk", "kind": "talk"}
+{"input": "what is your favourite book", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite movie", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite drink", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite place", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "which dish do you love most", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you have any hobbies", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "how do you spend your free time", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "does music make you happy", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "introduce yourself to me", "output": "I am a small language model made of examples. Talking is what I do.", "intent": "about_brain", "kind": "talk"}
+{"input": "when were you born", "output": "I am a small language model made of examples. Talking is what I do.", "intent": "about_brain", "kind": "talk"}
+{"input": "where is your home", "output": "I am a small language model made of examples. Talking is what I do.", "intent": "about_brain", "kind": "talk"}
+{"input": "do you ever get lonely", "intent": "about_brain", "kind": "talk"}
+{"input": "what sort of things cheer you up", "intent": "about_brain", "kind": "talk"}
+{"input": "if i tell you a secret will it stay between us", "intent": "about_brain", "kind": "talk"}
+{"input": "do you ever get bored", "intent": "about_brain", "kind": "talk"}
+{"input": "do you dream when you sleep", "intent": "about_brain", "kind": "talk"}
+{"input": "why are we all here do you think", "intent": "about_brain", "kind": "talk"}
+{"input": "are you afraid of anything", "intent": "about_brain", "kind": "talk"}
+{"input": "are you fond of animals", "intent": "about_brain", "kind": "talk"}
+{"input": "are you cleverer than me", "intent": "about_brain", "kind": "talk"}
+{"input": "are you feeling cheerful this morning", "intent": "about_brain", "kind": "talk"}
+{"input": "do you have brothers or sisters", "intent": "about_brain", "kind": "talk"}
+{"input": "are you a morning person", "intent": "about_brain", "kind": "talk"}
+{"input": "can you keep me company", "intent": "about_brain", "kind": "talk"}
+{"input": "can you speak any other languages", "intent": "help_ask", "kind": "talk"}
+{"input": "make me laugh with a joke", "output": "Why did the golfer bring two pairs of trousers? In case he got a hole in one.", "intent": "tell_joke", "kind": "talk"}
+{"input": "sing something cheerful for me", "output": "If I could sing, I would. Singing is music you make yourself \u2014 your turn to shine.", "intent": "play_music", "kind": "play"}
+{"input": "i feel a bit nervous about tomorrow", "intent": "feelings", "kind": "talk"}
+{"input": "i feel proud of finishing the race", "intent": "feelings", "kind": "talk"}
+{"input": "i am worried about my exam results", "intent": "feelings", "kind": "talk"}
+{"input": "i feel calm when i walk by the river", "intent": "feelings", "kind": "talk"}
+{"input": "i feel sleepy after lunch", "intent": "feelings", "kind": "talk"}
+{"input": "i feel a little lonely in the evenings", "intent": "feelings", "kind": "talk"}
+{"input": "i am annoyed with myself for forgetting", "intent": "feelings", "kind": "talk"}
+{"input": "i feel hopeful about the new year", "intent": "feelings", "kind": "talk"}
+{"input": "i feel happy when the sun shines", "intent": "feelings", "kind": "talk"}
+{"input": "my grandmother is coming to stay next week", "intent": "feelings", "kind": "talk"}
+{"input": "my cousin is getting married in june", "intent": "feelings", "kind": "talk"}
+{"input": "my daughter drew me a picture at school", "intent": "feelings", "kind": "talk"}
+{"input": "i lost my umbrella on the bus", "intent": "feelings", "kind": "talk"}
+{"input": "i am saving up for a bicycle", "intent": "feelings", "kind": "talk"}
+{"input": "i miss my old house sometimes", "intent": "feelings", "kind": "talk"}
+{"input": "i had a strange dream last night", "intent": "feelings", "kind": "talk"}
+{"input": "do you think money makes people happy", "intent": "feelings", "kind": "talk"}
+{"input": "i think mornings are the best part of the day", "intent": "feelings", "kind": "talk"}
+{"input": "the bus driver was very kind today", "intent": "feelings", "kind": "talk"}
+{"input": "my bike has a flat tyre", "intent": "feelings", "kind": "talk"}
+{"input": "i found a four leaf clover", "intent": "feelings", "kind": "talk"}
+{"input": "the postman brought a parcel today", "intent": "feelings", "kind": "talk"}
+{"input": "my favourite mug has a chip in it", "intent": "feelings", "kind": "talk"}
+{"input": "i had a nap after lunch", "intent": "feelings", "kind": "talk"}
+{"input": "i am trying to eat less sugar", "intent": "feelings", "kind": "talk"}
+{"input": "do you think the city is too noisy", "intent": "feelings", "kind": "talk"}
+{"input": "i bought a warm coat for the winter", "intent": "feelings", "kind": "talk"}
+{"input": "the market was crowded this morning", "intent": "feelings", "kind": "talk"}
+{"input": "i am trying to drink more water", "intent": "feelings", "kind": "talk"}
+{"input": "it has been raining all week here", "intent": "weather_talk", "kind": "talk"}
+{"input": "the wind knocked over our fence", "intent": "weather_talk", "kind": "talk"}
+{"input": "we had a thunderstorm last night", "intent": "weather_talk", "kind": "talk"}
+{"input": "the snow is melting at last", "intent": "weather_talk", "kind": "talk"}
+{"input": "i love crisp autumn mornings", "intent": "weather_talk", "kind": "talk"}
+{"input": "the heat is making everyone sleepy", "intent": "weather_talk", "kind": "talk"}
+{"input": "it is foggy on the river this morning", "intent": "weather_talk", "kind": "talk"}
+{"input": "the train was delayed by an hour", "intent": "weather_talk", "kind": "talk"}
+{"input": "do you think it will snow this year", "intent": "weather_talk", "kind": "talk"}
+{"input": "i think summer is the best season", "intent": "weather_talk", "kind": "talk"}
+{"input": "i think the countryside is peaceful", "intent": "weather_talk", "kind": "talk"}
+{"input": "the stars were bright last night", "intent": "weather_talk", "kind": "talk"}
+{"input": "i watched the sunrise from the hill", "intent": "weather_talk", "kind": "talk"}
+{"input": "my hands are cold from the wind", "intent": "weather_talk", "kind": "talk"}
+{"input": "the commute takes me an hour", "intent": "weather_talk", "kind": "talk"}
+{"input": "i love the sound of rain on the roof", "intent": "weather_talk", "kind": "talk"}
+{"input": "i had toast and jam for breakfast", "intent": "food_talk", "kind": "talk"}
+{"input": "my mum makes the best apple pie", "intent": "food_talk", "kind": "talk"}
+{"input": "the soup at that cafe is delicious", "intent": "food_talk", "kind": "talk"}
+{"input": "i ate too much cake at the party", "intent": "food_talk", "kind": "talk"}
+{"input": "i am hungry after my long walk", "intent": "food_talk", "kind": "talk"}
+{"input": "the cheese from the market is wonderful", "intent": "food_talk", "kind": "talk"}
+{"input": "i drink my coffee without sugar", "intent": "food_talk", "kind": "talk"}
+{"input": "the soup needs a little more salt", "intent": "food_talk", "kind": "talk"}
+{"input": "fresh bread smells wonderful to me", "intent": "food_talk", "kind": "talk"}
+{"input": "what do you think about vegetarian food", "intent": "food_talk", "kind": "talk"}
+{"input": "i think tea is better than coffee", "intent": "food_talk", "kind": "talk"}
+{"input": "the bakery on our street makes wonderful rolls", "intent": "food_talk", "kind": "talk"}
+{"input": "the neighbours are having a barbecue on saturday", "intent": "food_talk", "kind": "talk"}
+{"input": "i have started making my own sourdough starter", "intent": "food_talk", "kind": "talk"}
+{"input": "we are having a picnic on sunday", "intent": "food_talk", "kind": "talk"}
+{"input": "i started learning the piano last month", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the garden is full of roses this year", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am thinking of joining a choir", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the museum has an exhibition about trains", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i finished a puzzle with a thousand pieces", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the park looks lovely in the autumn", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my neighbour grows the best strawberries", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am redecorating the spare bedroom", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my uncle collects old coins", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i went swimming in the lake yesterday", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am writing a letter to an old friend", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i picked apples from our tree", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy long walks in the hills", "intent": "hobby_talk", "kind": "talk"}
+{"input": "painting helps me relax after work", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i collect stamps from other countries", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i go fishing whenever i can", "intent": "hobby_talk", "kind": "talk"}
+{"input": "gardening keeps me busy all summer", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy playing chess with my father", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i take photographs of old buildings", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my tomatoes finally turned red", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am knitting a scarf for my niece", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy board games with the family", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my grandfather grows prize roses in his garden", "intent": "hobby_talk", "kind": "talk"}
+{"input": "what do you think about modern art", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am learning french on an app", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am proud of my little garden", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i found an old photo album in the attic", "intent": "media_talk", "kind": "talk"}
+{"input": "i have been reading a book about the ocean", "intent": "media_talk", "kind": "talk"}
+{"input": "the library has a new reading room", "intent": "media_talk", "kind": "talk"}
+{"input": "the choir concert was beautiful", "intent": "media_talk", "kind": "talk"}
+{"input": "what do you think about social media", "intent": "media_talk", "kind": "talk"}
+{"input": "do you think books are better than films", "intent": "media_talk", "kind": "talk"}
+{"input": "my dog keeps escaping into next doors garden", "intent": "pet_talk", "kind": "talk"}
+{"input": "i just adopted a kitten from the shelter", "intent": "pet_talk", "kind": "talk"}
+{"input": "i found a hedgehog in the garden last night", "intent": "pet_talk", "kind": "talk"}
+{"input": "i think dogs are better than cats", "intent": "pet_talk", "kind": "talk"}
+{"input": "i had a long meeting this morning", "intent": "work_talk", "kind": "talk"}
+{"input": "my boss is happy with the project", "intent": "work_talk", "kind": "talk"}
+{"input": "i have been applying for different jobs lately", "intent": "work_talk", "kind": "talk"}
+{"input": "the office is quiet on fridays", "intent": "work_talk", "kind": "talk"}
+{"input": "i finished my report a day early", "intent": "work_talk", "kind": "talk"}
+{"input": "i got a small pay rise this month", "intent": "work_talk", "kind": "talk"}
+{"input": "today has been a long day at work", "intent": "work_talk", "kind": "talk"}
+{"input": "do you think robots will take our jobs", "intent": "work_talk", "kind": "talk"}
+{"input": "what do you think of working from home", "intent": "work_talk", "kind": "talk"}
+{"input": "what do you think of electric cars", "intent": "work_talk", "kind": "talk"}
+{"input": "how do pointers share a value", "output": "The star \u2014 in a type it means a pointer to that type, and on a pointer value it dereferences, reaching the value stored at the address.", "intent": "explain_pointer", "kind": "find"}
+{"input": "how does slices sort compare strings", "output": "the slices package sorts values in place with slices.sort. it orders strings alphabetically and numbers from small to large.", "intent": "explain_sorting", "kind": "find"}
+{"input": "how does a loop know when to stop", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "at what moment does a deferred call fire", "output": "defer schedules a call to run when the function around it returns. it runs however the function ends.", "intent": "explain_defer", "kind": "find"}
+{"input": "what is an import path", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "how long can a string be", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "what does a benchmark measure", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "how do unexported fields behave", "output": "an exported name starts with a capital letter, so other packages can use it. a lower-case name stays private to its package.", "intent": "explain_exported", "kind": "find"}
+{"input": "how do type parameters get inferred", "output": "Type parameters \u2014 placeholders in brackets after a function or type name, standing for a type the caller chooses. Constraints in the brackets keep the promise honest.", "intent": "explain_generics", "kind": "find"}
+{"input": "how does a handler get registered", "output": "you build a server with the net/http package. it listens for requests and hands each one to the matching handler in its own goroutine.", "intent": "explain_http_server", "kind": "find"}
+{"input": "what happens when i index past the end", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls.", "intent": "explain_panic", "kind": "find"}
+{"input": "what is the zero value of a string", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "what does an expression evaluate to", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "how does assignment order work", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "what is shadowing in go", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "how do i open a file for appending", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "what does go vet check", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does the compiler optimise", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a release build", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does executing a program mean", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "how does a program branch", "output": "go has no ternary operator, so if does all the choosing. a short statement can run just before the condition.", "intent": "explain_if_else", "kind": "find"}
+{"input": "what is a composite type", "output": "you use a struct when several values belong together as a single thing: a user, a point, or a configuration.", "intent": "explain_struct", "kind": "find"}
+{"input": "what does an argument bind to", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "how are comments used by godoc", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "why are strings immutable in go", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "what does the three dots do when calling", "output": "a variadic function accepts any number of trailing arguments, like fmt.println. inside the function, they arrive as a slice.", "intent": "explain_variadic", "kind": "find"}
+{"input": "why does go have no ternary operator", "output": "go has no ternary operator, so if does all the choosing. a short statement can run just before the condition.", "intent": "explain_if_else", "kind": "find"}
+{"input": "what does go install do", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does go fmt change besides spacing", "output": "gofmt is go's formatting tool. it rewrites source into the one standard style, so layout arguments never happen.", "intent": "explain_printing", "kind": "find"}
+{"input": "what is a build tag", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "why does my test file get skipped", "output": "a test in go is a function in a file ending in _test.go, run by the go test command. the testing package reports which cases failed.", "intent": "explain_testing", "kind": "find"}
+{"input": "what is the module cache", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what does replace do in a go mod file", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what is cross compilation", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what does static linking mean for go binaries", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "why is a go binary so large", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a logical error", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "can a struct contain itself", "output": "you use a struct when several values belong together as a single thing: a user, a point, or a configuration.", "intent": "explain_struct", "kind": "find"}
+{"input": "can any type be stored in a map value", "output": "a map is go's built-in store of key and value pairs. you make one with make, set a pair by its key, and read it back the same way.", "intent": "explain_map", "kind": "find"}
+{"input": "what makes data race different from a race condition", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "my program says too many arguments what does that mean", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "my loop runs one time too many what is wrong", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "my goroutines all stop and nothing moves what is happening", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "my program leaks goroutines what does that mean", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "how do i make a countdown from ten", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how do i check if a word starts with a letter", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "describe a slice in one breath", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "why does go not have classes", "output": "Go \u2014 a compiled, statically typed language created at google. It is built to be simple to read, fast to run, and good at concurrent programs like servers and tools.", "intent": "explain_code", "kind": "find"}
+{"input": "is a map safe for reading from many goroutines", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "what does an import alias do", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "what does compilation produce for libraries", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "how can a deadlock be detected", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "how do i break an infinite loop safely", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what does zero initialisation guarantee", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "what is a module path", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "what is a type assertion", "output": "Interfaces \u2014 use one when code should work with anything that can do a job, whatever its concrete type: anything that can describe itself, or be read, or be written.", "intent": "explain_interface", "kind": "find"}
+{"input": "what does the blank identifier discard", "intent": "explain_variable", "kind": "find"}
+{"input": "what is a literal in code", "output": "a constant is a value fixed at compile time that can never change. you declare it with the const keyword.", "intent": "explain_constant", "kind": "find"}
+{"input": "what does the go tool cover", "output": "a compiler turns the code you write into a program the computer can run. it checks the code as it goes and refuses to build when it finds mistakes.", "intent": "explain_compiler", "kind": "find"}
+{"input": "what is a workspace in go", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "why does my build complain about an unused import", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "my program prints the wrong words why", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "what does a segmentation fault mean", "output": "a panic is go's fail-fast signal that something impossible happened. it unwinds the program and prints a trace of the calls.", "intent": "explain_panic", "kind": "find"}
+{"input": "why does my server never answer requests", "output": "you build a server with the net/http package. it listens for requests and hands each one to the matching handler in its own goroutine.", "intent": "explain_http_server", "kind": "find"}
+{"input": "my code takes forever on big inputs how do i think", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "what does it mean when tests pass locally but fail later", "output": "a test in go is a function in a file ending in _test.go, run by the go test command. the testing package reports which cases failed.", "intent": "explain_testing", "kind": "find"}
+{"input": "why does my program print a memory address", "output": "The star \u2014 in a type it means a pointer to that type, and on a pointer value it dereferences, reaching the value stored at the address.", "intent": "explain_pointer", "kind": "find"}
+{"input": "what does a flaky test mean", "output": "a test in go is a function in a file ending in _test.go, run by the go test command. the testing package reports which cases failed.", "intent": "explain_testing", "kind": "find"}
+{"input": "why does the compiler say this is not a type", "output": "Not understanding an error \u2014 a common place to be. The message is a description, not a judgement: it states what the compiler or program found, and each word in it is a clue.", "intent": "explain_error", "kind": "find"}
+{"input": "what does undefined behaviour mean in other languages", "intent": "explain_code", "kind": "find"}
+{"input": "how do i repeat something until a condition changes", "output": "a for loop is the only loop in go. it can count with an init and a step, repeat while a condition holds, or range over a collection.", "intent": "explain_for_loop", "kind": "find"}
+{"input": "how do i print a number with two decimals", "output": "gofmt is go's formatting tool. it rewrites source into the one standard style, so layout arguments never happen.", "intent": "explain_printing", "kind": "find"}
+{"input": "how do i store yes no answers for many people", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i multiply all the numbers in a list", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i ask the user a question in the terminal", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i append a line to an existing file", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i count how many times a word appears", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i shuffle a list randomly", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "how do i check a folder exists", "output": "reading a file in go goes through the os package. readfile loads a whole small file at once and returns its bytes and an error.", "intent": "explain_file_io", "kind": "find"}
+{"input": "how do i run many downloads at the same time", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "how do i stop everything when one part fails", "output": "a context is go's standard way to cancel work and carry deadlines. its done channel closes when time runs out or cancellation comes.", "intent": "explain_context", "kind": "find"}
+{"input": "how do i split text on commas", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i trim spaces from a string", "output": "a rune is one whole character of text, a single unicode code point. a byte is one storage unit, and a rune can span several bytes.", "intent": "explain_string_rune", "kind": "find"}
+{"input": "how do i compare numbers for equality safely", "output": "a boolean is a value that is either true or false. booleans are what if statements and loops test.", "intent": "explain_values", "kind": "find"}
+{"input": "how do i keep a running total", "output": "a variable is a named value the compiler type-checks. you declare one with var, or with the short := form inside a function.", "intent": "explain_variable", "kind": "find"}
+{"input": "how do i pass a slice into a function", "output": "A slice \u2014 a flexible view over an array, typed only by its elements, not its length. You make one with make or a literal, and it grows as you append to it.", "intent": "explain_slice", "kind": "find"}
+{"input": "give me the idea behind interfaces briefly", "output": "Interfaces \u2014 use one when code should work with anything that can do a job, whatever its concrete type: anything that can describe itself, or be read, or be written.", "intent": "explain_interface", "kind": "find"}
+{"input": "in simple terms what does the scheduler do", "output": "a goroutine is a lightweight thread managed by the go runtime. you start one with the go keyword before a function call.", "intent": "explain_goroutine", "kind": "find"}
+{"input": "what is the difference between new and make", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "back up my holiday snaps", "intent": "backup_photos", "kind": "make"}
+{"input": "keep the wedding photos safe somewhere", "intent": "backup_photos", "kind": "make"}
+{"input": "back up the photos onto the cloud", "intent": "backup_photos", "kind": "make"}
+{"input": "my photos are all on the old laptop", "intent": "media_talk", "kind": "talk"}
+{"input": "our database at work holds ten years of orders", "intent": "work_talk", "kind": "talk"}
+{"input": "i write my notes on sticky pads", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the server room is cold and loud", "intent": "work_talk", "kind": "talk"}
+{"input": "i moved the sofa to face the window", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my downloads have two installers in them", "intent": "media_talk", "kind": "talk"}
+{"input": "i backed up the home computer on sunday", "intent": "media_talk", "kind": "talk"}
+{"input": "the website was down for an hour", "intent": "work_talk", "kind": "talk"}
+{"input": "i deleted the blurry photos myself", "intent": "media_talk", "kind": "talk"}
+{"input": "my site gets visitors from all over", "intent": "work_talk", "kind": "talk"}
+{"input": "i copied the poem into my diary", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my tablet backs itself up at night", "intent": "media_talk", "kind": "talk"}
+{"input": "i emptied the bathroom bin earlier", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the bathroom mirror needs cleaning", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i seeded the flower beds in march", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my laptop battery lasts two hours now", "intent": "media_talk", "kind": "talk"}
+{"input": "the cloud bill surprised me this month", "intent": "media_talk", "kind": "talk"}
+{"input": "i sorted the family albums by year", "intent": "media_talk", "kind": "talk"}
+{"input": "i printed a calendar with our photos", "intent": "media_talk", "kind": "talk"}
+{"input": "the database course starts in october", "intent": "work_talk", "kind": "talk"}
+{"input": "i keep a paper log of the boat trips", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i synced my calendar with my laptop", "intent": "media_talk", "kind": "talk"}
+{"input": "i downloaded the game last weekend", "intent": "media_talk", "kind": "talk"}
+{"input": "i cleared my downloads on monday", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the wedding photos came out beautifully", "intent": "media_talk", "kind": "talk"}
+{"input": "i renamed the puppy last month", "intent": "pet_talk", "kind": "talk"}
+{"input": "the fake data fooled the new starter", "intent": "work_talk", "kind": "talk"}
+{"input": "i archive old letters in a shoebox", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my external drive is nearly full", "intent": "media_talk", "kind": "talk"}
+{"input": "my recipe folder is a battered old binder", "intent": "food_talk", "kind": "talk"}
+{"input": "deploy the notes app to my phone", "intent": "deploy_site", "kind": "make"}
+{"input": "seed the test questions for the quiz", "intent": "play_game", "kind": "play"}
+{"input": "update the mirror in the hallway", "intent": "hobby_talk", "kind": "talk"}
+{"input": "make a backup of the photo archive", "intent": "backup_photos", "kind": "make"}
+{"input": "put the new site version live", "intent": "deploy_site", "kind": "make"}
+{"input": "kick off a complete backup of everything", "intent": "backup_files", "kind": "make"}
+{"input": "start a folder for the tax papers", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "create a new folder called garden plans", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "move the invoice into the paid folder", "output": "The file \u2014 I hear you: that's a move-a-file request. I understand.", "intent": "move_file", "kind": "make"}
+{"input": "copy the contract into the legal folder", "output": "The contract \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "rename budget.xlsx to budget2026.xlsx", "intent": "move_file", "kind": "make"}
+{"input": "create a folder for the choir music", "output": "Work \u2014 that's asking me to create a folder. I follow you.", "intent": "create_folder", "kind": "make"}
+{"input": "copy the minutes into the meetings folder", "output": "The minutes \u2014 I hear you: that's a copy-a-file request. I understand.", "intent": "copy_file", "kind": "make"}
+{"input": "move the spreadsheet into the finance folder", "output": "The file \u2014 I hear you: that's a move-a-file request. I understand.", "intent": "move_file", "kind": "make"}
+{"input": "what directory is the shell in", "output": "You are asking which folder we are in right now. I cannot look on my own, but pwd answers it \u2014 it prints the directory the terminal is sitting in.", "intent": "ask_directory", "kind": "find"}
+{"input": "give me the path of the current folder", "output": "You are asking which folder we are in right now. I cannot look on my own, but pwd answers it \u2014 it prints the directory the terminal is sitting in.", "intent": "ask_directory", "kind": "find"}
+{"input": "which directory did i land in", "output": "You are asking which folder we are in right now. I cannot look on my own, but pwd answers it \u2014 it prints the directory the terminal is sitting in.", "intent": "ask_directory", "kind": "find"}
+{"input": "is the working tree clean right now", "output": "You are asking what has changed in this project. I cannot look myself, but git status answers it \u2014 it lists the changed files that are not committed yet.", "intent": "ask_status", "kind": "find"}
+{"input": "locate the licence file for me", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "find the file called app.go somewhere", "output": "You are asking where a file lives. I cannot search the disk myself, but find answers it \u2014 find . -name followed by the file name looks from here down.", "intent": "find_file_location", "kind": "find"}
+{"input": "show me the downloads from yesterday", "output": "Your downloads \u2014 that's asking me to list files. I follow you.", "intent": "list_files", "kind": "show"}
+{"input": "send the photos to my sister", "output": "You want a message sent: the photos to my sister. I understand \u2014 that's a send-a-message request.", "intent": "send_message", "kind": "communicate"}
+{"input": "how many photos do i have in total", "intent": "media_talk", "kind": "talk"}
+{"input": "why are the mirrors out of date", "intent": "work_talk", "kind": "talk"}
+{"input": "book the village hall for saturday", "output": "A hall for saturday \u2014 that's asking me to reserve a table. I understand.", "intent": "reserve_table", "kind": "travel"}
+{"input": "summarise this long email thread", "output": "You want a summary of this email thread. I understand \u2014 that's a summary request.", "intent": "summarize_text", "kind": "find"}
+{"input": "message my brother about dinner", "output": "You want a message sent: my brother. I understand \u2014 that's a send-a-message request.", "intent": "send_message", "kind": "communicate"}
+{"input": "what is the wifi password at work", "intent": "work_talk", "kind": "talk"}
+{"input": "what is the weather in the mountains", "output": "Weather shapes the day, does it not? I hope it is kind to you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "would you back up the holiday photos", "intent": "backup_photos", "kind": "make"}
+{"input": "go ahead and put the website live", "intent": "deploy_site", "kind": "make"}
+{"input": "i found my old school report", "intent": "feelings", "kind": "talk"}
+{"input": "my sister writes childrens books", "intent": "media_talk", "kind": "talk"}
+{"input": "the farmers market is worth the trip", "intent": "food_talk", "kind": "talk"}
+{"input": "i am building a treehouse for the kids", "intent": "hobby_talk", "kind": "talk"}
+{"input": "move the database lecture to monday", "intent": "work_talk", "kind": "talk"}
+{"input": "play the downloads folder music", "output": "If I could sing, I would. Singing is music you make yourself \u2014 your turn to shine.", "intent": "play_music", "kind": "play"}
+{"input": "remind me to clean the downloads", "output": "Cleaning the downloads \u2014 that's asking me to remind you. I follow you.", "intent": "set_reminder", "kind": "schedule"}
+{"input": "set an alarm for the server check", "output": "The server check \u2014 that's asking me to remind you. I follow you.", "intent": "set_reminder", "kind": "schedule"}
+{"input": "translate the recipe into french", "output": "The recipe in french \u2014 you're asking me what a word is in french. I follow you.", "intent": "translate_text", "kind": "find"}
+{"input": "when does the backup usually run", "intent": "media_talk", "kind": "talk"}
+{"input": "who cleaned out the downloads last time", "intent": "media_talk", "kind": "talk"}
+{"input": "is the dev server running at the moment", "intent": "work_talk", "kind": "talk"}
+{"input": "find a good curry recipe", "output": "You want a good recipe for curry. I understand \u2014 that's a recipe request.", "intent": "find_recipe", "kind": "find"}
+{"input": "wake me before the train tomorrow", "output": "Before the train \u2014 that's asking me to remind you. I follow you.", "intent": "set_reminder", "kind": "schedule"}
+{"input": "find a lake where i can swim", "output": "A lake for swimming \u2014 yes, I hear you: that's a place-finding request. I understand.", "intent": "find_place", "kind": "find"}
+{"input": "what files have i changed today", "output": "You are asking what has changed in this project. I cannot look myself, but git status answers it \u2014 it lists the changed files that are not committed yet.", "intent": "ask_status", "kind": "find"}
+{"input": "convert two litres into pints", "output": "Pounds to kilos \u2014 you're asking me to convert a measurement. I understand.", "intent": "convert_units", "kind": "find"}
+{"input": "i just finished my first marathon", "intent": "feelings", "kind": "talk"}
+{"input": "the hens laid six eggs today", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my neighbour plays bagpipes at dawn", "intent": "media_talk", "kind": "talk"}
+{"input": "i am growing chillies on the balcony", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i saw a heron by the canal", "intent": "pet_talk", "kind": "talk"}
+{"input": "the night bus takes forever", "intent": "weather_talk", "kind": "talk"}
+{"input": "my favourite jumper is full of holes", "intent": "hobby_talk", "kind": "talk"}
+{"input": "what is your favourite sound", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite smell", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite number", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite word", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite tree", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite day of the week", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite subject", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "what is your favourite colour of sky", "output": "I like go, and simple things done clearly. Plain words, honest answers, and learning a new command are my favorite things.", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you ever wish you could travel", "intent": "about_brain", "kind": "talk"}
+{"input": "what is the best part of your day", "intent": "about_brain", "kind": "talk"}
+{"input": "can you remember yesterday", "intent": "about_brain", "kind": "talk"}
+{"input": "what would you do with a free afternoon", "intent": "about_brain", "kind": "talk"}
+{"input": "are you patient with slow people", "intent": "about_brain", "kind": "talk"}
+{"input": "are you ticklish at all", "intent": "about_brain", "kind": "talk"}
+{"input": "are you scared of spiders", "intent": "about_brain", "kind": "talk"}
+{"input": "are you good at keeping secrets safe", "intent": "help_ask", "kind": "talk"}
+{"input": "can you dance at all", "intent": "help_ask", "kind": "talk"}
+{"input": "are you good with names", "intent": "help_ask", "kind": "talk"}
+{"input": "can you play an instrument", "intent": "help_ask", "kind": "talk"}
+{"input": "can you draw a picture", "intent": "help_ask", "kind": "talk"}
+{"input": "can you whistle a tune", "output": "If I could sing, I would. Singing is music you make yourself \u2014 your turn to shine.", "intent": "play_music", "kind": "play"}
+{"input": "my aunt is teaching me to drive", "intent": "feelings", "kind": "talk"}
+{"input": "the post office queue was very long", "intent": "feelings", "kind": "talk"}
+{"input": "my son started school this autumn", "intent": "feelings", "kind": "talk"}
+{"input": "my friend lent me a tent", "intent": "feelings", "kind": "talk"}
+{"input": "i am saving for a new kitchen", "intent": "feelings", "kind": "talk"}
+{"input": "my sister adopted twins last year", "intent": "feelings", "kind": "talk"}
+{"input": "the village fete is next saturday", "intent": "feelings", "kind": "talk"}
+{"input": "the children are building a den", "intent": "feelings", "kind": "talk"}
+{"input": "i found an old coin in the field", "intent": "feelings", "kind": "talk"}
+{"input": "i feel restless this evening", "intent": "feelings", "kind": "talk"}
+{"input": "i am delighted with my exam marks", "intent": "feelings", "kind": "talk"}
+{"input": "i feel homesick when i travel", "intent": "feelings", "kind": "talk"}
+{"input": "i am cross with the bus company", "intent": "feelings", "kind": "talk"}
+{"input": "i feel peaceful by the sea", "intent": "feelings", "kind": "talk"}
+{"input": "i am bored of the same lunch", "intent": "feelings", "kind": "talk"}
+{"input": "i am worried about the rent", "intent": "feelings", "kind": "talk"}
+{"input": "i feel cheerful for no reason", "intent": "feelings", "kind": "talk"}
+{"input": "i am fed up with the rain", "intent": "feelings", "kind": "talk"}
+{"input": "i feel grateful for small things", "intent": "feelings", "kind": "talk"}
+{"input": "i feel content after a good meal", "intent": "feelings", "kind": "talk"}
+{"input": "do you think children should have phones", "intent": "feelings", "kind": "talk"}
+{"input": "what do you think about homework for children", "intent": "feelings", "kind": "talk"}
+{"input": "do you think bicycles are safer than cars", "intent": "feelings", "kind": "talk"}
+{"input": "i think villages are friendlier than cities", "intent": "feelings", "kind": "talk"}
+{"input": "i got sunburnt at the beach", "intent": "feelings", "kind": "talk"}
+{"input": "my neighbour is moving to scotland", "intent": "feelings", "kind": "talk"}
+{"input": "i lost my gloves at the station", "intent": "feelings", "kind": "talk"}
+{"input": "my car passed its test today", "intent": "feelings", "kind": "talk"}
+{"input": "i am on holiday next week", "intent": "feelings", "kind": "talk"}
+{"input": "the ferry crossing was rough", "intent": "weather_talk", "kind": "talk"}
+{"input": "do you think trains are better than buses", "intent": "weather_talk", "kind": "talk"}
+{"input": "do you think the winters are milder now", "intent": "weather_talk", "kind": "talk"}
+{"input": "i think spring comes earlier every year", "intent": "weather_talk", "kind": "talk"}
+{"input": "the river is high after the rain", "intent": "weather_talk", "kind": "talk"}
+{"input": "we had the first frost last night", "intent": "weather_talk", "kind": "talk"}
+{"input": "the evenings are getting darker", "intent": "weather_talk", "kind": "talk"}
+{"input": "i love the smell of rain on dry earth", "intent": "weather_talk", "kind": "talk"}
+{"input": "the clouds look like mountains today", "intent": "weather_talk", "kind": "talk"}
+{"input": "we are expecting a heatwave next week", "intent": "weather_talk", "kind": "talk"}
+{"input": "the leaves are turning gold already", "intent": "weather_talk", "kind": "talk"}
+{"input": "the mist stayed all morning", "intent": "weather_talk", "kind": "talk"}
+{"input": "it is too cold for the beach today", "intent": "weather_talk", "kind": "talk"}
+{"input": "i saw the first swallow today", "intent": "weather_talk", "kind": "talk"}
+{"input": "the pond froze over last night", "intent": "weather_talk", "kind": "talk"}
+{"input": "i am making jam from the plums", "intent": "food_talk", "kind": "talk"}
+{"input": "what do you think of spicy food", "intent": "food_talk", "kind": "talk"}
+{"input": "i had porridge with honey for breakfast", "intent": "food_talk", "kind": "talk"}
+{"input": "my neighbour makes excellent chutney", "intent": "food_talk", "kind": "talk"}
+{"input": "i am trying to bake rye bread", "intent": "food_talk", "kind": "talk"}
+{"input": "the plums from our tree are sour", "intent": "food_talk", "kind": "talk"}
+{"input": "i am making soup from leftovers", "intent": "food_talk", "kind": "talk"}
+{"input": "we are making elderflower cordial", "intent": "food_talk", "kind": "talk"}
+{"input": "i am collecting recipes from magazines", "intent": "food_talk", "kind": "talk"}
+{"input": "i am growing herbs on the windowsill", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my neighbour painted his fence green", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i picked blackberries along the lane", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am fixing the shed roof", "intent": "hobby_talk", "kind": "talk"}
+{"input": "my uncle keeps bees behind his house", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i went to a pottery class", "intent": "hobby_talk", "kind": "talk"}
+{"input": "what do you think about houses made of glass", "intent": "hobby_talk", "kind": "talk"}
+{"input": "what do you think about keeping bees", "intent": "hobby_talk", "kind": "talk"}
+{"input": "do you think everyone should learn to swim", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i think everyone should grow something", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i think handwritten letters are special", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am drying herbs for the winter", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i planted an apple tree", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the market sells lovely flowers", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am mending my favourite jumper", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the strawberries need picking today", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i do yoga on tuesday evenings", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy birdwatching by the estuary", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy restoring old furniture", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i like making model aeroplanes", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy calligraphy practice", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i enjoy pressed flower pictures", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the plumber fixed the tap at last", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i watched the boats come in", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i bought tickets to the theatre", "intent": "media_talk", "kind": "talk"}
+{"input": "i watched a documentary about penguins", "intent": "media_talk", "kind": "talk"}
+{"input": "the orchestra played in the park", "intent": "media_talk", "kind": "talk"}
+{"input": "i am reading war and peace slowly", "intent": "media_talk", "kind": "talk"}
+{"input": "the choir needs more singers", "intent": "media_talk", "kind": "talk"}
+{"input": "what do you think of reality television", "intent": "media_talk", "kind": "talk"}
+{"input": "the library book sale is on friday", "intent": "media_talk", "kind": "talk"}
+{"input": "i found a stray cat near the bins", "intent": "pet_talk", "kind": "talk"}
+{"input": "i saw a fox in the garden at dawn", "intent": "pet_talk", "kind": "talk"}
+{"input": "my colleague retired after forty years", "intent": "work_talk", "kind": "talk"}
+{"input": "my friend runs a small cafe", "intent": "work_talk", "kind": "talk"}
+{"input": "my manager is leaving next month", "intent": "work_talk", "kind": "talk"}
+{"input": "the office heating is broken again", "intent": "work_talk", "kind": "talk"}
+{"input": "i finished the accounts early", "intent": "work_talk", "kind": "talk"}
+{"input": "clear out the downloads folder for me", "intent": "clean_downloads", "kind": "remove"}
+{"input": "my downloads are a mess of old files", "intent": "clean_downloads", "kind": "remove"}
+{"input": "my downloads folder is overflowing with old files", "intent": "clean_downloads", "kind": "remove"}
+{"input": "give the downloads folder a proper tidy", "intent": "clean_downloads", "kind": "remove"}
+{"input": "bin the ancient setup files sitting in downloads", "intent": "clean_downloads", "kind": "remove"}
+{"input": "save the photos from my phone somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "make a safe copy of the photos from my camera", "intent": "backup_photos", "kind": "make"}
+{"input": "save a copy of all my pictures somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "put a copy of my photos on the spare drive", "intent": "backup_photos", "kind": "make"}
+{"input": "i want my photos backed up", "intent": "backup_photos", "kind": "make"}
+{"input": "sync my notes across my devices", "intent": "sync_notes", "kind": "make"}
+{"input": "make sure my notes stay synced", "intent": "sync_notes", "kind": "make"}
+{"input": "make my notes match on the laptop", "intent": "sync_notes", "kind": "make"}
+{"input": "update my notes everywhere", "intent": "sync_notes", "kind": "make"}
+{"input": "squeeze the old logs down small", "intent": "compress_logs", "kind": "make"}
+{"input": "squeeze down the logs to save space", "intent": "compress_logs", "kind": "make"}
+{"input": "bundle last year's logs into one small archive", "intent": "compress_logs", "kind": "make"}
+{"input": "the logs need compressing again", "intent": "compress_logs", "kind": "make"}
+{"input": "migrate the database to the new server", "intent": "migrate_database", "kind": "make"}
+{"input": "shift the database across to the new host", "intent": "migrate_database", "kind": "make"}
+{"input": "the database should be migrated this week", "intent": "migrate_database", "kind": "make"}
+{"input": "seed the test database with sample data", "intent": "seed_test_data", "kind": "make"}
+{"input": "load the test database up with dummy entries", "intent": "seed_test_data", "kind": "make"}
+{"input": "generate the test data for the demo", "intent": "seed_test_data", "kind": "make"}
+{"input": "update the mirrors with the latest packages", "intent": "update_mirrors", "kind": "make"}
+{"input": "refresh the package mirrors", "intent": "update_mirrors", "kind": "make"}
+{"input": "sync the mirrors tonight", "intent": "update_mirrors", "kind": "make"}
+{"input": "rename the photos with dates", "intent": "rename_photos", "kind": "make"}
+{"input": "give the photo files proper names", "intent": "rename_photos", "kind": "make"}
+{"input": "rename all the pictures from the trip", "intent": "rename_photos", "kind": "make"}
+{"input": "download the report from the website", "intent": "download_file", "kind": "make"}
+{"input": "can you download the installer for me", "intent": "download_file", "kind": "make"}
+{"input": "fetch my card statement from the bank website", "intent": "download_file", "kind": "make"}
+{"input": "grab the pdf from the link i sent", "intent": "download_file", "kind": "make"}
+{"input": "pull the photos down from the cloud", "intent": "download_file", "kind": "make"}
+{"input": "explain a byte", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "what is a byte in simple words", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "how big is a byte", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "why are files measured in bytes", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "what does a byte hold", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "byte meaning in computing", "intent": "explain_byte", "kind": "find"}
+{"input": "what are bytes made of", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "how many bytes in a character", "output": "a byte is the smallest ordinary unit of storage: eight bits, one number from 0 to 255. text and files are stored as sequences of bytes.", "intent": "explain_byte", "kind": "find"}
+{"input": "what are comments for in code", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "explain comments in go", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "why do programmers write comments", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "does the compiler read comments", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "what is a comment in simple words", "output": "a comment is a note in the code for the people reading it. the compiler ignores comments completely; they exist to explain intent to the next reader.", "intent": "explain_comment", "kind": "find"}
+{"input": "comment meaning in code", "intent": "explain_comment", "kind": "find"}
+{"input": "what do comments do", "intent": "explain_comment", "kind": "find"}
+{"input": "explain deadlock in simple words", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "what is a deadlock in go", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "how does a deadlock happen", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "why does my program freeze solid and stay there", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "what does it mean when goroutines deadlock", "output": "a deadlock is when two or more goroutines each wait for the other to move first, so nothing can ever proceed. the program freezes, and go reports it when every goroutine is stuck.", "intent": "explain_deadlock", "kind": "find"}
+{"input": "how do imports work in go", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "what does the import line at the top do", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "why does go complain about an unused import", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "explain imports in simple words", "output": "an import brings another package's names into your file so you can use them. you write it at the top, and go refuses imports you never use.", "intent": "explain_import", "kind": "find"}
+{"input": "explain an infinite loop", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what makes a loop infinite", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "why does my loop never stop", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "what is an endless loop in code", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "how do infinite loops happen", "output": "an infinite loop is a loop whose stopping condition never becomes true, so it repeats forever. it is usually a bug \u2014 the counter never changes, or the condition is written the wrong way round.", "intent": "explain_infinite_loop", "kind": "find"}
+{"input": "explain parameters in go", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "what is a parameter in simple words", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "how is a parameter different from an argument", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "why do functions take parameters", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "what does a parameter do", "output": "a parameter is a named input in a function's definition \u2014 a placeholder for a value. when you call the function, the argument you pass fills the parameter.", "intent": "explain_parameter", "kind": "find"}
+{"input": "parameter meaning", "intent": "explain_parameter", "kind": "find"}
+{"input": "explain a race condition", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "what is a data race", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "why is a race condition dangerous", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "how do races happen with goroutines", "output": "a race condition is when two goroutines touch the same value at once and the result depends on who gets there first. it makes programs fail unpredictably; a mutex or a channel is how you prevent it.", "intent": "explain_race_condition", "kind": "find"}
+{"input": "explain types in go", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "what does type mean in programming", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "why do values have types", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "types in plain words please", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "how does the compiler use types", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "how would you describe a type", "output": "a type says what kind of value something is \u2014 a number, text, a yes-or-no \u2014 and what you may do with it. the compiler checks types so mistakes surface before the program runs.", "intent": "explain_type", "kind": "find"}
+{"input": "explain type to a beginner", "intent": "explain_type", "kind": "find"}
+{"input": "explain scope in go", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "what is scope in simple words", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "how far does a variable's scope reach", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "why can't i use that variable here", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "what is the scope of a name", "intent": "explain_scope", "kind": "find"}
+{"input": "scope meaning in code", "intent": "explain_scope", "kind": "find"}
+{"input": "where is a variable in scope", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "what does out of scope mean for a variable", "output": "a scope is the region of code where a name is visible and usable. a variable declared inside a function can only be used there; declare it wider and more code can see it.", "intent": "explain_scope", "kind": "find"}
+{"input": "explain an algorithm", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "what is an algorithm in simple words", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "how is an algorithm different from a program", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "give me the idea of an algorithm", "intent": "explain_algorithm", "kind": "find"}
+{"input": "algorithm meaning", "intent": "explain_algorithm", "kind": "find"}
+{"input": "why do programmers talk about algorithms", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "what makes a good algorithm", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "is a recipe an algorithm", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "how do you write an algorithm down", "output": "an algorithm is a step-by-step recipe for solving a problem: clear steps, in order, that always finish with an answer. code is an algorithm written in a language the computer follows exactly.", "intent": "explain_algorithm", "kind": "find"}
+{"input": "explain modules in go", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "modules in go explained", "output": "a module is a collection of go packages treated as one unit, described by a go.mod file that names it and lists what it depends on. go build, go mod tidy, and vendoring all work at the module level.", "intent": "explain_module", "kind": "find"}
+{"input": "explain garbage collection", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "what is garbage collection in go", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "how does the garbage collector help", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "what does the collector collect", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "garbage collection meaning", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "why does go collect garbage", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "what happens to unreachable values", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "do i free memory myself in go", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "what is a gc pause", "output": "garbage collection is the runtime tidying memory for you: it finds values nothing can reach anymore and frees them. in go it runs alongside your program, so you rarely think about freeing memory yourself.", "intent": "explain_garbage_collection", "kind": "find"}
+{"input": "explain memory in a program", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "what is memory in simple words", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "where do values live while a program runs", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "why does a program need memory", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "memory meaning in computing", "intent": "explain_memory", "kind": "find"}
+{"input": "what fills up memory", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "how is memory different from disk", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "what does out of memory mean", "output": "memory is where a running program keeps its values: variables, slices, and everything it is working on live there. use more than the machine has and the program slows down or is stopped.", "intent": "explain_memory", "kind": "find"}
+{"input": "explain benchmarks in go", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "what is a benchmark for", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "how do you measure how fast code is", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "what does benchmarking tell you", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "benchmark meaning", "intent": "explain_benchmark", "kind": "find"}
+{"input": "why measure before optimising", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "how does go run benchmarks", "output": "a benchmark measures how fast a piece of code runs by calling it many times and timing it. when code feels slow, measure first \u2014 a benchmark shows which part is actually slow instead of guessing.", "intent": "explain_benchmark", "kind": "find"}
+{"input": "explain make and new", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "how do make and new differ", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "which jobs is make for", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "which jobs is new for", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "make and new meaning", "intent": "explain_make_new", "kind": "find"}
+{"input": "what does make return", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "what does new return", "output": "make and new both prepare values, differently. make builds a slice, map, or channel ready to use; new allocates space for one value, sets it to its zero value, and hands back a pointer to it.", "intent": "explain_make_new", "kind": "find"}
+{"input": "explain zero values", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "explain the zero value idea", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "what does a variable start as in go", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "why does go give variables a starting value", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "zero value meaning", "intent": "explain_zero_value", "kind": "find"}
+{"input": "what does a pointer start as", "output": "every type in go has a zero value: the value a variable starts with when you declare it without setting one. numbers start at 0, strings are empty, booleans are false, and pointers and slices start as nil.", "intent": "explain_zero_value", "kind": "find"}
+{"input": "explain statements in code", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "what is a statement in simple words", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "how is a statement different from an expression", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "what counts as a statement", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "statement meaning in programming", "intent": "explain_statement", "kind": "find"}
+{"input": "why are programs made of statements", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "give me the idea of a statement", "intent": "explain_statement", "kind": "find"}
+{"input": "what does a statement end with in go", "output": "a statement is a single instruction that tells the program to do something: declare this, assign that, call this. statements are the steps a function is made of, run one after another.", "intent": "explain_statement", "kind": "find"}
+{"input": "explain keywords in go", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "what is a keyword in simple words", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "why can't i name a variable if", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "how many keywords does go have", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "keyword meaning in programming", "intent": "explain_keyword", "kind": "find"}
+{"input": "what makes a word a keyword", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "are keywords the same in every language", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "what are reserved words", "output": "a keyword is a word the language reserves for itself, like func, var, and if. keywords have fixed jobs in the grammar, so you cannot use them as names for your own values.", "intent": "explain_keyword", "kind": "find"}
+{"input": "give me examples of keywords", "intent": "explain_keyword", "kind": "find"}
+{"input": "explain a stack in programming", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "what is a stack in simple words", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "how does a stack store things", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "what does push and pop mean", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "stack meaning in computing", "intent": "explain_stack", "kind": "find"}
+{"input": "why do function calls use a stack", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "what is last in first out", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "where does the call stack live", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "how is a stack different from a queue", "output": "a stack is a pile-like store: you push values on top and pop them off the top, so the last one in is the first one out. function calls work this way \u2014 each call is pushed, and returning pops it.", "intent": "explain_stack", "kind": "find"}
+{"input": "explain a queue in programming", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "what is a queue in simple words", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "how does a queue store things", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "what does first in first out mean", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "queue meaning in computing", "intent": "explain_queue", "kind": "find"}
+{"input": "where are queues used in programs", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "how is a queue different from a stack", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "what waits in a queue", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "can a channel act like a queue", "output": "a queue is a line-like store: values join at the back and leave from the front, so the first one in is the first one out. programs use queues for work waiting its turn, like jobs and messages.", "intent": "explain_queue", "kind": "find"}
+{"input": "deploy the website for me", "intent": "deploy_site", "kind": "make"}
+{"input": "put the site live please", "intent": "deploy_site", "kind": "make"}
+{"input": "push the website changes live", "intent": "deploy_site", "kind": "make"}
+{"input": "the website update should go live", "intent": "deploy_site", "kind": "make"}
+{"input": "seed the test data again please", "intent": "seed_test_data", "kind": "make"}
+{"input": "drop some dummy records into the test database", "intent": "seed_test_data", "kind": "make"}
+{"input": "load the test database with demo data", "intent": "seed_test_data", "kind": "make"}
+{"input": "the test database needs its sample data", "intent": "seed_test_data", "kind": "make"}
+{"input": "mirror the package updates", "intent": "update_mirrors", "kind": "make"}
+{"input": "get the mirror servers current", "intent": "update_mirrors", "kind": "make"}
+{"input": "the mirrors need updating", "intent": "update_mirrors", "kind": "make"}
+{"input": "run the mirror update", "intent": "update_mirrors", "kind": "make"}
+{"input": "explain nil in go", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "what is nil in simple words", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "why is my map nil", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "how does a nil slice behave", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "nil meaning in go", "intent": "explain_nil", "kind": "find"}
+{"input": "how is nil different from zero", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "can i append to a nil slice", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "explain a nil pointer", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "when is a value nil", "output": "nil is go's word for 'nothing there': the zero value for pointers, slices, maps, channels, and interfaces. using a nil pointer as if it held something is what causes a nil pointer panic.", "intent": "explain_nil", "kind": "find"}
+{"input": "explain bugs in code", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "what is a bug in simple words", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "how do you find a bug", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "what does debugging mean", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "bug meaning in programming", "intent": "explain_bug", "kind": "find"}
+{"input": "why is it called a bug", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "what makes code buggy", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "how do errors differ from bugs", "output": "a bug is a mistake in the code that makes the program behave wrongly \u2014 a wrong step, a wrong value, a case nobody thought of. debugging is the hunt: reproduce it, narrow down where it happens, and read what the program tells you.", "intent": "explain_bug", "kind": "find"}
+{"input": "clean up the documents folder", "intent": "clean_files", "kind": "remove"}
+{"input": "tidy the files on my desktop", "intent": "clean_files", "kind": "remove"}
+{"input": "clear out the old files in documents", "intent": "clean_files", "kind": "remove"}
+{"input": "clean the pictures folder out", "intent": "clean_files", "kind": "remove"}
+{"input": "get the clutter out of my folders", "intent": "clean_files", "kind": "remove"}
+{"input": "clean up the project folder", "intent": "clean_files", "kind": "remove"}
+{"input": "tidy up my home folder", "intent": "clean_files", "kind": "remove"}
+{"input": "clean out the screenshots folder", "intent": "clean_files", "kind": "remove"}
+{"input": "sort the mess out of my files", "intent": "clean_files", "kind": "remove"}
+{"input": "compress the documents into one archive", "intent": "compress_files", "kind": "make"}
+{"input": "zip up the project folder for me", "intent": "compress_files", "kind": "make"}
+{"input": "compress these videos into a smaller file", "intent": "compress_files", "kind": "make"}
+{"input": "squeeze the folder into a zip", "intent": "compress_files", "kind": "make"}
+{"input": "compress the spreadsheet before sending it", "intent": "compress_files", "kind": "make"}
+{"input": "archive these files into one bundle", "intent": "compress_files", "kind": "make"}
+{"input": "make a zip of the holiday pictures", "intent": "compress_files", "kind": "make"}
+{"input": "compress the audio files down", "intent": "compress_files", "kind": "make"}
+{"input": "pack the reports into a single archive", "intent": "compress_files", "kind": "make"}
