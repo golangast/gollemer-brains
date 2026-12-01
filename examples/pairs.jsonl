@@ -6876,3 +6876,129 @@
 {"input": "what have we got in this folder", "intent": "list_files", "kind": "show"}
 {"input": "what do we have in this folder", "intent": "list_files", "kind": "show"}
 {"input": "show me the contents of this folder", "intent": "list_files", "kind": "show"}
+{"input": "we cycled along the river path on sunday", "output": "i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "he is learning to play the piano this year", "output": "oh, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i planted herbs in the small garden box", "output": "that sounds nice.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "she paints watercolours of the harbour", "output": "thanks for telling me.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "we walked the dog along the cliff trail", "output": "ah, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the chess club meets on thursday evenings", "output": "mm, i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i am halfway through a long jigsaw puzzle", "output": "i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "they go fishing off the pier most weekends", "output": "oh, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "she knits scarves for the winter market", "output": "that sounds nice.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "we drove out to the lighthouse after lunch", "output": "thanks for telling me.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "he collects old maps of the county", "output": "ah, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i tried baking sourdough again this morning", "output": "mm, i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "the running group goes out before dawn", "output": "i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "we are building a treehouse for the kids", "output": "oh, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "she takes photographs of old barns", "output": "that sounds nice.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "i spend saturdays restoring a wooden boat", "output": "thanks for telling me.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "they hike the ridge trail every autumn", "output": "ah, i see.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "he plays guitar in a small folk band", "output": "mm, i hear you.", "intent": "hobby_talk", "kind": "talk"}
+{"input": "their striker scored in the final minutes", "output": "i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "the orchestra played three encores last night", "output": "oh, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "i watched a documentary about deep sea divers", "output": "that sounds nice.", "intent": "media_talk", "kind": "talk"}
+{"input": "the sequel was better than the first film", "output": "thanks for telling me.", "intent": "media_talk", "kind": "talk"}
+{"input": "her team took the trophy home on saturday", "output": "ah, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "we listened to the whole album in one sitting", "output": "mm, i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "the goalie saved every shot in the second half", "output": "i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "that series finale left everyone talking", "output": "oh, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "he reads match reports with his breakfast", "output": "that sounds nice.", "intent": "media_talk", "kind": "talk"}
+{"input": "the band released a live recording of the tour", "output": "thanks for telling me.", "intent": "media_talk", "kind": "talk"}
+{"input": "our side won the relay by a whisker", "output": "ah, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "i finished the last episode after midnight", "output": "mm, i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "the sprinter broke her own record today", "output": "i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "they showed the old classic at the cinema", "output": "oh, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "the match went to a deciding set", "output": "that sounds nice.", "intent": "media_talk", "kind": "talk"}
+{"input": "we cheered when the underdogs took the lead", "output": "thanks for telling me.", "intent": "media_talk", "kind": "talk"}
+{"input": "she reviews films for the local paper", "output": "ah, i see.", "intent": "media_talk", "kind": "talk"}
+{"input": "the concert hall was packed to the doors", "output": "mm, i hear you.", "intent": "media_talk", "kind": "talk"}
+{"input": "the puppy chewed through another shoe today", "output": "i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "our kitten hides inside the laundry basket", "output": "oh, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the old dog still waits by the gate at six", "output": "that sounds nice.", "intent": "pet_talk", "kind": "talk"}
+{"input": "she adopted two rabbits from the shelter", "output": "thanks for telling me.", "intent": "pet_talk", "kind": "talk"}
+{"input": "my cat brings leaves in through the flap", "output": "ah, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the puppy finally learned to sit and stay", "output": "mm, i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "their parrot repeats the doorbell sound", "output": "i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the kitten fell asleep in a sunbeam", "output": "oh, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "our dog loves riding with the window down", "output": "that sounds nice.", "intent": "pet_talk", "kind": "talk"}
+{"input": "he walks the neighbour's spaniel on mondays", "output": "thanks for telling me.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the puppy dug up the flower bed again", "output": "ah, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "her cat ignores the expensive new toy", "output": "mm, i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the rescue dog is settling in at last", "output": "i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "we bought the kitten a little red collar", "output": "oh, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the old cat sleeps through every thunderstorm", "output": "that sounds nice.", "intent": "pet_talk", "kind": "talk"}
+{"input": "their puppy is all paws and ears right now", "output": "thanks for telling me.", "intent": "pet_talk", "kind": "talk"}
+{"input": "she brushes the dog out on the porch", "output": "ah, i see.", "intent": "pet_talk", "kind": "talk"}
+{"input": "the kitten chased its own tail all morning", "output": "mm, i hear you.", "intent": "pet_talk", "kind": "talk"}
+{"input": "we had roast vegetables and rice for supper", "output": "i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "he made a pot of lentil soup for the week", "output": "oh, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "the bakery sells out of rolls by nine", "output": "that sounds nice.", "intent": "food_talk", "kind": "talk"}
+{"input": "she grills peaches for dessert in summer", "output": "thanks for telling me.", "intent": "food_talk", "kind": "talk"}
+{"input": "i put too much chilli in the stew again", "output": "ah, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "they serve dumplings at the night market", "output": "mm, i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "we froze the leftover curry in jars", "output": "i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "the orchard cafe does a fine apple pie", "output": "oh, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "he drinks his coffee black with no sugar", "output": "that sounds nice.", "intent": "food_talk", "kind": "talk"}
+{"input": "she packed sandwiches for the train ride", "output": "thanks for telling me.", "intent": "food_talk", "kind": "talk"}
+{"input": "we tried the new noodle place on friday", "output": "ah, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "the tomatoes from the market were sweet", "output": "mm, i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "i burned the first batch of pancakes", "output": "i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "they grow courgettes behind the shed", "output": "oh, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "we had cheese and pickle rolls for lunch", "output": "that sounds nice.", "intent": "food_talk", "kind": "talk"}
+{"input": "she bakes a fruit loaf every fortnight", "output": "thanks for telling me.", "intent": "food_talk", "kind": "talk"}
+{"input": "the soup needs another pinch of salt", "output": "ah, i see.", "intent": "food_talk", "kind": "talk"}
+{"input": "he picked blackberries along the lane", "output": "mm, i hear you.", "intent": "food_talk", "kind": "talk"}
+{"input": "the frost covered the car windows overnight", "output": "i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "a warm wind came up from the south today", "output": "oh, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the puddles froze hard by morning", "output": "that sounds nice.", "intent": "weather_talk", "kind": "talk"}
+{"input": "it drizzled on and off all afternoon", "output": "thanks for telling me.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the fog lifted just before noon", "output": "ah, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "hail hammered the greenhouse roof at lunch", "output": "mm, i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the evening turned clear and cold", "output": "i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "a thunderstorm rumbled far off to the east", "output": "oh, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the first snow settled on the hills", "output": "that sounds nice.", "intent": "weather_talk", "kind": "talk"}
+{"input": "it has been muggy since breakfast", "output": "thanks for telling me.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the rain filled the water butt in an hour", "output": "ah, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "a cold snap is coming next week", "output": "mm, i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the sun came out right after the shower", "output": "i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the wind dropped and the sea went flat", "output": "oh, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "dew was heavy on the grass at dawn", "output": "that sounds nice.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the clouds piled up over the valley", "output": "thanks for telling me.", "intent": "weather_talk", "kind": "talk"}
+{"input": "it stayed grey and drizzly all day", "output": "ah, i see.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the heat broke with a short sharp storm", "output": "mm, i hear you.", "intent": "weather_talk", "kind": "talk"}
+{"input": "the meeting ran over by half an hour", "output": "i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "she finished the quarterly report on friday", "output": "oh, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "we moved desks to the quieter floor", "output": "that sounds nice.", "intent": "work_talk", "kind": "talk"}
+{"input": "he is covering the phones while sam is away", "output": "thanks for telling me.", "intent": "work_talk", "kind": "talk"}
+{"input": "the new starter begins on monday week", "output": "ah, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "i cleared my inbox before lunch for once", "output": "mm, i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "they extended the deadline by two days", "output": "i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "the workshop went well with the new team", "output": "oh, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "she is picking up milk for the office kitchen", "output": "that sounds nice.", "intent": "work_talk", "kind": "talk"}
+{"input": "we are interviewing for the assistant role", "output": "thanks for telling me.", "intent": "work_talk", "kind": "talk"}
+{"input": "he drove the samples over to the depot", "output": "ah, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "the printer on our floor jammed again", "output": "mm, i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "i have to collect the badges from reception", "output": "i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "they are repainting the meeting rooms", "output": "oh, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "she brought doughnuts for the whole office", "output": "that sounds nice.", "intent": "work_talk", "kind": "talk"}
+{"input": "we wrapped the project a day early", "output": "thanks for telling me.", "intent": "work_talk", "kind": "talk"}
+{"input": "he is buying train tickets for the site visit", "output": "ah, i see.", "intent": "work_talk", "kind": "talk"}
+{"input": "the storeroom needs a proper clear out", "output": "mm, i hear you.", "intent": "work_talk", "kind": "talk"}
+{"input": "i feel rested after the long weekend", "output": "i hear you.", "intent": "feelings", "kind": "talk"}
+{"input": "she was nervous before the recital", "output": "oh, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "he is proud of how the garden turned out", "output": "that sounds nice.", "intent": "feelings", "kind": "talk"}
+{"input": "we were relieved when the rain stopped", "output": "thanks for telling me.", "intent": "feelings", "kind": "talk"}
+{"input": "i am grateful for the help yesterday", "output": "ah, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "they felt at home right away", "output": "mm, i hear you.", "intent": "feelings", "kind": "talk"}
+{"input": "she is excited about the trip next month", "output": "i hear you.", "intent": "feelings", "kind": "talk"}
+{"input": "he was tired after the double shift", "output": "oh, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "i feel calm when the house is quiet", "output": "that sounds nice.", "intent": "feelings", "kind": "talk"}
+{"input": "we were glad the train was on time", "output": "thanks for telling me.", "intent": "feelings", "kind": "talk"}
+{"input": "she is hopeful about the new job", "output": "ah, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "he felt sheepish about the mix up", "output": "mm, i hear you.", "intent": "feelings", "kind": "talk"}
+{"input": "i am content with how the day went", "output": "i hear you.", "intent": "feelings", "kind": "talk"}
+{"input": "they were thrilled with the surprise visit", "output": "oh, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "she feels stronger after the physio", "output": "that sounds nice.", "intent": "feelings", "kind": "talk"}
+{"input": "we are weary of the long commute", "output": "thanks for telling me.", "intent": "feelings", "kind": "talk"}
+{"input": "he is cheerful despite the grey morning", "output": "ah, i see.", "intent": "feelings", "kind": "talk"}
+{"input": "i was touched by the card they sent", "output": "mm, i hear you.", "intent": "feelings", "kind": "talk"}
