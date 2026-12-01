@@ -207,8 +207,7 @@ func (d *demo) routeAbstain(line string, ranked []cmdmatch.Scored, read intentRe
 				return false
 			}
 			d.tracef("route: chat brain (label %s, kind %s)", read.label, read.kind)
-			d.chatRoute(line, read)
-			return true
+			return d.chatRoute(line, ranked, read)
 		}
 		return false // a want-kind label: the caller's teach path
 	}
@@ -242,8 +241,7 @@ func (d *demo) routeAbstain(line string, ranked []cmdmatch.Scored, read intentRe
 			return false
 		}
 		d.tracef("route: chat brain (kind guess talk, no label)")
-		d.chatRoute(line, read)
-		return true
+		return d.chatRoute(line, ranked, read)
 	}
 	return false
 }
@@ -344,13 +342,46 @@ func (d *demo) answerChat(line string, read intentRead) (string, error) {
 // that sent it there steers the routing but is not
 // printed (John's rule, 2026-11-26: no annotations —
 // just the answer).
-func (d *demo) chatRoute(line string, read intentRead) {
+//
+// Before anything is printed, the reply passes the
+// gist-provenance check (degrade.go): a reply that
+// serves a gist other than the read's own is a stale
+// fallback, and it is shed instead of spoken — the
+// degradation is visible, as silence on a talk line or,
+// on a want-shaped line, the teach offer (chatRoute
+// reports the line unhandled and the caller offers
+// teaching, exactly as if the chat route had never
+// taken it). The return value is routeAbstain's: true
+// when the line is settled here, false when the caller
+// should continue to the teach offer.
+func (d *demo) chatRoute(line string, ranked []cmdmatch.Scored, read intentRead) bool {
 	ans, err := d.answerChat(line, read)
 	if err != nil || strings.TrimSpace(ans) == "" {
 		fmt.Fprintf(d.out, "%s (it could not answer that)\n", d.paint(ansiLabel, "chat brain:"))
-	} else {
-		fmt.Fprintf(d.out, "%s %s\n", d.paint(ansiLabel, "chat brain:"), ans)
+		return true
 	}
+	if label, shed := d.gistShed(read, ans); shed {
+		reads := read.label
+		if reads == "" {
+			reads = "nothing (the read abstained)"
+		}
+		// The visible failure is chosen the way the
+		// teach offer itself chooses: a line the read
+		// takes for talk is a talk line, and talk gets
+		// silence — neighbour mass alone does not make
+		// it a want (that is the talk guard's lesson).
+		// A want-shaped line the read does not take for
+		// talk goes back to the caller, whose teach
+		// offer is the visible failure for wants.
+		if !readIsTalk(read) && d.looksLikeWant(line, ranked) {
+			d.tracef("degraded: reply matched the %s gist; the line reads %s — the stale fallback is shed, and the want takes the teach path", label, reads)
+			return false
+		}
+		d.tracef("degraded: reply matched the %s gist; the line reads %s — the stale fallback is shed; silence", label, reads)
+		return true
+	}
+	fmt.Fprintf(d.out, "%s %s\n", d.paint(ansiLabel, "chat brain:"), ans)
+	return true
 }
 
 // fileRoute hands a file want to the file brain and
