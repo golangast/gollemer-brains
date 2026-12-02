@@ -7845,3 +7845,22 @@
 {"input": "our test data never matches production", "intent": "work_talk", "kind": "talk"}
 {"input": "fake data in demos always looks too clean", "intent": "work_talk", "kind": "talk"}
 {"input": "the mirror at the office is always out of date", "intent": "work_talk", "kind": "talk"}
+{"input": "move the website to the real server", "intent": "deploy_site", "kind": "make"}
+{"input": "take the site to the real server", "intent": "deploy_site", "kind": "make"}
+{"input": "move the site onto the production box", "intent": "deploy_site", "kind": "make"}
+{"input": "shift the website to the live host", "intent": "deploy_site", "kind": "make"}
+{"input": "move the homepage to the real host", "intent": "deploy_site", "kind": "make"}
+{"input": "keep a second copy of the photo library on the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "hold a spare copy of the photos on the drive", "intent": "backup_photos", "kind": "make"}
+{"input": "keep a backup copy of the family photos", "intent": "backup_photos", "kind": "make"}
+{"input": "store a second copy of the pictures somewhere safe", "intent": "backup_photos", "kind": "make"}
+{"input": "keep a spare copy of my photos at home", "intent": "backup_photos", "kind": "make"}
+{"input": "copy the report into the shared folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the song onto the phone", "intent": "copy_file", "kind": "make"}
+{"input": "copy the keys into the config folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the scans to the documents folder", "intent": "copy_file", "kind": "make"}
+{"input": "sync the photos between the phone and the laptop", "intent": "sync_data", "kind": "make"}
+{"input": "keep the photos in sync between my devices", "intent": "sync_data", "kind": "make"}
+{"input": "sync my pictures across the laptop and the drive", "intent": "sync_data", "kind": "make"}
+{"input": "synchronise the photo library between both machines", "intent": "sync_data", "kind": "make"}
+{"input": "keep the music synced between the phone and the computer", "intent": "sync_data", "kind": "make"}
