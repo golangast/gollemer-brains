@@ -7739,3 +7739,109 @@
 {"input": "make a zip of the holiday pictures", "intent": "compress_files", "kind": "make"}
 {"input": "compress the audio files down", "intent": "compress_files", "kind": "make"}
 {"input": "pack the reports into a single archive", "intent": "compress_files", "kind": "make"}
+{"input": "which directory are we sitting in", "intent": "ask_directory", "kind": "find"}
+{"input": "what folder is this terminal in right now", "intent": "ask_directory", "kind": "find"}
+{"input": "where am i in the folder tree", "intent": "ask_directory", "kind": "find"}
+{"input": "what is the working directory here", "intent": "ask_directory", "kind": "find"}
+{"input": "which folder did the shell start in", "intent": "ask_directory", "kind": "find"}
+{"input": "can you tell me the current directory", "intent": "ask_directory", "kind": "find"}
+{"input": "what directory is open in this window", "intent": "ask_directory", "kind": "find"}
+{"input": "where are we standing in the filesystem", "intent": "ask_directory", "kind": "find"}
+{"input": "tell me the folder we are working out of", "intent": "ask_directory", "kind": "find"}
+{"input": "which directory is this session in", "intent": "ask_directory", "kind": "find"}
+{"input": "what folder are we inside at the moment", "intent": "ask_directory", "kind": "find"}
+{"input": "where in the filesystem are we now", "intent": "ask_directory", "kind": "find"}
+{"input": "can you say which directory this is", "intent": "ask_directory", "kind": "find"}
+{"input": "what is this terminal's folder", "intent": "ask_directory", "kind": "find"}
+{"input": "tell me where we are in the directory tree", "intent": "ask_directory", "kind": "find"}
+{"input": "which folder is under our feet here", "intent": "ask_directory", "kind": "find"}
+{"input": "what directory have we landed in", "intent": "ask_directory", "kind": "find"}
+{"input": "where does the deploy script sit", "intent": "find_file_location", "kind": "find"}
+{"input": "where is the licence file kept", "intent": "find_file_location", "kind": "find"}
+{"input": "which folder holds the changelog", "intent": "find_file_location", "kind": "find"}
+{"input": "where did the installer end up", "intent": "find_file_location", "kind": "find"}
+{"input": "can you tell me where the manual is kept", "intent": "find_file_location", "kind": "find"}
+{"input": "where does the template live on disk", "intent": "find_file_location", "kind": "find"}
+{"input": "which directory holds the fonts", "intent": "find_file_location", "kind": "find"}
+{"input": "where is the checksum file stored", "intent": "find_file_location", "kind": "find"}
+{"input": "where did the export file go", "intent": "find_file_location", "kind": "find"}
+{"input": "tell me where the handbook sits", "intent": "find_file_location", "kind": "find"}
+{"input": "where can the sample data be found", "intent": "find_file_location", "kind": "find"}
+{"input": "which folder is the archive kept in", "intent": "find_file_location", "kind": "find"}
+{"input": "where does the certificate live", "intent": "find_file_location", "kind": "find"}
+{"input": "where is the playlist file hiding", "intent": "find_file_location", "kind": "find"}
+{"input": "which files are lying in this directory", "intent": "ask_files_here", "kind": "show"}
+{"input": "list the things in this directory", "intent": "ask_files_here", "kind": "show"}
+{"input": "what files are in here right now", "intent": "ask_files_here", "kind": "show"}
+{"input": "can you list the contents of this folder", "intent": "ask_files_here", "kind": "show"}
+{"input": "which documents sit in this directory", "intent": "ask_files_here", "kind": "show"}
+{"input": "show the contents of the current folder", "intent": "ask_files_here", "kind": "show"}
+{"input": "what is sitting in this folder at the moment", "intent": "ask_files_here", "kind": "show"}
+{"input": "what does the word directory mean on a computer", "intent": "explain_directory", "kind": "find"}
+{"input": "explain what a folder is in computing", "intent": "explain_directory", "kind": "find"}
+{"input": "what is a directory, as a concept", "intent": "explain_directory", "kind": "find"}
+{"input": "can you define the term directory", "intent": "explain_directory", "kind": "find"}
+{"input": "what do people mean by a folder on a disk", "intent": "explain_directory", "kind": "find"}
+{"input": "explain the idea of a directory to me", "intent": "explain_directory", "kind": "find"}
+{"input": "which things are your favourites", "intent": "ask_preference", "kind": "talk"}
+{"input": "what are you fond of", "intent": "ask_preference", "kind": "talk"}
+{"input": "do you have things you like best", "intent": "ask_preference", "kind": "talk"}
+{"input": "what sort of stuff are you into", "intent": "ask_preference", "kind": "talk"}
+{"input": "tell me the things you enjoy most", "intent": "ask_preference", "kind": "talk"}
+{"input": "what do you like best of all", "intent": "ask_preference", "kind": "talk"}
+{"input": "which activities do you enjoy", "intent": "ask_preference", "kind": "talk"}
+{"input": "what are a few of your favourite things", "intent": "ask_preference", "kind": "talk"}
+{"input": "bring the mirror servers up to date", "intent": "update_mirrors", "kind": "make"}
+{"input": "update the mirrors with the latest files", "intent": "update_mirrors", "kind": "make"}
+{"input": "get the mirrors current again", "intent": "update_mirrors", "kind": "make"}
+{"input": "refresh the backup mirrors for me", "intent": "update_mirrors", "kind": "make"}
+{"input": "sync the newest files to the mirror servers", "intent": "update_mirrors", "kind": "make"}
+{"input": "push the latest files out to the mirrors", "intent": "update_mirrors", "kind": "make"}
+{"input": "make the mirror servers match the main one", "intent": "update_mirrors", "kind": "make"}
+{"input": "bring the mirrors in line with the main site", "intent": "update_mirrors", "kind": "make"}
+{"input": "update my mirrors before the weekend", "intent": "update_mirrors", "kind": "make"}
+{"input": "copy the newest release over to the mirrors", "intent": "update_mirrors", "kind": "make"}
+{"input": "get the mirror copies up to date", "intent": "update_mirrors", "kind": "make"}
+{"input": "refresh the mirrors from the main server", "intent": "update_mirrors", "kind": "make"}
+{"input": "seed the test database with fake rows", "intent": "seed_test_data", "kind": "make"}
+{"input": "fill the test database with dummy data", "intent": "seed_test_data", "kind": "make"}
+{"input": "load fake data into the staging database", "intent": "seed_test_data", "kind": "make"}
+{"input": "put some dummy records in the test database", "intent": "seed_test_data", "kind": "make"}
+{"input": "seed the staging database for the demo", "intent": "seed_test_data", "kind": "make"}
+{"input": "fill the dev database with sample data", "intent": "seed_test_data", "kind": "make"}
+{"input": "generate fake users in the test database", "intent": "seed_test_data", "kind": "make"}
+{"input": "load the test environment with seed data", "intent": "seed_test_data", "kind": "make"}
+{"input": "put placeholder data in the staging database", "intent": "seed_test_data", "kind": "make"}
+{"input": "seed the database so the tests have data", "intent": "seed_test_data", "kind": "make"}
+{"input": "fill the sandbox database with fake entries", "intent": "seed_test_data", "kind": "make"}
+{"input": "add dummy rows to the test database", "intent": "seed_test_data", "kind": "make"}
+{"input": "deploy the website to the live server", "intent": "deploy_site", "kind": "make"}
+{"input": "put the site on the production server", "intent": "deploy_site", "kind": "make"}
+{"input": "deploy my site for me", "intent": "deploy_site", "kind": "make"}
+{"input": "send the site to the real server", "intent": "deploy_site", "kind": "make"}
+{"input": "publish the website to production", "intent": "deploy_site", "kind": "make"}
+{"input": "move the site onto the live server", "intent": "deploy_site", "kind": "make"}
+{"input": "take the website live today", "intent": "deploy_site", "kind": "make"}
+{"input": "deploy the new site version", "intent": "deploy_site", "kind": "make"}
+{"input": "put the homepage live on the server", "intent": "deploy_site", "kind": "make"}
+{"input": "copy the spreadsheet over to the shared drive", "intent": "copy_file", "kind": "make"}
+{"input": "copy these logs into the archive folder", "intent": "copy_file", "kind": "make"}
+{"input": "make a copy of the contract in the safe folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the newest photos to the laptop", "intent": "copy_file", "kind": "make"}
+{"input": "duplicate the invoice into the billing folder", "intent": "copy_file", "kind": "make"}
+{"input": "copy the presentation to the meeting folder", "intent": "copy_file", "kind": "make"}
+{"input": "move the downloads into the sorted folder", "intent": "move_file", "kind": "make"}
+{"input": "move my resume into the jobs folder", "intent": "move_file", "kind": "make"}
+{"input": "shift the videos onto the big drive", "intent": "move_file", "kind": "make"}
+{"input": "move the receipts out of the inbox folder", "intent": "move_file", "kind": "make"}
+{"input": "take the backups and move them to the vault", "intent": "move_file", "kind": "make"}
+{"input": "move the draft into the finished folder", "intent": "move_file", "kind": "make"}
+{"input": "back up the documents folder tonight", "intent": "backup_files", "kind": "make"}
+{"input": "back up my work files to the external drive", "intent": "backup_files", "kind": "make"}
+{"input": "keep a backup copy of the tax folder", "intent": "backup_files", "kind": "make"}
+{"input": "back up the whole project folder", "intent": "backup_files", "kind": "make"}
+{"input": "save a backup of the settings folder", "intent": "backup_files", "kind": "make"}
+{"input": "the staging database at work is a mess", "intent": "work_talk", "kind": "talk"}
+{"input": "our test data never matches production", "intent": "work_talk", "kind": "talk"}
+{"input": "fake data in demos always looks too clean", "intent": "work_talk", "kind": "talk"}
+{"input": "the mirror at the office is always out of date", "intent": "work_talk", "kind": "talk"}
