@@ -89,7 +89,7 @@ func readIsTalk(read intentRead) bool {
 // why — the why names the typed words the claim rested on
 // and the guesses it needed, for the inspect trace.
 func (d *demo) talkGuardVeto(line string, decl cmdmatch.Declaration) (bool, string) {
-	if d.clf == nil || d.matcher == nil || !looksLikeQuestion(line) {
+	if !d.policyOrDefault().TalkGuard.Enabled || d.clf == nil || d.matcher == nil || !looksLikeQuestion(line) {
 		return false, ""
 	}
 	if _, talk := d.guardTalkRead(line); !talk {
@@ -108,7 +108,7 @@ func (d *demo) talkGuardVeto(line string, decl cmdmatch.Declaration) (bool, stri
 			guessed = append(guessed, fmt.Sprintf("%s (scored as %s, typo repair)", h.Word, h.ScoredAs))
 		}
 	}
-	if typed >= 2 {
+	if typed >= d.policyOrDefault().TalkGuard.MinTypedWords {
 		return false, ""
 	}
 	why := fmt.Sprintf("the line reads as talk, and the claim rests on %d typed word(s)", typed)

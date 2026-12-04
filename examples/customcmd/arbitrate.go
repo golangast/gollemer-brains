@@ -136,7 +136,14 @@ func (d *demo) arbitrateRead(line string) (label string, conf float64) {
 // one inspect line the outcome earns — claim, trained
 // read, outcome — and is empty when the claim stands.
 func (d *demo) arbitrateClaim(line string, decl cmdmatch.Declaration) (cmdmatch.Declaration, float64, arbOutcome, string) {
-	if !d.arbitrate || d.clf == nil {
+	// The arbitration's switches are the policy's
+	// (policy.go): the -arbitrate flag and the declared
+	// arbitration.enabled both gate the whole mechanism,
+	// and each rule below is in force only when the
+	// policy declares it. The shipped policy declares
+	// them all — the behaviour this code always had.
+	pol := d.policyOrDefault()
+	if !d.arbitrate || !pol.Arbitration.Enabled || d.clf == nil {
 		return decl, 0, arbStand, ""
 	}
 	label, conf := d.arbitrateRead(line)
@@ -148,25 +155,30 @@ func (d *demo) arbitrateClaim(line string, decl cmdmatch.Declaration) (cmdmatch.
 	if label == boundLabel {
 		return decl, 0, arbStand, "" // the read speaks for the claim
 	}
-	if d.clf.KindOf(label) == "talk" {
+	if pol.Arbitration.TalkWithholds && d.clf.KindOf(label) == "talk" {
 		trace := fmt.Sprintf("arbitration: withheld the claim on %s — the trained read is %s (%.2f), talk, not a want any script serves; the line goes to the brains as if unclaimed", decl.Name, label, conf)
 		return decl, 0, arbWithhold, trace
 	}
 	if !claimedBound {
 		return decl, 0, arbStand, ""
 	}
-	if name, ok := byLabel[label]; ok {
-		if repl, found := d.reg.Find(name); found {
-			score := 0.0
-			for _, s := range d.matcher.Rank(line) {
-				if s.Script.Name == name {
-					score = s.Score
-					break
+	if pol.Arbitration.ReplaceBound {
+		if name, ok := byLabel[label]; ok {
+			if repl, found := d.reg.Find(name); found {
+				score := 0.0
+				for _, s := range d.matcher.Rank(line) {
+					if s.Script.Name == name {
+						score = s.Score
+						break
+					}
 				}
+				trace := fmt.Sprintf("arbitration: replaced the claim on %s — the trained read is %s (%.2f), the meaning %s serves; %s presents on its own words (%.2f)", decl.Name, label, conf, name, name, score)
+				return repl, score, arbReplace, trace
 			}
-			trace := fmt.Sprintf("arbitration: replaced the claim on %s — the trained read is %s (%.2f), the meaning %s serves; %s presents on its own words (%.2f)", decl.Name, label, conf, name, name, score)
-			return repl, score, arbReplace, trace
 		}
+	}
+	if !pol.Arbitration.WithholdUnbound {
+		return decl, 0, arbStand, ""
 	}
 	trace := fmt.Sprintf("arbitration: withheld the claim on %s — the trained read is %s (%.2f), a want no script here serves; the line goes to the brains as if unclaimed", decl.Name, label, conf)
 	return decl, 0, arbWithhold, trace

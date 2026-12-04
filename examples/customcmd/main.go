@@ -182,10 +182,10 @@ type demo struct {
 	// the cached chain was built alongside, so a rebuilt
 	// matcher (reload, teaching, correction) rebuilds
 	// the chain with it.
-	routeChain    *interpret.Chain
-	routeChainFor *cmdmatch.Matcher
+	routeChain     *interpret.Chain
+	routeChainFor  *cmdmatch.Matcher
 	routePolicyFor *routePolicy
-	routeSession  *interpret.Session
+	routeSession   *interpret.Session
 
 	// policy is the declared routing policy (policy.go):
 	// the reader chain's order, the talk guard's bar,
