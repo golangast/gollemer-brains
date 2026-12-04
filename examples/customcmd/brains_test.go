@@ -225,9 +225,9 @@ func TestBrainsGistRoute(t *testing.T) {
 
 	d2, out2 := brainsDemo(t, nil)
 	d2.chatGists = map[string]string{"explain_widget": "a widget is the taught gist."}
-	ans, err := d2.answerChat("this error message is confusing me", intentRead{label: "explain_widget"})
-	if err != nil || ans != "stub chat reply" {
-		t.Errorf("statement answerChat = %q, %v; want the generated stub reply", ans, err)
+	ans, framed, err := d2.answerChat("this error message is confusing me", intentRead{label: "explain_widget"})
+	if err != nil || ans != "stub chat reply" || framed {
+		t.Errorf("statement answerChat = %q, framed %v, %v; want the generated stub reply, unframed", ans, framed, err)
 	}
 	_ = out2
 }

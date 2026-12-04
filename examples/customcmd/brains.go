@@ -171,21 +171,28 @@ func (d *demo) readIntent(line string) (intentRead, bool) {
 //     alone would send every unknown want to chat and
 //     starve the teach loop;
 //  6. a remaining line whose kind guess is FIND is
-//     claimed SILENTLY. It used to go to the chat brain,
-//     but a find-shaped line the label read abstained
-//     on, the factorized fallback could not compose, and
-//     no gist answers has nothing behind it but free
-//     generation — and generation on a missed concept
-//     read is where the garble lived, up to a wrong
-//     concept's text stated confidently. Silence is the
-//     honest answer (the same rule John's no-dead-end
-//     ruling gives unclaimed lines). A remaining line
-//     whose kind guess is TALK still goes to the chat
-//     brain: conversation is generation's home turf, and
-//     the measured record has talk abstentions producing
-//     partial, on-topic replies ("explain variables to
-//     me" opens with the variable gist's own first
-//     sentences) that silence would only lose.
+//     claimed at the ladder's KIND TIER (round 14): the
+//     find kind's declared frame answers. Before the
+//     ladder it was claimed SILENTLY — a find-shaped
+//     line the label read abstained on, the factorized
+//     fallback could not compose, and no gist answers
+//     has nothing behind it but free generation, and
+//     generation on a missed concept read is where the
+//     garble lived, up to a wrong concept's text stated
+//     confidently. The kind frame keeps the honesty
+//     (it claims no concept) without the cliff edge:
+//     it says what would answer the line instead of
+//     nothing. With no frames wired the silent claim
+//     stands, exactly as round 13 left it. A remaining
+//     line whose kind guess is TALK takes the talk
+//     kind's frame the same way, and only then — no
+//     frames wired — goes to the chat brain's
+//     generation: conversation is generation's home
+//     turf, and the measured record has talk
+//     abstentions producing partial, on-topic replies
+//     ("explain variables to me" opens with the
+//     variable gist's own first sentences) that
+//     silence would only lose.
 //
 // A route whose brain is not wired does not fire: the
 // line falls through to the caller's ordinary path.
@@ -228,15 +235,30 @@ func (d *demo) routeAbstain(line string, ranked []cmdmatch.Scored, read intentRe
 		return false
 	}
 	if read.kindGuess == "find" {
-		// Silent abstention (precedence 6 above): the
-		// line is claimed — no teach offer, no dead-end
-		// line — and nothing is printed. Whether the chat
-		// brain is wired no longer matters here: there is
-		// no read for it to answer from.
+		// The ladder's kind tier (ladder.go): a kind the
+		// classifier still names confidently earns its
+		// declared frame — the rung round 14 put where
+		// the silent claim stood. With no frames wired,
+		// the round-13 behaviour stands exactly:
+		// silent abstention (precedence 6 above) — the
+		// line is claimed, nothing is printed.
+		if frame, ok := d.frames.kindFrame("find"); ok {
+			d.kindTierAnswer(read, frame)
+			return true
+		}
 		d.tracef("route: silence — a find-shaped line no read could take (silent abstention)")
 		return true
 	}
 	if read.kindGuess == "talk" {
+		// The kind tier again: a talk guess takes the
+		// talk kind's declared frame before generation
+		// is asked to improvise on an abstention. With
+		// no frames wired, generation answers as it
+		// always has.
+		if frame, ok := d.frames.kindFrame("talk"); ok {
+			d.kindTierAnswer(read, frame)
+			return true
+		}
 		if d.chatAnswer == nil {
 			return false
 		}
@@ -323,18 +345,51 @@ func looksLikeQuestion(line string) bool {
 // the modal output of the label's own training rows --
 // instead of free generation. (Prepending the label as
 // a marker to the decoder input was measured first and
-// lifted nothing; see the build notes.) Every other
-// line -- no label, no gist, not a question -- takes the
-// plain generation path, unchanged.
-func (d *demo) answerChat(line string, read intentRead) (string, error) {
+// lifted nothing; see the build notes.)
+//
+// The response ladder (ladder.go) adds its rungs
+// around the gist rung: below it, a direct TALK read
+// whose label declares reply frames answers with the
+// modal frame that fits; and a line with NO label but
+// a confident kind guess answers at the kind tier in
+// routeAbstain. A frame answer reports framed=true:
+// it is declared data, and the provenance shed in
+// chatRoute does not judge it. Every other line -- no
+// label, no gist, no frame, not a question -- takes
+// the plain generation path, unchanged.
+//
+// One rung the stage-2 spec named is deliberately NOT
+// built: demoting a composed read to the kind tier.
+// The spec wrote it against stage 1's composition —
+// a third, weaker read behind the fallback, which
+// five attempts never landed. The only composed read
+// in the shipped stack is the round-7 fallback's, and
+// it is a FULL read by the standing record: it gists
+// exactly like a primary read (TestFallbackGistRoute),
+// and demoting it was measured in this build's first
+// ladder pass — six speaking lines that round 13
+// answered with the correct concept gist (channels,
+// variables, pointers, function) took the generic find
+// frame instead. Six coherent lines lost is the
+// stage-2 bar's own definition of failure, so the
+// fallback read keeps its gist; the record is in
+// round14-verify/NOTES.md.
+func (d *demo) answerChat(line string, read intentRead) (ans string, framed bool, err error) {
 	if read.label != "" && looksLikeQuestion(line) {
 		if gist, ok := d.chatGists[read.label]; ok && strings.TrimSpace(gist) != "" {
 			d.tracef("chat: the taught gist for %s answers (no generation)", read.label)
-			return gist, nil
+			return gist, false, nil
+		}
+	}
+	if read.label != "" && read.kind == "talk" && d.frames != nil {
+		if frame, ok := d.frames.labelFrame(read.label, line); ok {
+			d.tracef("ladder: reply frame for %s answers (no generation)", read.label)
+			return frame, true, nil
 		}
 	}
 	d.tracef("chat: free generation")
-	return d.chatAnswer(line)
+	ans, err = d.chatAnswer(line)
+	return ans, false, err
 }
 
 // chatRoute hands a conversational line to the chat
@@ -355,9 +410,18 @@ func (d *demo) answerChat(line string, read intentRead) (string, error) {
 // when the line is settled here, false when the caller
 // should continue to the teach offer.
 func (d *demo) chatRoute(line string, ranked []cmdmatch.Scored, read intentRead) bool {
-	ans, err := d.answerChat(line, read)
+	ans, framed, err := d.answerChat(line, read)
 	if err != nil || strings.TrimSpace(ans) == "" {
 		fmt.Fprintf(d.out, "%s (it could not answer that)\n", d.paint(ansiLabel, "chat brain:"))
+		return true
+	}
+	if framed {
+		// A ladder frame: declared data for this tier,
+		// not generated speech — the provenance shed
+		// below exists to catch generation serving a
+		// stale meaning's gist, and a kind's own frame
+		// is nobody's gist. It is spoken as declared.
+		fmt.Fprintf(d.out, "%s %s\n", d.paint(ansiLabel, "chat brain:"), ans)
 		return true
 	}
 	if label, shed := d.gistShed(read, ans); shed {

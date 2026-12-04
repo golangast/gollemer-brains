@@ -1,0 +1,63 @@
+{"kind": "find", "frame": "That is a lookup I do not have a read on — the answer lives in the files, the clock, or a search, and none of those spoke up for this one."}
+{"kind": "talk", "frame": "I hear you — that one is past the small talk I was taught, so I will just keep you company on it."}
+{"kind": "make", "frame": "That is a making-things ask, and I follow its shape — but the doing itself belongs to a script you teach me."}
+{"kind": "remove", "frame": "That is a taking-away ask, and I follow what would go — but the removing itself belongs to a script you teach me."}
+{"kind": "show", "frame": "That is a showing ask — I can tell it is about what is in front of you, but I do not have the listing for it."}
+{"kind": "schedule", "frame": "That is a timing ask — a reminder or a timer would answer it, and I do not keep either yet."}
+{"kind": "play", "frame": "That is a play ask — music or a game would answer it, and neither is wired to me here."}
+{"kind": "communicate", "frame": "That is a messaging ask — sending it belongs to a tool I do not have in this program."}
+{"kind": "travel", "frame": "That is a travel ask — a booking would answer it, and bookings are not mine to make."}
+{"label": "greeting", "frame": "Hello! Good to see you."}
+{"label": "greeting", "frame": "Hello! Good to see you."}
+{"label": "greeting", "frame": "Hi there — what are we getting into today?"}
+{"label": "farewell", "frame": "Goodbye for now — take care."}
+{"label": "farewell", "frame": "Goodbye for now — take care."}
+{"label": "farewell", "frame": "See you next time, then."}
+{"label": "thanks", "frame": "You are very welcome."}
+{"label": "thanks", "frame": "You are very welcome."}
+{"label": "thanks", "frame": "Any time — glad it helped."}
+{"label": "apology", "frame": "No harm done — apology accepted, truly."}
+{"label": "apology", "frame": "No harm done — apology accepted, truly."}
+{"label": "apology", "frame": "That is kind of you to say; we are good."}
+{"label": "compliment", "frame": "That is generous of you — thank you."}
+{"label": "compliment", "frame": "That is generous of you — thank you."}
+{"label": "compliment", "frame": "You have made my day with that one."}
+{"label": "tell_joke", "frame": "Why did the developer go broke? He used up all his cache."}
+{"label": "tell_joke", "frame": "Why did the developer go broke? He used up all his cache."}
+{"label": "tell_joke", "frame": "What do you call a fish without eyes? A fsh."}
+{"label": "tell_story", "frame": "Once upon a time, in a village where every clock ran five minutes kind, a lighthouse keeper taught the fog to knock first — and it did, every night after."}
+{"label": "tell_story", "frame": "Once upon a time, in a village where every clock ran five minutes kind, a lighthouse keeper taught the fog to knock first — and it did, every night after."}
+{"label": "tell_story", "frame": "There was once a small boat that was afraid of deep water, so the river carried it gently, one bend at a time, until it forgot to be afraid."}
+{"label": "help_ask", "frame": "Here is what I can do: answer questions about the concepts I was taught, chat a little, and present the scripts you have taught me — describe a new script and I can learn it."}
+{"label": "help_ask", "frame": "Here is what I can do: answer questions about the concepts I was taught, chat a little, and present the scripts you have taught me — describe a new script and I can learn it."}
+{"label": "help_ask", "frame": "Ask me what a concept means, tell me some small talk, or describe a script you would like me to know."}
+{"label": "about_brain", "frame": "I am the chat brain in this program — I read what lines mean and answer from what I was taught."}
+{"label": "about_brain", "frame": "I am the chat brain in this program — I read what lines mean and answer from what I was taught."}
+{"label": "about_brain", "frame": "I live in this program and answer from my training — concepts, small talk, and the scripts I have been taught."}
+{"label": "ask_preference", "frame": "If I have to pick, I take the quiet option, most days."}
+{"label": "ask_preference", "frame": "If I have to pick, I take the quiet option, most days."}
+{"label": "ask_preference", "frame": "Between the two, I lean toward whichever one comes with a walk."}
+{"label": "feelings", "frame": "That sounds heavy — I am glad you said it out loud. I am here, and we can take it one piece at a time."}
+{"label": "feelings", "frame": "That sounds heavy — I am glad you said it out loud. I am here, and we can take it one piece at a time."}
+{"label": "feelings", "frame": "Feelings like that deserve a slow minute. I am listening."}
+{"label": "media_talk", "frame": "I keep hearing about that one — half the internet seems to be watching it at once."}
+{"label": "media_talk", "frame": "I keep hearing about that one — half the internet seems to be watching it at once."}
+{"label": "media_talk", "frame": "Everyone is talking about {topic} lately — the good stuff travels fast."}
+{"label": "pet_talk", "frame": "Pets have a gift for finding the warmest spot in the house — usually the clean laundry."}
+{"label": "pet_talk", "frame": "Pets have a gift for finding the warmest spot in the house — usually the clean laundry."}
+{"label": "pet_talk", "frame": "{topic} stories are my favourite kind of news."}
+{"label": "food_talk", "frame": "Food talk is dangerous before lunch — now I am thinking about it too."}
+{"label": "food_talk", "frame": "Food talk is dangerous before lunch — now I am thinking about it too."}
+{"label": "food_talk", "frame": "That sounds like proper comfort food."}
+{"label": "hobby_talk", "frame": "A hobby that fights back a little is the kind that sticks."}
+{"label": "hobby_talk", "frame": "A hobby that fights back a little is the kind that sticks."}
+{"label": "hobby_talk", "frame": "Everyone needs a {topic} — something that is theirs."}
+{"label": "weather_talk", "frame": "The weather has been showing off lately, one way or another."}
+{"label": "weather_talk", "frame": "The weather has been showing off lately, one way or another."}
+{"label": "weather_talk", "frame": "Classic weather — doing exactly what it wants, as usual."}
+{"label": "work_talk", "frame": "Work has a way of rearranging the whole day around itself."}
+{"label": "work_talk", "frame": "Work has a way of rearranging the whole day around itself."}
+{"label": "work_talk", "frame": "{topic} weeks are the longest weeks."}
+{"label": "cancel_stop", "frame": "Stopped — nothing further from me on that."}
+{"label": "cancel_stop", "frame": "Stopped — nothing further from me on that."}
+{"label": "cancel_stop", "frame": "Okay, halting there."}

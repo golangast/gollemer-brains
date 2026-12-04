@@ -126,6 +126,7 @@ type demo struct {
 	factorTbl   *factorTable       // the label factorization, derived lazily from clf (factor.go)
 	chatAnswer  func(line string) (string, error)
 	chatGists   map[string]string // per-label taught gist for confident question lines (brains.go)
+	frames      *replyFrames      // the response ladder's declared frames (ladder.go); nil removes its rungs
 	filePredict func(line string) (label string, conf float64)
 	fileExtract func(line string) (raw string, err error)
 
@@ -689,6 +690,7 @@ func main() {
 	chatFlag := flag.String("chat", "brain.gob", "path to the trained chat brain (.gob trained on examples/pairs.jsonl)")
 	fileFlag := flag.String("filebrain", "filebrain.gob", "path to the trained file brain (.gob trained on examples/filecommands.jsonl)")
 	pairsFlag := flag.String("pairs", "examples/pairs.jsonl", "path to the labeled pairs the intent classifier trains on, in memory")
+	framesFlag := flag.String("frames", "examples/replyframes.jsonl", "path to the response ladder's declared reply frames (round 14); absent, the ladder's rungs do not fire")
 	inspectFlag := flag.Bool("inspect", false, "print a provenance trace ([inspect] lines) after each line's output: which words, cousin links, kind-tree steps and rules produced the result")
 	arbitrateFlag := flag.Bool("arbitrate", true, "let the trained intent read contradict a matcher claim it was trained to judge (round-10 arbitration); off restores matcher-first precedence exactly")
 	flag.Parse()
@@ -746,6 +748,16 @@ func main() {
 		// output per label, for the chat route's gist
 		// answers (brains.go: modalGists).
 		d.chatGists = modalGists(pairs)
+	}
+
+	// The response ladder's declared frames (ladder.go):
+	// kind-tier frames and talk reply frames, as data.
+	// A frames file that will not load removes the
+	// ladder's rungs rather than the program — the
+	// routes then behave exactly as they did before the
+	// ladder (round 13).
+	if fr, err := loadReplyFrames(*framesFlag); err == nil {
+		d.frames = fr
 	}
 
 	// The chat brain: conversation and questions. Loaded
