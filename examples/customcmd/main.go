@@ -174,6 +174,24 @@ type demo struct {
 	// flag exists so a measurement can run the same
 	// binary with the wiring disabled.
 	arbitrate bool
+
+	// The routing chain (router.go): the interpret
+	// surface's readers, composed for this program's
+	// routing. Built lazily from the wired matcher and
+	// classifier; routeChainFor is the matcher instance
+	// the cached chain was built alongside, so a rebuilt
+	// matcher (reload, teaching, correction) rebuilds
+	// the chain with it.
+	routeChain    *interpret.Chain
+	routeChainFor *cmdmatch.Matcher
+	routePolicyFor *routePolicy
+	routeSession  *interpret.Session
+
+	// policy is the declared routing policy (policy.go):
+	// the reader chain's order, the talk guard's bar,
+	// the arbitration's rules. Nil runs the built-in
+	// default — the shipped policy's values.
+	policy *routePolicy
 }
 
 // presentedMatch is a match the REPL just presented:
@@ -287,7 +305,7 @@ func (d *demo) handle(line string) bool {
 		return true
 	}
 
-	decl, score, ok := d.matcher.Match(line)
+	decl, score, ok := d.claimFor(line)
 	// The talk guard (guard.go): a question-shaped line
 	// the intent classifier reads as talk keeps its claim
 	// only if the claim rests on at least two words the
@@ -691,6 +709,7 @@ func main() {
 	fileFlag := flag.String("filebrain", "filebrain.gob", "path to the trained file brain (.gob trained on examples/filecommands.jsonl)")
 	pairsFlag := flag.String("pairs", "examples/pairs.jsonl", "path to the labeled pairs the intent classifier trains on, in memory")
 	framesFlag := flag.String("frames", "examples/replyframes.jsonl", "path to the response ladder's declared reply frames (round 14); absent, the ladder's rungs do not fire")
+	policyFlag := flag.String("policy", "examples/policy.json", "path to the declared routing policy (round 15): the reader chain's order, the talk guard's bar, the arbitration's rules; absent, the built-in policy — the shipped values — applies")
 	inspectFlag := flag.Bool("inspect", false, "print a provenance trace ([inspect] lines) after each line's output: which words, cousin links, kind-tree steps and rules produced the result")
 	arbitrateFlag := flag.Bool("arbitrate", true, "let the trained intent read contradict a matcher claim it was trained to judge (round-10 arbitration); off restores matcher-first precedence exactly")
 	flag.Parse()
@@ -758,6 +777,18 @@ func main() {
 	// ladder (round 13).
 	if fr, err := loadReplyFrames(*framesFlag); err == nil {
 		d.frames = fr
+	}
+
+	// The routing policy (policy.go): the precedence
+	// this program routes by, declared as data. A policy
+	// file that will not load is reported and the
+	// built-in policy applies — the declaration failed,
+	// the behaviour must not: the built-in values are
+	// the shipped policy's own.
+	if pol, err := loadPolicy(*policyFlag); err == nil {
+		d.policy = pol
+	} else {
+		fmt.Fprintf(os.Stderr, "customcmd: %v — running the built-in policy\n", err)
 	}
 
 	// The chat brain: conversation and questions. Loaded

@@ -57,7 +57,6 @@ package interpret
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/golangast/gollemer-brains/cmdmatch"
 	"github.com/golangast/gollemer-brains/data"
@@ -75,7 +74,8 @@ type Interpreter struct {
 	matcher *cmdmatch.Matcher
 	clf     *intent.Classifier
 	factors *FactorTable
-	objects *ObjectTable
+	session *Session
+	chain   *Chain
 }
 
 // Open loads an interpreter from files: a declarations
@@ -126,14 +126,59 @@ func New(reg *cmdmatch.Registry, clf *intent.Classifier) *Interpreter {
 	if reg == nil && clf == nil {
 		panic("interpret: New needs a registry, a classifier, or both")
 	}
-	in := &Interpreter{reg: reg, clf: clf, objects: NewObjectTable()}
+	in := &Interpreter{reg: reg, clf: clf, session: NewSession()}
 	if reg != nil {
 		in.matcher = cmdmatch.NewMatcher(reg)
 	}
 	if clf != nil {
 		in.factors = DeriveFactors(clf)
 	}
+	in.chain = in.defaultChain()
 	return in
+}
+
+// defaultChain is the interpreter's own composition of
+// the readers (readers.go): the matcher, the relational
+// composition behind it, the session layer over a
+// matched command, then the intent read — label head,
+// kind head, factorized fallback. It is the precedence
+// Interpret applies, stated in one place.
+func (in *Interpreter) defaultChain() *Chain {
+	var readers []Reader
+	if in.reg != nil {
+		readers = append(readers,
+			MatcherReader(in.matcher),
+			RelationalReader(in.reg),
+			SessionReader(in.reg, in.session.objects),
+		)
+	}
+	if in.clf != nil {
+		readers = append(readers,
+			LabelReader(in.clf),
+			KindReader(in.clf),
+			FallbackReader(in.clf, in.factors),
+		)
+	}
+	return NewChain(readers...)
+}
+
+// Readers returns the names of the readers in the
+// interpreter's chain, in precedence order — the
+// engines a Reading came through, named.
+func (in *Interpreter) Readers() []string {
+	return in.chain.Names()
+}
+
+// RankedMatches returns the matcher's ranked candidates
+// for a line — the near misses behind an abstention,
+// for hosts (the near-tie question, want evidence) that
+// route on more than the winning read. Nil when the
+// interpreter has no declarations.
+func (in *Interpreter) RankedMatches(line string) []cmdmatch.Scored {
+	if in.matcher == nil {
+		return nil
+	}
+	return in.matcher.Rank(line)
 }
 
 // Reading is one line's interpretation: everything the
@@ -214,6 +259,11 @@ type Reading struct {
 
 	Withheld      string
 	WithheldRival string
+	// WithheldRivalConf is the rival's probability in
+	// the torn read — the hair the winner was picked
+	// by, carried for hosts that re-state the
+	// disjointness provenance in their own words.
+	WithheldRivalConf float64
 
 	KindGuess string
 	KindConf  float64
@@ -225,146 +275,13 @@ type Reading struct {
 // never fails: a line nothing can read returns a
 // Reading with every field empty but Line and Trace —
 // the abstention is the answer, and the Trace says why.
+//
+// The read is the interpreter's reader chain
+// (readers.go) run over the line in its session: each
+// engine contributes its part of the one Reading, in
+// the chain's precedence.
 func (in *Interpreter) Interpret(line string) Reading {
-	r := Reading{Line: line}
-	if in.matcher != nil {
-		if decl, score, ok := in.matcher.Match(line); ok {
-			r.Command = decl.Name
-			r.CommandScore = score
-			r.Slots = SpanBind(decl, line)
-			r.Trace = append(r.Trace, in.traceMatch(line, decl, score))
-			in.readRelations(decl, &r)
-			in.checkRelationConflict(decl, &r)
-		} else {
-			ranked := in.matcher.Rank(line)
-			if len(ranked) > 0 {
-				r.Trace = append(r.Trace, fmt.Sprintf("matcher: no script (best %s %.2f, below the bars)", ranked[0].Script.Name, ranked[0].Score))
-			}
-			// The relational composition: the matcher
-			// abstained, but the line's relation cues and
-			// object words may still compose exactly one
-			// stated-relations declaration.
-			if decl, trace, ok := in.ComposeRelational(line); ok {
-				r.Command = decl.Name
-				r.Relational = true
-				r.Slots = SpanBind(decl, line)
-				r.Trace = append(r.Trace, trace)
-				in.readRelations(decl, &r)
-				in.checkRelationConflict(decl, &r)
-			}
-		}
-	}
-	if in.clf != nil {
-		in.readIntent(line, &r)
-	}
-	return r
-}
-
-// readIntent fills r's intent fields from the
-// classifier, following the read's standing precedence:
-// the primary read, the disjointness withhold, the kind
-// guess, and — on an abstention — the factorized
-// fallback. The trace lines are the ones
-// examples/customcmd's inspect mode prints for the same
-// decisions; the two surfaces read a line the same way
-// because they are the same code.
-func (in *Interpreter) readIntent(line string, r *Reading) {
-	clf := in.clf
-	r.Label, r.LabelConf = clf.Predict(line)
-	if r.Label != "" {
-		r.Kind = clf.KindOf(r.Label)
-		r.Trace = append(r.Trace, fmt.Sprintf("intent: %s (%.2f), kind %s", r.Label, r.LabelConf, r.Kind))
-		// The disjointness validation: a confident read
-		// torn against a disjoint-kind rival within the
-		// near-tie gap is withheld — the line continues
-		// as an abstention below, fallback included.
-		ranked := clf.RankedLabels(line)
-		if len(ranked) > 0 && ranked[0].Label == r.Label {
-			if rival, ok := DisjointWithhold(clf.KindOf, ranked); ok {
-				r.Withheld = r.Label
-				r.WithheldRival = rival
-				r.Trace = append(r.Trace, fmt.Sprintf("disjointness: withheld %s (%s, %.2f) — rival %s (%s, %.2f) is within %.2f and the kinds are opposites; the read is set aside, not blended",
-					r.Label, r.Kind, r.LabelConf, rival, clf.KindOf(rival), ranked[1].Prob, DisjointGap))
-				r.Label = ""
-				r.Kind = ""
-			}
-		}
-	} else {
-		if ranked := clf.RankedLabels(line); len(ranked) > 0 {
-			r.Trace = append(r.Trace, fmt.Sprintf("intent: abstained (best %s %.2f, below %.2f)", ranked[0].Label, ranked[0].Prob, clf.Threshold))
-		} else {
-			r.Trace = append(r.Trace, "intent: abstained (no feature evidence)")
-		}
-	}
-	r.KindGuess, r.KindConf = clf.PredictKind(line)
-	if r.KindGuess != "" {
-		r.Trace = append(r.Trace, fmt.Sprintf("intent: kind guess %s (%.2f)", r.KindGuess, r.KindConf))
-	}
-	if r.Label == "" {
-		if label, ok, trace := in.factors.FallbackRead(clf, line, r.KindGuess); ok {
-			r.Label = label
-			r.Kind = clf.KindOf(label)
-			r.Fallback = true
-			r.Trace = append(r.Trace, trace)
-		} else {
-			if trace != "" {
-				r.Trace = append(r.Trace, trace)
-			}
-			r.Trace = append(r.Trace, "fallback: no unique composition — the abstention stands")
-		}
-	}
-}
-
-// readRelations fills a matched reading's relation
-// facts: the seated values' resolved types, the
-// relation hops that fit their stated ranges (trace),
-// and the violations that did not (Violations, and the
-// trace too — a violation is provenance like any other
-// decision). Only STATED relations are validated: a
-// declaration that never named its relations gets the
-// reading it always got.
-func (in *Interpreter) readRelations(decl cmdmatch.Declaration, r *Reading) {
-	// The object layer reads the line against the
-	// session's memory BEFORE this line's own seats are
-	// noted: a reference is to something an EARLIER line
-	// introduced.
-	r.References = in.objects.referencesIn(r.Line)
-	lookup := in.objects.LookupType
-	if len(r.Slots) > 0 {
-		r.SlotTypes = make(map[string]string, len(r.Slots))
-		for slot, value := range r.Slots {
-			if t := ValueType(decl, slot, value, lookup); t != "" {
-				r.SlotTypes[slot] = t
-			}
-		}
-	}
-	if len(decl.Relations) > 0 {
-		hops, violations := ValidateRelations(decl, r.Slots, lookup)
-		r.Trace = append(r.Trace, hops...)
-		for _, v := range violations {
-			r.Violations = append(r.Violations, v)
-			r.Trace = append(r.Trace, v)
-		}
-	}
-	// Note the seats: the values become session objects,
-	// typed as resolved. A conflict with a remembered
-	// type is a violation — reported, and the value
-	// stays seated (objects.go).
-	for _, slot := range decl.Slots {
-		value, seated := r.Slots[slot]
-		if !seated {
-			continue
-		}
-		if _, conflict := in.objects.Note(value, r.SlotTypes[slot], slot, decl.Name); conflict != "" {
-			r.Violations = append(r.Violations, conflict)
-			r.Trace = append(r.Trace, conflict)
-		}
-	}
-	for _, ref := range r.References {
-		if ref.Via != "named again" {
-			r.Trace = append(r.Trace, fmt.Sprintf("object: %q is the %s from earlier (%s)", ref.Value, ref.Type, ref.Via))
-		}
-	}
+	return in.chain.Read(line, in.session)
 }
 
 // Objects returns the interpreter's session object
@@ -373,54 +290,7 @@ func (in *Interpreter) readRelations(decl cmdmatch.Declaration, r *Reading) {
 // so a host program can show or use what the session
 // knows.
 func (in *Interpreter) Objects() *ObjectTable {
-	return in.objects
-}
-
-// checkRelationConflict applies relation disjointness
-// to a command reading: a line that both moves a value
-// and cancels that same value is torn, and the read is
-// withheld — set aside into Withheld, the command
-// cleared — exactly as a torn kind read is withheld.
-// The trace keeps the whole story.
-func (in *Interpreter) checkRelationConflict(decl cmdmatch.Declaration, r *Reading) {
-	if r.Command == "" {
-		return
-	}
-	tear, ok := RelationConflict(r.Line, decl, r.Slots)
-	if !ok {
-		return
-	}
-	r.WithheldCommand = decl.Name
-	r.Trace = append(r.Trace, fmt.Sprintf("relation disjointness: withheld %s — %s; the read is set aside, not blended", decl.Name, tear))
-	r.Command = ""
-	r.CommandScore = 0
-	r.Relational = false
-	r.Slots = nil
-	r.SlotTypes = nil
-}
-
-// traceMatch renders the matcher provenance of a matched
-// command: the words that reached the winning profile,
-// and how each one reached it — the same lines
-// examples/customcmd's inspect mode prints.
-func (in *Interpreter) traceMatch(line string, decl cmdmatch.Declaration, score float64) string {
-	var parts []string
-	for _, hit := range in.matcher.Explain(line, decl.Name) {
-		if hit.Via == "" {
-			continue
-		}
-		word := hit.Word
-		if hit.ScoredAs != hit.Word {
-			word = fmt.Sprintf("%s (scored as %s, typo repair)", hit.Word, hit.ScoredAs)
-		}
-		switch hit.Via {
-		case "cousin":
-			parts = append(parts, fmt.Sprintf("%s: cousin of %s", word, hit.Source))
-		default:
-			parts = append(parts, fmt.Sprintf("%s: %s", word, hit.Via))
-		}
-	}
-	return fmt.Sprintf("matcher: %s (%.2f) — %s", decl.Name, score, strings.Join(parts, "; "))
+	return in.session.objects
 }
 
 // Explain returns the per-word provenance of a line

@@ -91,58 +91,44 @@ type intentRead struct {
 }
 
 // readIntent asks the in-memory classifier about a line.
-// ok is false when no classifier is wired. When the label
-// read abstains, the factorized fallback (factor.go) gets
-// its one chance to compose a read from the kind guess
-// and the line's object words; the read it returns is
-// consumed at exactly the point this one is, so the
-// precedence around it — matcher first, looksLikeWant
-// before any kind-guess routing in the no-label branch —
-// is untouched.
+// ok is false when no classifier is wired. The read
+// itself comes through the routing surface (router.go):
+// the chain's label head reads, the disjointness check
+// withholds a torn read, the kind head guesses, and —
+// when the label read abstains — the factorized
+// fallback gets its one chance to compose a read from
+// the kind guess and the line's object words. The read
+// it returns is consumed at exactly the point the old
+// hand-wired read was, so the precedence around it —
+// matcher first, looksLikeWant before any kind-guess
+// routing in the no-label branch — is untouched. The
+// inspect traces are the surface's own trace lines for
+// the intent-side decisions, re-emitted here: the same
+// lines, because they are now literally the same code.
 func (d *demo) readIntent(line string) (intentRead, bool) {
 	if d.clf == nil {
 		return intentRead{}, false
 	}
-	r := intentRead{}
-	r.label, r.conf = d.clf.Predict(line)
-	if r.label != "" {
-		r.kind = d.clf.KindOf(r.label)
-		d.tracef("intent: %s (%.2f), kind %s", r.label, r.conf, r.kind)
-		// The disjointness validation (disjoint.go): a
-		// confident read torn against a disjoint-kind
-		// rival within the near-tie gap is withheld —
-		// the line continues as an abstention below,
-		// fallback and kind routing included.
-		ranked := d.clf.RankedLabels(line)
-		if len(ranked) > 0 && ranked[0].Label == r.label {
-			if rival, ok := disjointWithhold(d.clf.KindOf, ranked); ok {
-				r.withheld = r.label
-				r.withheldRival = rival
-				r.withheldRivalK = d.clf.KindOf(rival)
-				d.tracef("disjointness: withheld %s (%s, %.2f) — rival %s (%s, %.2f) is within %.2f and the kinds are opposites; the read is set aside, not blended",
-					r.label, r.kind, r.conf, rival, r.withheldRivalK, ranked[1].Prob, disjointGap)
-				r.label = ""
-				r.kind = ""
-			}
-		}
-	} else {
-		if ranked := d.clf.RankedLabels(line); len(ranked) > 0 {
-			d.tracef("intent: abstained (best %s %.2f, below %.2f)", ranked[0].Label, ranked[0].Prob, d.clf.Threshold)
-		} else {
-			d.tracef("intent: abstained (no feature evidence)")
-		}
+	reading, ok := d.routerReading(line)
+	if !ok {
+		return intentRead{}, false
 	}
-	r.kindGuess, r.kindConf = d.clf.PredictKind(line)
-	if r.kindGuess != "" {
-		d.tracef("intent: kind guess %s (%.2f)", r.kindGuess, r.kindConf)
+	r := intentRead{
+		label:     reading.Label,
+		conf:      reading.LabelConf,
+		kind:      reading.Kind,
+		kindGuess: reading.KindGuess,
+		kindConf:  reading.KindConf,
+		fallback:  reading.Fallback,
+		withheld:  reading.Withheld,
 	}
-	if r.label == "" {
-		if label, ok := d.fallbackRead(line, r.kindGuess); ok {
-			r.label = label
-			r.kind = d.clf.KindOf(label)
-			r.fallback = true
-		} else if d.inspect {
-			d.tracef("fallback: no unique composition — the abstention stands")
+	if reading.Withheld != "" {
+		r.withheldRival = reading.WithheldRival
+		r.withheldRivalK = d.clf.KindOf(reading.WithheldRival)
+	}
+	for _, t := range reading.Trace {
+		if strings.HasPrefix(t, "intent:") || strings.HasPrefix(t, "disjointness:") || strings.HasPrefix(t, "fallback:") {
+			d.tracef("%s", t)
 		}
 	}
 	return r, true

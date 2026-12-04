@@ -67,7 +67,14 @@ func statedRelationClosure(decl cmdmatch.Declaration) map[string]bool {
 // declaration adopts; zero or several abstain. The
 // trace names the factors that composed the read.
 func (in *Interpreter) ComposeRelational(line string) (cmdmatch.Declaration, string, bool) {
-	if in.reg == nil {
+	return composeRelational(in.reg, line)
+}
+
+// composeRelational is ComposeRelational over a bare
+// registry — the form the relational reader
+// (readers.go) composes with.
+func composeRelational(reg *cmdmatch.Registry, line string) (cmdmatch.Declaration, string, bool) {
+	if reg == nil {
 		return cmdmatch.Declaration{}, "", false
 	}
 	cues := RelationCues(line)
@@ -78,7 +85,7 @@ func (in *Interpreter) ComposeRelational(line string) (cmdmatch.Declaration, str
 	var found cmdmatch.Declaration
 	n := 0
 	shared := ""
-	for _, decl := range in.reg.Scripts {
+	for _, decl := range reg.Scripts {
 		if len(decl.Relations) == 0 {
 			continue
 		}
