@@ -1,0 +1,50 @@
+{"input": "water the plants in the kitchen", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "the fern needs water", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "give the tomatoes a drink", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "water the beds before noon", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "the herbs on the windowsill are dry", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "soak the planters on the porch", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "my seedlings need watering", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "water the garden beds", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "the roses look thirsty", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "do not forget to water the hanging baskets", "output": "Watering the plants.", "intent": "water_plants", "kind": "care"}
+{"input": "mow the lawn", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "the grass is getting long", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "cut the grass in the front yard", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "the yard needs mowing", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "mow the back lawn this weekend", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "the grass by the fence is tall", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "give the lawn a trim", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "the meadow strip needs cutting", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "mow before the rain comes", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "the lawn looks shaggy", "output": "Mowing the lawn.", "intent": "mow_lawn", "kind": "care"}
+{"input": "prune the apple tree", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "trim the dead branches off the oak", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "the hedge needs pruning", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "cut back the overgrown branches", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "prune the rose bushes", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "the lilac needs a trim", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "thin out the fruit trees", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "trim the branches hanging over the roof", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "the shrubs need pruning back", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "cut the dead wood out of the pear tree", "output": "Pruning back the growth.", "intent": "prune_tree", "kind": "care"}
+{"input": "the sprinkler is broken", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "fix the sprinkler by the driveway", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "one sprinkler head is leaking", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "the hose by the beds leaks", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "repair the drip line", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "a sprinkler zone will not turn on", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "the nozzle on the sprinkler is cracked", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "fix the leaking valve", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "the irrigation timer is stuck", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "patch the hose that sprays the walk", "output": "Fixing the watering gear.", "intent": "repair_sprinkler", "kind": "fix"}
+{"input": "sharpen the pruning shears", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "the mower blade is dull", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "hone the hedge clippers", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "the axe needs sharpening", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "sharpen the garden tools", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "my loppers will not cut clean any more", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "the shovel edge is blunt", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "put an edge back on the shears", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "the chainsaw chain is dull", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}
+{"input": "sharpen the spade before digging", "output": "Sharpening the tools.", "intent": "sharpen_tools", "kind": "fix"}

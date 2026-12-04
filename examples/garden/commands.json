@@ -1,0 +1,27 @@
+{
+  "comment": "Declarations for the garden plug-in domain (round 15, stage 5): a miniature domain that joined examples/customcmd's routing machinery by data alone — no code names it. Three of the domain's five meanings are bound to scripts through their intent fields; the other two are wants no script serves, read as meanings. See plugin.json for the plug-in marker and FORMATS.md at the repo root for the file formats.",
+  "scripts": [
+    {
+      "name": "water-plants",
+      "command": "./scripts/water.sh",
+      "description": "waters the plants in a room or a garden bed",
+      "examples": ["water the plants in the kitchen", "water the flower beds", "water the plants on the balcony"],
+      "slots": ["place"],
+      "intent": "water_plants"
+    },
+    {
+      "name": "mow-lawn",
+      "command": "./scripts/mow.sh",
+      "description": "mows the lawn and trims the grass edges",
+      "examples": ["mow the lawn", "mow the front lawn", "mow the back lawn"],
+      "intent": "mow_lawn"
+    },
+    {
+      "name": "fix-sprinkler",
+      "command": "./scripts/sprinkler.sh",
+      "description": "fixes a broken sprinkler or a leaking hose",
+      "examples": ["fix the sprinkler", "fix the leaking hose", "repair the sprinkler head"],
+      "intent": "repair_sprinkler"
+    }
+  ]
+}

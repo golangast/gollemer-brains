@@ -1,0 +1,125 @@
+{
+  "comment": "The ontology of the shipped chat domain: kinds, concepts, relations and bindings, assembled from examples/pairs.jsonl and examples/commands.json by cmd/ontology (round 15). It describes the system as it is — regenerate it when the corpus or the registry changes, and let the validator (cmd/ontology -check) say whether the declaration and the sources still agree.",
+  "kinds": [
+    {
+      "name": "care",
+      "concepts": [
+        {
+          "label": "mow_lawn",
+          "objects": [
+            "lawn"
+          ]
+        },
+        {
+          "label": "prune_tree",
+          "objects": [
+            "tree"
+          ]
+        },
+        {
+          "label": "water_plants",
+          "objects": [
+            "plants"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fix",
+      "concepts": [
+        {
+          "label": "repair_sprinkler",
+          "objects": [
+            "sprinkler"
+          ]
+        },
+        {
+          "label": "sharpen_tools",
+          "objects": [
+            "tools"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "cancels",
+      "range": "object"
+    },
+    {
+      "name": "contains",
+      "inverse": "part_of",
+      "range": "object"
+    },
+    {
+      "name": "invokes",
+      "range": "command"
+    },
+    {
+      "name": "moves_from",
+      "inverse": "moves_to",
+      "range": "place"
+    },
+    {
+      "name": "moves_to",
+      "inverse": "moves_from",
+      "range": "place"
+    },
+    {
+      "name": "part_of",
+      "inverse": "contains",
+      "range": "object"
+    },
+    {
+      "name": "requires",
+      "range": "command"
+    },
+    {
+      "name": "targets",
+      "range": "object"
+    }
+  ],
+  "value_types": [
+    "command",
+    "file",
+    "folder",
+    "number",
+    "object",
+    "person",
+    "place",
+    "text",
+    "time"
+  ],
+  "bindings": [
+    {
+      "command": "water-plants",
+      "concept": "water_plants"
+    },
+    {
+      "command": "mow-lawn",
+      "concept": "mow_lawn"
+    },
+    {
+      "command": "fix-sprinkler",
+      "concept": "repair_sprinkler"
+    }
+  ],
+  "commands": [
+    {
+      "name": "water-plants",
+      "slots": [
+        "place"
+      ],
+      "intent": "water_plants"
+    },
+    {
+      "name": "mow-lawn",
+      "intent": "mow_lawn"
+    },
+    {
+      "name": "fix-sprinkler",
+      "intent": "repair_sprinkler"
+    }
+  ]
+}

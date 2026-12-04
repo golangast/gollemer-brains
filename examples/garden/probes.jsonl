@@ -1,0 +1,12 @@
+{"input": "water the plants on the balcony", "expect": "cmd:water-plants"}
+{"input": "please water the flower beds", "expect": "cmd:water-plants"}
+{"input": "mow the front lawn", "expect": "cmd:mow-lawn"}
+{"input": "give the grass a cut this saturday", "expect": "mow_lawn"}
+{"input": "the tomato plants are wilting", "expect": "water_plants"}
+{"input": "trim the branches over the driveway", "expect": "prune_tree"}
+{"input": "prune the hedge along the fence", "expect": "prune_tree"}
+{"input": "a sprinkler head snapped off", "expect": "cmd:fix-sprinkler"}
+{"input": "the sprinkler by the gate is spraying the sidewalk", "expect": "repair_sprinkler"}
+{"input": "the shears are too dull to cut", "expect": "sharpen_tools"}
+{"input": "what is the capital of france", "expect": ""}
+{"input": "book me a flight to denver", "expect": ""}

@@ -1,0 +1,4 @@
+{
+  "domain": "garden",
+  "comment": "Plug-in marker (round 15, stage 5): this folder is a self-contained domain for the routing machinery in examples/customcmd — commands.json declares its scripts, pairs.jsonl teaches its meanings, ontology.json is its assembled ontology, probes.jsonl is its held-out record. The harness in examples/customcmd (plugin_test.go) discovers every folder carrying this marker and drives its probes; adding a domain is adding a folder like this one, never editing code."
+}
