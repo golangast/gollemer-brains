@@ -115,6 +115,54 @@ Kind conventions:
   the line's whole object set. Single-token labels (`greeting`)
   cannot be composed this way.
 
+## The ontology file
+
+One JSON object declaring the system's classification **once**:
+the kinds, the concepts under them, the relation and value-type
+vocabularies, the bindings between declared commands and trained
+concepts, and each command's stated shape. Where the declarations
+file says what a command is and the pairs file teaches what a
+meaning is, the ontology file is the map of how they all file
+together — every concept's kind path, stated in the open.
+
+```json
+{
+  "comment": "what this ontology describes",
+  "kinds": [
+    {"name": "find", "concepts": [
+      {"label": "explain_goroutine", "objects": ["goroutine"]}
+    ]}
+  ],
+  "relations": [{"name": "moves_from", "inverse": "moves_to", "range": "place"}],
+  "value_types": ["command", "file", "folder", "number", "object", "person", "place", "text", "time"],
+  "bindings": [{"command": "migrate-database", "concept": "migrate_database"}],
+  "commands": [{"name": "migrate-database", "slots": ["from", "to"], "intent": "migrate_database"}]
+}
+```
+
+| Section | Meaning |
+|---|---|
+| `kinds[].name` | A kind — a neighbourhood of meanings, as the corpus defines it. |
+| `kinds[].concepts[]` | The concepts filed under the kind. Each carries its `label`, its `subkind` when the corpus declared one (the kind path is kind → sub-kind → concept), the `objects` its factorized name carries, the `object_type` of the thing it acts on, and its default `relations` — the concept-properties layer's facts, stated. |
+| `relations` | The relation vocabulary, whole: each type's `name`, its `inverse` reading, and the value type its slot expects (`range`). The same vocabulary the declarations file's `relations` speak. |
+| `value_types` | The value-type vocabulary, whole: the types `slot_types`, `object_type`, and relation ranges speak in. |
+| `bindings` | One entry per declared command that serves a trained concept: the registry's `intent` fields, assembled into the open. A command with no entry has no trained voice. |
+| `commands` | Each declaration's stated shape, verbatim: `slots`, `slot_types`, `object_type`, stated `relations`, and its `intent`. |
+
+The file is **assembled, not hand-kept**: `cmd/ontology` builds it
+from a pairs file and a declarations file, reading every fact off
+the live sources with the same derivations the read path uses, and
+refuses to write an assembly that does not validate. The validator
+(`go run ./cmd/ontology -check`) holds a declaration against its
+sources and reports every violation by name — a corpus label that
+resolves to no concept, a concept filed under the wrong kind, a
+binding whose concept does not exist, a relation endpoint that is
+not a declared command, a type outside the vocabulary. Violations
+are reported, never silently dropped; fixing one is a data
+decision in whichever file is wrong. Regenerate the ontology when
+the corpus or the registry changes, and let the check say whether
+the declaration and the sources still agree.
+
 ## The trained artifacts
 
 Training (`go run ./cmd/train -data <pairs> -out <brain.gob>`, or

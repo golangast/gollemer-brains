@@ -125,6 +125,19 @@ var valueTypes = map[string]bool{
 // the vocabulary knows.
 func KnownValueType(t string) bool { return valueTypes[t] }
 
+// ValueTypes returns the value-type vocabulary, sorted —
+// the list form of KnownValueType's membership, for
+// declarations (the ontology, round 15) that must state
+// the vocabulary whole.
+func ValueTypes() []string {
+	out := make([]string, 0, len(valueTypes))
+	for t := range valueTypes {
+		out = append(out, t)
+	}
+	sort.Strings(out)
+	return out
+}
+
 // TypeSatisfies reports whether a value of type got may
 // sit where type want is expected. The lattice is tiny
 // and explicit: everything concrete satisfies "object";

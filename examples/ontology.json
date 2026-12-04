@@ -1,0 +1,1095 @@
+{
+  "comment": "The ontology of the shipped chat domain: kinds, concepts, relations and bindings, assembled from examples/pairs.jsonl and examples/commands.json by cmd/ontology (round 15). It describes the system as it is — regenerate it when the corpus or the registry changes, and let the validator (cmd/ontology -check) say whether the declaration and the sources still agree.",
+  "kinds": [
+    {
+      "name": "communicate",
+      "concepts": [
+        {
+          "label": "send_message",
+          "objects": [
+            "message"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "find",
+      "concepts": [
+        {
+          "label": "ask_branch",
+          "objects": [
+            "branch"
+          ]
+        },
+        {
+          "label": "ask_directory",
+          "objects": [
+            "directory"
+          ],
+          "object_type": "folder"
+        },
+        {
+          "label": "ask_status",
+          "objects": [
+            "status"
+          ]
+        },
+        {
+          "label": "ask_time",
+          "objects": [
+            "time"
+          ]
+        },
+        {
+          "label": "convert_units",
+          "objects": [
+            "units"
+          ]
+        },
+        {
+          "label": "define_word",
+          "objects": [
+            "word"
+          ]
+        },
+        {
+          "label": "explain_algorithm",
+          "objects": [
+            "algorithm"
+          ]
+        },
+        {
+          "label": "explain_array",
+          "objects": [
+            "array"
+          ]
+        },
+        {
+          "label": "explain_benchmark",
+          "objects": [
+            "benchmark"
+          ]
+        },
+        {
+          "label": "explain_branch",
+          "objects": [
+            "branch"
+          ]
+        },
+        {
+          "label": "explain_buffered_channel",
+          "objects": [
+            "buffered",
+            "channel"
+          ]
+        },
+        {
+          "label": "explain_bug",
+          "objects": [
+            "bug"
+          ]
+        },
+        {
+          "label": "explain_byte",
+          "objects": [
+            "byte"
+          ]
+        },
+        {
+          "label": "explain_channel",
+          "objects": [
+            "channel"
+          ]
+        },
+        {
+          "label": "explain_closure",
+          "objects": [
+            "closure"
+          ]
+        },
+        {
+          "label": "explain_code",
+          "objects": [
+            "code"
+          ]
+        },
+        {
+          "label": "explain_comment",
+          "objects": [
+            "comment"
+          ]
+        },
+        {
+          "label": "explain_compiler",
+          "objects": [
+            "compiler"
+          ]
+        },
+        {
+          "label": "explain_constant",
+          "objects": [
+            "constant"
+          ]
+        },
+        {
+          "label": "explain_context",
+          "objects": [
+            "context"
+          ]
+        },
+        {
+          "label": "explain_conversion",
+          "objects": [
+            "conversion"
+          ]
+        },
+        {
+          "label": "explain_deadlock",
+          "objects": [
+            "deadlock"
+          ]
+        },
+        {
+          "label": "explain_defer",
+          "objects": [
+            "defer"
+          ]
+        },
+        {
+          "label": "explain_directory",
+          "objects": [
+            "directory"
+          ],
+          "object_type": "folder"
+        },
+        {
+          "label": "explain_embedding",
+          "objects": [
+            "embedding"
+          ]
+        },
+        {
+          "label": "explain_enum",
+          "objects": [
+            "enum"
+          ]
+        },
+        {
+          "label": "explain_error",
+          "objects": [
+            "error"
+          ]
+        },
+        {
+          "label": "explain_errors",
+          "objects": [
+            "errors"
+          ]
+        },
+        {
+          "label": "explain_exported",
+          "objects": [
+            "exported"
+          ]
+        },
+        {
+          "label": "explain_file_io",
+          "objects": [
+            "file",
+            "io"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "explain_for_loop",
+          "objects": [
+            "for",
+            "loop"
+          ]
+        },
+        {
+          "label": "explain_function",
+          "objects": [
+            "function"
+          ]
+        },
+        {
+          "label": "explain_garbage_collection",
+          "objects": [
+            "garbage",
+            "collection"
+          ]
+        },
+        {
+          "label": "explain_generics",
+          "objects": [
+            "generics"
+          ]
+        },
+        {
+          "label": "explain_goroutine",
+          "objects": [
+            "goroutine"
+          ]
+        },
+        {
+          "label": "explain_http_server",
+          "objects": [
+            "http",
+            "server"
+          ]
+        },
+        {
+          "label": "explain_if_else",
+          "objects": [
+            "if",
+            "else"
+          ]
+        },
+        {
+          "label": "explain_import",
+          "objects": [
+            "import"
+          ]
+        },
+        {
+          "label": "explain_infinite_loop",
+          "objects": [
+            "infinite",
+            "loop"
+          ]
+        },
+        {
+          "label": "explain_interface",
+          "objects": [
+            "interface"
+          ]
+        },
+        {
+          "label": "explain_json",
+          "objects": [
+            "json"
+          ]
+        },
+        {
+          "label": "explain_keyword",
+          "objects": [
+            "keyword"
+          ]
+        },
+        {
+          "label": "explain_main",
+          "objects": [
+            "main"
+          ]
+        },
+        {
+          "label": "explain_make_new",
+          "objects": [
+            "make",
+            "new"
+          ]
+        },
+        {
+          "label": "explain_map",
+          "objects": [
+            "map"
+          ]
+        },
+        {
+          "label": "explain_memory",
+          "objects": [
+            "memory"
+          ]
+        },
+        {
+          "label": "explain_method",
+          "objects": [
+            "method"
+          ]
+        },
+        {
+          "label": "explain_module",
+          "objects": [
+            "module"
+          ]
+        },
+        {
+          "label": "explain_multiple_return",
+          "objects": [
+            "multiple",
+            "return"
+          ]
+        },
+        {
+          "label": "explain_mutex",
+          "objects": [
+            "mutex"
+          ]
+        },
+        {
+          "label": "explain_nil",
+          "objects": [
+            "nil"
+          ]
+        },
+        {
+          "label": "explain_package",
+          "objects": [
+            "package"
+          ]
+        },
+        {
+          "label": "explain_panic",
+          "objects": [
+            "panic"
+          ]
+        },
+        {
+          "label": "explain_parameter",
+          "objects": [
+            "parameter"
+          ]
+        },
+        {
+          "label": "explain_pointer",
+          "objects": [
+            "pointer"
+          ]
+        },
+        {
+          "label": "explain_printing",
+          "objects": [
+            "printing"
+          ]
+        },
+        {
+          "label": "explain_queue",
+          "objects": [
+            "queue"
+          ]
+        },
+        {
+          "label": "explain_race_condition",
+          "objects": [
+            "race",
+            "condition"
+          ]
+        },
+        {
+          "label": "explain_range",
+          "objects": [
+            "range"
+          ]
+        },
+        {
+          "label": "explain_reader",
+          "objects": [
+            "reader"
+          ]
+        },
+        {
+          "label": "explain_recover",
+          "objects": [
+            "recover"
+          ]
+        },
+        {
+          "label": "explain_recursion",
+          "objects": [
+            "recursion"
+          ]
+        },
+        {
+          "label": "explain_scope",
+          "objects": [
+            "scope"
+          ]
+        },
+        {
+          "label": "explain_select",
+          "objects": [
+            "select"
+          ]
+        },
+        {
+          "label": "explain_slice",
+          "objects": [
+            "slice"
+          ]
+        },
+        {
+          "label": "explain_sorting",
+          "objects": [
+            "sorting"
+          ]
+        },
+        {
+          "label": "explain_stack",
+          "objects": [
+            "stack"
+          ]
+        },
+        {
+          "label": "explain_statement",
+          "objects": [
+            "statement"
+          ]
+        },
+        {
+          "label": "explain_string_rune",
+          "objects": [
+            "string",
+            "rune"
+          ]
+        },
+        {
+          "label": "explain_struct",
+          "objects": [
+            "struct"
+          ]
+        },
+        {
+          "label": "explain_switch",
+          "objects": [
+            "switch"
+          ]
+        },
+        {
+          "label": "explain_templates",
+          "objects": [
+            "templates"
+          ]
+        },
+        {
+          "label": "explain_testing",
+          "objects": [
+            "testing"
+          ]
+        },
+        {
+          "label": "explain_type",
+          "objects": [
+            "type"
+          ]
+        },
+        {
+          "label": "explain_values",
+          "objects": [
+            "values"
+          ]
+        },
+        {
+          "label": "explain_variable",
+          "objects": [
+            "variable"
+          ]
+        },
+        {
+          "label": "explain_variadic",
+          "objects": [
+            "variadic"
+          ]
+        },
+        {
+          "label": "explain_waitgroup",
+          "objects": [
+            "waitgroup"
+          ]
+        },
+        {
+          "label": "explain_zero_value",
+          "objects": [
+            "zero",
+            "value"
+          ]
+        },
+        {
+          "label": "find_directions",
+          "objects": [
+            "directions"
+          ]
+        },
+        {
+          "label": "find_file_location",
+          "objects": [
+            "file",
+            "location"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "find_place",
+          "objects": [
+            "place"
+          ]
+        },
+        {
+          "label": "find_recipe",
+          "objects": [
+            "recipe"
+          ]
+        },
+        {
+          "label": "math_help",
+          "objects": [
+            "help"
+          ]
+        },
+        {
+          "label": "read_code",
+          "objects": [
+            "code"
+          ]
+        },
+        {
+          "label": "search_web",
+          "objects": [
+            "web"
+          ]
+        },
+        {
+          "label": "spell_word",
+          "objects": [
+            "word"
+          ]
+        },
+        {
+          "label": "summarize_text",
+          "objects": [
+            "text"
+          ]
+        },
+        {
+          "label": "translate_text",
+          "objects": [
+            "text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "make",
+      "concepts": [
+        {
+          "label": "backup_files",
+          "objects": [
+            "files"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "backup_photos",
+          "objects": [
+            "photos"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "build_server",
+          "objects": [
+            "server"
+          ]
+        },
+        {
+          "label": "compress_files",
+          "objects": [
+            "files"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "compress_logs",
+          "objects": [
+            "logs"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "copy_file",
+          "objects": [
+            "file"
+          ],
+          "object_type": "file",
+          "relations": [
+            {
+              "name": "moves_to"
+            }
+          ]
+        },
+        {
+          "label": "create_file",
+          "objects": [
+            "file"
+          ],
+          "object_type": "file",
+          "relations": [
+            {
+              "name": "targets"
+            }
+          ]
+        },
+        {
+          "label": "create_folder",
+          "objects": [
+            "folder"
+          ],
+          "object_type": "folder",
+          "relations": [
+            {
+              "name": "targets"
+            }
+          ]
+        },
+        {
+          "label": "deploy_site",
+          "objects": [
+            "site"
+          ]
+        },
+        {
+          "label": "download_file",
+          "objects": [
+            "file"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "grocery_list",
+          "objects": [
+            "list"
+          ]
+        },
+        {
+          "label": "migrate_database",
+          "objects": [
+            "database"
+          ]
+        },
+        {
+          "label": "move_file",
+          "objects": [
+            "file"
+          ],
+          "object_type": "file",
+          "relations": [
+            {
+              "name": "moves_from"
+            },
+            {
+              "name": "moves_to"
+            }
+          ]
+        },
+        {
+          "label": "order_food",
+          "objects": [
+            "food"
+          ]
+        },
+        {
+          "label": "rename_photos",
+          "objects": [
+            "photos"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "seed_test_data",
+          "objects": [
+            "test",
+            "data"
+          ]
+        },
+        {
+          "label": "sync_data",
+          "objects": [
+            "data"
+          ]
+        },
+        {
+          "label": "sync_notes",
+          "objects": [
+            "notes"
+          ]
+        },
+        {
+          "label": "update_mirrors",
+          "objects": [
+            "mirrors"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "play",
+      "concepts": [
+        {
+          "label": "play_game",
+          "objects": [
+            "game"
+          ]
+        },
+        {
+          "label": "play_music",
+          "objects": [
+            "music"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "concepts": [
+        {
+          "label": "clean_downloads",
+          "objects": [
+            "downloads"
+          ]
+        },
+        {
+          "label": "clean_files",
+          "objects": [
+            "files"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "delete_file",
+          "objects": [
+            "file"
+          ],
+          "object_type": "file",
+          "relations": [
+            {
+              "name": "targets"
+            }
+          ]
+        },
+        {
+          "label": "empty_trash",
+          "objects": [
+            "trash"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "concepts": [
+        {
+          "label": "set_reminder",
+          "objects": [
+            "reminder"
+          ]
+        },
+        {
+          "label": "set_timer",
+          "objects": [
+            "timer"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "concepts": [
+        {
+          "label": "ask_files_here",
+          "objects": [
+            "files",
+            "here"
+          ],
+          "object_type": "file"
+        },
+        {
+          "label": "list_files",
+          "objects": [
+            "files"
+          ],
+          "object_type": "file"
+        }
+      ]
+    },
+    {
+      "name": "talk",
+      "concepts": [
+        {
+          "label": "about_brain",
+          "objects": [
+            "brain"
+          ]
+        },
+        {
+          "label": "apology"
+        },
+        {
+          "label": "ask_preference",
+          "objects": [
+            "preference"
+          ]
+        },
+        {
+          "label": "cancel_stop",
+          "objects": [
+            "stop"
+          ],
+          "relations": [
+            {
+              "name": "cancels"
+            }
+          ]
+        },
+        {
+          "label": "compliment"
+        },
+        {
+          "label": "farewell"
+        },
+        {
+          "label": "feelings"
+        },
+        {
+          "label": "food_talk",
+          "objects": [
+            "talk"
+          ]
+        },
+        {
+          "label": "greeting"
+        },
+        {
+          "label": "help_ask",
+          "objects": [
+            "ask"
+          ]
+        },
+        {
+          "label": "hobby_talk",
+          "objects": [
+            "talk"
+          ]
+        },
+        {
+          "label": "media_talk",
+          "objects": [
+            "talk"
+          ]
+        },
+        {
+          "label": "pet_talk",
+          "objects": [
+            "talk"
+          ]
+        },
+        {
+          "label": "tell_joke",
+          "objects": [
+            "joke"
+          ]
+        },
+        {
+          "label": "tell_story",
+          "objects": [
+            "story"
+          ]
+        },
+        {
+          "label": "thanks"
+        },
+        {
+          "label": "weather_talk",
+          "objects": [
+            "talk"
+          ]
+        },
+        {
+          "label": "work_talk",
+          "objects": [
+            "talk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "travel",
+      "concepts": [
+        {
+          "label": "book_travel",
+          "objects": [
+            "travel"
+          ]
+        },
+        {
+          "label": "reserve_table",
+          "objects": [
+            "table"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "cancels",
+      "range": "object"
+    },
+    {
+      "name": "contains",
+      "inverse": "part_of",
+      "range": "object"
+    },
+    {
+      "name": "invokes",
+      "range": "command"
+    },
+    {
+      "name": "moves_from",
+      "inverse": "moves_to",
+      "range": "place"
+    },
+    {
+      "name": "moves_to",
+      "inverse": "moves_from",
+      "range": "place"
+    },
+    {
+      "name": "part_of",
+      "inverse": "contains",
+      "range": "object"
+    },
+    {
+      "name": "requires",
+      "range": "command"
+    },
+    {
+      "name": "targets",
+      "range": "object"
+    }
+  ],
+  "value_types": [
+    "command",
+    "file",
+    "folder",
+    "number",
+    "object",
+    "person",
+    "place",
+    "text",
+    "time"
+  ],
+  "bindings": [
+    {
+      "command": "migrate-database",
+      "concept": "migrate_database"
+    },
+    {
+      "command": "backup-photos",
+      "concept": "backup_photos"
+    },
+    {
+      "command": "clean-downloads",
+      "concept": "clean_downloads"
+    },
+    {
+      "command": "deploy-site",
+      "concept": "deploy_site"
+    },
+    {
+      "command": "sync-notes",
+      "concept": "sync_notes"
+    },
+    {
+      "command": "rename-photos",
+      "concept": "rename_photos"
+    },
+    {
+      "command": "compress-logs",
+      "concept": "compress_logs"
+    },
+    {
+      "command": "update-mirrors",
+      "concept": "update_mirrors"
+    },
+    {
+      "command": "seed-test-data",
+      "concept": "seed_test_data"
+    }
+  ],
+  "commands": [
+    {
+      "name": "migrate-database",
+      "slots": [
+        "from",
+        "to"
+      ],
+      "object_type": "folder",
+      "relations": [
+        {
+          "name": "moves_from",
+          "slot": "from"
+        },
+        {
+          "name": "moves_to",
+          "slot": "to"
+        },
+        {
+          "name": "requires",
+          "target": "backup-photos"
+        }
+      ],
+      "intent": "migrate_database"
+    },
+    {
+      "name": "backup-photos",
+      "object_type": "file",
+      "intent": "backup_photos"
+    },
+    {
+      "name": "clean-downloads",
+      "object_type": "file",
+      "intent": "clean_downloads"
+    },
+    {
+      "name": "start-dev-server"
+    },
+    {
+      "name": "deploy-site",
+      "intent": "deploy_site"
+    },
+    {
+      "name": "sync-notes",
+      "object_type": "folder",
+      "intent": "sync_notes"
+    },
+    {
+      "name": "rename-photos",
+      "slots": [
+        "folder"
+      ],
+      "object_type": "file",
+      "intent": "rename_photos"
+    },
+    {
+      "name": "compress-logs",
+      "object_type": "file",
+      "intent": "compress_logs"
+    },
+    {
+      "name": "update-mirrors",
+      "object_type": "file",
+      "intent": "update_mirrors"
+    },
+    {
+      "name": "seed-test-data",
+      "slots": [
+        "env"
+      ],
+      "object_type": "place",
+      "intent": "seed_test_data"
+    },
+    {
+      "name": "full-backup"
+    }
+  ]
+}
