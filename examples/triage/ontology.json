@@ -1,0 +1,178 @@
+{
+  "comment": "The ontology of the shipped chat domain: kinds, concepts, relations and bindings, assembled from examples/pairs.jsonl and examples/commands.json by cmd/ontology (round 15). It describes the system as it is — regenerate it when the corpus or the registry changes, and let the validator (cmd/ontology -check) say whether the declaration and the sources still agree.",
+  "kinds": [
+    {
+      "name": "answer",
+      "concepts": [
+        {
+          "label": "answer_hours",
+          "objects": [
+            "hours"
+          ]
+        },
+        {
+          "label": "answer_password",
+          "objects": [
+            "password"
+          ]
+        },
+        {
+          "label": "answer_pricing",
+          "objects": [
+            "pricing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "escalate",
+      "concepts": [
+        {
+          "label": "escalate_legal",
+          "objects": [
+            "legal"
+          ]
+        },
+        {
+          "label": "escalate_outage",
+          "objects": [
+            "outage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resolve",
+      "concepts": [
+        {
+          "label": "close_duplicate",
+          "objects": [
+            "duplicate"
+          ]
+        },
+        {
+          "label": "close_resolved",
+          "objects": [
+            "resolved"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "route",
+      "concepts": [
+        {
+          "label": "route_account",
+          "objects": [
+            "account"
+          ]
+        },
+        {
+          "label": "route_billing",
+          "objects": [
+            "billing"
+          ]
+        },
+        {
+          "label": "route_technical",
+          "objects": [
+            "technical"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "track",
+      "concepts": [
+        {
+          "label": "reopen_ticket",
+          "objects": [
+            "ticket"
+          ]
+        },
+        {
+          "label": "track_status",
+          "objects": [
+            "status"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "cancels",
+      "range": "object"
+    },
+    {
+      "name": "contains",
+      "inverse": "part_of",
+      "range": "object"
+    },
+    {
+      "name": "invokes",
+      "range": "command"
+    },
+    {
+      "name": "moves_from",
+      "inverse": "moves_to",
+      "range": "place"
+    },
+    {
+      "name": "moves_to",
+      "inverse": "moves_from",
+      "range": "place"
+    },
+    {
+      "name": "part_of",
+      "inverse": "contains",
+      "range": "object"
+    },
+    {
+      "name": "requires",
+      "range": "command"
+    },
+    {
+      "name": "targets",
+      "range": "object"
+    }
+  ],
+  "value_types": [
+    "command",
+    "file",
+    "folder",
+    "number",
+    "object",
+    "person",
+    "place",
+    "text",
+    "time"
+  ],
+  "commands": [
+    {
+      "name": "page-oncall"
+    },
+    {
+      "name": "route-to-billing"
+    },
+    {
+      "name": "route-to-technical"
+    },
+    {
+      "name": "send-password-guide"
+    },
+    {
+      "name": "forward-to-vendor",
+      "slots": [
+        "from",
+        "to"
+      ]
+    },
+    {
+      "name": "create-followup",
+      "slots": [
+        "title"
+      ]
+    }
+  ]
+}

@@ -6,13 +6,20 @@
 //
 // Everything it knows is declared in this folder, in the
 // two files that are the whole contract (see FORMATS.md
-// at the repo root):
+// at the repo root) — plus, since round 15, a third file
+// ASSEMBLED from those two: ontology.json, the domain's
+// kinds, concepts and bindings stated once as data,
+// validated against the two source files and attached
+// as the readings' consistency checker (the same
+// machinery the main domain runs; readings are shed
+// visibly when they contradict the declared shape):
 //
 //   - commands.json declares the desk's ACTIONS once
 //     each — a name, the desk tool's command, a plain
 //     description, its argument slots. The matcher reads
 //     lines against the descriptions at runtime; nothing
 //     is trained per action.
+//
 //   - pairs.jsonl teaches the MEANINGS: example customer
 //     lines, each carrying the meaning (intent) it
 //     belongs to and the kind that meaning lives in —
@@ -22,8 +29,8 @@
 //     those pairs, trained with the one command below
 //     and committed, so the example runs from a pull:
 //
-//	go run ./cmd/train -dir examples/triage
-//	go run ./examples/triage
+//     go run ./cmd/train -dir examples/triage
+//     go run ./examples/triage
 //
 // The program INTERPRETS: type a customer line and it
 // says what the line means here — the declared action it
@@ -54,12 +61,41 @@ import (
 
 	"github.com/golangast/gollemer-brains/brain"
 	"github.com/golangast/gollemer-brains/cmdmatch"
+	"github.com/golangast/gollemer-brains/intent"
 	"github.com/golangast/gollemer-brains/interpret"
 )
+
+// attachDomainOntology re-points this example at the
+// round-15 abstraction's checking half: the domain's
+// declared ontology (ontology.json, assembled from this
+// folder's commands.json and pairs.jsonl by
+// cmd/ontology) is validated against the live sources,
+// and only a declaration that agrees with them is
+// attached — from then on the interpreter's readings
+// are consistency-checked against the domain's own
+// declared shape (interpret.Checker), the same
+// machinery the main domain runs. An ontology that
+// will not load or does not agree is reported and left
+// unattached: the readings then stand as read, exactly
+// as they did before the re-point.
+func attachDomainOntology(in *interpret.Interpreter, reg *cmdmatch.Registry, clf *intent.Classifier, path string) bool {
+	onto, err := interpret.LoadOntology(path)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "triage: no ontology attached (%v) — readings stand as read\n", err)
+		return false
+	}
+	if v := onto.Validate(reg, clf); len(v) > 0 {
+		fmt.Fprintf(os.Stderr, "triage: the ontology at %s disagrees with its sources (%d violations, first: %s) — not attached\n", path, len(v), v[0])
+		return false
+	}
+	in.AttachOntology(onto)
+	return true
+}
 
 func main() {
 	commandsFlag := flag.String("commands", "examples/triage/commands.json", "path to the declarations file")
 	modelFlag := flag.String("model", "examples/triage/brain.gob", "path to the trained brain (its intent classifier reads the meanings)")
+	ontologyFlag := flag.String("ontology", "examples/triage/ontology.json", "path to this domain's declared ontology (round 15), assembled from the two files above by cmd/ontology; validated against them and attached as the readings' consistency checker")
 	inspectFlag := flag.Bool("inspect", false, "print each reading's provenance trace")
 	flag.Parse()
 
@@ -78,6 +114,7 @@ func main() {
 		os.Exit(1)
 	}
 	in := interpret.New(reg, b.Intents)
+	attachDomainOntology(in, reg, b.Intents, *ontologyFlag)
 
 	fmt.Println("triage: type a customer line and I will say what it means here.")
 	fmt.Println("I only know the meanings declared in this folder's commands.json and pairs.jsonl —")

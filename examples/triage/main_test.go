@@ -69,7 +69,17 @@ func triageInterpreter(t *testing.T) *interpret.Interpreter {
 	if b.Intents == nil {
 		t.Fatal("the shipped brain carries no intent classifier")
 	}
-	return interpret.New(reg, b.Intents)
+	in := interpret.New(reg, b.Intents)
+	// The held-out record is the CHECKED record (round
+	// 15, stage 5): the domain's ontology is attached
+	// the same way main attaches it, so the probes score
+	// the readings the re-pointed program produces. The
+	// attachment must succeed — an unchecked record
+	// would not be the record this stage claims.
+	if !attachDomainOntology(in, reg, b.Intents, "ontology.json") {
+		t.Fatal("the triage ontology must load, validate and attach")
+	}
+	return in
 }
 
 func TestHeldOutProbes(t *testing.T) {
