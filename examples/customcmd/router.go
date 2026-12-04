@@ -85,7 +85,15 @@ func (d *demo) routerReading(line string) (interpret.Reading, bool) {
 	if chain == nil {
 		return interpret.Reading{}, false
 	}
-	return chain.Read(line, d.routeSession), true
+	r := chain.Read(line, d.routeSession)
+	// The consistency checker (stage 4): when an
+	// ontology is attached, the reading comes back
+	// checked — an incoherent part set aside, the
+	// reason named on the reading and in its trace.
+	if d.checker != nil {
+		d.checker.Degrade(&r)
+	}
+	return r, true
 }
 
 // claimFor reads a line for its matcher claim through

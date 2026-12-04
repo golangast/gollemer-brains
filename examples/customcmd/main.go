@@ -192,6 +192,11 @@ type demo struct {
 	// the arbitration's rules. Nil runs the built-in
 	// default — the shipped policy's values.
 	policy *routePolicy
+
+	// checker is the consistency checker over the
+	// declared ontology (interpret/coherence.go), or
+	// nil: no ontology attached, readings stand as read.
+	checker *interpret.Checker
 }
 
 // presentedMatch is a match the REPL just presented:
@@ -710,6 +715,7 @@ func main() {
 	pairsFlag := flag.String("pairs", "examples/pairs.jsonl", "path to the labeled pairs the intent classifier trains on, in memory")
 	framesFlag := flag.String("frames", "examples/replyframes.jsonl", "path to the response ladder's declared reply frames (round 14); absent, the ladder's rungs do not fire")
 	policyFlag := flag.String("policy", "examples/policy.json", "path to the declared routing policy (round 15): the reader chain's order, the talk guard's bar, the arbitration's rules; absent, the built-in policy — the shipped values — applies")
+	ontologyFlag := flag.String("ontology", "examples/ontology.json", "path to the declared ontology (round 15) the consistency checker validates readings against; absent or invalid, the checker is not attached and reads stand as read")
 	inspectFlag := flag.Bool("inspect", false, "print a provenance trace ([inspect] lines) after each line's output: which words, cousin links, kind-tree steps and rules produced the result")
 	arbitrateFlag := flag.Bool("arbitrate", true, "let the trained intent read contradict a matcher claim it was trained to judge (round-10 arbitration); off restores matcher-first precedence exactly")
 	flag.Parse()
@@ -789,6 +795,29 @@ func main() {
 		d.policy = pol
 	} else {
 		fmt.Fprintf(os.Stderr, "customcmd: %v — running the built-in policy\n", err)
+	}
+
+	// The consistency checker (interpret/coherence.go):
+	// the declared ontology, validated against the live
+	// sources before it is trusted to shed reads. An
+	// ontology that will not load, or that disagrees
+	// with the registry and corpus it describes, is
+	// reported and NOT attached — a declaration at odds
+	// with its sources does not get to set reads aside.
+	// Attached, the routing read's incoherent parts are
+	// shed visibly (the reason rides the trace); the
+	// fences' own lines are coherent, so the shipped
+	// behaviour is unchanged.
+	if d.clf != nil {
+		if onto, err := interpret.LoadOntology(*ontologyFlag); err == nil {
+			if v := onto.Validate(d.reg, d.clf); len(v) == 0 {
+				d.checker = interpret.NewChecker(onto)
+			} else {
+				fmt.Fprintf(os.Stderr, "customcmd: the ontology at %s disagrees with its sources (%d violations, first: %s) — the consistency checker is not attached\n", *ontologyFlag, len(v), v[0])
+			}
+		} else if !os.IsNotExist(err) {
+			fmt.Fprintf(os.Stderr, "customcmd: %v — the consistency checker is not attached\n", err)
+		}
 	}
 
 	// The chat brain: conversation and questions. Loaded

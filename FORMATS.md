@@ -163,6 +163,33 @@ decision in whichever file is wrong. Regenerate the ontology when
 the corpus or the registry changes, and let the check say whether
 the declaration and the sources still agree.
 
+The ontology also backs the **consistency checker**
+(`interpret.Checker`): a host that attaches it
+(`Interpreter.AttachOntology`, or `examples/customcmd`'s
+`-ontology`) gets readings whose incoherent parts are set aside
+before anything acts on them — a label read whose kind is the
+opposite of the kind head's read (a kind-path clash), a command
+reading still carrying an unmet relation or a session type
+mismatch. The shed is visible: the reason rides on the reading
+(`Reading.Incoherent`) and in its trace, and the read degrades to
+its next tier (the kind guess stands; the command is withheld by
+name) rather than being patched over.
+
+## The routing policy file
+
+One JSON file (`examples/policy.json`) states the precedence a
+program routes by, so the precedence is data an adopter can read
+and change in one place: the **reader chain's order** (which
+readers read a line, in what order), the **talk guard's** switch
+and its typed-words bar, and the **arbitration's** switch and each
+of its rules' switches. The mechanisms stay code; which of them
+run, in what order, and at what bar is the declaration. A program
+run without the file uses the built-in policy — the shipped
+file's values — and a malformed file is a named error, never a
+silent change of behaviour. Changing a value is a policy change:
+measure it on the frozen sets it touches before it ships, the
+same discipline as a training-data change.
+
 ## The trained artifacts
 
 Training (`go run ./cmd/train -data <pairs> -out <brain.gob>`, or

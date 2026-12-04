@@ -76,6 +76,7 @@ type Interpreter struct {
 	factors *FactorTable
 	session *Session
 	chain   *Chain
+	checker *Checker
 }
 
 // Open loads an interpreter from files: a declarations
@@ -268,6 +269,13 @@ type Reading struct {
 	KindGuess string
 	KindConf  float64
 
+	// Incoherent names why the consistency checker
+	// (coherence.go) set part of this read aside, when
+	// one is attached: a kind-path clash, an unmet
+	// relation, a session type mismatch. Empty on every
+	// coherent read and on every read no checker saw.
+	Incoherent string
+
 	Trace []string
 }
 
@@ -281,7 +289,26 @@ type Reading struct {
 // engine contributes its part of the one Reading, in
 // the chain's precedence.
 func (in *Interpreter) Interpret(line string) Reading {
-	return in.chain.Read(line, in.session)
+	r := in.chain.Read(line, in.session)
+	if in.checker != nil {
+		in.checker.Degrade(&r)
+	}
+	return r
+}
+
+// AttachOntology attaches the consistency checker
+// (coherence.go) built on an ontology: from then on,
+// Interpret returns readings the checker has seen —
+// an incoherent read comes back with its incoherent
+// part set aside and the reason named on it. Passing
+// nil detaches. Nothing about the read itself changes;
+// the check is a verdict ON the read, applied last.
+func (in *Interpreter) AttachOntology(o *Ontology) {
+	if o == nil {
+		in.checker = nil
+		return
+	}
+	in.checker = NewChecker(o)
 }
 
 // Objects returns the interpreter's session object

@@ -127,7 +127,7 @@ func (d *demo) readIntent(line string) (intentRead, bool) {
 		r.withheldRivalK = d.clf.KindOf(reading.WithheldRival)
 	}
 	for _, t := range reading.Trace {
-		if strings.HasPrefix(t, "intent:") || strings.HasPrefix(t, "disjointness:") || strings.HasPrefix(t, "fallback:") {
+		if strings.HasPrefix(t, "intent:") || strings.HasPrefix(t, "disjointness:") || strings.HasPrefix(t, "fallback:") || strings.HasPrefix(t, "coherence:") {
 			d.tracef("%s", t)
 		}
 	}
