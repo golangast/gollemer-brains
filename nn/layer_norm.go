@@ -7,23 +7,24 @@ import (
 	. "github.com/golangast/gollemer-brains/tensor"
 )
 
-// LayerNorm represents a layer normalization module
+// LayerNorm normalizes each row of its input to zero mean and
+// unit variance, then scales by Gamma and shifts by Beta.
 type LayerNorm struct {
 	NormalizedShape int
-	Gamma           *Tensor // Learnable scale parameter
-	Beta            *Tensor // Learnable shift parameter
+	Gamma           *Tensor // Learnable scale
+	Beta            *Tensor // Learnable shift
 	Eps             float32
 
-	// Stored for backward pass
+	// Saved by Forward for Backward.
 	input      *Tensor
 	normalized *Tensor
 	mean       *Tensor
 	variance   *Tensor
 }
 
-// NewLayerNorm creates a new LayerNorm module
+// NewLayerNorm creates a LayerNorm over rows of length
+// normalizedShape, with gamma starting at 1 and beta at 0.
 func NewLayerNorm(normalizedShape int) *LayerNorm {
-	// Initialize gamma to ones and beta to zeros
 	gamma := NewTensor([]int{normalizedShape}, make([]float32, normalizedShape), true)
 	beta := NewTensor([]int{normalizedShape}, make([]float32, normalizedShape), true)
 
@@ -40,8 +41,9 @@ func NewLayerNorm(normalizedShape int) *LayerNorm {
 	}
 }
 
-// Forward performs the forward pass of LayerNorm
-// Input shape: [batchSize, (optional seqLen), normalizedShape]
+// Forward normalizes the input, whose shape is
+// [batchSize, (optional seqLen), NormalizedShape]: every row of
+// the last dimension is normalized independently.
 func (ln *LayerNorm) Forward(input *Tensor) (*Tensor, error) {
 	if len(input.Shape) < 2 {
 		return nil, fmt.Errorf("LayerNorm expects at least 2D input, got shape %v", input.Shape)
@@ -55,9 +57,9 @@ func (ln *LayerNorm) Forward(input *Tensor) (*Tensor, error) {
 	for i := 0; i < len(input.Shape)-1; i++ {
 		numRows *= input.Shape[i]
 	}
-	batchSize := numRows // Total number of vectors to normalize
+	batchSize := numRows // Rows to normalize
 
-	// Calculate mean and variance for each sample using SIMD
+	// Mean and variance of each row.
 	mean := NewTensor([]int{batchSize}, make([]float32, batchSize), false)
 	variance := NewTensor([]int{batchSize}, make([]float32, batchSize), false)
 
@@ -79,7 +81,7 @@ func (ln *LayerNorm) Forward(input *Tensor) (*Tensor, error) {
 	ln.mean = mean
 	ln.variance = variance
 
-	// Normalize, Scale and Shift in one pass
+	// Normalize, scale and shift in one pass.
 	output := NewTensor(input.Shape, make([]float32, len(input.Data)), input.RequiresGrad)
 	normalized := NewTensor(input.Shape, make([]float32, len(input.Data)), input.RequiresGrad)
 
@@ -105,7 +107,8 @@ func (ln *LayerNorm) Forward(input *Tensor) (*Tensor, error) {
 	return output, nil
 }
 
-// Backward performs the backward pass of LayerNorm
+// Backward accumulates the gradients of Gamma, Beta and the
+// input from gradOutput, the gradient w.r.t. Forward's output.
 func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 	numRows := 1
 	for i := 0; i < len(ln.input.Shape)-1; i++ {
@@ -113,7 +116,6 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 	}
 	batchSize := numRows
 
-	// Initialize gradients
 	if ln.Gamma.Grad == nil {
 		ln.Gamma.Grad = NewTensor(ln.Gamma.Shape, make([]float32, len(ln.Gamma.Data)), false)
 	}
@@ -124,7 +126,7 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 		ln.input.Grad = NewTensor(ln.input.Shape, make([]float32, len(ln.input.Data)), false)
 	}
 
-	// Gradient w.r.t. gamma and beta
+	// Gradients w.r.t. gamma and beta.
 	for i := range batchSize {
 		start := i * ln.NormalizedShape
 		gOut := gradOutput.Data[start : start+ln.NormalizedShape]
@@ -134,7 +136,7 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 		AddAccumulate(ln.Beta.Grad.Data, gOut)
 	}
 
-	// Gradient w.r.t. input (Full, mathematically correct version)
+	// Gradient w.r.t. input:
 	// dL/dx = (1 / (N * std)) * [N * dL/dnorm - sum(dL/dnorm) - norm * sum(dL/dnorm * norm)]
 	N := float32(ln.NormalizedShape)
 	for i := range batchSize {
@@ -143,13 +145,12 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 		gOut := gradOutput.Data[start : start+ln.NormalizedShape]
 		norm := ln.normalized.Data[start : start+ln.NormalizedShape]
 
-		// 1. Calculate dL/dnorm = dL/dy * gamma
+		// dL/dnorm = dL/dy * gamma.
 		dL_dnorm := make([]float32, ln.NormalizedShape)
 		for j := 0; j < ln.NormalizedShape; j++ {
 			dL_dnorm[j] = gOut[j] * ln.Gamma.Data[j]
 		}
 
-		// 2. Calculate sum(dL/dnorm) and sum(dL/dnorm * norm)
 		var sum_dL_dnorm float32
 		var sum_dL_dnorm_norm float32
 		for j := 0; j < ln.NormalizedShape; j++ {
@@ -157,7 +158,6 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 			sum_dL_dnorm_norm += dL_dnorm[j] * norm[j]
 		}
 
-		// 3. Calculate dL/dx
 		inv_N_std := 1.0 / (N * std)
 		for j := 0; j < ln.NormalizedShape; j++ {
 			val := N*dL_dnorm[j] - sum_dL_dnorm - norm[j]*sum_dL_dnorm_norm
@@ -168,12 +168,12 @@ func (ln *LayerNorm) Backward(gradOutput *Tensor) error {
 	return nil
 }
 
-// Input returns the input tensor of the LayerNorm operation
+// Input returns the tensor Forward last normalized.
 func (ln *LayerNorm) Input() *Tensor {
 	return ln.input
 }
 
-// Parameters returns the learnable parameters of LayerNorm
+// Parameters returns the learnable parameters of the layer.
 func (ln *LayerNorm) Parameters() []*Tensor {
 	return []*Tensor{ln.Gamma, ln.Beta}
 }
@@ -188,7 +188,7 @@ func (ln *LayerNorm) ToGPU() {
 	}
 }
 
-// ClearState clears the intermediate tensors used for backward pass
+// ClearState drops the tensors Forward saved for Backward.
 func (ln *LayerNorm) ClearState() {
 	ln.input = nil
 	ln.normalized = nil

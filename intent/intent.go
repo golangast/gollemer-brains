@@ -1,42 +1,37 @@
-// Package intent ties a sentence to a MEANING the user
+// Package intent ties a sentence to a meaning the user
 // defines: an intent label like "lights_off", carried on a
 // training row's "intent" field (see the data package). A
-// program using a brain can switch on the predicted label and
-// run whatever command it binds to that meaning — the repo
-// supplies the mechanism; the labels and the commands are
-// the user's.
+// program switches on the predicted label and runs whatever
+// command it binds to that meaning; the labels and the
+// commands are the user's.
 //
-// Two mechanisms keep the classifier useful past the exact
-// sentences it was trained on:
+// Two mechanisms carry the classifier past the exact
+// sentences it trained on:
 //
-//   - Pieces. A line's features are its words AND the words'
-//     subword pieces (character n-grams, or BPE pieces — the
-//     scheme is chosen by measurement and recorded in the
-//     sidecar). A word the classifier never saw still
-//     registers through the pieces it shares with words it
-//     did: "creat" is mostly "create", "remid" is mostly
-//     "remind". Whole-word features stay; pieces add.
-//   - Kinds. A row may carry a "kind" — the broad family of
-//     its meaning ("make", "schedule", "talk"). Alongside
-//     the label classifier, a second classifier learns the
-//     kinds from the same features. A meaning the classifier
-//     has never seen cannot get a label, but it can inherit
-//     the right neighbourhood: PredictKind says what KIND of
-//     thing the line is, even when Predict abstains.
+//   - Pieces. A line's features are its words and the words'
+//     subword pieces (character n-grams, or BPE pieces; the
+//     scheme is recorded in the sidecar). A word never seen
+//     still registers through pieces it shares with words
+//     that were: "creat" is mostly "create".
+//   - Kinds. A row may carry a "kind", the broad family of
+//     its meaning. A second classifier learns the kinds from
+//     the same features, so a meaning with no label can
+//     still inherit the right neighbourhood: PredictKind
+//     says what kind of thing a line is when Predict
+//     abstains.
 //
-// The classifiers are deliberately small: multinomial
-// logistic regression (softmax) over the feature counts,
-// trained by seeded SGD, so the same rows always produce
-// the same classifiers. Standard library only.
+// The classifier is deliberately small: multinomial logistic
+// regression (softmax) over feature counts, trained by
+// seeded SGD, so the same rows always produce the same
+// classifier. Standard library only.
 //
 // Abstention is a feature, not a failure: below the
-// confidence threshold, Predict returns NO label. A program
-// that acts on predictions will sometimes be handed a
-// sentence the classifier barely understands, and a wrong
-// command is worse than none. (With pieces, "shares no
-// words with training" no longer means "no evidence" — a
-// foreign word can still muster piece evidence. The
-// threshold is the guard, as it always was.)
+// confidence threshold Predict returns no label. A program
+// acting on predictions will be handed sentences the
+// classifier barely understands, and a wrong command is
+// worse than none. With pieces, "shares no words with
+// training" no longer means "no evidence" — the threshold
+// is the guard.
 package intent
 
 import (
@@ -69,39 +64,29 @@ const (
 )
 
 // Scheme names a feature scheme: which features a line is
-// scored on. The scheme is recorded in every sidecar Train
-// writes, and Load featurizes exactly as the scheme says —
-// a sidecar with no scheme record predates the mechanism
-// and is rejected (see Load).
+// scored on. Train records it in the sidecar and Load
+// featurizes exactly as it says; a sidecar with no scheme
+// is rejected (see Load).
 type Scheme string
 
 const (
-	// SchemeWords scores whole words only: the original
-	// classifier, kept for comparison.
+	// SchemeWords scores whole words only.
 	SchemeWords Scheme = "words"
 	// SchemeWordsNgrams adds each word's character n-grams
 	// (length 3–5, "~"-prefixed) as features.
 	SchemeWordsNgrams Scheme = "words+ngrams"
-	// SchemeWordsBPE adds each word's BPE pieces (the repo's
-	// bpe package, merges trained on the intent rows' words)
-	// as features.
+	// SchemeWordsBPE adds each word's BPE pieces (merges
+	// trained on the intent rows' words) as features.
 	SchemeWordsBPE Scheme = "words+bpe"
 )
 
-// DefaultScheme is the scheme Train uses, chosen by the
-// pieces A/B recorded in the README ("Classifier: pieces
-// and kinds"). The honest result: neither piece scheme
-// earned the default. Always-on piece counts inflate the
-// classifier's confidence — abstentions become confident
-// errors — and both schemes regressed shipped fences the
-// word classifier passes (held-out intent lines 30/30 raw,
-// file Set P 20/20, small-talk 22/22). N-grams won exactly
-// one measure (typo lines' raw top label, 10/10) and BPE
-// one (held-out-family neighbourhood, 31/36), against
-// losses on the collision traps and the fences. So words
-// stay the default, and the piece schemes remain available
-// through TrainWith for anyone whose own measurement, on
-// their own data, says otherwise.
+// DefaultScheme is the scheme Train uses. Words stay the
+// default by measurement: always-on piece counts inflate
+// the classifier's confidence — abstentions become
+// confident errors — and both piece schemes regressed
+// fences the word classifier passes. The piece schemes
+// remain available through TrainWith for anyone whose own
+// data measures otherwise.
 const DefaultScheme = SchemeWords
 
 // bpeMerges caps the merges learned when the BPE scheme
@@ -116,12 +101,11 @@ type Options struct {
 	Scheme Scheme
 }
 
-// Classifier is a trained intent classifier: a label
+// A Classifier is a trained intent classifier: a label
 // softmax, and — when the training rows carried "kind"
 // fields — a kind softmax beside it. The exported fields
-// are its persisted form (see Save/Load): everything
-// Predict and PredictKind need travels in one JSON sidecar
-// file.
+// are its persisted form (see Save/Load): everything Predict
+// and PredictKind need travels in one JSON sidecar file.
 type Classifier struct {
 	Labels    []string    `json:"labels"`    // sorted label names
 	Words     []string    `json:"words"`     // feature order: sorted feature strings (words, plus pieces per Scheme)
@@ -145,8 +129,8 @@ type Classifier struct {
 	bpeTok  *bpe.Tokenizer // rebuilt by Train and Load under the BPE scheme; not persisted
 }
 
-// lineWords splits a line into feature words: the brain's own
-// tokenizer split, lowercased, keeping only tokens that
+// lineWords splits a line into feature words: the
+// tokenizer's split, lowercased, keeping only tokens that
 // contain a letter (punctuation carries no meaning here).
 func lineWords(line string) []string {
 	toks := tokenizer.Tokenize(strings.ToLower(line))
@@ -163,13 +147,12 @@ func lineWords(line string) []string {
 }
 
 // piecesOf returns the subword features of one word under a
-// scheme. N-gram features carry a "~" prefix so the feature
-// space stays readable (a gram can never be mistaken for a
-// word). BPE features are the tokenizer's vocabulary forms
-// (first piece bare, continuations "##"-prefixed), minus
-// single characters (a lone letter is not a piece in any
-// useful sense) and minus the word itself (already a
-// feature). Under SchemeWords there are no pieces.
+// scheme. N-gram features carry a "~" prefix, so a gram can
+// never be mistaken for a word. BPE features are the
+// tokenizer's forms (first piece bare, continuations
+// "##"-prefixed), minus single characters — a lone letter
+// is not a piece — and minus the word itself, already a
+// feature. Under SchemeWords there are no pieces.
 func piecesOf(scheme Scheme, tok *bpe.Tokenizer, word string) []string {
 	switch scheme {
 	case SchemeWordsNgrams:
@@ -236,17 +219,6 @@ func newFeaturizer(rows []data.Pair, scheme Scheme) *featurizer {
 	}
 	features := keys(set)
 	f.index = indexOf(features)
-	return f
-}
-
-// loadFeaturizer rebuilds a featurizer from a sidecar's
-// recorded scheme and feature list, for prediction.
-func loadFeaturizer(scheme Scheme, merges []bpe.Merge, features []string) *featurizer {
-	f := &featurizer{scheme: scheme, index: indexOf(features)}
-	if scheme == SchemeWordsBPE {
-		f.tok = bpe.FromMerges(merges)
-		f.merges = merges
-	}
 	return f
 }
 
@@ -418,21 +390,19 @@ func TrainWith(pairs []data.Pair, threshold float64, opts Options) (*Classifier,
 	}
 	c.Weights, c.Bias = fit(xs, ys, nil, len(c.Labels), len(c.Words))
 
-	// The kind classifier: every labeled row whose label
-	// carries a kind contributes (line -> kind). With fewer
-	// than two kinds there is no neighbourhood to learn, and
-	// the classifier simply has none.
+	// The kind classifier: every row whose label carries a
+	// kind contributes (line -> kind). With fewer than two
+	// kinds there is no neighbourhood to learn, and the
+	// classifier simply has none.
 	//
-	// Kind training is class-BALANCED: each row's gradient
+	// Kind training is class-balanced: each row's gradient
 	// is weighted so every kind contributes the same total,
-	// however many rows it has. The kind classifier's whole
-	// job is the weak-evidence case — a meaning too new for
-	// a label — and there an unbalanced prior (the biggest
-	// kind's share of the rows) is exactly the wrong answer:
-	// it would call everything by the commonest kind's name.
-	// The label classifier keeps the natural frequencies;
-	// telling meanings apart is its job, and there the prior
-	// is evidence too.
+	// however many rows it has. The kind classifier's job is
+	// the weak-evidence case — a meaning too new for a
+	// label — and there an unbalanced prior is exactly the
+	// wrong answer: it would call everything by the
+	// commonest kind's name. The label classifier keeps the
+	// natural frequencies; there the prior is evidence too.
 	kindSet := map[string]bool{}
 	for _, k := range kindMap {
 		kindSet[k] = true
@@ -476,14 +446,13 @@ func TrainWith(pairs []data.Pair, threshold float64, opts Options) (*Classifier,
 }
 
 // fit trains a softmax model by seeded SGD on the
-// cross-entropy, exactly as the original dense trainer did
-// — same epochs, rate, and L2 — but over sparse vectors:
-// a row's update touches only the features it has, and the
-// L2 decay of the untouched weights is applied lazily, per
-// label, through a decay factor (each label's stored
-// weights are its true weights divided by that factor;
-// skipped labels — a delta of exactly zero — keep their
-// factor, as the dense loop skipped their update). The
+// cross-entropy — same epochs, rate, and L2 as a dense
+// trainer — over sparse vectors: an update touches only
+// the features a row has, and the L2 decay of untouched
+// weights is applied lazily, per label, through a decay
+// factor (a label's stored weights are its true weights
+// divided by the factor; a label whose delta is exactly
+// zero is skipped, as the dense loop skipped it). The
 // result matches the dense trainer's up to float rounding,
 // at a cost proportional to what a line contains rather
 // than to the whole feature space — which is what makes
@@ -623,16 +592,14 @@ type LabelScore struct {
 
 // RankedLabels returns every label's probability for a
 // line, best first — the full read Predict takes only the
-// winner of. Callers that must reason about the RUNNER-UP
-// (a near-tie between two meanings, the narrow read a
-// fallback walk starts from) use this instead of guessing
-// from the winner's confidence alone. The order is total
-// and deterministic: probability descending, and exact
-// probability ties broken by label name (Labels are stored
-// sorted, so the tie-break is stable across processes).
-// A line with no feature evidence at all returns nil —
-// the same no-evidence rule best applies — rather than a
-// ranking of priors.
+// winner of. Callers that reason about the runner-up — a
+// near-tie between two meanings — use this instead of
+// guessing from the winner's confidence alone. The order
+// is total and deterministic: probability descending, exact
+// ties broken by label name (Labels are stored sorted, so
+// the tie-break is stable across processes). A line with
+// no feature evidence returns nil — the same no-evidence
+// rule best applies — rather than a ranking of priors.
 func (c *Classifier) RankedLabels(line string) []LabelScore {
 	x := c.fcCounts(line)
 	evidence := 0.0
@@ -738,11 +705,10 @@ func (c *Classifier) PredictKind(line string) (string, float64) {
 // Describe renders one line's prediction the way cmd/ask
 // prints it: "lights_off (0.87)", or the abstention. When
 // the classifier has kinds, the kind prediction is appended
-// — "lights_off (0.87) · kind: find (0.91)" — and it is
-// shown even when the label abstains, because the
-// neighbourhood is exactly what an unseen meaning can
-// still offer. Classifiers without kinds describe exactly
-// as they always did.
+// — "lights_off (0.87) · kind: find (0.91)" — and shown
+// even when the label abstains: the neighbourhood is what
+// an unseen meaning can still offer. Without kinds, the
+// form is unchanged.
 func (c *Classifier) Describe(line string) string {
 	label, conf := c.Predict(line)
 	s := "(none confident enough)"
@@ -776,8 +742,8 @@ func (c *Classifier) Save(path string) error {
 // scheme record was written before schemes existed: its
 // weights were trained over whole words only, and scoring
 // it with today's featurizer would quietly change what its
-// predictions mean — so it is rejected loudly, with the
-// remedy named, instead.
+// predictions mean — so it is rejected, with the remedy
+// named.
 func Load(path string) (*Classifier, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
@@ -817,27 +783,13 @@ func Load(path string) (*Classifier, error) {
 			}
 		}
 		for label := range c.Kinds {
-			found := false
-			for _, l := range c.Labels {
-				if l == label {
-					found = true
-					break
-				}
-			}
-			if !found {
+			if !hasLabel(c.Labels, label) {
 				return nil, fmt.Errorf("intent: sidecar %s maps unknown label %q to a kind", path, label)
 			}
 		}
 	}
 	for label, sub := range c.SubKinds {
-		found := false
-		for _, l := range c.Labels {
-			if l == label {
-				found = true
-				break
-			}
-		}
-		if !found {
+		if !hasLabel(c.Labels, label) {
 			return nil, fmt.Errorf("intent: sidecar %s maps unknown label %q to a sub-kind", path, label)
 		}
 		parent, ok := c.SubKindParents[sub]
@@ -856,6 +808,15 @@ func Load(path string) (*Classifier, error) {
 		c.bpeTok = bpe.FromMerges(c.Merges)
 	}
 	return &c, nil
+}
+
+func hasLabel(labels []string, label string) bool {
+	for _, l := range labels {
+		if l == label {
+			return true
+		}
+	}
+	return false
 }
 
 func keys[V any](m map[string]V) []string {

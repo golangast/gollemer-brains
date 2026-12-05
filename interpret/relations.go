@@ -11,13 +11,13 @@ import (
 
 // The relations layer at read time: seated values are
 // checked against the ranges of the relations their
-// command STATED, and the check's outcome is part of
-// the reading — a hop line in the trace when the value
+// command stated, and the outcome is part of the
+// reading — a hop line in the trace when the value
 // fits, a named violation when it does not. A violation
 // never unseats the value: the binder's job is to seat
 // what the user said, the relations layer's job is to
-// SAY when what they said does not fit the declared
-// shape. Reported, never hidden — the pinned rule.
+// say when what they said does not fit the declared
+// shape. Reported, never hidden.
 
 // fileExtensions are the suffixes that make a bare value
 // read as a file without any declaration saying so.
@@ -123,12 +123,12 @@ func ValidateRelations(decl cmdmatch.Declaration, slots map[string]string, looku
 	return hops, violations
 }
 
-// RelationCues reads the relation types a LINE speaks
+// RelationCues reads the relation types a line speaks
 // of, from its own words: from/to name the move edges,
-// cancel/stop name cancels, part of names part_of, needs
-// names requires. Sorted, deduplicated — the line's
-// relational shape, the third factor of the relational
-// composition (relations.go's sibling, ComposeRelational).
+// cancel/stop name cancels, contains names contains,
+// needs names requires. Sorted, deduplicated — the
+// line's relational shape, the third factor of the
+// relational composition (relational.go).
 func RelationCues(line string) []string {
 	words := LineObjectWords(line)
 	has := func(ws ...string) bool {

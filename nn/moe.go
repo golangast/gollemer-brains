@@ -5,15 +5,15 @@ package nn
 // per token, each expert is a small two-layer FFN, and the outputs are
 // combined by renormalized gate weights.
 //
-// Pure Go, no dependencies. Forward/backward are manual (raw slices +
-// MatMulRaw) so the layer slots into the seq2seq trainer's hand-rolled BPTT.
-// Experts are evaluated densely (all experts see all tokens, non-selected
-// contributions are masked to zero) — simpler and exactly equivalent in
-// gradient flow to sparse evaluation at this scale.
+// Forward and Backward are manual (raw slices + MatMulRaw) so the layer
+// slots into the seq2seq trainer's hand-rolled BPTT. Experts are
+// evaluated densely — all experts see all tokens, non-selected
+// contributions masked to zero — which is simpler and, at this scale,
+// exactly equivalent in gradient flow to sparse evaluation.
 //
-// The layer also computes the standard load-balancing auxiliary loss
-// (E * sum_e mean_gate_e * frac_e) whose gradient is applied inside
-// Backward, preventing router collapse onto a single expert.
+// Forward also returns the standard load-balancing auxiliary loss
+// (E * sum_e mean_gate_e * frac_e); Backward applies its gradient, so
+// the router cannot collapse onto a single expert.
 
 import (
 	"fmt"
@@ -59,7 +59,7 @@ type MoE struct {
 	Router  *Linear
 	Experts []*Expert
 
-	// Forward caches (unexported: never serialized).
+	// Forward caches for Backward (never serialized).
 	input     *Tensor
 	probs     []float32   // [N*E] full router probabilities
 	topIdx    []int       // [N*K] selected expert per token
@@ -209,7 +209,7 @@ func (m *MoE) Forward(x *Tensor) (*Tensor, float32, error) {
 	topIdx := make([]int, N*K)
 	topGates := make([]float32, N*K)
 	for n := 0; n < N; n++ {
-		// copy probs with indices, pick K largest
+		// Pick the K largest probabilities, by insertion.
 		best := make([]int, K)
 		bestV := make([]float32, K)
 		for k := 0; k < K; k++ {
@@ -219,7 +219,6 @@ func (m *MoE) Forward(x *Tensor) (*Tensor, float32, error) {
 			v := probs[n*E+e]
 			for k := 0; k < K; k++ {
 				if v > bestV[k] {
-					// shift down
 					for j := K - 1; j > k; j-- {
 						bestV[j] = bestV[j-1]
 						best[j] = best[j-1]

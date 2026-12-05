@@ -188,8 +188,7 @@ func (m *Seq2Seq) PredictBeam(query string, maxLen, beamWidth int) (string, erro
 			// Convert to log probabilities
 			logProbs := logSoftmax(logits)
 
-			// Get top-k candidates for this hypothesis
-			// We take top beamWidth to limit branching
+			// Branch on this hypothesis's top beamWidth tokens.
 			type tokenScore struct {
 				id    int
 				score float32

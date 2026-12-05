@@ -8,26 +8,24 @@ import (
 	"github.com/golangast/gollemer-brains/intent"
 )
 
-// The Reader contract (round 15, stage 2): every engine
-// that produces an answer about a line is a Reader —
-// line and session context in, its part of one Reading
-// out. A Chain runs readers in precedence order over a
-// shared Reading: the matcher first (a declaration is
-// the owner's own words for their own thing), the
-// relational composition behind it, the session layer
-// over a matched command, then the intent read — the
-// label head, the kind head, and the factorized
-// fallback that composes a second chance out of the
-// two. The Interpreter IS a chain (its default chain,
-// below); a host may compose its own chain from the
-// same readers when its surface is narrower — the
-// engines are shared either way, only the composition
-// is the host's.
+// The Reader contract: every engine that produces an
+// answer about a line is a Reader — line and session
+// context in, its part of one Reading out. A Chain runs
+// readers in precedence order over a shared Reading: the
+// matcher first (a declaration is the owner's own words
+// for their own thing), the relational composition
+// behind it, the session layer over a matched command,
+// then the intent read — the label head, the kind head,
+// and the factorized fallback. The Interpreter is a
+// chain (its default chain, in interpret.go); a host may
+// compose its own chain from the same readers when its
+// surface is narrower — the engines are shared either
+// way, only the composition is the host's.
 
 // Session is the per-conversation context readers
-// consult and leave facts in: today, the object table
-// — the values earlier lines seated, with the types
-// they carry, that a later line can refer back to.
+// consult and leave facts in: the object table — the
+// values earlier lines seated, with the types they
+// carry, that a later line can refer back to.
 type Session struct {
 	objects *ObjectTable
 }

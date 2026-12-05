@@ -14,9 +14,10 @@ func init() {
 	log.SetFlags(log.LstdFlags | log.Lshortfile)
 }
 
-// applyDropout applies dropout to a tensor during training.
-// During training, randomly sets dropoutRate fraction of values to 0 and scales remaining by 1/(1-dropoutRate).
-// During inference (training=false), returns the tensor unchanged.
+// applyDropout applies dropout to a tensor: during training it
+// zeroes a dropoutRate fraction of the values and scales the
+// rest by 1/(1-dropoutRate); otherwise it returns the tensor
+// unchanged.
 func applyDropout(tensor *Tensor, dropoutRate float32, training bool) *Tensor {
 	if !training || dropoutRate == 0.0 {
 		return tensor
@@ -41,7 +42,8 @@ func applyDropout(tensor *Tensor, dropoutRate float32, training bool) *Tensor {
 	return output
 }
 
-// LSTMCell represents a single LSTM cell.
+// An LSTMCell is a single LSTM cell: four gates over the
+// concatenation of the input and the previous hidden state.
 type LSTMCell struct {
 	InputSize  int
 	HiddenSize int
@@ -59,9 +61,10 @@ type LSTMCell struct {
 	cct            *Tensor
 }
 
-// NewLSTMCell creates a new LSTMCell.
+// NewLSTMCell creates an LSTMCell. Each gate is a Linear over
+// input+hidden; the cell borrows the Linears' weights and
+// biases and discards the wrappers.
 func NewLSTMCell(inputSize, hiddenSize int) (*LSTMCell, error) {
-	// Initialize weights
 	wf, err := NewLinear(inputSize+hiddenSize, hiddenSize)
 	if err != nil {
 		return nil, err
@@ -95,7 +98,7 @@ func NewLSTMCell(inputSize, hiddenSize int) (*LSTMCell, error) {
 	return cell, nil
 }
 
-// Parameters returns all learnable parameters of the LSTMCell.
+// ClearState releases the tensors Forward saved for Backward.
 func (c *LSTMCell) ClearState() {
 	if c.InputTensor != nil {
 		c.InputTensor.Release()
@@ -183,7 +186,15 @@ func (l *LSTM) SetForgetGateBias(val float32) {
 	}
 }
 
-// Forward performs the forward pass of the LSTMCell.
+// Forward runs one step: given the input, the previous hidden
+// state and the previous cell state, it returns the new hidden
+// and cell states.
+//
+// Each gate's weight matrix stacks an input part over a hidden
+// part, W = [W_in; W_hid]. The two parts are sliced out and
+// multiplied separately — ft = sigmoid(input·Wf_in +
+// prevHidden·Wf_hid + Bf) — instead of concatenating the
+// inputs first.
 func (c *LSTMCell) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 	if len(inputs) != 3 {
 		return nil, nil, fmt.Errorf("LSTMCell.Forward expects 3 inputs (input, prevHidden, prevCell), got %d", len(inputs))
@@ -193,22 +204,12 @@ func (c *LSTMCell) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 	}
 	input, prevHidden, prevCell := inputs[0], inputs[1], inputs[2]
 
-	// Store inputs for backward pass
+	// Save for Backward.
 	c.InputTensor = input
 	c.PrevHidden = prevHidden
 	c.PrevCell = prevCell
 
-	// Instead of Concat, we perform two MatMuls or slice the weight matrix.
-	// W = [W_input; W_hidden]
-	// ft = sigmoid(input @ Wf_in + prevHidden @ Wf_hid + Bf)
-
 	inputSize := c.InputSize
-
-	// Slice weights for input and hidden parts without copying (using Reshape might be tricky here,
-	// but since we know the layout, we can just use the MatMul on slices if MatMul supported it).
-	// For now, to keep it simple and safe, we'll continue using the combined MatMul but
-	// we'll optimize the Concat out by using a pre-allocated buffer or just doing two MatMuls.
-	// Two MatMuls is cleaner for now.
 
 	wf_in, err := c.Wf.Slice(0, 0, inputSize)
 	if err != nil {
@@ -253,7 +254,8 @@ func (c *LSTMCell) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 		return nil, nil, err
 	}
 
-	// 🛡️ Proactive cleanup helper
+	// The slices are views on the weights; release them all on
+	// the way out, whichever path is taken.
 	cleanupSlices := func() {
 		wf_in.Release()
 		wf_hid.Release()
@@ -315,7 +317,6 @@ func (c *LSTMCell) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 	c.it = it
 	i_in.Release()
 	i_hid.Release()
-	// it (result) is stored in c.it, will be released in ClearState
 
 	// Candidate cell state
 	cc_in, err := input.MatMul(wc_in)
@@ -663,7 +664,10 @@ func (c *LSTMCell) Backward(gradHt, gradCt *Tensor) error {
 	return nil
 }
 
-// LSTM represents a multi-layer LSTM.
+// An LSTM is a stack of LSTM layers, one cell per layer,
+// unrolled over time. Forward accepts a whole sequence (3D
+// input) or a single step (2D input); Backward runs BPTT for
+// the sequence form.
 type LSTM struct {
 	InputSize     int
 	HiddenSize    int
@@ -682,7 +686,7 @@ func NewLSTM(inputSize, hiddenSize, numLayers int) (*LSTM, error) {
 		if i > 0 {
 			layerInputSize = hiddenSize
 		}
-		cells[i] = make([]*LSTMCell, 1) // Assuming single cell per layer for now
+		cells[i] = make([]*LSTMCell, 1) // One cell per layer.
 		cell, err := NewLSTMCell(layerInputSize, hiddenSize)
 		if err != nil {
 			return nil, err
@@ -708,7 +712,8 @@ func (l *LSTM) Parameters() []*Tensor {
 	return params
 }
 
-// ToGPU moves all cells' parameters to the GPU.
+// ClearState releases every cell's saved tensors, including
+// the per-timestep cells kept for BPTT.
 func (l *LSTM) ClearState() {
 	for _, layer := range l.Cells {
 		for _, cell := range layer {
@@ -736,7 +741,11 @@ func (l *LSTM) ToGPU() {
 	}
 }
 
-// Forward performs the forward pass of the LSTM.
+// Forward runs the LSTM over its inputs (input, initialHidden,
+// initialCell) and returns the output and the final cell
+// state. A 3D input is a sequence, unrolled with a fresh cell
+// copy per timestep so Backward can run BPTT; a 2D input is a
+// single step through the shared cells.
 func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 	if len(inputs) != 3 {
 		return nil, nil, fmt.Errorf("LSTM.Forward expects 3 inputs (input, initialHidden, initialCell), got %d", len(inputs))
@@ -747,7 +756,7 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 		batchSize := input.Shape[0]
 		sequenceLength := input.Shape[1]
 
-		// Initialize timeStepCells for BPTT
+		// One cell copy per timestep, for BPTT.
 		l.timeStepCells = make([][]*LSTMCell, l.NumLayers)
 		for i := range l.timeStepCells {
 			l.timeStepCells[i] = make([]*LSTMCell, sequenceLength)
@@ -769,8 +778,10 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 				c = NewTensor([]int{batchSize, l.HiddenSize}, make([]float32, batchSize*l.HiddenSize), false)
 			}
 
-			// Pre-projection optimization:
-			// Combine input-part weights for all 4 gates into one large matrix
+			// Pre-project the whole sequence at once: the four
+			// gates' input weights are concatenated into one
+			// matrix, so the input half of every gate costs a
+			// single MatMul per layer instead of one per step.
 			cell0 := l.Cells[i][0]
 			inSize := layerInput.Shape[2]
 
@@ -782,14 +793,13 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 
 			b_all, _ := Concat([]*Tensor{cell0.Bf, cell0.Bi, cell0.Bc, cell0.Bo}, 0)
 
-			// Combine hidden-part weights once per layer
+			// The hidden halves are combined the same way.
 			wf_hid, _ := cell0.Wf.Slice(0, inSize, cell0.Wf.Shape[0])
 			wi_hid, _ := cell0.Wi.Slice(0, inSize, cell0.Wi.Shape[0])
 			wc_hid, _ := cell0.Wc.Slice(0, inSize, cell0.Wc.Shape[0])
 			wo_hid, _ := cell0.Wo.Slice(0, inSize, cell0.Wo.Shape[0])
 			w_hid_all, _ := Concat([]*Tensor{wf_hid, wi_hid, wc_hid, wo_hid}, 1)
 
-			// Project the entire input sequence once
 			reshapedInput, _ := layerInput.Reshape([]int{batchSize * sequenceLength, inSize})
 			inputProjAll, err := reshapedInput.MatMul(w_in_all)
 			if err != nil {
@@ -797,27 +807,29 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 			}
 			inputProjAll, _ = inputProjAll.AddWithBroadcast(b_all)
 
-			// Transpose inputProjAll to [sequenceLength, batchSize, 4 * hiddenSize]
+			// Transpose to [sequenceLength, batchSize, 4*hiddenSize]
+			// so each step's projection is one contiguous slice.
 			inputProjAll3D, _ := inputProjAll.Reshape([]int{batchSize, sequenceLength, 4 * l.HiddenSize})
 			inputProjTrans, _ := inputProjAll3D.Transpose(0, 1)
 
 			outputs := make([]*Tensor, sequenceLength)
 			for t := 0; t < sequenceLength; t++ {
-				// Use pre-computed input projection view (zero-copy)
+				// This step's pre-projection, as a zero-copy view.
 				projTData := inputProjTrans.Data[t*batchSize*4*l.HiddenSize : (t+1)*batchSize*4*l.HiddenSize]
 				projT := NewTensor([]int{batchSize, 4 * l.HiddenSize}, projTData, false)
 
-				// Create a new cell for this timestep with shared weights for BPTT
+				// A copy of the layer's cell for this timestep,
+				// sharing its weights, so each step keeps its own
+				// gate activations for BPTT.
 				cellForTimeStep := *cell0
 				l.timeStepCells[i][t] = &cellForTimeStep
 
-				// Compute hidden projection
 				hidProjAll, _ := h.MatMul(w_hid_all)
 
-				// total gates = input_precomputed + hidden_projection
+				// All four gates at once: input projection + hidden
+				// projection, then split.
 				gatesAll, _ := projT.Add(hidProjAll)
 
-				// Split gatesAll into ft, it, cct, ot
 				ft, _ := gatesAll.Slice(1, 0, l.HiddenSize)
 				it, _ := gatesAll.Slice(1, l.HiddenSize, 2*l.HiddenSize)
 				cct, _ := gatesAll.Slice(1, 2*l.HiddenSize, 3*l.HiddenSize)
@@ -832,7 +844,8 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 				cellForTimeStep.it = it
 				cellForTimeStep.cct = cct
 				cellForTimeStep.ot = ot
-				// Extract input for this timestep to allow Backward to compute weight gradients
+				// Backward needs this step's input to compute the
+				// weight gradients.
 				inputSlice, _ := layerInput.Slice(1, t, t+1)
 				inputT, _ := inputSlice.Reshape([]int{batchSize, inSize})
 				cellForTimeStep.InputTensor = inputT
@@ -854,7 +867,8 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 
 			lastCellState = c
 
-			// Manual stack along dimension 1 to create [batchSize, sequenceLength, l.HiddenSize]
+			// Stack the step outputs along dimension 1:
+			// [batchSize, sequenceLength, HiddenSize].
 			stackedOutputData := make([]float32, batchSize*sequenceLength*l.HiddenSize)
 			for t, ht := range outputs {
 				for b := 0; b < batchSize; b++ {
@@ -863,7 +877,8 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 			}
 			stackedOutput := NewTensor([]int{batchSize, sequenceLength, l.HiddenSize}, stackedOutputData, true)
 
-			// Store the full layerInput in the cell for the backward pass to find it
+			// Backward finds the layer's full input through the
+			// step inputs' Creator.
 			for t := 0; t < sequenceLength; t++ {
 				l.timeStepCells[i][t].InputTensor.Creator = layerInput
 			}
@@ -874,9 +889,9 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 				return stackedOutput, lastCellState, nil
 			}
 		}
-		return nil, nil, fmt.Errorf("LSTM forward loop finished without returning") // Should not happen
+		return nil, nil, fmt.Errorf("LSTM forward loop finished without returning") // Unreachable: the last layer returns.
 	} else if len(input.Shape) == 2 { // Single time step
-		// Clear timeStepCells to ensure Backward uses the single-step path
+		// No timestep cells: Backward takes the single-step path.
 		l.timeStepCells = nil
 
 		var currentHidden, currentCell *Tensor = initialHidden, initialCell
@@ -904,10 +919,11 @@ func (l *LSTM) Forward(inputs ...*Tensor) (*Tensor, *Tensor, error) {
 	}
 }
 
-// Backward performs the backward pass for the entire LSTM layer.
+// Backward propagates gradNextHidden and gradNextCell back
+// through the LSTM. After a sequence Forward it runs BPTT over
+// the per-timestep cells; after a single-step Forward it walks
+// the layers in reverse directly.
 func (l *LSTM) Backward(gradNextHidden, gradNextCell *Tensor) error {
-	// If timeStepCells is not populated, it means forward was not called on a sequence.
-	// Fallback to the simple, single-step backward pass.
 	if len(l.timeStepCells) == 0 {
 		gradH := gradNextHidden
 		gradC := gradNextCell
@@ -1011,12 +1027,13 @@ func (l *LSTM) Backward(gradNextHidden, gradNextCell *Tensor) error {
 			}
 		}
 
-		// The gradient for the input of this layer becomes the gradH for the layer below.
+		// The input gradient of this layer is the hidden
+		// gradient for the layer below. Cell state does not
+		// cross layers, so the layer below starts from zero.
 		if gradH != layerInputTensor.Grad && gradH != gradNextHidden {
 			gradH.Release()
 		}
 		gradH = layerInputTensor.Grad
-		// There is no cell state gradient between layers.
 		if gradC != gradNextCell {
 			gradC.Release()
 		}
@@ -1025,6 +1042,8 @@ func (l *LSTM) Backward(gradNextHidden, gradNextCell *Tensor) error {
 	return nil
 }
 
+// GetInputGrad returns the gradient of the sequence input
+// after a BPTT backward pass, or nil if there is none.
 func (l *LSTM) GetInputGrad() *Tensor {
 	if len(l.timeStepCells) > 0 && len(l.timeStepCells[0]) > 0 {
 		creator := l.timeStepCells[0][0].InputTensor.Creator
@@ -1037,6 +1056,9 @@ func (l *LSTM) GetInputGrad() *Tensor {
 	return nil
 }
 
+// GetCellState returns the cell state of one layer at one
+// timestep of the last sequence Forward, or nil if the
+// indices are out of range.
 func (l *LSTM) GetCellState(layer, timestep int) *Tensor {
 	if layer < 0 || layer >= l.NumLayers || l.timeStepCells == nil || timestep < 0 || timestep >= len(l.timeStepCells[0]) {
 		return nil
@@ -1044,6 +1066,8 @@ func (l *LSTM) GetCellState(layer, timestep int) *Tensor {
 	return l.timeStepCells[layer][timestep].ct
 }
 
+// SetCellState installs hidden and cell as the previous state
+// of every layer's cell, for single-step use.
 func (l *LSTM) SetCellState(hidden, cell *Tensor) {
 	for i := 0; i < l.NumLayers; i++ {
 		l.Cells[i][0].PrevHidden = hidden
@@ -1051,6 +1075,8 @@ func (l *LSTM) SetCellState(hidden, cell *Tensor) {
 	}
 }
 
+// BackwardStep backpropagates through all layers at one
+// timestep of the last sequence Forward.
 func (l *LSTM) BackwardStep(gradH, gradC *Tensor, timestep int) error {
 	if l.timeStepCells == nil || timestep < 0 || timestep >= len(l.timeStepCells[0]) {
 		return fmt.Errorf("invalid timestep for BackwardStep")
@@ -1059,7 +1085,6 @@ func (l *LSTM) BackwardStep(gradH, gradC *Tensor, timestep int) error {
 	currentGradH := gradH
 	currentGradC := gradC
 
-	// Backprop through layers at this timestep
 	for layer := l.NumLayers - 1; layer >= 0; layer-- {
 		cell := l.timeStepCells[layer][timestep]
 		err := cell.Backward(currentGradH, currentGradC)
@@ -1072,6 +1097,8 @@ func (l *LSTM) BackwardStep(gradH, gradC *Tensor, timestep int) error {
 	return nil
 }
 
+// GetPrevHiddenGrad returns the previous-hidden gradient of
+// the first layer's first timestep cell, or nil.
 func (l *LSTM) GetPrevHiddenGrad() *Tensor {
 	if l.timeStepCells == nil || len(l.timeStepCells[0]) == 0 {
 		return nil
@@ -1079,6 +1106,8 @@ func (l *LSTM) GetPrevHiddenGrad() *Tensor {
 	return l.timeStepCells[0][0].PrevHidden.Grad
 }
 
+// GetPrevCellGrad returns the previous-cell gradient of the
+// first layer's first timestep cell, or nil.
 func (l *LSTM) GetPrevCellGrad() *Tensor {
 	if l.timeStepCells == nil || len(l.timeStepCells[0]) == 0 {
 		return nil
@@ -1086,6 +1115,8 @@ func (l *LSTM) GetPrevCellGrad() *Tensor {
 	return l.timeStepCells[0][0].PrevCell.Grad
 }
 
+// GetInputGradStep returns the input gradient of the first
+// layer's cell at timestep t, or nil.
 func (l *LSTM) GetInputGradStep(t int) *Tensor {
 	if l.timeStepCells == nil || t < 0 || t >= len(l.timeStepCells[0]) {
 		return nil

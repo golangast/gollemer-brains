@@ -7,20 +7,19 @@ import (
 	"github.com/golangast/gollemer-brains/cmdmatch"
 )
 
-// The object layer: values with types, remembered.
-// Before this round a seated value was a bare string,
-// known for exactly one line. Now a value seated in a
-// typed seat becomes an OBJECT: the session's table
-// remembers it by the type it was seated as, and later
-// lines can refer back to it — by naming it again, or
-// as "the same folder" — and get the same object, with
-// its type, instead of a fresh untyped string.
+// The object layer: values with types, remembered. A
+// value seated in a typed seat becomes an object: the
+// session's table remembers it by the type it was
+// seated as, and later lines can refer back to it — by
+// naming it again, or as "the same folder" — and get
+// the same object, with its type, instead of a fresh
+// untyped string.
 //
 // A type conflict is reported, never forced: when a
 // line seats a value as a folder that the session
 // already knows as a file, the reading carries the
 // mismatch as a violation and the value stays seated —
-// the table keeps the FIRST type it learned, because
+// the table keeps the first type it learned, because
 // the first seating is the one the session built on.
 
 // Object is one remembered value: what it is, the type
@@ -37,7 +36,7 @@ type Object struct {
 // line referred to it ("named again", "the same folder").
 type ObjectRef struct {
 	Value string
-	Type   string
+	Type  string
 	Via   string
 }
 

@@ -1,8 +1,6 @@
 package brain
 
-// The standalone trainer, carved from Gollemer's layers trainer
-// (internal/ai/training/chat/layers_train.go in the source) with
-// its loop discipline intact:
+// The trainer. Its loop discipline:
 //
 //   - batch 32, Adam at lr 1e-3, gradient clip 1.0, LR halved
 //     every 40 epochs;
@@ -10,8 +8,8 @@ package brain
 //     epoch 5 landing above 3x the best loss, restores the best
 //     weights and halves the LR; more than 5 rollbacks stops
 //     the run;
-//   - best-on-train-loss selection: the production .gob is
-//     written ONCE, at the end, from the best weights seen;
+//   - best-on-train-loss selection: the output .gob is written
+//     once, at the end, from the best weights seen;
 //   - checkpoints next to the output file: <out>.ckpt (+ .json
 //     sidecar) holds the best weights, refreshed on improvement
 //     with a 2-epoch minimum spacing; <out>.latest (+ .json) is
@@ -25,14 +23,9 @@ package brain
 //     index shift would silently corrupt the weights;
 //   - early stop after 30 epochs without improvement.
 //
-// What the carve dropped, and why: the source's synonym
-// augmentation (chat-dataset machinery), the frame/class/turn/
-// memory layers and their corpus derivations (they are computed
-// by the chat package's fact seat and intent labeller), and the
-// session probes. The source's mutation augmentation IS here,
-// simplified to a per-epoch re-roll: see mutate.go. The layers
-// that carve cleanly — char and copy — are supported; see
-// SupportedLayers.
+// Only the char and copy layers are supported (see
+// SupportedLayers); the others need corpus derivations this
+// repo does not compute.
 
 import (
 	"encoding/json"
@@ -62,21 +55,20 @@ const (
 	hiddenDim = 256
 )
 
-// SupportedLayers are the layer names the standalone trainer
-// accepts: the ones that need no chat-side corpus derivations.
-// "copy" is the mechanism the source project's best brain was
-// adopted with; "char" is the character-trigram layer.
+// SupportedLayers are the layer names Train accepts: the ones
+// that need no corpus derivations beyond the pairs themselves.
+// "char" is the character-trigram layer; "copy" is the copy
+// mechanism.
 var SupportedLayers = []string{"char", "copy"}
 
-// droppedLayers are real layers in the source whose derivations
-// live in the chat product; naming one is a clear error, not a
-// silent no-op.
+// droppedLayers are layers whose derivations this repo does
+// not compute; naming one is a clear error, not a silent no-op.
 var droppedLayers = []string{"class", "frame", "frame-top", "frame-slots", "frame-soft", "turn", "memory"}
 
 // ckptMeta is the sidecar written next to every checkpoint. It
 // records exactly where a killed run stopped so -resume can
 // pick up with the same learning rate, best-loss tracking, and
-// vocabulary it had. Copied from the source trainer.
+// vocabulary it had.
 type ckptMeta struct {
 	Epoch              int     `json:"epoch"`
 	Best               float64 `json:"best"`
@@ -93,10 +85,8 @@ type TrainOptions struct {
 	Resume bool     // continue from <out>.ckpt/.latest when usable
 	// Augment is the probability that a pair's input is
 	// replaced by a mutated variant in any given epoch (see
-	// mutate.go). 0 (the default) is off: training is exactly
-	// what it was before the augmentation existed. Each epoch
-	// re-rolls, so over a run a pair is seen both clean and
-	// mangled.
+	// mutate.go). 0 (the default) is off. Each epoch re-rolls,
+	// so over a run a pair is seen both clean and mangled.
 	Augment float64
 	// Synonyms is the probability that a pair's input has
 	// one word swapped for a known synonym in any given
@@ -115,9 +105,9 @@ type TrainOptions struct {
 	// when Tokenizer is "bpe"). 0 means the default, 700.
 	BPEMerges int
 	// CheckpointEvery spaces the <out>.latest checkpoint
-	// writes: 0 or 1 (the default) rewrites it every epoch,
-	// exactly as before; N > 1 rewrites it every N epochs,
-	// so a killed run replays at most N-1 epochs on resume.
+	// writes: 0 or 1 (the default) rewrites it every epoch;
+	// N > 1 rewrites it every N epochs, so a killed run
+	// replays at most N-1 epochs on resume.
 	// The best checkpoint (<out>.ckpt) is not affected — it
 	// is already gated on improvement.
 	CheckpointEvery int
@@ -132,7 +122,7 @@ func ckptPathsFor(out string) (ckptPath, metaPath, latestPath, latestMetaPath st
 
 // latestDue reports whether the <out>.latest checkpoint is
 // written at this epoch under the given cadence (1 = every
-// epoch, the historical behaviour). saveCheckpoint writes
+// epoch). saveCheckpoint writes
 // the weights and the sidecar together, so the pair stays
 // consistent at any cadence; a sparser cadence only means a
 // resumed run replays a few more epochs.
@@ -180,8 +170,8 @@ func loadCheckpoint(tok *tokenizer.Tokenizer, curFP uint64, ckptPath, metaPath s
 	return model, meta, nil
 }
 
-// copyWeightsInto copies src's parameter values into dst in
-// place, mirroring the source's resume weight transplant.
+// copyWeightsInto copies src's parameter values into dst,
+// in place.
 func copyWeightsInto(dst, src *seq2seq.LayersModel) error {
 	dp := dst.Parameters()
 	sp := src.Parameters()
@@ -198,8 +188,7 @@ func copyWeightsInto(dst, src *seq2seq.LayersModel) error {
 }
 
 // encodedPair is one training pair with everything the batch
-// needs precomputed (the source's layersEncodedPair minus the
-// frame teacher labels, which the dropped frame layer owned).
+// needs precomputed.
 type encodedPair struct {
 	input       []int
 	inputSurfs  []string
@@ -287,9 +276,9 @@ func mergesOf(bt *bpe.Tokenizer) []bpe.Merge {
 	return bt.Merges()
 }
 
-// encodePair encodes one pair for training. Pairs whose target
-// encodes to fewer than 2 tokens (BOS+EOS) or more than 60 are
-// skipped, exactly as in the source.
+// encodePair encodes one pair for training. A pair is skipped
+// when its target encodes to fewer than 2 tokens (BOS+EOS) or
+// more than 60.
 func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
 	ids, surfs := e.inputSide(p.Input)
 	tg := e.target(p.Output)
@@ -306,8 +295,8 @@ func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
 	return ep, true
 }
 
-// makeBatches pads a length-sorted slice of encoded pairs into
-// batches, mirroring the source's makeLayersBatches.
+// makeBatches pads a length-sorted slice of encoded pairs
+// into batches.
 func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
 	var out []seq2seq.LayersBatch
 	for i := 0; i < len(enc); i += size {
@@ -570,8 +559,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 
 	// The augmentation stream exists only when an
 	// augmentation is on; with both at 0 the loop below
-	// trains on the prebuilt batches exactly as it always
-	// has.
+	// trains on the prebuilt batches untouched.
 	var augRng *rand.Rand
 	if opts.Augment > 0 || opts.Synonyms > 0 {
 		augRng = rand.New(rand.NewSource(augmentSeed))

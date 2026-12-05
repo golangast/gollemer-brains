@@ -1,32 +1,30 @@
 package seq2seq
 
-// Minimal pointer/copy mechanism over the decoder's own output history.
+// A minimal pointer/copy mechanism over the decoder's own output
+// history. The tiny decoder must regenerate identifier tokens
+// (the accumulator `total` in a sum loop) from its LSTM state
+// alone, and at long range it drops them ("total += n" becomes
+// "+= n"). The copy mechanism lets it point back at a token it
+// already emitted: at each step it attends over its own past
+// decoder states, scatters the attention mass onto the tokens
+// that produced those states to form a copy distribution over
+// the vocabulary, and mixes it with the generation logits under
+// a learned gate.
 //
-// Motivation: the tiny seq2seq decoder must regenerate identifier tokens
-// (e.g. the accumulator `total` in a sum loop) from its LSTM state alone,
-// and at long range it drops them ("total += n" -> "+= n"). The copy
-// mechanism lets the decoder point back at a token it already emitted: at
-// each step it attends over its own past decoder states, scatters the
-// attention mass onto the tokens that produced those states to form a copy
-// distribution over the vocabulary, and mixes it with the generation
-// logits under a learned gate.
+// The mix is an additive bias in logit space, not a mixture of
+// distributions (a mixture diverged at this model size):
 //
-// Stability design (a full probability-mixture copy variant diverged at
-// the small model size, loss 8-9 vs the 0.02 baseline):
-//   - The copy contribution is an ADDITIVE BIAS in logit space, not a
-//     mixture of distributions:
-//         final[v] = genLogit[v] + gate * log(copyMass[v] + eps)
-//     The existing softmax-cross-entropy loss and its backward pass are
-//     untouched; gradients flow through the bias into the attention
-//     scores and the gate via closed-form, numerically guarded
-//     expressions (see backwardCopy).
-//   - Scaled dot-product attention with NO learned projection matrices:
-//     score_i = (query . hist_i) / sqrt(H). The only new parameters are
-//     the gate vector + bias, initialized so the gate starts nearly
-//     closed (gate ~= 0.12): the model behaves like the baseline until
-//     copying proves useful.
-//   - The gate and all intermediate quantities are guarded against
-//     log(0)/division-by-zero with an explicit epsilon.
+//	final[v] = genLogit[v] + gate * log(copyMass[v] + eps)
+//
+// so the softmax-cross-entropy loss and its backward pass are
+// untouched; gradients flow through the bias into the attention
+// scores and the gate in closed form (backwardCopyStep).
+// Attention is scaled dot-product with no learned projections:
+// score_i = (query · hist_i) / sqrt(H). The only new parameters
+// are the gate vector and bias, initialized nearly closed
+// (gate ≈ 0.12), so the model behaves like the baseline until
+// copying pays. An explicit epsilon guards the log against
+// log(0).
 
 import (
 	"math"
@@ -44,11 +42,11 @@ type CopyGate struct {
 	Bg        *tensor.Tensor // [1] gate bias, initialized to -2 (gate starts ~0.12)
 	HiddenDim int
 	// UsePosEnc adds sinusoidal positional encodings to the attention keys.
-	// This is for the encoder-side copy gate: encoder LSTM states can be
+	// It is for the encoder-side copy gate: encoder LSTM states can be
 	// too similar across positions (mean cosine sim ~0.70) for dot-product
-	// attention to focus sharply. Positional encodings give each position
-	// a distinctive signature. Not used for the history copy gate (gocode),
-	// where recency is already encoded.
+	// attention to focus sharply, and the encodings give each position a
+	// distinctive signature. Not used for the history copy gate, where
+	// recency is already encoded.
 	UsePosEnc bool
 }
 
@@ -265,8 +263,7 @@ func (g *CopyGate) backwardCopyStep(dLogits []float32, c *copyCache, histStates 
 	return dQuery, dHist
 }
 
-// ensureCopyGrad lazily allocates the gradient buffer of a parameter,
-// mirroring the convention in internal/ai/neural/nn/layers.go.
+// ensureCopyGrad lazily allocates a parameter's gradient buffer.
 func ensureCopyGrad(t *tensor.Tensor) {
 	if t.Grad == nil {
 		t.Grad = tensor.NewTensor(append([]int(nil), t.Shape...), make([]float32, len(t.Data)), false)

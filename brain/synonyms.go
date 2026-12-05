@@ -3,8 +3,8 @@ package brain
 // Synonym augmentation: the second trainer-side augmentation
 // (the first is mutation — see mutate.go). Where mutation
 // teaches the brain that a line's meaning survives sloppy
-// TYPING, synonyms teach it that meaning survives sloppy
-// WORD CHOICE: with probability TrainOptions.Synonyms, one
+// typing, synonyms teach it that meaning survives sloppy
+// word choice: with probability TrainOptions.Synonyms, one
 // word of a pair's INPUT is swapped for a known synonym in
 // a given epoch — "i love music" is seen as "i enjoy music"
 // — while the TARGET stays exactly as written.

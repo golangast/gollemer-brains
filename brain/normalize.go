@@ -2,12 +2,9 @@ package brain
 
 // The typo normalizer: a deterministic seat in front of the
 // model that repairs a misspelled word before the line is
-// encoded — ported from Gollemer's chat (the seat John
-// approved 2026-11-10 after the frozen robustness set
-// measured the production model at 9/40 on typo'd inputs).
-// A word the model has never seen encodes as UNK, and one
-// UNK in the wrong place can derail the whole reply; the
-// seat hands the encoder the word the user meant, when —
+// encoded. A word the model has never seen encodes as UNK,
+// and one UNK in the wrong place can derail the whole reply;
+// the seat hands the encoder the word the user meant, when —
 // and only when — the evidence is unambiguous.
 //
 // The rules are deliberately narrow — a correction the seat
@@ -30,9 +27,9 @@ package brain
 // lowercasing and punctuation stripping the encoder itself
 // applies — see seq2seq.NormalizeQuery), so it sees exactly
 // the tokens the model would. It is inference-only:
-// training never passes through here. In this repo the seat
-// is opt-in per Brain (Brain.FixTypos); cmd/ask turns it on
-// unless told otherwise.
+// training never passes through here. The seat is opt-in
+// per Brain (Brain.FixTypos); cmd/ask turns it on unless
+// told otherwise.
 
 import (
 	"github.com/golangast/gollemer-brains/vocab"

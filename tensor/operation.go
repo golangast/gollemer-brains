@@ -7,19 +7,20 @@ import (
 	"sync"
 )
 
-// EmbeddingLookupOperation represents an embedding lookup operation for autograd.
+// An EmbeddingLookupOperation is an embedding lookup recorded
+// for the backward pass.
 type EmbeddingLookupOperation struct {
 	InputIDs *Tensor // Tensor of shape [batch_size, sequence_length]
 	Weights  *Tensor // Tensor of shape [vocab_size, embedding_dim]
 	Output   *Tensor // Tensor of shape [batch_size, sequence_length, embedding_dim]
 }
 
-// Softmax applies the softmax function to the last dimension of the tensor.
-func Softmax(tensor *Tensor) *Tensor {
-	shape := tensor.Shape
+// Softmax applies the softmax function to the last dimension of t.
+func Softmax(t *Tensor) *Tensor {
+	shape := t.Shape
 	lastDim := shape[len(shape)-1]
-	numRows := len(tensor.Data) / lastDim
-	output := NewTensor(shape, make([]float32, len(tensor.Data)), false)
+	numRows := len(t.Data) / lastDim
+	output := NewTensor(shape, make([]float32, len(t.Data)), false)
 
 	numWorkers := runtime.NumCPU()
 	if numWorkers > 8 {
@@ -44,18 +45,18 @@ func Softmax(tensor *Tensor) *Tensor {
 				offset := i * lastDim
 				maxVal := float32(math.Inf(-1))
 				for j := 0; j < lastDim; j++ {
-					if tensor.Data[offset+j] > maxVal {
-						maxVal = tensor.Data[offset+j]
+					if t.Data[offset+j] > maxVal {
+						maxVal = t.Data[offset+j]
 					}
 				}
 
 				var sumExp float64
 				for j := 0; j < lastDim; j++ {
-					sumExp += math.Exp(float64(tensor.Data[offset+j] - maxVal))
+					sumExp += math.Exp(float64(t.Data[offset+j] - maxVal))
 				}
 
 				for j := 0; j < lastDim; j++ {
-					output.Data[offset+j] = float32(math.Exp(float64(tensor.Data[offset+j]-maxVal)) / sumExp)
+					output.Data[offset+j] = float32(math.Exp(float64(t.Data[offset+j]-maxVal)) / sumExp)
 				}
 			}
 		}(start, end)
@@ -65,11 +66,14 @@ func Softmax(tensor *Tensor) *Tensor {
 	return output
 }
 
-// CrossEntropyLoss calculates the cross-entropy loss with optional label smoothing.
-// labelSmoothing: value between 0.0 and 1.0. When > 0, distributes probability mass
-// from the target class to all classes to prevent overconfidence.
+// CrossEntropyLoss returns the cross-entropy loss of logits
+// against targetIDs, and its gradient. Targets equal to
+// padID or -100 are ignored. labelSmoothing, in [0, 1],
+// moves that much of the target's probability mass to the
+// other classes — padID gets none — so the model is not
+// rewarded for overconfidence.
 func CrossEntropyLoss(logits *Tensor, targetIDs []int, padID int, labelSmoothing float32) (float32, *Tensor) {
-	// Reshape logits to 2D if it's 3D (batch_size * seq_len, vocab_size)
+	// Flatten 3D logits [batch, seq, classes] to 2D rows.
 	originalShape := logits.Shape
 	var reshapedLogits *Tensor
 	var numClasses int
@@ -87,7 +91,6 @@ func CrossEntropyLoss(logits *Tensor, targetIDs []int, padID int, labelSmoothing
 		reshapedLogits = logits
 		numClasses = originalShape[1]
 	} else {
-		// Handle other dimensions or return an error
 		panic("Unsupported logits dimension for CrossEntropyLoss")
 	}
 
@@ -97,8 +100,8 @@ func CrossEntropyLoss(logits *Tensor, targetIDs []int, padID int, labelSmoothing
 
 	grad := NewTensor(reshapedLogits.Shape, make([]float32, len(reshapedLogits.Data)), false)
 
-	// Calculate smoothed target distribution
-	// Exclude padID from sharing smoothing mass
+	// The smoothed target distribution: every class but the
+	// target shares the smoothing mass; padID gets none.
 	smoothValue := labelSmoothing / float32(numClasses-1)
 	if numClasses <= 1 {
 		smoothValue = 0
@@ -183,16 +186,16 @@ func CrossEntropyLoss(logits *Tensor, targetIDs []int, padID int, labelSmoothing
 	return float32(loss), grad
 }
 
-// ArgMax returns the index and confidence (max value) of the highest probability in the tensor.
-func ArgMax(tensor *Tensor) (int, float32) {
-	if tensor == nil || len(tensor.Data) == 0 {
+// ArgMax returns the index of the largest element in t, and its value.
+func ArgMax(t *Tensor) (int, float32) {
+	if t == nil || len(t.Data) == 0 {
 		return -1, 0.0
 	}
 
 	maxIdx := 0
-	maxVal := tensor.Data[0]
+	maxVal := t.Data[0]
 
-	for i, val := range tensor.Data {
+	for i, val := range t.Data {
 		if val > maxVal {
 			maxVal = val
 			maxIdx = i

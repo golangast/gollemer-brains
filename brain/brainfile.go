@@ -12,12 +12,11 @@ import (
 	"github.com/golangast/gollemer-brains/seq2seq"
 )
 
-// Brain file format. A word-tokenizer brain is exactly what
-// it has always been: the bare model gob, no wrapper, so
-// every brain written before the BPE tokenizer existed
-// loads unchanged. A BPE brain needs its merge list to
-// travel with the model — without it the piece vocabulary
-// is meaningless — so it is wrapped:
+// Brain file format. A word-tokenizer brain is the bare
+// model gob, no wrapper, so brains written before the BPE
+// tokenizer existed load unchanged. A BPE brain needs its
+// merge list to travel with the model — without it the
+// piece vocabulary is meaningless — so it is wrapped:
 //
 //	line 1: the magic string below
 //	line 2: a JSON header {"kind":"bpe","merges":[...]}
@@ -34,10 +33,9 @@ type brainFileHeader struct {
 	Merges []bpe.Merge `json:"merges,omitempty"`
 }
 
-// saveBrainFile writes model to path. For the word
-// tokenizer it is model.Save, unchanged. For BPE it writes
-// the wrapped format above (via a temp file + rename, like
-// the checkpoints).
+// saveBrainFile writes model to path: for the word tokenizer
+// that is model.Save itself; for BPE, the wrapped format
+// above, written to a temp file and renamed into place.
 func saveBrainFile(path string, model *seq2seq.LayersModel, kind string, merges []bpe.Merge) error {
 	if kind != "bpe" {
 		return model.Save(path)
@@ -77,13 +75,13 @@ func saveBrainFile(path string, model *seq2seq.LayersModel, kind string, merges 
 	return os.Rename(tmp, path)
 }
 
-// unwrapBrainFile inspects a brain file. A legacy file (no
-// magic line) is returned as-is with kind "word". A wrapped
+// unwrapBrainFile inspects a brain file. A file with no
+// magic line is returned as-is with kind "word". A wrapped
 // file has its inner gob written to a temp file next to it
 // — LoadLayers reads paths — and the caller must call
-// cleanup when done loading. A wrapped file whose header
-// is malformed, names an unknown kind, or claims bpe with
-// no merges is an error, never a silent fallback.
+// cleanup when done loading. A malformed header, an unknown
+// kind, or bpe with no merges is an error, never a silent
+// fallback.
 func unwrapBrainFile(path string) (modelPath string, kind string, merges []bpe.Merge, cleanup func(), err error) {
 	cleanup = func() {}
 	f, err := os.Open(path)

@@ -11,41 +11,37 @@ import (
 	"github.com/golangast/gollemer-brains/tokenizer"
 )
 
-// The factorized fallback read. The intent classifier's
-// label read abstains below its threshold, and an
-// abstention otherwise means no read at all. But the
-// label NAMES factorize: an action prefix and an object
-// part (create_file, explain_goroutine, tell_story), and
-// the classifier already predicts the label's KIND
-// separately. When the label read abstains, this composes
-// the two factors it can still see — the predicted kind,
-// and the object words the line itself carries — and
-// adopts a label only when exactly one known meaning
-// matches both. Zero or several candidates: the
-// abstention stands. A confident primary read is never
-// overridden.
+// The factorized fallback read. The classifier's label
+// read abstains below its threshold, and an abstention
+// otherwise means no read at all. But label names
+// factorize — an action prefix and an object part
+// (create_file, explain_goroutine, tell_story) — and the
+// classifier already predicts the label's kind
+// separately. When the label read abstains, this
+// composes the two factors it can still see — the
+// predicted kind, and the object words the line itself
+// carries — and adopts a label only when exactly one
+// known meaning matches both. Zero or several
+// candidates: the abstention stands. A confident primary
+// read is never overridden.
 //
 // The kind tree makes the label→kind parent relationship
-// the composition walks EXPLICIT, and adds the parent
-// walk: when the kind read ABSTAINED — it named no
-// neighbourhood at all — the walk starts from the
-// classifier's narrow read instead: its top label,
-// abstained or not, up to that label's PARENT kind, and
-// composition runs among the parent's children. A weak
-// narrow read thus inherits its parent kind's candidates
-// systematically instead of the composition depending on
-// the kind guess alone. The tree runs at most three
-// levels — kind → sub-kind → label — and the walk climbs
-// the label's whole chain, composing at each level; no
-// deeper hierarchy, no transitive closure. Ambiguity is
+// explicit, and adds the parent walk: when the kind read
+// abstained — it named no neighbourhood at all — the
+// walk starts from the classifier's narrow read instead:
+// its top label, abstained or not, up to that label's
+// parent kind, and composition runs among the parent's
+// children. The tree runs at most three levels — kind →
+// sub-kind → label — and the walk climbs the label's
+// whole chain, composing at each level. Ambiguity is
 // final: a step that finds two or more candidates
 // abstains outright, and the walk never rescues an
 // ambiguous step by trying another kind. (Sub-kind
-// narrowing is the one refinement: ambiguity at KIND
+// narrowing is the one refinement: ambiguity at kind
 // level may be resolved inside the narrow read's own
 // sub-kind, a narrower question — see FallbackRead.)
 //
-// The walk fills a SILENCE, it does not override a
+// The walk fills a silence; it does not override a
 // statement: when the kind read spoke and its
 // neighbourhood composed nothing, the walk does not
 // cross into a different kind. Measure, not taste: the
@@ -56,11 +52,6 @@ import (
 // object "timer", a wrong adoption. With the scope, the
 // walk fires only where the kind read is missing — the
 // case it exists for.
-//
-// This machinery lived in examples/customcmd until the
-// packaging round moved it here, under the programs that
-// use it; customcmd calls it through thin adapters and
-// its behaviour is unchanged.
 
 // LabelFactor is one label's factorization: its kind and
 // the object tokens of its name (the tokens beyond the
@@ -84,8 +75,8 @@ type FactorTable struct {
 
 // KindTree is the explicit two-level tree over a
 // classifier's inventory: every label that carries a
-// kind has that kind as its PARENT, and every kind's
-// CHILDREN are its labels. It is derived from the same
+// kind has that kind as its parent, and every kind's
+// children are its labels. It is derived from the same
 // LabelKinds map the factors come from — one source of
 // truth, so the tree can never disagree with the
 // classifier about which neighbourhood a meaning lives
@@ -98,7 +89,7 @@ type KindTree struct {
 	// The third level, present only when the corpus
 	// declared sub-kinds: label -> sub-kind, sub-kind ->
 	// its parent kind, sub-kind -> its sorted labels.
-	// Three levels at most — kind → sub-kind → concept —
+	// Three levels at most — kind → sub-kind → label —
 	// by design, the same bound the corpus format states.
 	SubParent     map[string]string   // label -> sub-kind
 	SubKindParent map[string]string   // sub-kind -> kind
@@ -146,8 +137,8 @@ func DeriveKindTreeDeep(kinds, subs, subParents map[string]string) *KindTree {
 
 // Climb returns a label's ancestry in the tree, nearest
 // first: its sub-kind (when it has one), then its kind.
-// The parent walk climbs this chain — more than one
-// step, where round 4's walk climbed exactly one.
+// The parent walk climbs this chain, one level at a
+// time.
 func (t *KindTree) Climb(label string) []string {
 	var out []string
 	if sub := t.SubParent[label]; sub != "" {
@@ -160,7 +151,7 @@ func (t *KindTree) Climb(label string) []string {
 }
 
 // TopKind resolves any tree node — a label, a sub-kind,
-// or a kind — to the KIND at the top of its chain. It
+// or a kind — to the kind at the top of its chain. It
 // is the inheritance lookup: a sub-kind's labels answer
 // disjointness and kind questions with their top kind,
 // because the pairs and neighbourhoods are stated at
@@ -243,16 +234,15 @@ func objectPresent(words map[string]bool, object string) bool {
 	return words[object] || words[object+"s"]
 }
 
-// objectCousinPresent reports whether a COUSIN of the
+// objectCousinPresent reports whether a cousin of the
 // object token is present in the line's words, in the
 // same verbatim-or-plural forms objectPresent accepts.
 // The cousins are cmdmatch's synonym families — the one
 // vocabulary of word kinship in the repo — so an unseen
 // word for a known object ("directory" for folder,
 // "document" for file, "alarm" for reminder) counts as
-// the object it names. This is the kind affinity the
-// fallback needed: the cousin alone adopts nothing —
-// the candidate must still match the predicted KIND,
+// the object it names. The cousin alone adopts nothing —
+// the candidate must still match the predicted kind,
 // and the exactly-one-candidate rule is untouched, so a
 // cousin that opens a second candidate pushes toward
 // abstaining exactly as the plural fold does. The
@@ -314,7 +304,7 @@ func (t *FactorTable) ComposeIn(words map[string]bool, kind string) (string, int
 }
 
 // FallbackRead composes a read for a line the label read
-// left behind. Step one is the original composition: the
+// left behind. Step one is the plain composition: the
 // predicted kind plus the line's object words, inside the
 // predicted kind's children. Step two is the parent walk
 // (see the header): it runs only when the kind read
@@ -326,9 +316,9 @@ func (t *FactorTable) ComposeIn(words map[string]bool, kind string) (string, int
 // The third result is the provenance line for the
 // outcome — the adoption's composition, or the ambiguity
 // that closed the line — in the wording the inspect
-// traces have always used; "" when nothing worth
-// tracing happened. Callers print it or drop it; the
-// read is the same either way.
+// traces use; "" when nothing worth tracing happened.
+// Callers print it or drop it; the read is the same
+// either way.
 func (t *FactorTable) FallbackRead(clf *intent.Classifier, line, kindGuess string) (label string, ok bool, trace string) {
 	words := LineObjectWords(line)
 	if kindGuess != "" {
@@ -337,14 +327,14 @@ func (t *FactorTable) FallbackRead(clf *intent.Classifier, line, kindGuess strin
 			return label, true, fmt.Sprintf("fallback: kind guess %s + the line's objects compose %s (%s)", kindGuess, label, t.ExplainComposition(words, label))
 		}
 		if n > 1 {
-			// Sub-kind narrowing: ambiguity at KIND level
+			// Sub-kind narrowing: ambiguity at kind level
 			// is not the end when the narrow read's top
 			// label lives in a sub-kind of the guessed
 			// kind — composition inside the sub-kind is a
 			// different, narrower question, and exactly
 			// one candidate there adopts. A corpus with no
 			// sub-kinds never reaches this: ambiguity
-			// stays final, as round 4 left it.
+			// stays final.
 			if clf != nil {
 				if ranked := clf.RankedLabels(line); len(ranked) > 0 {
 					if sub := t.Tree.SubParent[ranked[0].Label]; sub != "" && t.Tree.TopKind(sub) == kindGuess {
@@ -375,8 +365,7 @@ func (t *FactorTable) FallbackRead(clf *intent.Classifier, line, kindGuess strin
 	// runs at each level; exactly one candidate adopts,
 	// ambiguity at any level is final, and an empty level
 	// climbs on. With no sub-kinds the chain is the one
-	// parent kind round 4's walk climbed, worded as it
-	// always was.
+	// parent kind.
 	chain := t.Tree.Climb(ranked[0].Label)
 	for _, node := range chain {
 		if node == "" || node == kindGuess {

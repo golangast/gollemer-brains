@@ -1,21 +1,20 @@
 package seq2seq
 
-// Layers pilot: the training step for LayersModel. The gradient
-// walk mirrors TrainBatch exactly (manual layer.Backward calls in
-// the production order), extended with the layers' streams:
+// The training step for LayersModel. The gradient walk mirrors
+// TrainBatch (manual layer.Backward calls in the production
+// order), extended with the layers' streams:
 //
 //	combined embeddings (token + class + char, built by values):
 //	  the LSTM consumes the combined tensor; after LSTM.Backward
-//	  its .Grad is handed to the base embedding's Backward AND
+//	  its .Grad is handed to the base embedding's Backward and
 //	  scattered by hand into the class/char tables.
-//	frame heads (DESIGN §12): the TOP head reads the encoder
-//	  final state; the ACT/TONE slot heads read the encoder
-//	  final state PLUS the gold top code's seed-side row, so
-//	  slot prediction is conditioned on the top code. Each
-//	  head's Backward runs on its own clone; the act/tone
-//	  input grad is added to the encoder-final grad AND
-//	  scattered into the top seed table (a sum's gradient
-//	  reaches both summands whole).
+//	frame heads: the top head reads the encoder final state;
+//	  the act/tone slot heads read the encoder final state plus
+//	  the gold top code's seed-side row, so slot prediction is
+//	  conditioned on the top code. Each head's Backward runs on
+//	  its own clone; the act/tone input grad is added to the
+//	  encoder-final grad and scattered into the top seed table
+//	  (a sum's gradient reaches both summands whole).
 //	seed conditioning (act/tone/turn): the decoder seed is a
 //	  values tensor; GetPrevHiddenGrad's output is scattered
 //	  into the seed embeddings and copied on as the encoder-
@@ -23,19 +22,19 @@ package seq2seq
 //	frame prefix: the decoder input's first step is the gold
 //	  top code's prefix row; its slice of the input grad is
 //	  scattered into the top prefix table.
-//	soft frame (concept v2): the prefix step and the slot
-//	  heads' conditioning consume the top head's DISTRIBUTION
-//	  instead — blended rows in the forward pass; in backward,
-//	  each blend's gradient scatters into the code tables
-//	  weighted by p, and the softmax-Jacobian terms join the
-//	  top head's logit gradient (blendLogitGrad), so the
-//	  distribution is trained by the downstream losses too.
-//	copy: the mixture NLL replaces the word CE (TrainBatchPtrGen
-//	  precedent), its three gradient streams joined at moeOut,
-//	  the decoder embeddings, and the encoder output.
+//	soft frame: the prefix step and the slot heads' conditioning
+//	  consume the top head's distribution instead — blended rows
+//	  in the forward pass; in backward, each blend's gradient
+//	  scatters into the code tables weighted by p, and the
+//	  softmax-Jacobian terms join the top head's logit gradient
+//	  (blendLogitGrad), so the distribution is trained by the
+//	  downstream losses too.
+//	copy: the mixture NLL replaces the word CE (as in
+//	  TrainBatchPtrGen), its three gradient streams joined at
+//	  moeOut, the decoder embeddings, and the encoder output.
 //
-// The shared-graph rule from the NCM build holds: tensor.Backward
-// is never called here; only the layers' own Backward methods.
+// tensor.Backward is never called here; only the layers' own
+// Backward methods.
 
 import (
 	"fmt"
@@ -114,17 +113,17 @@ func (m *LayersModel) TrainBatchLayers(batch LayersBatch) (float32, error) {
 
 	// ---- Frame heads (values CE). The top head reads the encoder
 	// final state; the slot heads read it plus the gold top row
-	// (top-conditioned slot prediction, DESIGN §12). In the
-	// slots-only arm there is no top: the slot heads read the
-	// encoder state alone.
+	// (top-conditioned slot prediction). In the slots-only arm
+	// there is no top: the slot heads read the encoder state
+	// alone.
 	//
-	// SOFT FRAME (concept v2, CONCEPT_V2_DESIGN §3): the slot
-	// heads instead read the encoder state plus the BLENDED
-	// seed-side row under the top head's own distribution, and
-	// the decoder prefix below consumes the blended prefix row.
-	// topProbs/topBlend/seedBlend are per-row; dzTop accumulates
-	// the blend paths' softmax-Jacobian gradient into the top
-	// head's logits during backward.
+	// Soft frame: the slot heads instead read the encoder state
+	// plus the blended seed-side row under the top head's own
+	// distribution, and the decoder prefix below consumes the
+	// blended prefix row. topProbs/topBlend/seedBlend are
+	// per-row; dzTop accumulates the blend paths'
+	// softmax-Jacobian gradient into the top head's logits
+	// during backward.
 	soft := cfg.FrameSoft && cfg.HasTop()
 	var topLoss, actLoss, toneLoss float32
 	var dTop, dAct, dTone []float32 // dLogits per head, for backward
@@ -408,10 +407,10 @@ func (m *LayersModel) TrainBatchLayers(batch LayersBatch) (float32, error) {
 		}
 	}
 	// Head grads join at the encoder final state. The slot heads'
-	// input grad ALSO scatters into the top seed table (their
+	// input grad also scatters into the top seed table (their
 	// input was encFinal + gold top row).
 	//
-	// SOFT FRAME: the slot backwards run FIRST — their input grad
+	// Soft frame: the slot backwards run first — their input grad
 	// is the seed blend's upstream gradient — the blend paths'
 	// Jacobian terms (the prefix path's was accumulated above)
 	// join the top head's logit gradient, and the top head's
@@ -600,7 +599,7 @@ func (m *LayersModel) scatterEmb(emb *nn.Embedding, idx int, row []float32, scal
 // gradient): for blend = Σ_k p_k·e_k with p = softmax(z) and
 // upstream gradient g = dL/dblend, dL/dz_j += p_j·(g·e_j − g·blend).
 // This is the term that lets the losses downstream of a blend
-// train the distribution that produced it (concept v2, F3).
+// train the distribution that produced it.
 func blendLogitGrad(dz []float32, probs []float32, emb *nn.Embedding, blend, g []float32) {
 	dim := emb.Weight.Shape[1]
 	var gBlend float32

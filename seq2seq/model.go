@@ -24,11 +24,10 @@ type SerializableSeq2Seq struct {
 	ExactMap    map[string]string
 }
 
-// Encoder represents the encoder part of the Seq2Seq model.
+// Encoder is the encoder part of the Seq2Seq model.
 type Encoder struct {
 	Embedding *nn.Embedding
 	LSTM      *nn.LSTM
-	// Add other layers as needed
 }
 
 // NewEncoder creates a new Encoder.
@@ -126,14 +125,14 @@ func (e *Encoder) ForwardWithOutputs(inputIDs *tensor.Tensor) (*tensor.Tensor, *
 }
 
 // Parameters returns all learnable parameters of the Encoder.
-func (e *Encoder) Parameters() []*tensor.Tensor { // Changed here
-	params := []*tensor.Tensor{} // Changed here
+func (e *Encoder) Parameters() []*tensor.Tensor {
+	params := []*tensor.Tensor{}
 	params = append(params, e.Embedding.Parameters()...)
 	params = append(params, e.LSTM.Parameters()...)
 	return params
 }
 
-// Decoder represents the decoder part of the Seq2Seq model.
+// Decoder is the decoder part of the Seq2Seq model.
 type Decoder struct {
 	Embedding *nn.Embedding
 	LSTM      *nn.LSTM
@@ -145,20 +144,20 @@ type Decoder struct {
 	// solely on the compressed final encoder state. Nil disables it.
 	CrossAttn *nn.MultiHeadCrossAttention
 	// Copy is the pointer/copy mechanism over the decoder's own output
-	// history. Nil disables it (all non-gocode domains): decoding is then
-	// exactly the pre-copy behavior, so old checkpoints stay valid.
+	// history. Nil disables it: decoding is then exactly the pre-copy
+	// behavior, so old checkpoints stay valid.
 	Copy *CopyGate
-	// EncoderCopy is the pointer/copy mechanism over the ENCODER's input:
+	// EncoderCopy is the pointer/copy mechanism over the encoder's input:
 	// at each decode step it attends over the encoder's per-timestep
 	// states and biases the logits toward the input tokens (file paths,
 	// signatures, identifiers). This is what lets the model reproduce
 	// input-specific tokens verbatim instead of retrieving memorized
-	// answers. Nil disables it (all non-codeintent domains).
+	// answers. Nil disables it.
 	EncoderCopy *CopyGate
-	// PtrGen is the pointer-generator head over the ENCODER's input
-	// positions (see ptrgen.go). Nil for every domain except the
-	// speccopy probe: training and prediction then use the baseline
-	// paths, so old checkpoints stay valid.
+	// PtrGen is the pointer-generator head over the encoder's input
+	// positions (see ptrgen.go). Set only for the speccopy domain;
+	// nil elsewhere, and training and prediction then use the
+	// baseline paths, so old checkpoints stay valid.
 	PtrGen *PointerGen
 }
 
@@ -182,13 +181,12 @@ func NewDecoder(outputVocabSize, embeddingDim, hiddenDim int) (*Decoder, error) 
 	if err != nil {
 		return nil, fmt.Errorf("failed to create MoE layer for decoder: %w", err)
 	}
-	// Note: CrossAttn is nil by default. It is enabled per-domain in
-	// real_seq2seq_train.go (codeintent-only for now); a nil CrossAttn
-	// means exactly the pre-attention behavior, so other domains and their
-	// existing models are untouched.
+	// CrossAttn is nil by default and enabled per domain by the
+	// caller; nil means exactly the pre-attention behavior, so
+	// other domains and their existing models are untouched.
 	return &Decoder{
 		Embedding: nn.NewEmbedding(outputVocabSize, embeddingDim),
-		LSTM:      lstm, // Input to LSTM will be embedded token + context
+		LSTM:      lstm,
 		MoE:       moe,
 		Output:    outputLayer,
 		CrossAttn: nil,
@@ -317,8 +315,8 @@ func (d *Decoder) ForwardCopy(inputTokenID *tensor.Tensor, hidden, cell *tensor.
 }
 
 // Parameters returns all learnable parameters of the Decoder.
-func (d *Decoder) Parameters() []*tensor.Tensor { // Changed here
-	params := []*tensor.Tensor{} // Changed here
+func (d *Decoder) Parameters() []*tensor.Tensor {
+	params := []*tensor.Tensor{}
 	params = append(params, d.Embedding.Parameters()...)
 	params = append(params, d.LSTM.Parameters()...)
 	if d.MoE != nil {
@@ -340,7 +338,7 @@ func (d *Decoder) Parameters() []*tensor.Tensor { // Changed here
 	return params
 }
 
-// Seq2Seq represents the complete Encoder-Decoder model.
+// Seq2Seq is the complete Encoder-Decoder model.
 type Seq2Seq struct {
 	Encoder     *Encoder
 	Decoder     *Decoder
@@ -350,13 +348,10 @@ type Seq2Seq struct {
 	ExactMap    map[string]string
 	// BeamWidth > 1 makes PredictWithTrace decode by beam search
 	// (cumulative log-probability, no length normalization) instead of
-	// greedy argmax. Zero keeps the historical greedy loop. Only the
-	// chat's social model opts in — beam width 4 was judged on the
-	// social model alone (decode-upgrades probe, 2026-11-05: held-out
-	// want-hits 9/41 vs greedy's 8/41, 3 judged wins to 1 loss, fully
-	// deterministic); every other domain, and training/eval, keeps
-	// greedy. Not serialized: a freshly loaded model stays greedy
-	// until a caller opts in.
+	// greedy argmax. Zero keeps the greedy loop. Only the chat's
+	// social model opts in; every other domain, and training/eval,
+	// keeps greedy. Not serialized: a freshly loaded model stays
+	// greedy until a caller opts in.
 	BeamWidth int
 }
 
@@ -392,8 +387,8 @@ func (m *Seq2Seq) SetExactMap(mappings map[string]string) {
 }
 
 // Parameters returns all learnable parameters of the Seq2Seq model.
-func (m *Seq2Seq) Parameters() []*tensor.Tensor { // Changed here
-	params := []*tensor.Tensor{} // Changed here
+func (m *Seq2Seq) Parameters() []*tensor.Tensor {
+	params := []*tensor.Tensor{}
 	params = append(params, m.Encoder.Parameters()...)
 	params = append(params, m.Decoder.Parameters()...)
 	return params
@@ -484,7 +479,6 @@ func (m *Seq2Seq) Forward(inputIDs, targetIDs *tensor.Tensor) (*tensor.Tensor, e
 	return decoderOutputs, nil
 }
 
-// Predict generates a description given an input query.
 // ThoughtStep records what the model did at one decoding step: the token it
 // chose, the runners-up it considered, and which MoE experts it consulted
 // (with their gate weights). This is the model's honest, observable "thought
@@ -506,6 +500,7 @@ type ThoughtTrace struct {
 	NumExperts  int
 }
 
+// Predict generates a description given an input query.
 func (m *Seq2Seq) Predict(query string, maxLen int) (string, error) {
 	answer, _, err := m.PredictWithTrace(query, maxLen)
 	return answer, err
@@ -698,21 +693,21 @@ func (m *Seq2Seq) PredictWithTrace(query string, maxLen int) (string, *ThoughtTr
 	return decodedDescription, trace, nil
 }
 
-// ---------------------------------------------------------------------------
 // Beam search decoding (PredictWithTrace when BeamWidth > 1).
 //
-// Score = cumulative log-probability (log-softmax of the banned logits),
-// summed per step; NO length normalization. The greedy loop's hard bans
-// apply per beam, relative to that beam's own history: its previous token
-// and any bigram it has already produced are forbidden. Each live beam
-// expands its top-BeamWidth tokens; the pool is trimmed to BeamWidth by
-// score each step. A beam that emits EOS is finished and stops expanding
-// but stays in the pool, competing by score. The winner is the
-// highest-score finished beam, or the highest-score live beam if none
-// finished by maxLen. Decoder state (LSTM hidden/cell, plus copy-gate
-// history when the decoder carries one) is cloned per beam. The search
-// is fully deterministic: same model, same input, same reply.
-// ---------------------------------------------------------------------------
+// The score is cumulative log-probability (log-softmax of the
+// banned logits), summed per step, with no length normalization.
+// The greedy loop's hard bans apply per beam, relative to that
+// beam's own history: its previous token and any bigram it has
+// already produced are forbidden. Each live beam expands its
+// top-BeamWidth tokens; the pool is trimmed to BeamWidth by score
+// each step. A beam that emits EOS is finished and stops
+// expanding but stays in the pool, competing by score. The winner
+// is the highest-score finished beam, or the highest-score live
+// beam if none finished by maxLen. Decoder state (LSTM
+// hidden/cell, plus copy-gate history when the decoder carries
+// one) is cloned per beam. The search is fully deterministic:
+// same model, same input, same reply.
 
 type beamState struct {
 	tokens     []int

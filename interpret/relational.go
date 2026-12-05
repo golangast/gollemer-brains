@@ -9,7 +9,7 @@ import (
 
 // Relation-aware inference: the relation as a third
 // factor. The factorized fallback composes kind +
-// object words; this composition runs on the COMMAND
+// object words; this composition runs on the command
 // side and composes relation + object: when the matcher
 // abstains on a line, the line's own relational shape
 // (RelationCues — the relations its words name) plus
@@ -18,11 +18,11 @@ import (
 // declaration fits both factors. The discipline is the
 // fallback's: uniqueness or abstention.
 //
-// Only STATED relations compose. A declaration that
+// Only stated relations compose. A declaration that
 // never named its relations participates exactly as it
 // always did — through the matcher alone — so a
 // registry with no stated relations reads every line
-// the way it did before this round.
+// the old way.
 
 // declObjectWords is the set of typed object words a
 // declaration's own text carries — the object factor
@@ -125,10 +125,9 @@ func composeRelational(reg *cmdmatch.Registry, line string) (cmdmatch.Declaratio
 // that same thing. When the matched declaration states
 // a move relation, the line carries a cancels cue, and
 // the cue's target — the words right after the cancel
-// word — IS one of the values seated in the move's
-// slots, the read is torn in the round-4 sense and must
-// be withheld, not blended. It returns a plain
-// description of the tear.
+// word — is one of the values seated in the move's
+// slots, the read is torn and must be withheld, not
+// blended. It returns a plain description of the tear.
 func RelationConflict(line string, decl cmdmatch.Declaration, slots map[string]string) (string, bool) {
 	moves := false
 	for _, r := range decl.Relations {

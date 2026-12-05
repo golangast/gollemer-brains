@@ -1,36 +1,33 @@
 package seq2seq
 
 // Verbatim decoding for the pointer-generator: PredictPtrGen
-// with the output kept as SURFACE words from the user's own
+// with the output kept as surface words from the user's own
 // input wherever the copy branch did the work.
 //
-// Why this exists (the phrasing layer, 2026-10-30): the layer's
-// held-out names are, by design, words the vocabulary has never
-// seen — they encode to the UNK id, and the plain decoder can
+// Held-out names are, by design, words the vocabulary has never
+// seen: they encode to the UNK id, and the plain decoder can
 // only ever hand back the string "UNK" for them. But the copy
-// mechanism knows exactly WHERE the name sits: the attention
-// distribution points at its input position. So when the
+// mechanism knows where the name sits — the attention
+// distribution points at its input position — so when the
 // winning token is UNK, the emitted word is the input word at
 // the most-attended position. The same substitution applies
-// when a known token wins mostly on copy mass — the vocabulary
-// only knows names lowercased (training lowercases), so the
+// when a known token wins mostly on copy mass: the vocabulary
+// knows names only lowercased (training lowercases), so the
 // surface word restores the case the user typed ("Jim", not
-// "jim"). Generated words (grammar words the generation branch
-// produced) come from the vocabulary as usual.
+// "jim"). Generated words come from the vocabulary as usual.
 //
-// Training meets this halfway: the phrasing trainer masks slot
-// tokens to UNK in a fraction of its pairs, so "emit UNK by
-// copying the attended position" is a behavior the model
-// actually practiced, and the decoder state fed back after a
-// copied word is the UNK id — exactly the masked-training
-// condition.
+// Training meets this halfway: the trainer masks slot tokens
+// to UNK in a fraction of its pairs, so "emit UNK by copying
+// the attended position" is a practiced behavior, and the
+// decoder state fed back after a copied word is the UNK id —
+// exactly the masked-training condition.
 //
 // One discipline differs from PredictPtrGen: the repeated-
-// bigram mask RESETS at the "##" piece separator. A compound
+// bigram mask resets at the "##" piece separator. A compound
 // answer legitimately repeats bigrams across its pieces ("add
 // a … ## add a …"), and the mask's job — stopping degenerate
 // loops — is per-piece work; the layer above validates every
-// piece against the real parsers anyway.
+// piece anyway.
 
 import (
 	"fmt"
@@ -55,8 +52,8 @@ const verbatimSep = "##"
 // survive as the single tokens the vocabulary knows them as.
 // (NormalizeQuery drops dots everywhere, which would mangle
 // file names into words the copy mechanism cannot restore.)
-// The phrasing trainer encodes its inputs with this same
-// function, so training and inference see identical streams.
+// The trainer encodes its inputs with this same function, so
+// training and inference see identical streams.
 func VerbatimTokens(query string) []string {
 	runes := []rune(query)
 	var toks []string

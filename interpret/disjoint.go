@@ -3,7 +3,7 @@ package interpret
 import "github.com/golangast/gollemer-brains/intent"
 
 // Disjointness: a validation check on the intent read.
-// Some kinds are action POLARITIES — one brings a thing
+// Some kinds are action polarities — one brings a thing
 // into being, the other takes it out; one starts a
 // thing, the other stops it. A single line cannot mean
 // both, so when the classifier's top two reads sit in
@@ -14,58 +14,43 @@ import "github.com/golangast/gollemer-brains/intent"
 // the line continues down the ordinary abstention path:
 // the factorized fallback may still compose a read (its
 // whole-object-set evidence is a different standard than
-// the torn softmax, and if it composes exactly one
-// label, that label stands), the kind guess still
-// routes, and silence or a teach offer still close the
-// line. Nothing is blended and nothing is picked by the
-// hair.
+// the torn softmax), the kind guess still routes, and
+// silence or a teach offer still close the line. Nothing
+// is blended and nothing is picked by the hair.
 //
-// The pairs, derived from the kind semantics:
+// The pairs, from the kind semantics:
 //
 //   - make × remove: bringing into being vs taking out
-//     of being (create_file against delete_file is the
-//     torn pair the seam lines actually produce —
-//     "do not copy the file" reads delete_file over
-//     copy_file on negation-blindness alone).
+//     of being ("do not copy the file" reads delete_file
+//     over copy_file on negation-blindness alone).
 //   - schedule × remove: putting a future thing on the
-//     books vs cancelling/removing — the canonical
-//     set-vs-cancel opposition.
+//     books vs cancelling it — the canonical set-vs-
+//     cancel opposition.
 //   - play × remove: starting a thing vs stopping it.
 //
 // Deliberately NOT paired: find against anything (a
 // question can ride along with any neighbourhood, and
-// find's near-ties with talk are the speaking corpus's
-// ordinary traffic — withholding them would silence
-// good reads); talk against anything (talk is the
-// diffuse neighbourhood — greetings and feelings are
-// not the opposite of a reminder, even though the main
-// corpus files cancel_stop under talk, so the
-// schedule-vs-cancel opposition cannot be stated at
+// find's near-ties with talk are ordinary traffic —
+// withholding them would silence good reads); talk
+// against anything (talk is the diffuse neighbourhood —
+// greetings are not the opposite of a reminder, even
+// though the corpus files cancel_stop under talk, so
+// the schedule-vs-cancel opposition cannot be stated at
 // kind level without also claiming schedule opposes
 // greeting); and same-kind rivals never trigger the
 // check at all (struct vs field is a sibling miss, a
-// different wart, untouched here).
+// different wart).
 //
-// The pairs name the MAIN corpus's kinds. A corpus with
-// its own kind tree (an adopter's, say) simply has no
-// declared oppositions until it shares these kind names
-// — the check fires on kind names, not on positions.
+// The pairs name the main corpus's kinds. A corpus with
+// its own kind tree simply has no declared oppositions
+// until it shares these kind names — the check fires on
+// kind names, not on positions.
 //
 // Near-equal is DisjointGap on the two probabilities —
-// the same 0.10 the near-tie question uses on matcher
-// scores, the repo's standing "too close to call"
-// distance. Measured before building: across the router
-// exam, the speaking probes, the factor probes and the
-// seam lines of the main corpus, NO line's confident
-// read has a disjoint-kind runner-up within the gap —
-// the check fires zero times on the fences and exists
+// the repo's standing "too close to call" distance. The
+// check fires zero times on the frozen fences; it exists
 // for the genuinely torn read, the shape new data (or
 // another user's corpus) brings.
-//
-// This check lived in examples/customcmd until the
-// packaging round moved it here, under the programs
-// that use it; customcmd calls it through a thin
-// adapter and its behaviour is unchanged.
 const DisjointGap = 0.10
 
 // disjointKindPairs is the pair list above, as a set of

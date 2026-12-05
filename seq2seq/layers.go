@@ -1,40 +1,34 @@
 package seq2seq
 
-// Layers pilot (2026-11-12): generic intermediate layers for the
-// social seq2seq, each with one narrow job, each entering as an
-// added feature or a conditioning signal — never as a channel the
-// reply must pass through. The design, bars, and ablation schedule
-// are pre-registered in ~/workspace/layers-pilot-scratch/DESIGN.md.
+// LayersModel wraps a Seq2Seq with generic intermediate layers,
+// each with one narrow job, each entering as an added feature or
+// a conditioning signal — never as a channel the reply must pass
+// through. With every layer off the model is not constructed at
+// all: the layers trainer is a separate entry point, and the
+// production trainer and Predict paths never see this type. All
+// layer parameters train jointly with the word model in
+// TrainBatchLayers (train_layers.go).
 //
-// AMENDMENT (2026-11-12, DESIGN §12): the original flat CONCEPT
-// layer (3 segment gist codes) plus the standalone INTENT and TONE
-// layers are replaced by John's hybrid FRAME: one coarse TOP CODE
-// for the reply's gist, a SLOTTED FRAME under it (ACT and TONE
-// slots — the intent/tone derivations absorbed as the frame's
-// slots — and a TOPIC slot carried from the input by construction),
-// and a deterministic RE-CORRECTION LOOP at inference that checks
-// the filled frame for consistency and re-picks offending slots.
-// The frame is the organizing structure; char, class, copy, turn,
-// and memory are otherwise unchanged, except TURN now consumes the
-// previous reply's TOP CODE instead of the old segment codes.
+// The frame is the organizing structure: one coarse top code for
+// the reply's gist, act and tone slots under it (the old intent
+// and tone derivations, absorbed as slots), a topic slot carried
+// from the input by construction, and a deterministic repair
+// loop at inference that checks the filled frame for consistency
+// and re-picks offending slots. Turn consumes the previous
+// reply's top code.
 //
-// LayersModel wraps the production Seq2Seq untouched: with every
-// layer off it is not constructed at all (the layers trainer is a
-// separate entry point), and the production trainer/chat paths
-// never see this type. All layer parameters are trained jointly
-// with the word model by TrainBatchLayers (train_layers.go).
+// The layers:
 //
-// Layer inventory (DESIGN §3 as amended by §12):
-//   char    — mean char-trigram embedding added to token embeddings
-//   class   — word-class embedding added to token embeddings
-//   frame   — top code (prefix) + act/tone slots (seed), with the
-//             repair loop at inference; variants frame-top (top
-//             code only) and frame-slots (slots only) are training
-//             arms selected through the same layer list
-//   copy    — the house PointerGen over encoder input positions
-//   turn    — previous reply's top code, seed conditioning
-//   memory  — session facts as encoder-input prefix tokens
-//             (trainer-side input construction; no parameters here)
+//	char    mean char-trigram embedding added to token embeddings
+//	class   word-class embedding added to token embeddings
+//	frame   top code (prefix) + act/tone slots (seed), with the
+//	        repair loop at inference; the variants frame-top
+//	        (top code only) and frame-slots (slots only) are
+//	        training arms selected through the same layer list
+//	copy    the PointerGen head over encoder input positions
+//	turn    previous reply's top code, seed conditioning
+//	memory  session facts as encoder-input prefix tokens
+//	        (trainer-side input construction; no parameters here)
 
 import (
 	"encoding/gob"
@@ -67,31 +61,29 @@ type LayersConfig struct {
 	FrameTopOnly   bool
 	FrameSlotsOnly bool
 
-	// FrameSoft is the concept-v2 variant (CONCEPT_V2_DESIGN §3):
-	// the top code conditions the decoder as the head's
-	// softmax-weighted BLEND of code embeddings — the prefix step
-	// and the slot heads' top conditioning both read the
-	// distribution, never an argmax row — and the word/slot
-	// losses backpropagate through the blend into the head.
-	// Requires the top code; with it off, every frame path is
-	// the v1 argmax behavior, byte-identical.
+	// FrameSoft is the soft frame variant: the top code
+	// conditions the decoder as the head's softmax-weighted
+	// blend of code embeddings — the prefix step and the slot
+	// heads' top conditioning both read the distribution, never
+	// an argmax row — and the word/slot losses backpropagate
+	// through the blend into the head. Requires the top code;
+	// with it off, every frame path is the argmax behavior.
 	FrameSoft bool
 
 	NumClasses  int // word-class count (class 0 = specials)
 	NumAct      int // act slot values (intent derivation classes)
 	NumTone     int // tone slot values
-	NumTopCodes int // top-code clusters (DESIGN §12)
+	NumTopCodes int // top-code clusters
 	CharBuckets int // char-trigram hash buckets
 	CharDim     int // char embedding width (= encoder embedding dim)
 	EmbedDim    int
 	HiddenDim   int
-	TopWeight   float32 // aux loss weights (§12: top heaviest,
-	ActWeight   float32 // slots at the house intent/tone weight)
+	TopWeight   float32 // aux loss weights: top heaviest,
+	ActWeight   float32 // slots lighter
 	ToneWeight  float32
 }
 
-// DefaultLayersConfig returns the registered constants (DESIGN §3
-// as amended by §12).
+// DefaultLayersConfig returns the standard layer constants.
 func DefaultLayersConfig() LayersConfig {
 	return LayersConfig{
 		NumClasses:  48,
@@ -117,8 +109,8 @@ func (c LayersConfig) HasTop() bool { return c.Frame && !c.FrameSlotsOnly }
 func (c LayersConfig) HasSlots() bool { return c.Frame && !c.FrameTopOnly }
 
 // On returns the layer switch by name ("char", "class", ...).
-// "intent", "tone", and "concept" are pre-amendment names and are
-// gone: the frame absorbed them (DESIGN §12).
+// The old names "intent", "tone", and "concept" are gone: the
+// frame absorbed them.
 func (c LayersConfig) On(name string) bool {
 	switch name {
 	case "char":
@@ -139,7 +131,7 @@ func (c LayersConfig) On(name string) bool {
 
 // Set switches one layer by name; unknown names are an error. The
 // frame variants are selected with "frame-top" / "frame-slots";
-// the concept-v2 soft frame with "frame-soft".
+// the soft frame with "frame-soft".
 func (c *LayersConfig) Set(name string, on bool) error {
 	switch name {
 	case "char":
@@ -166,10 +158,10 @@ func (c *LayersConfig) Set(name string, on bool) error {
 	return nil
 }
 
-// ToneLexicon is the derived tone vocabulary (DESIGN §3.4). It
-// travels inside the layers gob: the repair loop's tone check
-// re-reads the input's tone with it at inference, so the scorer
-// needs it without side files.
+// ToneLexicon is the derived tone vocabulary. It travels inside
+// the layers gob: the repair loop's tone check re-reads the
+// input's tone with it at inference, so the scorer needs it
+// without side files.
 type ToneLexicon struct {
 	Bright  []string `json:"bright"`
 	Low     []string `json:"low"`
@@ -179,9 +171,9 @@ type ToneLexicon struct {
 // ToneOf applies the registered tone rule to a word sequence: any
 // worried hit labels worried, else any bright hit labels bright,
 // else any low hit labels low; no hit is neutral (0). Class ids:
-// 0 neutral, 1 bright, 2 low, 3 worried. This is the single
-// implementation of the rule — the chat derivations label training
-// pairs with it and the repair loop re-reads inputs with it.
+// 0 neutral, 1 bright, 2 low, 3 worried. It is the single
+// implementation of the rule: training pairs are labeled with it
+// and the repair loop re-reads inputs with it.
 func (l ToneLexicon) ToneOf(words []string) int {
 	bright, low := false, false
 	in := func(list []string, w string) bool {
@@ -250,7 +242,7 @@ type LayersModel struct {
 }
 
 // LayersDerivations carries the corpus derivations a layers model
-// needs at construction (produced by the chat package, DESIGN §4).
+// needs at construction.
 type LayersDerivations struct {
 	ClassOf      []int       // per token id (len = vocab size)
 	TopCentroids [][]float32 // NumTopCodes x vocab size
@@ -483,18 +475,18 @@ func (m *LayersModel) classOf(id int) int {
 	return m.ClassOf[id]
 }
 
-// DeriveReplyTop names a token sequence's TOP CODE with the
-// derivation centroids (DESIGN §12): the sequence's L2-normalized
+// DeriveReplyTop names a token sequence's top code with the
+// derivation centroids: the sequence's L2-normalized
 // bag-of-words is assigned its nearest centroid (cosine). The
 // second result is false for an empty (or all-out-of-range)
-// sequence, which has no top code. Used for teacher frames (chat
-// derivations), turn threading, and the round-trip check.
+// sequence, which has no top code. Used for teacher frames, turn
+// threading, and the round-trip check.
 func (m *LayersModel) DeriveReplyTop(tokenIDs []int) (int, bool) {
 	return DeriveTopWithCentroids(tokenIDs, m.TopCentroids)
 }
 
-// DeriveTopWithCentroids is the shared top-coding function (the
-// chat derivations call it too, before a model exists).
+// DeriveTopWithCentroids is the shared top-coding function,
+// usable before a model exists.
 func DeriveTopWithCentroids(tokenIDs []int, centroids [][]float32) (int, bool) {
 	if len(centroids) == 0 || len(tokenIDs) == 0 {
 		return 0, false

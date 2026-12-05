@@ -1,26 +1,26 @@
 package seq2seq
 
-// Layers pilot: greedy inference for LayersModel, mirroring the
-// production PredictWithTrace walk (same anti-degeneration bans)
-// with the layers' inference halves. The FRAME (DESIGN §12) is
-// predicted first — top code from the encoder state, act/tone
-// slots from the state plus the top code's seed row — then
-// CHECKED by the deterministic re-correction loop and repaired
-// (bounded re-picks of the lowest-confidence offending slot)
-// before the decoder renders under it: top code as the one-step
-// prefix, slots in the seed, copy mixing per step. On a model
-// trained with the soft frame (concept v2), the prefix and the
-// slot conditioning consume the head's DISTRIBUTION as a blend
-// of code rows; the nominal frame (argmax + slots) is still
-// what the checks judge, and a repair re-pick of the top
-// collapses the distribution to the re-picked code. The scorer's
-// switches ride on LayersPredictOptions: Disable forces trained
-// layers off at inference; NoRepair disables the loop (the loop's
-// own ablation); ShuffleTop permutes the predicted top code (the
-// registered decoration diagnostic); FrameTopOff/FrameSlotsOff
-// drop one frame half at inference. Switches are diagnostics on a
-// trained model, never ablation verdicts — ablation arms are
-// separate training runs.
+// Greedy inference for LayersModel, mirroring the production
+// PredictWithTrace walk (same anti-degeneration bans) with the
+// layers' inference halves. The frame is predicted first — top
+// code from the encoder state, act/tone slots from the state
+// plus the top code's seed row — then checked by the
+// deterministic repair loop and repaired (bounded re-picks of
+// the lowest-confidence offending slot) before the decoder
+// renders under it: top code as the one-step prefix, slots in
+// the seed, copy mixing per step. On a soft-frame model, the
+// prefix and the slot conditioning consume the head's
+// distribution as a blend of code rows; the nominal frame
+// (argmax + slots) is still what the checks judge, and a repair
+// re-pick of the top collapses the distribution to the re-picked
+// code.
+//
+// The switches on LayersPredictOptions are diagnostics on a
+// trained model, never ablation verdicts: Disable forces
+// trained layers off at inference, NoRepair disables the loop
+// (the loop's own ablation), ShuffleTop permutes the predicted
+// top code, FrameTopOff/FrameSlotsOff drop one frame half at
+// inference. Ablation arms are separate training runs.
 
 import (
 	"fmt"
@@ -29,10 +29,10 @@ import (
 	"github.com/golangast/gollemer-brains/tensor"
 )
 
-// MaxRepairPicks bounds the re-correction loop (DESIGN §12): at
-// most this many slot re-picks across the pre-render checks and
-// the round-trip check; a frame still inconsistent after the
-// bound is used as-is and reported (Residual).
+// MaxRepairPicks bounds the repair loop: at most this many slot
+// re-picks across the pre-render checks and the round-trip
+// check; a frame still inconsistent after the bound is used
+// as-is and reported (Residual).
 const MaxRepairPicks = 3
 
 // LayersPredictOptions carries the per-call layer state.
@@ -46,9 +46,9 @@ type LayersPredictOptions struct {
 	PrevReplyIDs  []int           // previous reply tokens (turn layer); nil = no previous turn
 	MaxLen        int             // 0 = 60 (the house scorers' cap)
 
-	// Soft-frame diagnostics (concept v2; meaningful only on a
-	// model trained with frame-soft — on a hard model both are
-	// no-ops, as there is no distribution to reshape).
+	// Soft-frame diagnostics (meaningful only on a model trained
+	// with frame-soft — on a hard model both are no-ops, as there
+	// is no distribution to reshape).
 	ShuffleTopDist bool // rotate the effective top distribution by one code (mass of k moves to k+1); held fixed under repair
 	ForceArgmax    bool // collapse the effective distribution to one-hot at its argmax (the commitment ablation)
 }
@@ -67,13 +67,12 @@ type FrameState struct {
 	Top, Act, Tone                int // -1 when the part is absent
 	TopConf, ActConf, ToneConf    float32
 	topProbs, actProbs, toneProbs []float32
-	// topDist is the EFFECTIVE top distribution the decoder
+	// topDist is the effective top distribution the decoder
 	// consumes (soft-frame models only; nil on hard models,
 	// where the decoder reads Top's row directly). It starts as
 	// the head's distribution; a repair re-pick of the top
 	// collapses it to one-hot at the re-picked code — the
-	// deterministic checker may commit where the head may not
-	// (CONCEPT_V2_DESIGN §3).
+	// deterministic checker may commit where the head may not.
 	topDist []float32
 }
 
@@ -147,7 +146,7 @@ func (m *LayersModel) PredictLayers(inputIDs []int, surfaces []string, opts Laye
 	encFinal := make([]float32, hidden)
 	copy(encFinal, encOut.Data[(T-1)*hidden:T*hidden])
 
-	// ---- Frame: predict, check, repair (DESIGN §12).
+	// ---- Frame: predict, check, repair.
 	hasTop, hasSlots := m.frameParts(opts)
 	frame := FrameState{Top: -1, Act: -1, Tone: -1}
 	topFixed := false
@@ -169,9 +168,9 @@ func (m *LayersModel) PredictLayers(inputIDs []int, surfaces []string, opts Laye
 			}
 		}
 		if opts.ForceArgmax {
-			// The commitment ablation (concept v2): the same
-			// weights, the distribution collapsed to its argmax
-			// before any repair — v1's conditioning, exactly.
+			// The commitment ablation: the same weights, the
+			// distribution collapsed to its argmax before any
+			// repair — the hard frame's conditioning, exactly.
 			frame.commitDist()
 		}
 		if opts.ShuffleTopDist && frame.topDist != nil {
@@ -361,14 +360,14 @@ type frameContext struct {
 	triedTone map[int]bool
 }
 
-// repairFrame runs the re-correction loop (DESIGN §12): the
-// pre-render checks, then render + round-trip, re-picking the
-// lowest-confidence offending slot (others held fixed) at most
-// MaxRepairPicks times. Returns the repair log, whether the
-// frame is still inconsistent at the bound, and the render made
-// under the settled frame when one exists (nil when the bound
-// was hit on a pre-render check — the caller then renders with
-// the best frame it has). The frame is updated in place.
+// repairFrame runs the repair loop: the pre-render checks, then
+// render + round-trip, re-picking the lowest-confidence
+// offending slot (others held fixed) at most MaxRepairPicks
+// times. Returns the repair log, whether the frame is still
+// inconsistent at the bound, and the render made under the
+// settled frame when one exists (nil when the bound was hit on
+// a pre-render check — the caller then renders with the best
+// frame it has). The frame is updated in place.
 func (m *LayersModel) repairFrame(fr *FrameState, encFinal []float32, surfaces []string, hasTop, hasSlots, topFixed bool, render func(FrameState) (rendered, error)) ([]string, bool, *rendered, error) {
 	ctx := &frameContext{
 		surfaces:  surfaces,

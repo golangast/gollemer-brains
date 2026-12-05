@@ -7,33 +7,26 @@ import (
 	"github.com/golangast/gollemer-brains/cmdmatch"
 )
 
-// The span-copy binder: the mechanism fix for the extractor's
-// unseen-name wall. The trained extractor GENERATES slot values
-// from its learned vocabulary, so a name it never saw comes out
-// as a name it did ("quinn" -> "henrik") — four rounds of
-// training-data changes scored exactly zero on fresh open-class
-// names. This pass takes the other road: for the script the
-// matcher chose, each declared slot's value is LIFTED VERBATIM
-// from the user's own line, anchored on the slot words the
-// script's declaration already carries ("from", "to", "in the
-// … folder", "called", "at", "on"). A lifted value is by
-// construction a substring of the line, word for word — it
-// cannot be a substitution, because it was never generated.
+// The span-copy binder. The trained extractor generates
+// slot values from its learned vocabulary, so a name it
+// never saw comes out as a name it did ("quinn" ->
+// "henrik") — training-data changes scored exactly zero
+// on fresh open-class names. This pass takes the other
+// road: for the script the matcher chose, each declared
+// slot's value is lifted verbatim from the user's own
+// line, anchored on the slot words the declaration
+// already carries ("from", "to", "in the … folder",
+// "called", "at", "on"). A lifted value is by
+// construction a substring of the line, word for word —
+// it cannot be a substitution, because it was never
+// generated.
 //
-// Precedence: a span found with its anchor present WINS over
-// the extractor's value for that slot — the extractor's known
-// failure is exactly there. The extractor still fills slots
-// with no anchor in the line, and still handles lines the span
-// pass cannot parse. Nothing is retrained; the matcher, the
-// router, and every data file are untouched. The pass runs
-// wherever values are seated: the single-line presentation
-// (present, and through it the tie and correction flows), plan
-// steps (buildPlan), and routine steps (expandRoutineSteps).
-//
-// The binder lived in examples/customcmd until the packaging
-// round moved it here, under the programs that use it;
-// customcmd calls it through a thin adapter and its
-// behaviour is unchanged.
+// Precedence: a span found with its anchor present wins
+// over the extractor's value for that slot — the
+// extractor's known failure is exactly there. The
+// extractor still fills slots with no anchor in the
+// line, and still handles lines the span pass cannot
+// parse. Nothing is retrained.
 
 // SpanWord is one whitespace-delimited word of a line, with
 // the byte offsets of its raw form and a normalised form
@@ -165,15 +158,13 @@ func ClaimAnchors(decl cmdmatch.Declaration, words []SpanWord) []AnchorHit {
 }
 
 // fileSeatWords are the announcement words that can
-// introduce a file's name in a line — the words the
-// anchor table uses to introduce name and title values
-// ("a file named jim.go", "a file called cat.txt"). At
-// the head of a file span they are the seat, not the
-// value — whether or not this declaration's description
-// happens to use them, which the stop set alone cannot
-// know (a description that says "named" leaves "called"
-// and "titled" as ordinary words, and they seated as the
-// value exactly as "named" had).
+// introduce a file's name in a line ("a file named
+// jim.go", "a file called cat.txt"). At the head of a
+// file span they are the seat, not the value — whether
+// or not this declaration's description happens to use
+// them, which the stop set alone cannot know: a
+// description that says "named" leaves "called" and
+// "titled" as ordinary words, free to seat as the value.
 var fileSeatWords = map[string]bool{
 	"named": true, "called": true, "titled": true,
 }
@@ -210,15 +201,14 @@ func spanStopWords(decl cmdmatch.Declaration) map[string]bool {
 		if spanFillers[w.Norm] || anchors[w.Norm] {
 			continue
 		}
-		// A dotted token in a description is a NAME the
+		// A dotted token in a description is a name the
 		// description gives as its example value ("… a
 		// file named jim.go …"), not prose: when the line
-		// repeats it, it IS the value being seated, and
-		// treating it as a stop word ended the span one
-		// word before it — the region for "create a file
-		// named jim.go" stopped at "named", which then
-		// seated as the value. Prose words carry no dot;
-		// names do.
+		// repeats it, it IS the value being seated.
+		// Treating it as a stop word ended the span one
+		// word before it, and the seat word then seated
+		// as the value. Prose words carry no dot; names
+		// do.
 		if strings.Contains(w.Norm, ".") {
 			continue
 		}
@@ -278,8 +268,9 @@ var spanContainers = map[string]bool{
 	"well": true, "environment": true,
 }
 
-// placeSlot reports whether a slot belongs to the place
-// family, whose spans get determiner and container trims.
+// spanPlaceSlot reports whether a slot belongs to the
+// place family, whose spans get determiner and container
+// trims.
 func spanPlaceSlot(slot string) bool {
 	switch slot {
 	case "from", "to", "folder", "directory", "dir", "place", "env":
@@ -304,17 +295,16 @@ func cleanSpan(slot string, words []SpanWord, idxs []int, stop map[string]bool, 
 	}
 	if slot == "file" {
 		// A file value is one token ("cat.txt"): the
-		// first word of the region that can BE the value.
-		// The region can open with a seat word the value
-		// was announced with — "named" in "a file named
-		// jim.go", a word of the declaration's own
+		// first word of the region that can be the value.
+		// The region can open with the seat word the
+		// value was announced with — "named" in "a file
+		// named jim.go", a word of the declaration's own
 		// description (the stop set) or a filler — and
 		// taking the region's first word seated that seat
-		// word as the value (file=named, in the open).
-		// A dotted token always qualifies: file names
-		// carry their dot, seat words never do. When no
-		// word qualifies, fall back to the region's first
-		// word — the behaviour before this rule.
+		// word as the value. A dotted token always
+		// qualifies: file names carry their dot, seat
+		// words never do. When no word qualifies, the
+		// region's first word stands.
 		pick := idxs[0]
 		for _, ix := range idxs {
 			w := words[ix]

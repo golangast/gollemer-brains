@@ -1,25 +1,24 @@
 package seq2seq
 
-// Indexed-UNK verbatim decoding for phrasing attempt 2
-// (2026-10-31). Run 1's verbatim decoder had a structural
-// blindness: every out-of-vocabulary input word encodes to the
-// same UNK id, so a sentence carrying TWO unseen slot values
-// ("add instantiation of struct Tend to handler Sift", both
-// names unseen) shows the encoder two identical tokens, and
-// which one a copied UNK means is left to attention argmax —
-// a guess that swaps type and handler whenever attention
-// wavers.
+// Indexed-UNK verbatim decoding. Plain verbatim decoding has a
+// structural blindness: every out-of-vocabulary input word
+// encodes to the same UNK id, so a sentence carrying two unseen
+// slot values ("add instantiation of struct Tend to handler
+// Sift", both names unseen) shows the encoder two identical
+// tokens, and which one a copied UNK means is left to attention
+// argmax — a guess that swaps type and handler whenever
+// attention wavers.
 //
-// The indexed discipline removes the ambiguity. The model's
-// vocabulary carries MaxIndexedUnk placeholder tokens,
-// unk1..unk8. Encoding assigns each DISTINCT unknown word the
-// next index in order of first appearance in the input; the
-// trainer masks slot values with the same per-value index in
-// input and target (see the phrasing2 trainer), so emitting
-// unk<k> is a practiced, unambiguous act: "copy the k-th
-// unknown". Decoding substitutes the k-th unknown's surface
-// word deterministically — no attention guess. Plain UNK keeps
-// run 1's attention substitution (wrapper noise trained it).
+// The indexed discipline removes the ambiguity. The vocabulary
+// carries MaxIndexedUnk placeholder tokens, unk1..unk8.
+// Encoding assigns each distinct unknown word the next index in
+// order of first appearance in the input; the trainer masks
+// slot values with the same per-value index in input and
+// target, so emitting unk<k> is a practiced, unambiguous act:
+// "copy the k-th unknown". Decoding substitutes the k-th
+// unknown's surface word deterministically — no attention
+// guess. Plain UNK keeps the plain decoder's attention
+// substitution (wrapper noise trained it).
 //
 // Everything else — greedy mixture decoding, per-piece bigram
 // reset at "##", surface-case restoration for known copied

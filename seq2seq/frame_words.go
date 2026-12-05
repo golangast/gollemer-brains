@@ -1,16 +1,14 @@
 package seq2seq
 
-// Layers pilot (DESIGN §12): the frame's TOPIC slot is the
-// input's content words, carried by construction. Content is
-// defined against the closed class: FunctionWords below is the
-// registered function-word set (articles, pronouns, auxiliaries,
-// prepositions, conjunctions, wh-words, and discourse particles —
-// a closed class of English, stated as a linguistic given like
-// the frozen mutator's smaller drop set {the,a,an,to,of,in,on,
-// for}). A content word is any other token containing a letter.
-// The single implementation lives here: the frame's topic record,
-// the round-trip topic diagnostic, and the combination-holdout
-// tagging (chat package) all read it the same way.
+// A frame's topic slot is the input's content words, carried by
+// construction. Content is defined against the closed class:
+// FunctionWords below is the registered function-word set
+// (articles, pronouns, auxiliaries, prepositions, conjunctions,
+// wh-words, and discourse particles — a closed class of English).
+// A content word is any other token containing a letter. This is
+// the single implementation: the frame's topic record, the
+// round-trip topic check, and the holdout tagging all read it
+// the same way.
 
 import "unicode"
 

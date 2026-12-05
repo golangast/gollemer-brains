@@ -10,28 +10,26 @@ import (
 	"github.com/golangast/gollemer-brains/intent"
 )
 
-// The ontology (round 15, stage 1): the system's
-// classification, declared ONCE as data — kinds, the
-// concepts under them (with sub-kinds), each concept's
-// kind path, object words, object type and default
-// relations, the relation vocabulary, the value-type
-// vocabulary, the bindings between declared commands
-// and trained concepts, and each command's stated
-// shape. Before this file the same knowledge was real
-// but scattered: kinds lived in the corpus, relations
-// in cmdmatch's vocabulary, bindings in the registry,
-// properties in derivations run at read time. The
-// ontology assembles those sources into one declaration
-// (BuildOntology) that a validator can hold against the
-// sources themselves (Validate): every corpus label
-// resolves to a kind path, every binding resolves to a
-// concept, every relation's endpoints exist — and a
-// violation is REPORTED, never silently dropped.
+// The ontology: the system's classification, declared
+// once as data — kinds, the concepts under them (with
+// sub-kinds), each concept's kind path, object words,
+// object type and default relations, the relation
+// vocabulary, the value-type vocabulary, the bindings
+// between declared commands and trained concepts, and
+// each command's stated shape. The same knowledge used
+// to live scattered: kinds in the corpus, relations in
+// cmdmatch's vocabulary, bindings in the registry,
+// properties in derivations run at read time.
+// BuildOntology assembles those sources into one
+// declaration that Validate can hold against the
+// sources themselves: every corpus label resolves to a
+// kind path, every binding resolves to a concept, every
+// relation's endpoints exist — and a violation is
+// reported, never silently dropped.
 //
-// The declaration describes the system as it is. It
-// changes no behaviour: nothing in the read path
-// consults it in this stage. Later stages route and
-// check against it.
+// The declaration describes the system as it is; the
+// consistency checker (coherence.go) judges readings
+// against it.
 
 // Ontology is the whole declaration: one system's
 // kinds, concepts, vocabularies, bindings, and command

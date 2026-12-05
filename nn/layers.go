@@ -10,14 +10,14 @@ import (
 	. "github.com/golangast/gollemer-brains/tensor"
 )
 
-// weightIterator efficiently iterates over a flat weight array as a 2D matrix.
+// A weightIterator walks the positions of a flat weight array
+// as a 2D matrix, row by row; GetIndex gives the flat index of
+// the current position.
 type weightIterator struct {
-	data      []float32
 	inputDim  int
 	outputDim int
 	row       int
 	col       int
-	totalSize int
 }
 
 func (wi *weightIterator) Next() bool {
@@ -33,14 +33,13 @@ func (wi *weightIterator) GetIndex() int {
 	return wi.row*wi.outputDim + wi.col
 }
 
-func newWeightIterator(data []float32, inputDim, outputDim int) *weightIterator {
-	return &weightIterator{data: data, inputDim: inputDim, outputDim: outputDim, row: 0, col: -1, totalSize: inputDim * outputDim}
+func newWeightIterator(inputDim, outputDim int) *weightIterator {
+	return &weightIterator{inputDim: inputDim, outputDim: outputDim, row: 0, col: -1}
 }
 
 func init() {
 	gob.Register(&Linear{})
 	gob.Register(&MultiHeadCrossAttention{})
-
 }
 
 // safeAccumulate adds src to dst, ensuring we don't go out of bounds.
@@ -54,19 +53,22 @@ func safeAccumulate(dst, src []float32) {
 	}
 }
 
-// Linear represents a linear layer (fully connected layer).
+// A Linear is a fully connected layer: out = input·Weights +
+// Biases.
 type Linear struct {
 	Weights *Tensor
 	Biases  *Tensor
-	input   *Tensor // Store input for backward pass
+
+	// Saved by Forward for Backward.
+	input *Tensor
 }
 
-// NewLinear creates a new Linear layer with random weights and zero biases.
+// NewLinear creates a Linear layer with He-initialized weights
+// and zero biases.
 func NewLinear(inputDim, outputDim int) (*Linear, error) {
-	// He initialization
 	stdDev := float32(math.Sqrt(2.0 / float64(inputDim)))
 	weightsData := make([]float32, inputDim*outputDim)
-	wi := newWeightIterator(weightsData, inputDim, outputDim)
+	wi := newWeightIterator(inputDim, outputDim)
 	for wi.Next() {
 		idx := wi.GetIndex()
 		weightsData[idx] = float32(rand.NormFloat64()) * stdDev
@@ -75,7 +77,6 @@ func NewLinear(inputDim, outputDim int) (*Linear, error) {
 	weights := NewTensor([]int{inputDim, outputDim}, weightsData, true)
 	weights.RequiresGrad = true
 
-	// Biases are usually initialized to zero
 	biasesData := make([]float32, outputDim)
 	biases := NewTensor([]int{outputDim}, biasesData, true)
 	biases.RequiresGrad = true
@@ -83,8 +84,11 @@ func NewLinear(inputDim, outputDim int) (*Linear, error) {
 	return &Linear{Weights: weights, Biases: biases}, nil
 }
 
+// UpdateWeightsUnrolled replaces every weight with
+// updateFn(index, weight). The unroll argument is accepted for
+// the caller's convenience and not used.
 func (l *Linear) UpdateWeightsUnrolled(updateFn func(idx int, val float32) float32, unroll int) {
-	wi := newWeightIterator(l.Weights.Data, l.Weights.Shape[0], l.Weights.Shape[1])
+	wi := newWeightIterator(l.Weights.Shape[0], l.Weights.Shape[1])
 	for wi.Next() {
 		idx := wi.GetIndex()
 		l.Weights.Data[idx] = updateFn(idx, l.Weights.Data[idx])
@@ -123,51 +127,47 @@ func (l *Linear) ToGPU() {
 	}
 }
 
-// Forward performs the forward pass of the Linear layer.
+// Forward computes input·Weights + Biases for a 2D input
+// [batch, inputDim] or a 3D input [batch, seqLength, inputDim].
+// A 3D input is flattened to 2D for the multiply and reshaped
+// back; the reshapes do not copy.
 func (l *Linear) Forward(inputs ...*Tensor) (*Tensor, error) {
 	if len(inputs) != 1 {
 		return nil, fmt.Errorf("Linear.Forward expects 1 input, got %d", len(inputs))
 	}
 	input := inputs[0]
-	if input == nil { // Add this check
+	if input == nil {
 		return nil, fmt.Errorf("Linear.Forward received a nil input tensor")
 	}
-	// Store input tensor for backward pass
+	// Save for Backward.
 	l.input = input
 
-	// Assuming input is 2D [batch_size, input_dim] or 3D [batch_size, sequence_length, input_dim]
 	var output *Tensor
 	var err error
 
 	switch len(input.Shape) {
 	case 2:
-		// Handle 2D input: [batch_size, input_dim]
-		// Perform matrix multiplication: [batch_size, input_dim] @ [input_dim, output_dim]
 		output, err = input.MatMul(l.Weights)
 		if err != nil {
 			return nil, fmt.Errorf("linear layer 2D matrix multiplication failed: %w", err)
 		}
 
 	case 3:
-		// Handle 3D input: [batch_size, sequence_length, input_dim]
 		batchSize := input.Shape[0]
 		seqLength := input.Shape[1]
 		inputDim := input.Shape[2]
 		outputDim := l.Weights.Shape[1]
 
-		// Reshape input for batch matrix multiplication without copying data
 		reshapedInput, err := input.Reshape([]int{batchSize * seqLength, inputDim})
 		if err != nil {
 			return nil, fmt.Errorf("linear layer 3D reshape failed: %w", err)
 		}
 
-		// Perform matrix multiplication: [batch_size * sequence_length, input_dim] @ [input_dim, output_dim]
 		output2D, err := reshapedInput.MatMul(l.Weights)
 		if err != nil {
 			return nil, fmt.Errorf("linear layer 3D matrix multiplication failed: %w", err)
 		}
 
-		// Reshape output back to 3D without copying data
 		output, err = output2D.Reshape([]int{batchSize, seqLength, outputDim})
 		if err != nil {
 			return nil, fmt.Errorf("linear layer 3D output reshape failed: %w", err)
@@ -177,16 +177,13 @@ func (l *Linear) Forward(inputs ...*Tensor) (*Tensor, error) {
 		return nil, fmt.Errorf("linear layer only supports 2D or 3D input, got %d dimensions", len(input.Shape))
 	}
 
-	// Add biases if they exist
 	if l.Biases != nil {
-		// AddWithBroadcast handles broadcasting biases
 		output, err = output.AddWithBroadcast(l.Biases)
 		if err != nil {
 			return nil, fmt.Errorf("linear layer bias addition failed: %w", err)
 		}
 	}
 
-	// Set creator and RequiresGrad for the output tensor
 	output.RequiresGrad = input.RequiresGrad || l.Weights.RequiresGrad || (l.Biases != nil && l.Biases.RequiresGrad)
 	if output.RequiresGrad {
 		output.Creator = l
@@ -195,18 +192,18 @@ func (l *Linear) Forward(inputs ...*Tensor) (*Tensor, error) {
 	return output, nil
 }
 
-// Backward performs the backward pass for the Linear layer.
-// grad is the gradient from the output (dLoss/dOutput).
+// Backward accumulates the gradients of Weights, Biases and
+// the input from grad, the gradient w.r.t. Forward's output.
+// The multiplies call MatMulRaw directly: Tensor.MatMul
+// silently returns zeros on large matrices.
 func (l *Linear) Backward(grad *Tensor) error {
 	if grad == nil || grad.Data == nil {
-		// No gradient to propagate
 		return nil
 	}
 	if l.input == nil {
 		return errors.New("linear layer backward called before forward (input is nil)")
 	}
 
-	// Ensure gradients are initialized for parameters that require them
 	if l.Weights.RequiresGrad && l.Weights.Grad == nil {
 		l.Weights.Grad = NewTensor(l.Weights.Shape, make([]float32, len(l.Weights.Data)), false)
 	}
@@ -216,20 +213,17 @@ func (l *Linear) Backward(grad *Tensor) error {
 		}
 	}
 
-	// --- Calculate Gradient with respect to Weights (dLoss/dWeights) ---
-	// dLoss/dWeights = Input^T @ dLoss/dOutput (grad)
+	// Gradient w.r.t. Weights: dW = inputᵀ·grad.
 	var inputTranspose *Tensor
 	var err error
 
 	switch len(l.input.Shape) {
 	case 2:
-		// Input is 2D [batch_size, input_dim]
 		inputTranspose, err = l.input.Transpose(0, 1)
 		if err != nil {
 			return fmt.Errorf("linear layer backward: failed to transpose input (2D): %w", err)
 		}
 		if l.Weights.RequiresGrad {
-			// Bypass Goffi: use native SIMD MatMulRaw for reliable gradient computation
 			m2 := inputTranspose.Shape[0]
 			k2 := inputTranspose.Shape[1]
 			n2 := grad.Shape[1]
@@ -240,7 +234,7 @@ func (l *Linear) Backward(grad *Tensor) error {
 		}
 
 	case 3:
-		// Input is 3D [batch_size, sequence_length, input_dim]
+		// Flatten the 3D input and gradient to 2D, as in Forward.
 		batchSize := l.input.Shape[0]
 		seqLength := l.input.Shape[1]
 		inputDim := l.input.Shape[2]
@@ -250,7 +244,6 @@ func (l *Linear) Backward(grad *Tensor) error {
 		if err != nil {
 			return err
 		}
-		// Safety check: ensure grad.Data has enough elements for the reshaped shape
 		if len(grad.Data) < batchSize*seqLength*outputDim {
 			return fmt.Errorf("linear layer backward (3D): grad data length %d is too small for shape [%d, %d]", len(grad.Data), batchSize*seqLength, outputDim)
 		}
@@ -265,7 +258,6 @@ func (l *Linear) Backward(grad *Tensor) error {
 		}
 
 		if l.Weights.RequiresGrad {
-			// dWeights = inputTranspose [inputDim, batch*seqLen] @ reshapedGrad [batch*seqLen, outputDim]
 			m := inputTranspose.Shape[0] // inputDim
 			k := inputTranspose.Shape[1] // batch*seqLen
 			n := reshapedGrad.Shape[1]   // outputDim
@@ -273,7 +265,9 @@ func (l *Linear) Backward(grad *Tensor) error {
 
 			MatMulRaw(inputTranspose.Data, reshapedGrad.Data, dWeightsData, m, n, k)
 
-			// Per-layer gradient clipping to prevent explosion
+			// Clip this layer's weight gradient to a norm of 50:
+			// the 3D path runs over whole sequences, where an
+			// unclipped gradient can explode.
 			var dwNorm float32
 			for _, v := range dWeightsData {
 				dwNorm += v * v
@@ -294,9 +288,9 @@ func (l *Linear) Backward(grad *Tensor) error {
 		return fmt.Errorf("linear layer backward only supports 2D or 3D input, got %d dimensions", len(l.input.Shape))
 	}
 
-	// --- Calculate Gradient with respect to Bias (dLoss/dBias) ---
+	// Gradient w.r.t. Biases: sum grad over every row.
 	if l.Biases != nil && l.Biases.RequiresGrad {
-		grad.ToCPU() // Ensure grad is on CPU for bias accumulation loop
+		grad.ToCPU()
 		outputDim := l.Biases.Shape[0]
 		for i := 0; i < len(grad.Data); i += outputDim {
 			end := i + outputDim
@@ -314,7 +308,7 @@ func (l *Linear) Backward(grad *Tensor) error {
 		}
 	}
 
-	// --- Calculate Gradient with respect to Input (dLoss/dInput) ---
+	// Gradient w.r.t. the input: dInput = grad·Weightsᵀ.
 	if l.input.RequiresGrad {
 		if l.input.Grad == nil {
 			l.input.Grad = NewTensor(l.input.Shape, make([]float32, len(l.input.Data)), false)
@@ -331,7 +325,6 @@ func (l *Linear) Backward(grad *Tensor) error {
 		var dInput *Tensor
 		switch len(grad.Shape) {
 		case 2:
-			// Bypass Goffi: use native SIMD MatMulRaw
 			rows2 := grad.Shape[0]
 			cols2 := grad.Shape[1]
 			inDim2 := weightsTranspose.Shape[1]
@@ -344,7 +337,6 @@ func (l *Linear) Backward(grad *Tensor) error {
 			outputDim := grad.Shape[2]
 			inputDim := l.Weights.Shape[0]
 
-			// Safety check: ensure grad.Data has enough elements for the reshaped shape
 			if len(grad.Data) < batchSize*seqLength*outputDim {
 				weightsTranspose.Release()
 				if inputTranspose != nil {
@@ -361,8 +353,6 @@ func (l *Linear) Backward(grad *Tensor) error {
 				return err
 			}
 
-			// Use native SIMD MatMulRaw DIRECTLY to bypass Goffi (which silently returns zeros on large matmuls).
-			// dInput = reshapedGrad [batch*seqLen, outputDim] @ weightsTranspose [outputDim, inputDim]
 			bSL := reshapedGrad.Shape[0]      // batch*seqLen
 			oDim := reshapedGrad.Shape[1]     // outputDim
 			iDim := weightsTranspose.Shape[1] // inputDim
@@ -409,26 +399,29 @@ func (l *Linear) Inputs() []*Tensor {
 	return []*Tensor{}
 }
 
-// LayerNormalization represents a layer normalization layer.
+// LayerNormalization is a layer normalization layer over the
+// last dimension of its input. (LayerNorm in layer_norm.go is
+// the same operation with a row-at-a-time backward; this one
+// keeps the per-row statistics as tensors.)
 type LayerNormalization struct {
-	Gamma           *Tensor // Scale parameter
-	Beta            *Tensor // Shift parameter
-	Epsilon         float32 // Small value to prevent division by zero
+	Gamma           *Tensor // Scale
+	Beta            *Tensor // Shift
+	Epsilon         float32 // Guards the division by the standard deviation
 	mean            *Tensor
-	invStdDev       *Tensor // Inverse standard deviation (1 / sqrt(variance + epsilon))
-	normalizedInput *Tensor // Input after normalization, before scaling and shifting
-	inputTensor     *Tensor // Add this field
-	inputShape      []int   // Store input shape for backward
+	invStdDev       *Tensor // 1 / sqrt(variance + epsilon)
+	normalizedInput *Tensor // Input after normalization, before scale and shift
+	inputTensor     *Tensor
+	inputShape      []int // Saved by Forward for Backward
 }
 
-// NewLayerNormalization creates a new LayerNormalization layer.
+// NewLayerNormalization creates a LayerNormalization over rows
+// of length dimModel, with gamma starting at 1 and beta at 0.
 func NewLayerNormalization(dimModel int) *LayerNormalization {
-	// Initialize gamma to ones and beta to zeros
 	gammaData := make([]float32, dimModel)
 	betaData := make([]float32, dimModel)
 	for i := range gammaData {
-		gammaData[i] = 1.0 // Initialize gamma to 1s
-		betaData[i] = 0.0  // Initialize beta to 0s
+		gammaData[i] = 1.0
+		betaData[i] = 0.0
 	}
 	gamma := NewTensor([]int{dimModel}, gammaData, true)
 	beta := NewTensor([]int{dimModel}, betaData, true)
@@ -436,7 +429,7 @@ func NewLayerNormalization(dimModel int) *LayerNormalization {
 	return &LayerNormalization{
 		Gamma:   gamma,
 		Beta:    beta,
-		Epsilon: 1e-5, // Small epsilon value
+		Epsilon: 1e-5,
 	}
 }
 
@@ -494,12 +487,12 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 	lastDimSize := l.inputShape[len(l.inputShape)-1]
 	numElementsToNormalize := len(l.normalizedInput.Data) / lastDimSize
 
-	// Ensure gradients are initialized
 	if l.inputTensor != nil && l.inputTensor.RequiresGrad {
 		if l.inputTensor.Grad == nil {
 			l.inputTensor.Grad = NewTensor(l.inputTensor.Shape, make([]float32, len(l.inputTensor.Data)), false)
 		} else if len(l.inputTensor.Grad.Data) != len(l.inputTensor.Data) {
-			// Fix for zombie/mismatched gradients from previous batches
+			// A gradient left over from a previous batch has the
+			// wrong size; replace it rather than accumulate into it.
 			l.inputTensor.Grad = NewTensor(l.inputTensor.Shape, make([]float32, len(l.inputTensor.Data)), false)
 		}
 	}
@@ -514,8 +507,7 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 		}
 	}
 
-	// --- Calculate Gradient with respect to Beta (Bias) ---
-	// dLoss/dBeta = Sum(grad) over all dims except the last one.
+	// Gradient w.r.t. Beta: sum grad over all dims except the last.
 	if l.Beta.RequiresGrad {
 		for i := 0; i < len(grad.Data); i++ {
 			biasIndex := i % lastDimSize
@@ -525,16 +517,14 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 		}
 	}
 
-	// --- Calculate Gradient with respect to Gamma (Scale) ---
-	// dLoss/dGamma = Sum(grad * normalized_input) over all dims except the last one.
+	// Gradient w.r.t. Gamma: sum grad·normalizedInput over all
+	// dims except the last.
 	if l.Gamma.RequiresGrad {
 		if l.Gamma.Grad == nil {
 			l.Gamma.Grad = NewTensor(l.Gamma.Shape, make([]float32, len(l.Gamma.Data)), false)
 		}
-		// Sum (grad * normalizedInput) over all dimensions except the last one
 		for i := range numElementsToNormalize {
 			for j := range lastDimSize {
-				// Index in flattened data
 				flatIndex := i*lastDimSize + j
 				if flatIndex < len(grad.Data) && flatIndex < len(l.normalizedInput.Data) && j < len(l.Gamma.Grad.Data) {
 					l.Gamma.Grad.Data[j] += grad.Data[flatIndex] * l.normalizedInput.Data[flatIndex]
@@ -543,8 +533,7 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 		}
 	}
 
-	// Calculate gradient with respect to normalized input
-	// dLoss/dNormalizedInput = grad * gamma (Scale)
+	// Gradient w.r.t. the normalized input: grad·gamma.
 	dLoss_dNormalizedInputData := make([]float32, len(grad.Data))
 	for i := range numElementsToNormalize {
 		for j := range lastDimSize {
@@ -555,20 +544,15 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 		}
 	}
 
-	// Propagate gradient backward through normalization (mean and variance)
-	// This is the most complex part. The formula for the gradient with respect to the input 'x' is:
-	// dLoss/dx = dLoss/dNormalizedInput * (1 / std_dev)
-	//           + dLoss/dStdDev * (x - mean) / (std_dev^2 * N)
-	//           + dLoss/dMean / N
-	// where N is the size of the last dimension (lastDimSize).
-
-	// dLoss/dStdDev = Sum(dLoss/dNormalizedInput * (x - mean)) over the last dimension.
-	// dLoss/dMean = Sum(dLoss/dNormalizedInput * (-1 / std_dev)) over the last dimension.
-
-	// Let's calculate dLoss/dStdDev and dLoss/dMean first.
-
-	dLoss_dStdDevData := make([]float32, numElementsToNormalize) // Gradients for std dev of each feature set
-	dLoss_dMeanData := make([]float32, numElementsToNormalize)   // Gradients for mean of each feature set
+	// Through the normalization itself:
+	//   dL/dx = dL/dNorm·(1/std) + dL/dStd·(x-mean)/(std²·N) + dL/dMean/N
+	// where N is lastDimSize, and per row
+	//   dL/dStd  = sum(dL/dNorm·(x-mean)) over the last dimension
+	//   dL/dMean = sum(dL/dNorm·(-1/std)) over the last dimension.
+	// Non-finite intermediate gradients are zeroed rather than
+	// propagated: one bad row must not poison the whole batch.
+	dLoss_dStdDevData := make([]float32, numElementsToNormalize)
+	dLoss_dMeanData := make([]float32, numElementsToNormalize)
 
 	for i := range numElementsToNormalize {
 		sum_dL_dNorm_x_minus_mean := float32(0.0)
@@ -583,12 +567,12 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 			}
 		}
 
-		// dLoss/dStdDev
 		stdDev := 1.0 / l.invStdDev.Data[i]
 		if math.IsNaN(float64(stdDev)) || math.IsInf(float64(stdDev), 0) {
-			stdDev = 1e-5 // Fallback to avoid zero/NaN gradient
+			stdDev = 1e-5
 		}
-		dLoss_dStdDevData[i] = sum_dL_dNorm_x_minus_mean * (-1.0 / (stdDev*stdDev + 1e-9)) // Derivative of 1/std_dev is -1/std_dev^2
+		// d(1/std)/dstd = -1/std².
+		dLoss_dStdDevData[i] = sum_dL_dNorm_x_minus_mean * (-1.0 / (stdDev*stdDev + 1e-9))
 		dLoss_dMeanData[i] = sum_dL_dNorm * (-l.invStdDev.Data[i])
 
 		if math.IsNaN(float64(dLoss_dStdDevData[i])) || math.IsInf(float64(dLoss_dStdDevData[i]), 0) {
@@ -603,9 +587,9 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 		if l.inputTensor.Grad == nil {
 			l.inputTensor.Grad = NewTensor(l.inputTensor.Shape, make([]float32, len(l.inputTensor.Data)), false)
 		}
-		// Iterate over each feature vector (e.g., each token embedding in a sequence)
+		// One row (one token's vector) at a time; the two sums
+		// are shared by every element of the row.
 		for i := range numElementsToNormalize {
-			// Pre-calculate sums for the current feature vector to avoid redundant computation.
 			sum_dL_dNorm := float32(0.0)
 			sum_dL_dNorm_x_minus_mean := float32(0.0)
 			for k := range lastDimSize {
@@ -618,18 +602,16 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 
 			invStdDev_i := l.invStdDev.Data[i]
 
-			// Now, calculate the gradient for each element within the feature vector using the pre-calculated sums.
 			for j := range lastDimSize {
 				flatIndex := i*lastDimSize + j
 				if flatIndex < len(l.inputTensor.Data) && i < len(l.mean.Data) && flatIndex < len(dLoss_dNormalizedInputData) && flatIndex < len(l.inputTensor.Grad.Data) {
 					x_j_minus_mean_i := l.inputTensor.Data[flatIndex] - l.mean.Data[i]
 
-					// Calculate dLoss/dx_j
 					dL_dx_j := invStdDev_i * (dLoss_dNormalizedInputData[flatIndex] - sum_dL_dNorm/float32(lastDimSize) - x_j_minus_mean_i*invStdDev_i*invStdDev_i*sum_dL_dNorm_x_minus_mean/float32(lastDimSize))
 					if math.IsNaN(float64(dL_dx_j)) || math.IsInf(float64(dL_dx_j), 0) {
 					}
 
-					l.inputTensor.Grad.Data[flatIndex] += dL_dx_j // Accumulate gradient
+					l.inputTensor.Grad.Data[flatIndex] += dL_dx_j
 				}
 			}
 		}
@@ -637,16 +619,18 @@ func (l *LayerNormalization) Backward(grad *Tensor) error {
 	return nil
 }
 
-// Inputs returns the input tensors of the LayerNormalization operation.
-// Assuming the input tensor is stored in the struct.
+// Inputs returns the stored input tensor, or nothing.
 func (l *LayerNormalization) Inputs() []*Tensor {
 	if l.inputTensor != nil {
 		return []*Tensor{l.inputTensor}
 	}
-	return []*Tensor{} // Return empty slice if inputTensor is nil
+	return []*Tensor{}
 }
 
-// Forward performs the forward pass of layer normalization.
+// Forward normalizes each row of the input over its last
+// dimension, then scales by Gamma and shifts by Beta. The
+// per-row mean, inverse standard deviation and normalized
+// input are saved for Backward.
 func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 	if len(inputs) != 1 {
 		return nil, fmt.Errorf("LayerNormalization.Forward expects 1 input, got %d", len(inputs))
@@ -655,8 +639,8 @@ func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 	input.ToCPU()
 	l.Gamma.ToCPU()
 	l.Beta.ToCPU()
-	l.inputTensor = input      // Store input for backward pass
-	l.inputShape = input.Shape // Store input shape
+	l.inputTensor = input
+	l.inputShape = input.Shape
 
 	for i, val := range input.Data {
 		if math.IsNaN(float64(val)) || math.IsInf(float64(val), 0) {
@@ -664,7 +648,7 @@ func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 		}
 	}
 
-	l.inputTensor = input // Add this line
+	l.inputTensor = input
 	if input == nil || input.Data == nil {
 		return nil, errors.New("input tensor is nil or has no data")
 	}
@@ -679,12 +663,11 @@ func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 		return nil, fmt.Errorf("layer normalization Gamma/bias shape mismatch with input last dimension: %v vs %d", l.Gamma.Shape, input.Shape[len(input.Shape)-1])
 	}
 
-	// Store input shape for backward pass
 	l.inputShape = input.Shape
 
-	// Calculate mean and variance across the last dimension
+	// Mean and variance across the last dimension, one row at a time.
 	lastDimSize := input.Shape[len(input.Shape)-1]
-	numElementsToNormalize := len(input.Data) / lastDimSize // Number of elements to calculate mean/variance over for each feature
+	numElementsToNormalize := len(input.Data) / lastDimSize
 
 	meanData := make([]float32, numElementsToNormalize)
 	varianceData := make([]float32, numElementsToNormalize)
@@ -692,41 +675,37 @@ func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 	meanShape := make([]int, len(input.Shape)-1)
 	copy(meanShape, input.Shape[:len(input.Shape)-1])
 
-	// Create the Tensor structs for intermediate values
-	l.mean = NewTensor(meanShape, meanData, false)                                     // Pass the data slice
-	l.invStdDev = NewTensor(meanShape, make([]float32, numElementsToNormalize), false) // Create data slice here
-	l.normalizedInput = NewTensor(input.Shape, normalizedInputData, false)             // Pass the data slice
+	l.mean = NewTensor(meanShape, meanData, false)
+	l.invStdDev = NewTensor(meanShape, make([]float32, numElementsToNormalize), false)
+	l.normalizedInput = NewTensor(input.Shape, normalizedInputData, false)
 	for i := range numElementsToNormalize {
-		// Calculate mean
 		sum := float32(0.0)
 		for j := range lastDimSize {
 			sum += input.Data[i*lastDimSize+j]
 		}
-		l.mean.Data[i] = sum / float32(lastDimSize) // Store mean in the tensor's data
+		l.mean.Data[i] = sum / float32(lastDimSize)
 
-		// Calculate variance
 		sumSqDiff := float32(0.0)
 		for j := range lastDimSize {
-			diff := input.Data[i*lastDimSize+j] - l.mean.Data[i] // Use l.mean.Data
+			diff := input.Data[i*lastDimSize+j] - l.mean.Data[i]
 			sumSqDiff += diff * diff
 		}
 		varianceData[i] = sumSqDiff / float32(lastDimSize)
 
-		// Calculate normalized input
-		variance := float32(math.Max(0, float64(varianceData[i]))) // Ensure variance is non-negative
+		variance := float32(math.Max(0, float64(varianceData[i]))) // Variance cannot be negative; guard the rounding.
 		invStdDev := float32(1.0 / math.Sqrt(float64(variance+l.Epsilon)))
-		l.invStdDev.Data[i] = invStdDev // Store inverse standard deviation in the tensor's data
+		l.invStdDev.Data[i] = invStdDev
 
 		for j := range lastDimSize {
-			l.normalizedInput.Data[i*lastDimSize+j] = (input.Data[i*lastDimSize+j] - l.mean.Data[i]) * invStdDev // Store normalized input
+			l.normalizedInput.Data[i*lastDimSize+j] = (input.Data[i*lastDimSize+j] - l.mean.Data[i]) * invStdDev
 		}
 	}
 
-	// Scale and shift
+	// Scale and shift.
 	outputData := make([]float32, len(input.Data))
 	for i := range numElementsToNormalize {
 		for j := range lastDimSize {
-			outputData[i*lastDimSize+j] = l.Gamma.Data[j]*l.normalizedInput.Data[i*lastDimSize+j] + l.Beta.Data[j] // Use l.normalizedInput.Data
+			outputData[i*lastDimSize+j] = l.Gamma.Data[j]*l.normalizedInput.Data[i*lastDimSize+j] + l.Beta.Data[j]
 		}
 	}
 
@@ -739,16 +718,16 @@ func (l *LayerNormalization) Forward(inputs ...*Tensor) (*Tensor, error) {
 	return outputTensor, nil
 }
 
-// MultiHeadAttention represents a multi-head attention layer.
-// MultiHeadAttention represents a multi-head attention layer.
+// MultiHeadAttention is a multi-head self-attention layer:
+// the input serves as query, key and value alike.
 type MultiHeadAttention struct {
 	NumHeads        int
 	DimModel        int
-	HeadDim         int // dimModel / numHeads
+	HeadDim         int // DimModel / NumHeads
 	Depth           int
 	attentionOutput *Tensor
-	// Stored intermediate tensors for backward pass
-	inputTensor                 *Tensor // Original input (Q, K, V are the same for self-attention)
+	// Saved by Forward for Backward.
+	inputTensor                 *Tensor // The original input
 	q, k, v                     *Tensor // Q, K, V after linear projection and splitting heads
 	attentionScores             *Tensor // Q @ K^T
 	attentionWeights            *Tensor // Softmax(attentionScores) + Mask
@@ -759,25 +738,29 @@ type MultiHeadAttention struct {
 	OutputLinear                *Linear
 }
 
+// NewMultiHeadAttention creates a MultiHeadAttention with all
+// four projections at dimModel×dimModel. numKVHeads is
+// accepted but not used separately: keys and values get as
+// many heads as queries.
 func NewMultiHeadAttention(dimModel, numHeads, numKVHeads int) (*MultiHeadAttention, error) {
 	if dimModel%numHeads != 0 {
 		return nil, fmt.Errorf("dimModel (%d) must be divisible by numHeads (%d)", dimModel, numHeads)
 	}
 	headDim := dimModel / numHeads
 
-	queryLinear, err := NewLinear(dimModel, dimModel) // Output dim is dimModel (numHeads * headDim)
+	queryLinear, err := NewLinear(dimModel, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create query linear layer: %w", err)
 	}
-	keyLinear, err := NewLinear(dimModel, dimModel) // Output dim is dimModel (numKVHeads * headDim in general, but here assuming numHeads == numKVHeads)
+	keyLinear, err := NewLinear(dimModel, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create key linear layer: %w", err)
 	}
-	valueLinear, err := NewLinear(dimModel, dimModel) // Output dim is dimModel (numKVHeads * headDim in general, but here assuming numHeads == numKVHeads)
+	valueLinear, err := NewLinear(dimModel, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create value linear layer: %w", err)
 	}
-	outputLinear, err := NewLinear(dimModel, dimModel) // Output dim is dimModel
+	outputLinear, err := NewLinear(dimModel, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create output linear layer: %w", err)
 	}
@@ -785,8 +768,8 @@ func NewMultiHeadAttention(dimModel, numHeads, numKVHeads int) (*MultiHeadAttent
 	return &MultiHeadAttention{
 		NumHeads:     numHeads,
 		DimModel:     dimModel,
-		HeadDim:      headDim, // Store headDim
-		Depth:        headDim, // Initialize Depth
+		HeadDim:      headDim,
+		Depth:        headDim,
 		QueryLinear:  queryLinear,
 		KeyLinear:    keyLinear,
 		ValueLinear:  valueLinear,
@@ -869,8 +852,10 @@ func (mha *MultiHeadAttention) ClearState() {
 	}
 }
 
-// Backward performs the backward pass for multi-head self-attention.
-// grad is the gradient from the output of the attention layer (after the final linear layer).
+// Backward propagates grad — the gradient w.r.t. the layer's
+// output, after the final linear — back through the output
+// projection, the value multiply, the softmax, the score
+// scaling and the Q·Kᵀ multiply, in that order.
 func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	if grad == nil || grad.Data == nil {
 		return nil
@@ -897,14 +882,13 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	numHeads := mha.NumHeads
 	depth := mha.Depth
 
-	// 1. Compute gradient w.r.t. input of OutputLinear:
-	//    grad_context_reshaped = grad @ OutputLinear.Weights^T  ([b,s,dim] @ [dim,dim] -> [b,s,dim])
-	//    Then reshape [b, s, dim_model] -> [b, s, num_heads, depth] -> [b, num_heads, s, depth]
+	// 1. Gradient w.r.t. the output projection's input:
+	//    grad·Weightsᵀ, reshaped [b, s, dim] -> [b, s, heads, depth]
+	//    -> [b, heads, s, depth].
 	weightsT, wtErr := mha.OutputLinear.Weights.Transpose(0, 1)
 	if wtErr != nil {
 		return fmt.Errorf("MHA backward: transpose output weights failed: %w", wtErr)
 	}
-	// grad shape is [b, s, dim_model]; weightsT is [dim_model, dim_model]
 	batchSeq := batchSize * seqLength
 	gradFlat := NewTensor([]int{batchSeq, dimModel}, mha.attentionOutput.Grad.Data, false)
 	gradContextFlat, matErr := gradFlat.MatMul(weightsT)
@@ -931,7 +915,7 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	gradContext3D.Release()
 	gradReshaped.Release()
 
-	// 2. Backprop through MatMul(attentionWeights @ V)
+	// 2. Through the attentionWeights·V multiply.
 	vTransposed, _ := mha.v.Transpose(2, 3)
 	gradAttentionWeights, _ := gradBeforeConcat.MatMul(vTransposed)
 	vTransposed.Release()
@@ -958,8 +942,8 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	}
 	gradV_per_head.Release()
 
-	// 3. Backprop through Softmax: dL/dS[i] = P[i]*(dL/dP[i] - dot(dL/dP, P))
-	// Uses SIMD-accelerated SoftmaxBackwardRow from the tensor package.
+	// 3. Through the softmax: dL/dS[i] = P[i]·(dL/dP[i] − dot(dL/dP, P)),
+	// one row at a time.
 	var gradAttentionScores *Tensor
 	{
 		attScoresShape := mha.attentionWeights.Shape // [b, h, s, s]
@@ -983,15 +967,17 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	}
 	gradAttentionWeights.Release()
 
-	// 4. Backprop through scaling
+	// 4. Through the 1/sqrt(HeadDim) scaling.
 	scale := float32(1.0 / math.Sqrt(float64(mha.HeadDim)))
 	scaledGradScoresData := make([]float32, len(gradAttentionScores.Data))
 	MulScalar(gradAttentionScores.Data, scale, scaledGradScoresData)
 	gradAttentionScores = NewTensor(gradAttentionScores.Shape, scaledGradScoresData, false)
 
-	// 5. Backprop through MatMul(Q @ K^T)
+	// 5. Through the Q·Kᵀ multiply. When K was stored flat —
+	// [batch, dim] against a [batch, N, N] or [batch, 1, N, N]
+	// score gradient — broadcast it over the sequence (and
+	// heads) first so the shapes line up.
 	kForMatMul := mha.k
-	// Fix for shape mismatch: grad [1, N, N] or [1, 1, N, N] vs K [1, 64]
 	if (len(gradAttentionScores.Shape) == 3 || len(gradAttentionScores.Shape) == 4) && len(mha.k.Shape) == 2 {
 		b := gradAttentionScores.Shape[0]
 		var kSeq int
@@ -1047,8 +1033,8 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 
 	gradScoresTransposed, _ := gradAttentionScores.Transpose(2, 3)
 
+	// The same broadcast for Q, against the transposed gradient.
 	qForMatMul := mha.q
-	// Fix for shape mismatch: grad^T [1, N, N] or [1, 1, N, N] vs Q [1, 64]
 	if (len(gradScoresTransposed.Shape) == 3 || len(gradScoresTransposed.Shape) == 4) && len(mha.q.Shape) == 2 {
 		b := gradScoresTransposed.Shape[0]
 		var qSeq int
@@ -1102,8 +1088,8 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 		safeAccumulate(mha.k.Grad.Data, gradK_per_head.Data)
 	}
 
-	// 6. Combine gradients and backprop to Linear layers
-	// Combine Q gradients: [b, h, s, d] -> [b, s, h, d] -> [b, s, dim_model]
+	// 6. Merge the per-head gradients ([b, h, s, d] -> [b, s, dim])
+	// and hand them to the projection layers.
 	if mha.q.Grad != nil {
 		qGradTransposed, _ := mha.q.Grad.Transpose(1, 2)
 		gradQCombined, _ := qGradTransposed.Reshape([]int{batchSize, seqLength, dimModel})
@@ -1134,28 +1120,27 @@ func (mha *MultiHeadAttention) Backward(grad *Tensor) error {
 	return nil
 }
 
-// Forward performs the forward pass of the MultiHeadAttention layer.
-// This is a simplified version without caching or masks.
+// Forward runs self-attention over a single input of shape
+// [batch, seqLength, DimModel]: the input is query, key and
+// value at once, and its Mask, if set, is added to the scores
+// before the softmax. The intermediates are saved for Backward.
 func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 	if len(inputs) != 1 {
 		return nil, fmt.Errorf("MultiHeadAttention.Forward expects 1 input, got %d", len(inputs))
 	}
-	value := inputs[0] // Extract the single input
+	value := inputs[0]
 
 	query := value
 	key := value
-	mask := value.Mask // Assuming mask is a field of the input tensor
+	mask := value.Mask
 
-	// Store the original input tensor (for self-attention, Q, K, V are the same)
 	mha.inputTensor = query
-
-	// Assume input shapes are [batch_size, sequence_length, dim_model]
 
 	batchSize := query.Shape[0]
 	qSeqLength := query.Shape[1]
-	kvSeqLength := key.Shape[1] // Key and Value should have the same sequence length
+	kvSeqLength := key.Shape[1]
 
-	// Apply linear transformations to get Q, K, V
+	// Project to Q, K, V.
 	q, err := mha.QueryLinear.Forward(query)
 	if err != nil {
 		return nil, fmt.Errorf("multihead attention query linear failed: %w", err)
@@ -1169,43 +1154,42 @@ func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 		return nil, fmt.Errorf("multihead attention value linear failed: %w", err)
 	}
 
-	// Reshape Q, K, V for multi-head attention
-	// [batch_size, sequence_length, dim_model] -> [batch_size, num_heads, sequence_length, head_dim]
+	// Split each projection into heads:
+	// [batch, seq, dim] -> [batch, heads, seq, headDim].
 	qReshaped, err := q.Reshape([]int{batchSize, qSeqLength, mha.NumHeads, mha.HeadDim})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape query tensor: %w", err)
 	}
 
-	qTransposed, err := qReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, q_seq_length, head_dim]
+	qTransposed, err := qReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose query tensor: %w", err)
 	}
-	mha.q = qTransposed // Store q after transpose
+	mha.q = qTransposed
 
 	kReshaped, err := k.Reshape([]int{batchSize, kvSeqLength, mha.NumHeads, mha.HeadDim})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape key tensor: %w", err)
 	}
 
-	kTransposed, err := kReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, kv_seq_length, head_dim]
+	kTransposed, err := kReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose key tensor: %w", err)
 	}
-	mha.k = kTransposed // Store k after transpose
+	mha.k = kTransposed
 
 	vReshaped, err := v.Reshape([]int{batchSize, kvSeqLength, mha.NumHeads, mha.HeadDim})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape value tensor: %w", err)
 	}
 
-	vTransposed, err := vReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, kv_seq_length, head_dim]
+	vTransposed, err := vReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose value tensor: %w", err)
 	}
-	mha.v = vTransposed // Store v after transpose
+	mha.v = vTransposed
 
-	// Calculate attention scores: Q @ K^T
-	// K^T will have shape [batch_size, num_heads, head_dim, kv_seq_length]
+	// Scores: Q·Kᵀ, with Kᵀ of shape [batch, heads, headDim, kvSeq].
 	kT_Transposed, err := kTransposed.Transpose(2, 3)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose key tensor for multiplication: %w", err)
@@ -1220,9 +1204,9 @@ func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 			return nil, fmt.Errorf("attentionScores contains NaN or Inf at index %d", i)
 		}
 	}
-	mha.attentionScores = attentionScores // Store attention scores
+	mha.attentionScores = attentionScores
 
-	// Gamma attention scores
+	// Scale by 1/sqrt(headDim).
 	scale := float32(1.0 / math.Sqrt(float64(mha.HeadDim)))
 	scaledAttentionScores, err := attentionScores.MulScalar(scale)
 	if err != nil {
@@ -1234,7 +1218,8 @@ func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 		}
 	}
 
-	// Apply mask (if provided) - Simplified, just add large negative to masked positions
+	// Add the mask, if any: masked positions carry large
+	// negative values, so the softmax gives them no weight.
 	if mask != nil {
 		maskedAttentionScores, err := scaledAttentionScores.AddWithBroadcast(mask)
 		if err != nil {
@@ -1243,42 +1228,39 @@ func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 		scaledAttentionScores = maskedAttentionScores
 	}
 
-	// Apply Softmax to get attention weights
-	attentionWeights, err := scaledAttentionScores.Softmax(len(scaledAttentionScores.Shape) - 1) // Softmax along the last dimension
+	// Softmax along the last dimension gives the attention weights.
+	attentionWeights, err := scaledAttentionScores.Softmax(len(scaledAttentionScores.Shape) - 1)
 	if err != nil {
 		return nil, fmt.Errorf("failed to apply softmax to attention scores: %w", err)
 	}
-	mha.attentionWeights = attentionWeights // Store attention weights
+	mha.attentionWeights = attentionWeights
 
-	// Apply attention weights to Value: Attention Weights @ V
+	// Weigh the values: weights·V.
 	contextLayer, err := attentionWeights.MatMul(vTransposed)
 	if err != nil {
 		return nil, fmt.Errorf("failed to calculate context layer (Attention@V): %w", err)
 	}
 
-	mha.attentionOutputBeforeConcat = contextLayer // Store attention output before concatenation
+	mha.attentionOutputBeforeConcat = contextLayer
 
-	// Concatenate heads and apply final linear layer
-	// [batch_size, num_heads, q_seq_length, head_dim] -> [batch_size, q_seq_length, num_heads * head_dim] (which is dim_model)
-	contextLayerTransposed, err := contextLayer.Transpose(1, 2) // Transpose back to [batch_size, q_seq_length, num_heads, head_dim]
+	// Concatenate the heads back to [batch, qSeq, DimModel] and
+	// run the output projection.
+	contextLayerTransposed, err := contextLayer.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose context layer: %w", err)
 	}
 
-	// Reshape to [batch_size, q_seq_length, dim_model]
 	outputShape := []int{batchSize, qSeqLength, mha.DimModel}
 	contextLayerReshaped, err := contextLayerTransposed.Reshape(outputShape)
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape context layer: %w", err)
 	}
 
-	// Apply the final linear layer to the reshaped context layer
-	output, err := mha.OutputLinear.Forward(contextLayerReshaped) // Use contextLayerReshaped here
+	output, err := mha.OutputLinear.Forward(contextLayerReshaped)
 	if err != nil {
 		return nil, fmt.Errorf("multihead attention output linear failed: %w", err)
 	}
 
-	// Set creator and RequiresGrad for the output tensor
 	outputRequiresGrad := query.RequiresGrad || key.RequiresGrad || value.RequiresGrad ||
 		mha.QueryLinear.Weights.RequiresGrad || (mha.QueryLinear.Biases != nil && mha.QueryLinear.Biases.RequiresGrad) ||
 		mha.KeyLinear.Weights.RequiresGrad || (mha.KeyLinear.Biases != nil && mha.KeyLinear.Biases.RequiresGrad) ||
@@ -1287,49 +1269,50 @@ func (mha *MultiHeadAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 
 	output.RequiresGrad = outputRequiresGrad
 	if output.RequiresGrad {
-		output.Creator = mha // Set the creator to the MultiHeadAttention layer itself
+		output.Creator = mha
 	}
 
 	mha.attentionOutput = output
 
-	return output, nil // Return the output tensor and nil error
+	return output, nil
 }
 
-// Inputs returns the input tensors of the MultiHeadAttention operation.
+// Inputs returns the stored input tensor, or nothing.
 func (mha *MultiHeadAttention) Inputs() []*Tensor {
-	// For self-attention, the input is stored in inputTensor
 	if mha.inputTensor != nil {
 		return []*Tensor{mha.inputTensor}
 	}
-	// If no inputs are stored (e.g., before forward pass), return an empty slice
 	return []*Tensor{}
 }
 
-// MultiHeadCrossAttention represents a multi-head cross-attention layer.
+// MultiHeadCrossAttention is a multi-head cross-attention
+// layer: queries come from the decoder, keys and values from
+// the encoder output.
 type MultiHeadCrossAttention struct {
-	NumQHeads  int // Number of query heads
-	NumKVHeads int // Number of key/value heads
+	NumQHeads  int
+	NumKVHeads int
 	DimModel   int
-	DimKVHeads int // Dimension per key/value head (head_dim for keys/values)
-	Depth      int // Dimension per query head (head_dim for queries)
+	DimKVHeads int // Head dimension for keys and values
+	Depth      int // Head dimension for queries
 
-	AttentionWeightsReward *Tensor // reward gradient for target-query grammatical alignment
+	// An extra gradient added to the attention weights in
+	// Backward, rewarding target–query grammatical alignment.
+	AttentionWeightsReward *Tensor
 
-	// Stored intermediate tensors for backward pass
-	queryTensor                 *Tensor // Original query input from decoder
-	keyTensor                   *Tensor // Original key input from encoder
-	valueTensor                 *Tensor // Original value input from encoder
-	q, k, v                     *Tensor // Q, K, V after linear projection and splitting heads
-	attentionScores             *Tensor // Q @ K^T
-	attentionWeights            *Tensor // Softmax(attentionScores) + Mask
-	attentionOutputBeforeConcat *Tensor // attentionWeights @ V (before concatenating heads)
-	// Add the following field to store the final output of the layer
-	attentionOutput *Tensor
-	QueryLinear     *Linear
-	KeyLinear       *Linear // Linear layer for keys from encoder output
-	ValueLinear     *Linear // Linear layer for values from encoder output
-	OutputLinear    *Linear
-	Wo              *Linear // This seems to be a duplicate of OutputLinear based on its usage
+	// Saved by Forward for Backward.
+	queryTensor                 *Tensor // Query input, from the decoder
+	keyTensor                   *Tensor // Key input, from the encoder
+	valueTensor                 *Tensor // Value input, from the encoder
+	q, k, v                     *Tensor // Q, K, V after projection and head split
+	attentionScores             *Tensor // Q·Kᵀ
+	attentionWeights            *Tensor // Softmax(attentionScores) + mask
+	attentionOutputBeforeConcat *Tensor // attentionWeights·V, before the heads are concatenated
+	attentionOutput             *Tensor // The layer's final output
+	QueryLinear                 *Linear
+	KeyLinear                   *Linear
+	ValueLinear                 *Linear
+	OutputLinear                *Linear
+	Wo                          *Linear // Appears to duplicate OutputLinear; unused by Forward and Backward.
 }
 
 func (m *MultiHeadCrossAttention) Query() *Tensor { return m.queryTensor }
@@ -1344,7 +1327,9 @@ func (m *MultiHeadCrossAttention) SetInput(q *Tensor) {
 	m.queryTensor = q
 }
 
-// NewMultiHeadCrossAttention creates a new MultiHeadCrossAttention layer.
+// NewMultiHeadCrossAttention creates a MultiHeadCrossAttention
+// whose projections map queryDim (queries, and the output) and
+// kvDim (keys and values) through dimModel.
 func NewMultiHeadCrossAttention(dimModel, queryDim, kvDim, numQHeads, numKVHeads int) (*MultiHeadCrossAttention, error) {
 	if dimModel%numQHeads != 0 {
 		return nil, fmt.Errorf("dimModel (%d) must be divisible by numQHeads (%d)", dimModel, numQHeads)
@@ -1354,19 +1339,19 @@ func NewMultiHeadCrossAttention(dimModel, queryDim, kvDim, numQHeads, numKVHeads
 	}
 	dimKVHeads := dimModel / numKVHeads
 
-	queryLinear, err := NewLinear(queryDim, dimModel) // Input dim is queryDim, output dim is dimModel
+	queryLinear, err := NewLinear(queryDim, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create cross-attention query linear layer: %w", err)
 	}
-	keyLinear, err := NewLinear(kvDim, dimModel) // Input dim is kvDim, output dim is dimModel
+	keyLinear, err := NewLinear(kvDim, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create cross-attention key linear layer: %w", err)
 	}
-	valueLinear, err := NewLinear(kvDim, dimModel) // Input dim is kvDim, output dim is dimModel
+	valueLinear, err := NewLinear(kvDim, dimModel)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create cross-attention value linear layer: %w", err)
 	}
-	outputLinear, err := NewLinear(dimModel, queryDim) // Input dim is dimModel, output is queryDim
+	outputLinear, err := NewLinear(dimModel, queryDim)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create cross-attention output linear layer: %w", err)
 	}
@@ -1375,8 +1360,8 @@ func NewMultiHeadCrossAttention(dimModel, queryDim, kvDim, numQHeads, numKVHeads
 		NumQHeads:    numQHeads,
 		NumKVHeads:   numKVHeads,
 		DimModel:     dimModel,
-		DimKVHeads:   dimKVHeads,           // Store dim per KV head
-		Depth:        dimModel / numQHeads, // Initialize Depth
+		DimKVHeads:   dimKVHeads,
+		Depth:        dimModel / numQHeads,
 		QueryLinear:  queryLinear,
 		KeyLinear:    keyLinear,
 		ValueLinear:  valueLinear,
@@ -1436,15 +1421,12 @@ func (mha *MultiHeadCrossAttention) ClearState() {
 	}
 }
 
-// Inputs returns the input tensors of the MultiHeadCrossAttention operation.
+// Inputs returns the stored query, key and value tensors, or
+// nothing. The mask is not included: it carries no gradient.
 func (mha *MultiHeadCrossAttention) Inputs() []*Tensor {
-	// Return the original input tensors: query, key, and value
-	// The mask is not typically considered a tensor that requires gradients in the same way,
-	// so it's usually not included in the Inputs for backpropagation.
 	if mha.queryTensor != nil && mha.keyTensor != nil && mha.valueTensor != nil {
 		return []*Tensor{mha.queryTensor, mha.keyTensor, mha.valueTensor}
 	}
-	// If inputs are not stored (e.g., before forward pass), return an empty slice
 	return []*Tensor{}
 }
 
@@ -1477,9 +1459,8 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	numQHeads := mha.NumQHeads
 	depth := mha.Depth
 
-	// 1. Compute gradient w.r.t. input of OutputLinear:
-	//    grad_context = grad @ OutputLinear.Weights^T  ([b,seq,dim] @ [dim,dim] -> [b,seq,dim])
-	//    Then reshape to [b, num_q_heads, query_seq_len, depth]
+	// 1. Gradient w.r.t. the output projection's input:
+	//    grad·Weightsᵀ, reshaped to [b, numQHeads, qSeq, depth].
 	weightsT, wtErr := mha.OutputLinear.Weights.Transpose(0, 1)
 	if wtErr != nil {
 		return fmt.Errorf("MHCA backward: transpose output weights failed: %w", wtErr)
@@ -1500,15 +1481,16 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 		return fmt.Errorf("MHCA backward: transpose grad failed: %w", transpErr)
 	}
 
-	// 2. Backprop through MatMul(attentionWeights @ V)
-	// mha.v is [batch, heads, seq_v, depth]
+	// 2. Through the attentionWeights·V multiply;
+	// mha.v is [batch, heads, seqV, depth].
 	vTransposed, _ := mha.v.Transpose(2, 3)
 	gradAttentionWeights, _ := gradBeforeConcat.MatMul(vTransposed)
 	if len(gradAttentionWeights.Data) != len(mha.attentionWeights.Data) {
 		return fmt.Errorf("MHCA backward: gradAttentionWeights size mismatch: %d vs %d", len(gradAttentionWeights.Data), len(mha.attentionWeights.Data))
 	}
 
-	// Always store attentionWeights.Grad for the softmax backward below.
+	// The softmax backward below reads attentionWeights.Grad,
+	// so store the gradient unconditionally.
 	if mha.attentionWeights.Grad == nil {
 		mha.attentionWeights.Grad = NewTensor(mha.attentionWeights.Shape, make([]float32, len(mha.attentionWeights.Data)), false)
 	}
@@ -1521,14 +1503,15 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	attentionWeightsTransposed, _ := mha.attentionWeights.Transpose(2, 3)
 	gradV_per_head, _ := attentionWeightsTransposed.MatMul(gradBeforeConcat)
 
-	// Always store gradV — required to propagate back to ValueLinear and context vector.
+	// Likewise gradV, needed to reach ValueLinear and the
+	// encoder output.
 	if mha.v.Grad == nil {
 		mha.v.Grad = NewTensor(mha.v.Shape, make([]float32, len(mha.v.Data)), false)
 	}
 	safeAccumulate(mha.v.Grad.Data, gradV_per_head.Data)
 
-	// 3. Backprop through Softmax: dL/dS[i] = P[i]*(dL/dP[i] - dot(dL/dP, P))
-	// Uses SIMD-accelerated SoftmaxBackwardRow.
+	// 3. Through the softmax: dL/dS[i] = P[i]·(dL/dP[i] − dot(dL/dP, P)),
+	// one row at a time.
 	var gradAttentionScoresMHCA *Tensor
 	{
 		attScoresShape := mha.attentionWeights.Shape // [b, h, q_seq, kv_seq]
@@ -1551,15 +1534,17 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 		gradAttentionScoresMHCA = NewTensor(attScoresShape, gradScoresData, false)
 	}
 
-	// 4. Backprop through scaling
+	// 4. Through the 1/sqrt(Depth) scaling.
 	scale := float32(1.0 / math.Sqrt(float64(mha.Depth)))
 	scaledGradScoresData := make([]float32, len(gradAttentionScoresMHCA.Data))
 	MulScalar(gradAttentionScoresMHCA.Data, scale, scaledGradScoresData)
 	gradAttentionScoresMHCA = NewTensor(gradAttentionScoresMHCA.Shape, scaledGradScoresData, false)
 
-	// 5. Backprop through MatMul(Q @ K^T)
+	// 5. Through the Q·Kᵀ multiply. When K was stored flat —
+	// [batch, dim] against a [batch, N, N] or [batch, 1, N, N]
+	// score gradient — broadcast it over the sequence (and
+	// heads) first so the shapes line up.
 	kForMatMul := mha.k
-	// Fix for shape mismatch: grad [1, N, N] or [1, 1, N, N] vs K [1, 64]
 	if (len(gradAttentionScoresMHCA.Shape) == 3 || len(gradAttentionScoresMHCA.Shape) == 4) && len(mha.k.Shape) == 2 {
 		b := gradAttentionScoresMHCA.Shape[0]
 		var kvSeq int
@@ -1571,7 +1556,6 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 		dim := mha.k.Shape[1]
 
 		if kvSeq > 1 {
-			// Broadcast K
 			newData := make([]float32, b*kvSeq*dim)
 			for i := 0; i < b; i++ {
 				srcStart := i * dim
@@ -1608,7 +1592,8 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	if err != nil {
 		return fmt.Errorf("MHCA backward: gradQ MatMul failed: %w", err)
 	}
-	// Always store gradQ — required to propagate back to QueryLinear and the decoder hidden state.
+	// Store gradQ unconditionally: QueryLinear and the decoder
+	// hidden state both need it.
 	if mha.q.Grad == nil {
 		mha.q.Grad = NewTensor(mha.q.Shape, make([]float32, len(mha.q.Data)), false)
 	}
@@ -1616,8 +1601,8 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 
 	gradScoresMHCATransposed, _ := gradAttentionScoresMHCA.Transpose(2, 3)
 
+	// The same broadcast for Q, against the transposed gradient.
 	qForMatMul := mha.q
-	// Fix for shape mismatch: grad^T [1, N, N] or [1, 1, N, N] vs Q [1, 64]
 	if (len(gradScoresMHCATransposed.Shape) == 3 || len(gradScoresMHCATransposed.Shape) == 4) && len(mha.q.Shape) == 2 {
 		b := gradScoresMHCATransposed.Shape[0]
 		var qSeq int
@@ -1664,20 +1649,21 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	if err != nil {
 		return fmt.Errorf("MHCA backward: gradK MatMul failed: %w", err)
 	}
-	// Always store gradK — required to propagate back to KeyLinear and context vector.
+	// Likewise gradK, for KeyLinear and the encoder output.
 	if mha.k.Grad == nil {
 		mha.k.Grad = NewTensor(mha.k.Shape, make([]float32, len(mha.k.Data)), false)
 	}
 	safeAccumulate(mha.k.Grad.Data, gradK_per_head.Data)
 
-	// 6. Combine gradients, backprop to Linear layers, and then propagate to
-	//    the original keyTensor and valueTensor (the encoder context vector).
+	// 6. Merge the per-head gradients, hand them to the
+	// projection layers, and then propagate each one onward:
+	// queries to the decoder state, keys and values to the
+	// encoder output.
 	qGradTransposed, _ := mha.q.Grad.Transpose(1, 2)
 	gradQCombined, _ := qGradTransposed.Reshape([]int{batchSize, querySeqLen, dimModel})
 	if err = mha.QueryLinear.Backward(gradQCombined); err != nil {
 		return err
 	}
-	// Propagate query grad back to queryTensor (decoder hidden state).
 	if mha.queryTensor != nil {
 		if mha.queryTensor.Grad == nil {
 			mha.queryTensor.Grad = NewTensor(mha.queryTensor.Shape, make([]float32, len(mha.queryTensor.Data)), false)
@@ -1696,7 +1682,6 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	if err = mha.KeyLinear.Backward(gradKCombined); err != nil {
 		return err
 	}
-	// Propagate key grad back to keyTensor (encoder context vector).
 	if mha.keyTensor != nil {
 		if mha.keyTensor.Grad == nil {
 			mha.keyTensor.Grad = NewTensor(mha.keyTensor.Shape, make([]float32, len(mha.keyTensor.Data)), false)
@@ -1715,7 +1700,6 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	if err = mha.ValueLinear.Backward(gradVCombined); err != nil {
 		return err
 	}
-	// Propagate value grad back to valueTensor (encoder context vector).
 	if mha.valueTensor != nil {
 		if mha.valueTensor.Grad == nil {
 			mha.valueTensor.Grad = NewTensor(mha.valueTensor.Shape, make([]float32, len(mha.valueTensor.Data)), false)
@@ -1735,12 +1719,12 @@ func (mha *MultiHeadCrossAttention) Backward(grad *Tensor) error {
 	return nil
 }
 
-// Forward performs the forward pass of the MultiHeadCrossAttention layer.
-// query: Input from the decoder layer (shape: [batch_size, target_sequence_length, dim_model]).
-// key/value: Input from the encoder output (shape: [batch_size, source_sequence_length, dim_model]).
-// mask: Optional mask for attention (e.g., padding mask for encoder output).
-func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) { // Changed to accept variadic inputs
-	// Expect 3 or 4 inputs (query, key, value, and optional mask)
+// Forward runs cross-attention over three or four inputs:
+// query (from the decoder, [batch, targetSeq, queryDim]), key
+// and value (from the encoder output, [batch, sourceSeq,
+// kvDim]), and an optional mask. The intermediates are saved
+// for Backward.
+func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) {
 	if len(inputs) < 3 || len(inputs) > 4 {
 		return nil, fmt.Errorf("MultiHeadCrossAttention.Forward expects 3 or 4 inputs (query, key, value, optional mask), got %d", len(inputs))
 	}
@@ -1748,81 +1732,74 @@ func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) 
 	query := inputs[0]
 	key := inputs[1]
 	value := inputs[2]
-	var mask *Tensor // Declare mask as optional
-
+	var mask *Tensor
 	if len(inputs) == 4 {
-		mask = inputs[3] // Extract mask if provided
+		mask = inputs[3]
 	}
 
-	// Store the original input tensors
+	// Save for Backward.
 	mha.queryTensor = query
 	mha.keyTensor = key
 	mha.valueTensor = value
 
-	// ... (rest of your forward pass logic, which uses query, key, value, and mask) ...
-
 	batchSize := query.Shape[0]
 	qSeqLength := query.Shape[1]
-	kvSeqLength := key.Shape[1] // Key and Value should have the same sequence length
+	kvSeqLength := key.Shape[1] // Key and value share a sequence length.
 
-	// Apply linear transformations to get Q, K, V
-	q, err := mha.QueryLinear.Forward(query) // Q from decoder input
+	// Project to Q, K, V.
+	q, err := mha.QueryLinear.Forward(query)
 	if err != nil {
 		return nil, fmt.Errorf("cross-attention query linear failed: %w", err)
 	}
-	k, err := mha.KeyLinear.Forward(key) // K from encoder output
+	k, err := mha.KeyLinear.Forward(key)
 	if err != nil {
 		return nil, fmt.Errorf("cross-attention key linear failed: %w", err)
 	}
-	v, err := mha.ValueLinear.Forward(value) // V from encoder output
+	v, err := mha.ValueLinear.Forward(value)
 	if err != nil {
 		return nil, fmt.Errorf("cross-attention value linear failed: %w", err)
 	}
 
-	// Reshape Q, K, V for multi-head attention
-	// Q shape: [batch_size, num_q_heads, q_seq_length, head_dim]
-	qReshaped, err := q.Reshape([]int{batchSize, qSeqLength, mha.NumQHeads, mha.DimModel / mha.NumQHeads}) // Use DimModel/NumQHeads
+	// Split each projection into heads:
+	// [batch, seq, dim] -> [batch, heads, seq, headDim].
+	qReshaped, err := q.Reshape([]int{batchSize, qSeqLength, mha.NumQHeads, mha.DimModel / mha.NumQHeads})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape cross-attention query tensor: %w", err)
 	}
 
-	qTransposed, err := qReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, q_seq_length, head_dim]
+	qTransposed, err := qReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose cross-attention query tensor: %w", err)
 	}
 	mha.q = qTransposed
 
-	// K, V shapes: [batch_size, num_kv_heads, kv_seq_length, head_dim]
-	kReshaped, err := k.Reshape([]int{batchSize, kvSeqLength, mha.NumKVHeads, mha.DimKVHeads}) // Use DimKVHeads
+	kReshaped, err := k.Reshape([]int{batchSize, kvSeqLength, mha.NumKVHeads, mha.DimKVHeads})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape cross-attention key tensor: %w", err)
 	}
-	kTransposed, err := kReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, kv_seq_length, head_dim]
+	kTransposed, err := kReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose cross-attention key tensor: %w", err)
 	}
 	mha.k = kTransposed
 
-	vReshaped, err := v.Reshape([]int{batchSize, kvSeqLength, mha.NumKVHeads, mha.DimKVHeads}) // Use DimKVHeads
+	vReshaped, err := v.Reshape([]int{batchSize, kvSeqLength, mha.NumKVHeads, mha.DimKVHeads})
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape cross-attention value tensor: %w", err)
 	}
-	vTransposed, err := vReshaped.Transpose(1, 2) // Transpose to [batch_size, num_heads, kv_seq_length, head_dim]
+	vTransposed, err := vReshaped.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose cross-attention value tensor: %w", err)
 	}
 	mha.v = vTransposed
 
-	// Calculate attention scores: Q @ K^T
-	// K^T will have shape [batch_size, num_heads, head_dim, kv_seq_length]
+	// Scores: Q·Kᵀ. The multiply needs one K head per Q head,
+	// so unequal head counts are refused rather than broadcast.
 	kT_Transposed, err := kTransposed.Transpose(len(kTransposed.Shape)-2, len(kTransposed.Shape)-1)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose key tensor for cross-attention multiplication: %w", err)
 	}
 
-	// MatMul Q [batch, num_q_heads, q_seq_len, head_dim] @ K^T [batch, num_kv_heads, head_dim, kv_seq_len]
-	// This requires broadcasting or repeating K^T along the num_q_heads dimension if num_q_heads != num_kv_heads.
-	// Assuming num_q_heads == num_kv_heads for simplicity in this simplified model.
 	if mha.NumQHeads != mha.NumKVHeads {
 		return nil, errors.New("cross-attention simplified model requires NumQHeads == NumKVHeads")
 	}
@@ -1831,19 +1808,20 @@ func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) 
 	if err != nil {
 		return nil, fmt.Errorf("failed to calculate cross-attention scores (Q@K^T): %w", err)
 	}
-	mha.attentionScores = attentionScores // Store attention scores
+	mha.attentionScores = attentionScores
 
-	// Scale attention scores
-	scale := float32(1.0 / math.Sqrt(float64(mha.DimModel/mha.NumQHeads))) // Scale by sqrt of head dim
+	// Scale by 1/sqrt(headDim).
+	scale := float32(1.0 / math.Sqrt(float64(mha.DimModel/mha.NumQHeads)))
 	scaledAttentionScores, err := attentionScores.MulScalar(scale)
 	if err != nil {
 		return nil, fmt.Errorf("failed to scale cross-attention scores: %w", err)
 	}
 
-	// Apply mask (if provided) - Optimized for common attention mask shape [Batch, 1, 1, KVSeq]
+	// Add the mask, if any. The common padding-mask shape
+	// [batch, 1, 1, kvSeq] is broadcast by hand; anything else
+	// goes through AddWithBroadcast.
 	if mask != nil {
 		if len(mask.Shape) == 4 && mask.Shape[1] == 1 && mask.Shape[2] == 1 && mask.Shape[0] == scaledAttentionScores.Shape[0] && mask.Shape[3] == scaledAttentionScores.Shape[3] {
-			// Fast path for [B, 1, 1, S] broadcast
 			resultData := make([]float32, len(scaledAttentionScores.Data))
 			kvSeq := scaledAttentionScores.Shape[3]
 			qSeq := scaledAttentionScores.Shape[2]
@@ -1867,7 +1845,6 @@ func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) 
 			}
 			scaledAttentionScores = maskedScores
 		} else {
-			// Fallback to generic broadcast
 			maskedAttentionScores, err := scaledAttentionScores.AddWithBroadcast(mask)
 			if err != nil {
 				return nil, fmt.Errorf("failed to apply mask to cross-attention scores: %w", err)
@@ -1876,45 +1853,41 @@ func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) 
 		}
 	}
 
-	// Apply Softmax to get attention weights
-	attentionWeights, err := scaledAttentionScores.Softmax(len(scaledAttentionScores.Shape) - 1) // Softmax along the last dimension
+	// Softmax along the last dimension gives the attention weights.
+	attentionWeights, err := scaledAttentionScores.Softmax(len(scaledAttentionScores.Shape) - 1)
 	if err != nil {
 		return nil, fmt.Errorf("failed to apply softmax to attention scores: %w", err)
 	}
-	mha.attentionWeights = attentionWeights // Store attention weights
+	mha.attentionWeights = attentionWeights
 
-	// Apply attention weights to Value: Attention Weights @ V
+	// Weigh the values: weights·V.
 	contextLayer, err := attentionWeights.MatMul(vTransposed)
 	if err != nil {
 		return nil, fmt.Errorf("failed to calculate context layer (Attention@V): %w", err)
 	}
 
-	mha.attentionOutputBeforeConcat = contextLayer // Store attention output before concatenation
+	mha.attentionOutputBeforeConcat = contextLayer
 
-	// Concatenate heads and apply final linear layer
-	// [batch_size, num_heads, q_seq_length, head_dim] -> [batch_size, q_seq_length, num_heads * head_dim] (which is dim_model)
-	contextLayerTransposed, err := contextLayer.Transpose(1, 2) // Transpose back to [batch_size, q_seq_length, num_heads, head_dim]
+	// Concatenate the heads back to [batch, qSeq, DimModel] and
+	// run the output projection.
+	contextLayerTransposed, err := contextLayer.Transpose(1, 2)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transpose context layer: %w", err)
 	}
 
-	// Reshape to [batch_size, q_seq_length, dim_model]
 	outputShape := []int{batchSize, qSeqLength, mha.DimModel}
 	contextLayerReshaped, err := contextLayerTransposed.Reshape(outputShape)
 	if err != nil {
 		return nil, fmt.Errorf("failed to reshape cross-attention context layer: %w", err)
 	}
 
-	// Apply output linear layer
 	output, err := mha.OutputLinear.Forward(contextLayerReshaped)
 	if err != nil {
 		return nil, fmt.Errorf("cross-attention output linear failed: %w", err)
 	}
 
-	// Store the final output tensor
-	mha.attentionOutput = output // Store the final output
+	mha.attentionOutput = output
 
-	// Set creator and RequiresGrad for the output tensor
 	outputRequiresGrad := query.RequiresGrad || key.RequiresGrad || value.RequiresGrad ||
 		mha.QueryLinear.Weights.RequiresGrad || (mha.QueryLinear.Biases != nil && mha.QueryLinear.Biases.RequiresGrad) ||
 		mha.KeyLinear.Weights.RequiresGrad || (mha.KeyLinear.Biases != nil && mha.KeyLinear.Biases.RequiresGrad) ||
@@ -1923,7 +1896,7 @@ func (mha *MultiHeadCrossAttention) Forward(inputs ...*Tensor) (*Tensor, error) 
 
 	output.RequiresGrad = outputRequiresGrad
 	if output.RequiresGrad {
-		output.Creator = mha // Set the creator to the MultiHeadCrossAttention layer itself
+		output.Creator = mha
 	}
 
 	mha.attentionOutput = output
@@ -1963,8 +1936,9 @@ func (mhca *MultiHeadCrossAttention) SetMode(training bool) {
 	}
 }
 
-// SetMode sets the linear layer to training or inference mode.
+// SetMode sets the linear layer to training or inference
+// mode. A Linear has no mode-specific behaviour; the method
+// exists so the layer satisfies the same interface as the
+// attention layers above.
 func (l *Linear) SetMode(training bool) {
-	// Linear layer doesn't have internal mode-specific behavior like dropout yet,
-	// but we implement it for interface consistency.
 }

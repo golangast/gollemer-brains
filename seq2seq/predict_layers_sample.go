@@ -1,25 +1,19 @@
 package seq2seq
 
-// Temperature-sampled inference for LayersModel, the sampling
-// twin of PredictLayers — seated in the product 2026-11-18
-// after the decode probe measured checked sampling beating
-// greedy on the adopted model (240/426 vs 176/426 on the pack-2
-// combination holdout at temperature 0.8; layers_decode.go in
-// the chat package carries the selection policy). The ONLY
-// change from the greedy path is the per-step token choice: the
-// encoder block, the seed construction, the top-prefix step,
-// the copy setup, the EOS/pad stop, the first-step unk skip,
-// and the bigram bookkeeping are renderReply's, byte for byte
-// in behavior; the bans argmaxBannedProbs / argmaxBannedLogits
-// apply are applied identically, as zeroed probability mass
-// (copy branch) or -inf-masked logits (generation branch)
-// before the temperature softmax.
+// Temperature-sampled inference for LayersModel: the sampling
+// twin of PredictLayers. The only change from the greedy path is
+// the per-step token choice — the encoder block, the seed
+// construction, the top-prefix step, the copy setup, the EOS/pad
+// stop, the first-step unk skip, and the bigram bookkeeping are
+// the greedy render's, and the bans apply identically, as zeroed
+// probability mass (copy branch) or -inf-masked logits
+// (generation branch) before the temperature softmax.
 //
-// The frame is NOT reimplemented: if either frame half is live
+// The frame is not reimplemented: if either frame half is live
 // for the call, PredictLayersSampled returns an error and the
 // caller serves the greedy render. The adopted model is
-// frameless (the copy-only gob), where the frame, its checks,
-// and the repair loop are inert by construction.
+// frameless, where the frame, its checks, and the repair loop
+// are inert by construction.
 
 import (
 	"fmt"
@@ -129,7 +123,7 @@ func (m *LayersModel) renderReplySampled(encOut, encCell *tensor.Tensor, encFina
 	c := encCell
 
 	// Top-code prefix step (inert without a frame: frame.Top is
-	// -1 on every model this probe supports).
+	// -1 on every model this path supports).
 	if frame.Top >= 0 && m.TopEmb != nil {
 		var emb []float32
 		if frame.topDist != nil {

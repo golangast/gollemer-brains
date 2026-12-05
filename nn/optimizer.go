@@ -12,16 +12,17 @@ import (
 	. "github.com/golangast/gollemer-brains/tensor"
 )
 
-// OptimizerState holds serializable Adam optimizer state for checkpoint/resume.
-// It lets training resume without the cold-start regression that occurs when
-// Adam moments are zeroed on every process restart.
+// OptimizerState is the serializable Adam state — step counter
+// and moments — saved with a checkpoint so a resumed run does
+// not pay the cold-start regression of zeroed moments.
 type OptimizerState struct {
 	T     int         // Global step counter
 	MData [][]float32 // 1st moment, indexed by parameter order
 	VData [][]float32 // 2nd moment, indexed by parameter order
 }
 
-// Optimizer interface defines the contract for optimizers.
+// An Optimizer updates a fixed set of parameters from their
+// gradients, one Step at a time.
 type Optimizer interface {
 	Step()
 	ZeroGrad()
@@ -34,7 +35,8 @@ type Optimizer interface {
 	ResetAllMoments()
 }
 
-// TrainingProfile represents a preset for training hyperparameters.
+// A TrainingProfile is a named preset of training
+// hyperparameters; see GetProfile.
 type TrainingProfile struct {
 	Name          string
 	LR            float32
@@ -56,8 +58,7 @@ func GetProfile(name string) TrainingProfile {
 			Name: "Stable", LR: 5e-4, Lambda: 0.01,
 			ClipThreshold: 1.0, HealThreshold: 0.90, WarmupSteps: 500,
 		}
-	default:
-		// Default "Standard" profile
+	default: // "standard", and anything unrecognized
 		return TrainingProfile{
 			Name: "Standard", LR: 1e-3, Lambda: 0.01,
 			ClipThreshold: 1.0, HealThreshold: 0.85, WarmupSteps: 200,
@@ -65,7 +66,9 @@ func GetProfile(name string) TrainingProfile {
 	}
 }
 
-// Adam represents the Adam optimizer.
+// Adam is the Adam optimizer, with decoupled weight decay
+// (AdamW), per-parameter gradient clipping by global norm, and
+// a separate, higher learning rate for router parameters.
 type Adam struct {
 	parameters    []*Tensor
 	learningRate  float32
@@ -82,10 +85,10 @@ type Adam struct {
 	RouterLR      float32 // Different learning rate for router parameters
 }
 
-// NewOptimizer creates a new Adam optimizer.
-// M/V moment tensors are allocated lazily on first Step() to avoid a
-// burst memory spike (2× model params) that can trigger the OOM killer on
-// memory-constrained hardware.
+// NewOptimizer creates an Adam optimizer over parameters. The
+// moment tensors are allocated lazily on the first Step: eager
+// allocation would spike memory by 2× the parameter count,
+// enough to trip the OOM killer on small machines.
 func NewOptimizer(parameters []*Tensor, learningRate float32, clipThreshold float32) Optimizer {
 	o := &Adam{
 		parameters:    parameters,
@@ -103,7 +106,9 @@ func NewOptimizer(parameters []*Tensor, learningRate float32, clipThreshold floa
 	return o
 }
 
-// ClipGradients scales the gradients of all parameters if their total L2 norm exceeds ClipThreshold.
+// ClipGradients scales all gradients by one factor when their
+// total L2 norm exceeds ClipThreshold, so the relative sizes of
+// the gradients are preserved.
 func (o *Adam) ClipGradients() {
 	if o.ClipThreshold <= 0 {
 		return
@@ -121,15 +126,15 @@ func (o *Adam) ClipGradients() {
 		scale := o.ClipThreshold / totalNorm
 		for _, p := range o.parameters {
 			if p.Grad != nil {
-				// Use SIMD-accelerated scalar multiplication for consistent global scaling
 				MulScalar(p.Grad.Data, scale, p.Grad.Data)
 			}
 		}
 	}
 }
 
-// ResetStagnantMoments clears Adam moment vectors for weights identified as stagnant.
-// This prevents the search history from damping the effect of a nudge (perturbation).
+// ResetStagnantMoments zeroes the moments of the weights t's
+// timid mask marks stagnant, so accumulated history cannot
+// damp the effect of a perturbation nudge.
 func (o *Adam) ResetStagnantMoments(t *Tensor) {
 	if t.TimidMask() == nil {
 		return
@@ -147,9 +152,10 @@ func (o *Adam) ResetStagnantMoments(t *Tensor) {
 	}
 }
 
-// ResetAllMoments wipes every Adam m/v accumulator to zero and resets the step
-// counter. Call after a divergence rollback so stale momentum can't keep
-// driving the weights in the wrong direction at the reduced learning rate.
+// ResetAllMoments zeroes every moment accumulator and the
+// step counter. Call it after a divergence rollback, so stale
+// momentum cannot keep driving the weights the wrong way at
+// the reduced learning rate.
 func (o *Adam) ResetAllMoments() {
 	for _, p := range o.parameters {
 		if m, ok := o.m[p]; ok {
@@ -163,11 +169,12 @@ func (o *Adam) ResetAllMoments() {
 			}
 		}
 	}
-	o.t = 0 // restart bias-correction schedule
+	o.t = 0 // Restart the bias-correction schedule.
 }
 
-// SnapshotParameters copies every parameter's current value into a flat map
-// keyed by tensor pointer. Use this to take a "best checkpoint" snapshot.
+// SnapshotParameters copies every parameter's values into a
+// map keyed by tensor pointer — a "best checkpoint" snapshot
+// for RestoreParameters.
 func (o *Adam) SnapshotParameters() map[*Tensor][]float32 {
 	snap := make(map[*Tensor][]float32, len(o.parameters))
 	for _, p := range o.parameters {
@@ -189,8 +196,9 @@ func (o *Adam) RestoreParameters(snap map[*Tensor][]float32) {
 	o.ResetAllMoments()
 }
 
-// SaveState serializes the Adam optimizer state (step counter + m/v moments)
-// to a gzip-compressed gob file sequentially to avoid massive OOM spikes.
+// SaveState writes the step counter and moments to path as
+// gzip-compressed gob. It streams one tensor at a time:
+// encoding the whole state at once would spike memory.
 func (o *Adam) SaveState(path string) error {
 	f, err := os.Create(path)
 	if err != nil {
@@ -230,7 +238,7 @@ func (o *Adam) SaveState(path string) error {
 	return nil
 }
 
-// LoadState restores Adam optimizer state sequentially.
+// LoadState restores the state SaveState wrote.
 func (o *Adam) LoadState(path string) error {
 	f, err := os.Open(path)
 	if err != nil {
@@ -332,12 +340,17 @@ func (o *Adam) RestoreState(st *OptimizerState) error {
 	return nil
 }
 
-// Step performs a single optimization step, now with Timid-Aware LR boosting.
+// Step performs one optimization step. Parameters update in
+// parallel across worker goroutines. A parameter whose timid
+// mask marks a weight stagnant updates that weight at 3× the
+// learning rate; router parameters are clamped to [-2.5, 2.5]
+// after the update so the router cannot collapse onto one
+// expert.
 func (o *Adam) Step() {
 	o.t++
 
-	// Pre-allocate M/V tensors for all parameters with gradients (single-threaded)
-	// to avoid concurrent map read/write races in the worker goroutines.
+	// Allocate the moment tensors up front, single-threaded:
+	// the workers below read the maps concurrently.
 	for _, p := range o.parameters {
 		if p.Grad != nil {
 			if _, ok := o.m[p]; !ok {
@@ -348,7 +361,8 @@ func (o *Adam) Step() {
 	}
 
 	var wg sync.WaitGroup
-	// Use limited concurrency to avoid context switching overhead
+	// Cap the workers: past 16, context switching costs more
+	// than the parallelism gains.
 	numWorkers := runtime.NumCPU()
 	if numWorkers > 16 {
 		numWorkers = 16
@@ -402,7 +416,6 @@ func (o *Adam) Step() {
 					AdamWUpdate(param, grad, m, v, lr, o.beta1, o.beta2, o.epsilon, o.Lambda, o.t)
 				}
 
-				// 🛡️ Continuous Clamping for Routers to prevent "Expert Obsession"
 				if p.IsRouter {
 					for i := range param {
 						if param[i] > 2.5 {
@@ -447,33 +460,36 @@ func (o *Adam) ZeroGrad() {
 
 func (o *Adam) SetLearningRate(lr float32) {
 	o.learningRate = lr
-	o.RouterLR = lr * 15.0 // Maintain higher router LR for exploration
+	o.RouterLR = lr * 15.0 // Routers learn faster, for exploration.
 }
 
-// GetLearningRate returns the current learning rate
+// GetLearningRate returns the current learning rate.
 func (o *Adam) GetLearningRate() float32 {
 	return o.learningRate
 }
 
-// SetRouterLR updates the router-specific learning rate
+// SetRouterLR sets the router-specific learning rate.
 func (o *Adam) SetRouterLR(lr float32) {
 	o.RouterLR = lr
 }
 
-// GetRouterLR returns the current router learning rate
+// GetRouterLR returns the router-specific learning rate.
 func (o *Adam) GetRouterLR() float32 {
 	return o.RouterLR
 }
 
-// CoolingOptimizer wraps an existing Optimizer to provide a recovery period
+// A CoolingOptimizer wraps an Optimizer with a circuit
+// breaker: Trigger drops the learning rate for a fixed number
+// of steps so shaken weights can settle, then restores it.
 type CoolingOptimizer struct {
-	Base       Optimizer // Your SIMD AdamW / SGD
-	Cooldown   int       // Remaining steps in cooldown
+	Base       Optimizer
+	Cooldown   int // Steps remaining in the current cooldown
 	IsActive   bool
-	OriginalLR float32 // To store where we should be post-recovery
+	OriginalLR float32 // Learning rate to restore when cooling ends
 }
 
-// Step executes the base optimizer but overrides LR if cooling
+// Step counts down the cooldown, restoring the original
+// learning rate when it expires, then steps the base optimizer.
 func (o *CoolingOptimizer) Step() {
 	if o.IsActive {
 		o.Cooldown--
@@ -496,18 +512,18 @@ func (o *CoolingOptimizer) ClipGradients() {
 	o.Base.ClipGradients()
 }
 
-// SetLearningRate updates the learning rate of the optimizer
+// SetLearningRate sets the base optimizer's learning rate.
+// During a cooldown it instead records lr as the rate to
+// restore when cooling ends, so a schedule change is not lost.
 func (o *CoolingOptimizer) SetLearningRate(lr float32) {
 	if o.IsActive {
-		// During cooling, we don't allow permanent LR updates to the base,
-		// but we store it as the original LR for when we finish cooling.
 		o.OriginalLR = lr
 	} else {
 		o.Base.SetLearningRate(lr)
 	}
 }
 
-// GetLearningRate returns the current learning rate
+// GetLearningRate returns the base optimizer's learning rate.
 func (o *CoolingOptimizer) GetLearningRate() float32 {
 	return o.Base.GetLearningRate()
 }
@@ -522,7 +538,8 @@ func (o *CoolingOptimizer) ResetAllMoments() {
 	o.Base.ResetAllMoments()
 }
 
-// SnapshotParameters delegates to the underlying Adam if available.
+// SnapshotParameters delegates to the base optimizer when it
+// is an Adam; otherwise there is nothing to snapshot.
 func (o *CoolingOptimizer) SnapshotParameters() map[*Tensor][]float32 {
 	if adam, ok := o.Base.(*Adam); ok {
 		return adam.SnapshotParameters()
@@ -530,14 +547,16 @@ func (o *CoolingOptimizer) SnapshotParameters() map[*Tensor][]float32 {
 	return nil
 }
 
-// RestoreParameters delegates to the underlying Adam if available.
+// RestoreParameters delegates to the base optimizer when it
+// is an Adam.
 func (o *CoolingOptimizer) RestoreParameters(snap map[*Tensor][]float32) {
 	if adam, ok := o.Base.(*Adam); ok {
 		adam.RestoreParameters(snap)
 	}
 }
 
-// Trigger enters the cooling state
+// Trigger starts a cooldown of the given length, with the
+// learning rate immediately multiplied by reduction.
 func (o *CoolingOptimizer) Trigger(steps int, reduction float32) {
 	if !o.IsActive {
 		o.OriginalLR = o.Base.GetLearningRate()
@@ -546,24 +565,25 @@ func (o *CoolingOptimizer) Trigger(steps int, reduction float32) {
 	o.IsActive = true
 	o.Cooldown = steps
 
-	// Drop the LR immediately to allow "shaken" weights to settle
 	current := o.Base.GetLearningRate()
 	o.Base.SetLearningRate(current * reduction)
 	fmt.Printf("📉 Circuit Breaker: Cooling for %d steps at LR %f (Was: %f)\n", steps, current*reduction, current)
 }
 
-// SaveState saves the underlying Adam optimizer state to path.
+// SaveState saves the base optimizer's state when it is an
+// Adam; with any other base it is a no-op.
 func (o *CoolingOptimizer) SaveState(path string) error {
 	if adam, ok := o.Base.(*Adam); ok {
 		return adam.SaveState(path)
 	}
-	return nil // non-Adam base — no-op
+	return nil
 }
 
-// LoadState restores optimizer state from path into the underlying Adam.
+// LoadState restores the base optimizer's state when it is an
+// Adam; with any other base it is a no-op.
 func (o *CoolingOptimizer) LoadState(path string) error {
 	if adam, ok := o.Base.(*Adam); ok {
 		return adam.LoadState(path)
 	}
-	return nil // non-Adam base — no-op
+	return nil
 }

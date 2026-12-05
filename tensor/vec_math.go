@@ -1,5 +1,9 @@
 package tensor
 
+// Portable Go kernels for the wrappers in simd_dispatch.go,
+// plus MatMulRaw. The kernels that have assembly versions
+// live in the vec_<arch> files instead.
+
 import (
 	"math"
 	"runtime"
@@ -71,6 +75,8 @@ func vecReLU(data []float32) {
 	}
 }
 
+// vecScaleGradients clips grads in place to an L2 norm of
+// at most maxNorm.
 func vecScaleGradients(grads []float32, maxNorm float32) {
 	sumSq := vecDot(grads, grads)
 	norm := float32(math.Sqrt(float64(sumSq)))
@@ -93,6 +99,8 @@ func vecMaxSlice(data []float32) float32 {
 	return maxVal
 }
 
+// vecAdamWUpdate applies one AdamW step in place; m and v
+// are the first and second moment estimates, t the step count.
 func vecAdamWUpdate(weights, grads, m, v []float32, lr, beta1, beta2, eps, weightDecay float32, t int) {
 	biasCorrection1 := float32(1.0 - math.Pow(float64(beta1), float64(t)))
 	biasCorrection2 := float32(1.0 - math.Pow(float64(beta2), float64(t)))
@@ -115,6 +123,7 @@ func vecClipWeights(data []float32, maxVal float32) {
 	}
 }
 
+// vecTopKZero zeroes every element of data except the k largest.
 func vecTopKZero(data []float32, k int) {
 	n := len(data)
 	if k >= n || k <= 0 {
@@ -139,17 +148,17 @@ func vecLeakyReLU(data []float32, alpha float32) {
 	}
 }
 
-// vecMatMul performs a generic matrix multiplication (C = A @ B).
-// A: [m x k], B: [k x n], C: [m x n]
+// MatMulRaw multiplies a [m×k] by b [k×n] into res [m×n].
+// Small multiplies run sequentially; larger ones split rows
+// across CPUs — never more workers than CPUs, which would
+// only add scheduling overhead. Each worker writes disjoint
+// rows, so the result is bit-identical however it is split.
 func MatMulRaw(a, b, res []float32, m, n, k int) {
 	if m < 4 {
 		matMulRawSequential(a, b, res, m, n, k, 0, m)
 		return
 	}
 
-	// Scale workers with the actual CPU count: hardcoding more workers than
-	// CPUs just adds goroutine scheduling overhead (each worker writes
-	// disjoint rows, so the result is bit-identical either way).
 	numWorkers := runtime.NumCPU()
 	if numWorkers < 1 {
 		numWorkers = 1

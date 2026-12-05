@@ -11,69 +11,66 @@ import (
 	. "github.com/golangast/gollemer-brains/tensor"
 )
 
+// tenThousand is the base of the sinusoidal positional encoding.
 const tenThousand = 10000.0
 
-// Embedding represents a simple token embedding layer.
+// An Embedding is a token embedding layer: a lookup table from
+// token IDs to vectors.
 type Embedding struct {
 	RequiresGrad    bool
 	DimModel        int
 	VocabSize       int
-	Weight          *Tensor      // Embedding weights
-	ControlTokenIDs map[int]bool // Special control/prefix token IDs to scale down
+	Weight          *Tensor
+	ControlTokenIDs map[int]bool // Control/prefix tokens, scaled down in Forward and Backward
 
-	// Stored values from forward pass for backward calculation
-	inputTokenIDs []int   // Store input token IDs
-	inputShape    []int   // Store input shape
-	inputTensor   *Tensor // Store the input tensor for backward pass
+	// Saved by Forward for Backward.
+	inputTokenIDs []int
+	inputShape    []int
+	inputTensor   *Tensor
 }
 
-// PositionalEmbedding represents a simple positional embedding layer.
+// A PositionalEmbedding adds a fixed sinusoidal position vector
+// to each position of its input.
 type PositionalEmbedding struct {
 	MaxSequenceLength  int
 	DimModel           int
-	PositionEmbeddings *Tensor // Positional embeddings (typically not learnable)
+	PositionEmbeddings *Tensor // Not learnable
 
-	// Stored values from forward pass for backward calculation
-	inputTensor *Tensor // Add this field
+	// Saved by Forward for Backward.
+	inputTensor *Tensor
 }
 
-// NewEmbedding creates a new Embedding layer with random initialization.
+// NewEmbedding creates an Embedding with weights drawn
+// uniformly from [-0.1, 0.1].
 func NewEmbedding(vocabSize, dimModel int) *Embedding {
-	// Initialize weights with appropriate shape [vocabSize, dimModel]
 	weightsShape := []int{vocabSize, dimModel}
 	weightsData := make([]float32, vocabSize*dimModel)
 	for i := range weightsData {
-		weightsData[i] = (rand.Float32()*2 - 1) * 0.1 // Random between -0.1 and 0.1
+		weightsData[i] = (rand.Float32()*2 - 1) * 0.1
 	}
 	weights := NewTensor(weightsShape, weightsData, true)
-	weights.RequiresGrad = true // Embedding weights require gradients
+	weights.RequiresGrad = true
 
 	return &Embedding{
 		Weight:          weights,
-		DimModel:        dimModel,  // Initialize the DimModel field
-		VocabSize:       vocabSize, // Initialize the VocabSize field
+		DimModel:        dimModel,
+		VocabSize:       vocabSize,
 		ControlTokenIDs: make(map[int]bool),
 	}
 }
 
-// LoadPretrainedWeights loads pretrained embedding weights.
+// LoadPretrainedWeights copies pretrained vectors into the
+// weight table, one per token ID. A vector longer than DimModel
+// is truncated; a token ID outside the vocabulary is skipped.
 func (e *Embedding) LoadPretrainedWeights(weights map[int][]float32) {
 	for tokenID, vector := range weights {
 		if tokenID >= e.VocabSize {
-			continue // Or handle error
+			continue
 		}
 		offset := tokenID * e.DimModel
-		// Copy as much as possible, up to the minimum of the two dimensions
 		copyLen := min(len(vector), e.DimModel)
 		copy(e.Weight.Data[offset:offset+copyLen], vector[:copyLen])
 	}
-}
-
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
 }
 
 // Parameters returns all learnable parameters of the layer.
@@ -97,8 +94,9 @@ func (e *Embedding) ClearState() {
 	e.inputTokenIDs = nil
 }
 
-// SetInput sets the input tensor for the backward pass.
-// This is useful when the embedding layer is reused in a loop (e.g. RNN).
+// SetInput records the input for Backward, for callers that
+// reuse the layer in a loop (an RNN, say) instead of calling
+// Forward each step.
 func (e *Embedding) SetInput(input *Tensor) {
 	e.inputShape = input.Shape
 	e.inputTensor = input
@@ -110,8 +108,10 @@ func (e *Embedding) SetInput(input *Tensor) {
 	}
 }
 
-// Backward performs the backward pass for the token embedding layer.
-// grad is the gradient from the subsequent layer.
+// Backward accumulates grad into the weight rows of the tokens
+// Forward saw: each token's row collects the gradients of every
+// position where the token appeared. Control tokens accumulate
+// at 0.1 scale, matching Forward.
 func (e *Embedding) Backward(grad *Tensor) error {
 	if grad == nil || grad.Data == nil {
 		return nil
@@ -119,7 +119,6 @@ func (e *Embedding) Backward(grad *Tensor) error {
 
 	if e.Weight == nil || !e.Weight.RequiresGrad {
 		log.Printf("Embedding.Backward: Embedding weights do not require gradients. Returning.\n")
-		// Embedding weights are not learnable or do not require gradients
 		return nil
 	}
 	if e.inputTokenIDs == nil || len(e.inputTokenIDs) != len(grad.Data)/e.Weight.Shape[1] {
@@ -131,34 +130,25 @@ func (e *Embedding) Backward(grad *Tensor) error {
 	batchSize := e.inputShape[0]
 	seqLength := e.inputShape[1]
 
-	// Ensure gradient for weights is initialized
 	if e.Weight.Grad == nil {
 		e.Weight.Grad = NewTensor(e.Weight.Shape, make([]float32, len(e.Weight.Data)), false)
 		e.Weight.Grad.RequiresGrad = false
 	}
 
-	// Accumulate gradients to the embedding weights.
-	// For each gradient element in 'grad', add it to the corresponding
-	// position in e.Weight.Grad based on the input token ID.
-	// The incoming gradient 'grad' has shape [batch_size, sequence_length, dim_model].
-	// We need to add the gradient for each embedded vector back to the
-	// corresponding row in the embedding weights matrix.
-
-	// Iterate through the incoming gradient (which has the shape of the output from forward)
+	// grad has the shape of Forward's output:
+	// [batchSize, seqLength, dimModel], walked flat.
 	gradFlatIndex := 0
 	for i := range batchSize {
 		for j := range seqLength {
 			tokenID := e.inputTokenIDs[i*seqLength+j]
 			if tokenID < 0 || tokenID >= vocabSize {
-				// Should not happen if forward passed without error, but add a check
+				// Cannot happen after a clean Forward; check anyway.
 				log.Printf("Warning: Invalid token ID %d encountered during Embedding backward.\n", tokenID)
-				continue // Skip invalid token IDs
+				continue
 			}
 
-			// Add the gradient for this embedded vector (grad[i, j, :])
-			// to the gradient of the corresponding embedding vector in Weight.Grad (Weight.Grad[tokenID, :]).
 			embeddingGradStart := tokenID * dimModel
-			gradVectorStart := gradFlatIndex // Current position in flattened grad data
+			gradVectorStart := gradFlatIndex
 
 			scale := float32(1.0)
 			if e.ControlTokenIDs != nil && e.ControlTokenIDs[tokenID] {
@@ -169,18 +159,17 @@ func (e *Embedding) Backward(grad *Tensor) error {
 				if embeddingGradStart+k >= len(e.Weight.Grad.Data) || gradVectorStart+k >= len(grad.Data) || embeddingGradStart+k < 0 || gradVectorStart+k < 0 {
 					return fmt.Errorf("gradient data index out of bounds during Embedding backward accumulation")
 				}
-				e.Weight.Grad.Data[embeddingGradStart+k] += grad.Data[gradVectorStart+k] * scale // Accumulate gradient
+				e.Weight.Grad.Data[embeddingGradStart+k] += grad.Data[gradVectorStart+k] * scale
 			}
 
-			gradFlatIndex += dimModel // Move to the next embedded vector in grad
+			gradFlatIndex += dimModel
 		}
 	}
 	return nil
 }
 
-// Backward performs the backward pass for the positional embedding layer.
-// Since positional embeddings are typically not learnable, this method
-// only propagates the gradient to the input if the input requires gradients.
+// Backward passes grad through to the input: the position
+// vectors are fixed, so there is nothing else to update.
 func (pe *PositionalEmbedding) Backward(grad *Tensor) error {
 	if grad == nil || grad.Data == nil {
 		return nil
@@ -198,9 +187,8 @@ func (pe *PositionalEmbedding) Backward(grad *Tensor) error {
 	return nil
 }
 
-// Parameters returns all learnable parameters of the layer.
-// Positional embeddings are typically not learned, so this returns an empty slice
-// unless RequiresGrad is explicitly set on them.
+// Parameters returns the position tensor only if it was
+// explicitly made learnable; by default there are none.
 func (pe *PositionalEmbedding) Parameters() []*Tensor {
 	if pe.PositionEmbeddings != nil && pe.PositionEmbeddings.RequiresGrad {
 		return []*Tensor{pe.PositionEmbeddings}
@@ -223,37 +211,33 @@ func (pe *PositionalEmbedding) ClearState() {
 	pe.inputTensor = nil
 }
 
-// Inputs returns the input tensors of the Embedding operation.
-// Assuming the input tensor is stored in the struct.
+// Inputs returns the stored input tensor, or nothing: the
+// input is token IDs, not a node in the backprop graph.
 func (e *Embedding) Inputs() []*Tensor {
 	if e.inputTensor != nil {
 		return []*Tensor{e.inputTensor}
 	}
-	return []*Tensor{} // Embedding input is not a tensor for backprop graph traversal
+	return []*Tensor{}
 }
 
 func (pe *PositionalEmbedding) Inputs() []*Tensor {
 	return []*Tensor{pe.inputTensor}
 }
 
-// Forward performs a simplified embedding lookup.
-// It takes a tensor of token IDs and returns a tensor of corresponding embeddings.
+// Forward looks up the embedding of each token ID in inputIDs,
+// a [batchSize, seqLength] tensor whose elements are token IDs.
+// The result is [batchSize, seqLength, DimModel].
 func (e *Embedding) Forward(inputIDs *Tensor) (*Tensor, error) {
-	// Assuming inputIDs is a 2D tensor [batch_size, sequence_length]
-	// where each element is a token ID (integer).
 	if len(inputIDs.Shape) != 2 {
 		return nil, fmt.Errorf("embedding input must be 2D, got %v", inputIDs.Shape)
 	}
 
-	// Store input shape and token IDs for the backward pass
+	// Save the IDs for Backward.
 	e.inputShape = inputIDs.Shape
-	e.inputTensor = inputIDs // Store the input tensor
+	e.inputTensor = inputIDs
 	if e.inputTokenIDs == nil || len(e.inputTokenIDs) != len(inputIDs.Data) {
 		e.inputTokenIDs = make([]int, len(inputIDs.Data))
 	}
-
-	// Extract dimensions from the input tensor shape.
-	// inputIDs.Shape[0] is the batch size.
 
 	batchSize := inputIDs.Shape[0]
 	seqLength := inputIDs.Shape[1]
@@ -261,12 +245,13 @@ func (e *Embedding) Forward(inputIDs *Tensor) (*Tensor, error) {
 	outputShape := []int{batchSize, seqLength, e.DimModel}
 	outputData := make([]float32, batchSize*seqLength*e.DimModel)
 
-	// Iterate over the flattened input IDs for efficiency and clarity.
 	for i, idAsFloat := range inputIDs.Data {
 		tokenID := int(idAsFloat)
-		e.inputTokenIDs[i] = tokenID // Store for backward pass
+		e.inputTokenIDs[i] = tokenID
 
-		// Safe boundary gate protection for mismatch between primary model and social fallback
+		// An out-of-vocabulary ID (a vocab mismatch between two
+		// models sharing this layer) falls back to UNK, token 1,
+		// or to 0 when the vocabulary is too small even for that.
 		if tokenID < 0 || tokenID >= e.VocabSize {
 			log.Printf("Warning: token ID %d is out of vocabulary range [0, %d). Forcing fallback to UNK.", tokenID, e.VocabSize)
 			tokenID = 1
@@ -275,12 +260,12 @@ func (e *Embedding) Forward(inputIDs *Tensor) (*Tensor, error) {
 			}
 		}
 
-		// Copy the embedding vector for the current token ID from the weights tensor.
 		weightsOffset := tokenID * e.DimModel
 		outputOffset := i * e.DimModel
 		copy(outputData[outputOffset:outputOffset+e.DimModel], e.Weight.Data[weightsOffset:weightsOffset+e.DimModel])
 
-		// Scale down conditional prefix control tokens to prevent overpowering actual semantic tokens
+		// Control tokens are scaled down so a prefix cannot
+		// overpower the tokens that carry the meaning.
 		if e.ControlTokenIDs != nil && e.ControlTokenIDs[tokenID] {
 			for d := 0; d < e.DimModel; d++ {
 				outputData[outputOffset+d] *= 0.1
@@ -294,10 +279,10 @@ func (e *Embedding) Forward(inputIDs *Tensor) (*Tensor, error) {
 	return outputTensor, nil
 }
 
-// NewPositionalEmbedding creates a basic positional embedding layer.
-// It initializes the positional embeddings using a sinusoidal pattern.
+// NewPositionalEmbedding creates a PositionalEmbedding with the
+// standard sinusoidal pattern: even dimensions are sines, odd
+// dimensions cosines.
 func NewPositionalEmbedding(maxSequenceLength, dimModel int) *PositionalEmbedding {
-	// Placeholder: Create a dummy position embeddings tensor
 	positionEmbeddingsData := make([]float32, maxSequenceLength*dimModel)
 	// Initialize with sinusoidal positional embeddings
 	for pos := range maxSequenceLength {
@@ -319,41 +304,33 @@ func NewPositionalEmbedding(maxSequenceLength, dimModel int) *PositionalEmbeddin
 	}
 }
 
-// Forward performs a simplified positional embedding addition.
-// It adds the positional embeddings to the input tensor (which is assumed
-// to be token embeddings or similar).
+// Forward adds the position vector of each position to the
+// input, a [batchSize, seqLength, DimModel] tensor of token
+// embeddings. Positions past MaxSequenceLength are left as they
+// are: there is no vector to add for them.
 func (pe *PositionalEmbedding) Forward(inputTensor *Tensor) (*Tensor, error) {
-	pe.inputTensor = inputTensor // Add this line
+	pe.inputTensor = inputTensor
 
-	// Assuming inputTensor is [batch_size, sequence_length, embedding_dim]
-	// It should be the output of a token embedding layer.
 	if len(inputTensor.Shape) != 3 || inputTensor.Shape[2] != pe.DimModel {
 		return nil, fmt.Errorf("positional embedding input must be 3D with embedding_dim %d, got %v", pe.DimModel, inputTensor.Shape)
 	}
-
-	// Extract dimensions from the input tensor shape.
 
 	batchSize := inputTensor.Shape[0]
 	seqLength := inputTensor.Shape[1]
 	dimModel := inputTensor.Shape[2]
 
 	outputData := make([]float32, len(inputTensor.Data))
-	copy(outputData, inputTensor.Data) // Start with the input tensor data
+	copy(outputData, inputTensor.Data)
 
 	for b := range batchSize {
 		for s := range seqLength {
-			// Add a check to prevent out-of-bounds access on positional embeddings
 			if s >= pe.MaxSequenceLength {
-				// Depending on the model's design, you might want to log a warning,
-				// return an error, or simply stop applying positional embeddings.
-				// Here, we'll just continue, effectively not adding embeddings for long sequences.
 				continue
 			}
 
 			outputOffset := (b*seqLength + s) * dimModel
 			posEmbOffset := s * dimModel
 
-			// Add positional embedding for position 's'
 			for d := range dimModel {
 				outputData[outputOffset+d] += pe.PositionEmbeddings.Data[posEmbOffset+d]
 			}

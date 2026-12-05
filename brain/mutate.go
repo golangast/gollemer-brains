@@ -9,19 +9,12 @@ package brain
 // typo, a dropped trailing punctuation mark. The TARGET is
 // never touched: the reply stays the correct one, so the
 // model learns the mangling does not change the meaning.
+// The mutation is re-rolled per epoch, so over a run a pair
+// is seen both clean and mangled, in many variants.
 //
-// This is the spirit of Gollemer's mutation augmentation
-// (internal/ai/training/chat/mutation_augment.go in the
-// source, built for its robustness round), simplified to fit
-// this repo: the source adds one permanent mutated sibling
-// per pair under a frozen-eval blocklist; here there is no
-// eval to protect and no sibling file to manage, so the
-// mutation is re-rolled per epoch instead — over a run, a
-// pair is seen both clean and mangled, in many variants.
-//
-// The stream is seeded (augmentSeed), so a run's mutations
-// are reproducible: the same corpus and the same probability
-// always mangle the same way.
+// The stream is seeded (augmentSeed): the same corpus and
+// the same probability always mangle the same way, so runs
+// are reproducible.
 
 import (
 	"math/rand"

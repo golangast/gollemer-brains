@@ -23,11 +23,11 @@ import (
 // Standard value from Switch Transformer; keeps the router using all experts.
 const moeAuxCoeff = 0.01
 
-// copyAuxCoeff scales the pointer-generator auxiliary loss that trains the
-// encoder-side copy attention to concentrate on the target token's input
-// positions. Codeintent-only (the EncoderCopy gate is nil for other
-// domains, so the loss is zero there). Variable (not const) so tests can
-// ablate it.
+// copyAuxCoeff scales the auxiliary loss that trains the encoder-side
+// copy attention to concentrate on the target token's input positions.
+// It applies only where the EncoderCopy gate is set (nil for other
+// domains, so the loss is zero there). A variable, not a const, so
+// tests can ablate it.
 var copyAuxCoeff = 0.5
 
 // TrainBatch runs one teacher-forcing forward/backward pass over a batch and
@@ -121,11 +121,11 @@ func TrainBatch(m *Seq2Seq, inputIDs, targetIDs [][]int, padID int) (float32, er
 		return 0, fmt.Errorf("decoder output forward: %w", err)
 	}
 
-	// Copy mechanism (gocode only; nil gate for other domains): additive
-	// copy bias in logit space, applied per (batch, step) over the
-	// decoder's own past states. The generation path below is untouched;
-	// the bias only adds gradient sources. Caches are kept for the
-	// backward pass.
+	// Copy mechanism (the gate is nil for domains without copy):
+	// additive copy bias in logit space, applied per (batch, step)
+	// over the decoder's own past states. The generation path below
+	// is untouched; the bias only adds gradient sources. Caches are
+	// kept for the backward pass.
 	var copyCaches [][]*copyCache
 	if m.Decoder.Copy != nil {
 		copyCaches = make([][]*copyCache, batch)
@@ -142,11 +142,12 @@ func TrainBatch(m *Seq2Seq, inputIDs, targetIDs [][]int, padID int) (float32, er
 		}
 	}
 
-	// Encoder-side copy (codeintent only; nil gate for other domains):
-	// same additive-bias machinery, but the attended "history" is the
-	// encoder's per-timestep states and the tokens are the encoder's input
-	// ids. This biases the logits toward input tokens (file paths,
-	// signatures, identifiers) so they can be reproduced verbatim.
+	// Encoder-side copy (nil gate for domains without it): same
+	// additive-bias machinery, but the attended "history" is the
+	// encoder's per-timestep states and the tokens are the encoder's
+	// input ids. This biases the logits toward input tokens (file
+	// paths, signatures, identifiers) so they can be reproduced
+	// verbatim.
 	var encCopyCaches [][]*copyCache
 	if m.Decoder.EncoderCopy != nil {
 		encCopyCaches = make([][]*copyCache, batch)
@@ -177,14 +178,13 @@ func TrainBatch(m *Seq2Seq, inputIDs, targetIDs [][]int, padID int) (float32, er
 	// collapsing onto one expert).
 	loss += moeAuxCoeff * moeAux
 
-	// ---- Pointer-generator auxiliary loss (codeintent only): when the
-	// target token appears in the encoder input, reward the copy attention
-	// for concentrating mass on its positions. Diagnosed 2026-10-15: the
-	// gate opens (mean 0.39, max 1.0) but attention stays diffuse
-	// (maxW ~0.03), so the copy bias is uniform suppression rather than
-	// pointing. The main LM loss does not pressure attention to focus
-	// because memorized generation already achieves low loss. This loss
-	// directly trains the pointing behavior: L_aux = -log(sum_{i:tok_i==target} w_i).
+	// ---- Encoder-copy auxiliary loss: when the target token appears
+	// in the encoder input, reward the copy attention for concentrating
+	// mass on its positions. The main LM loss does not pressure
+	// attention to focus — memorized generation already achieves low
+	// loss, so without this term the gate opens but attention stays
+	// diffuse and the copy bias is uniform suppression rather than
+	// pointing. L_aux = -log(sum_{i:tok_i==target} w_i).
 	var copyAuxLoss float64
 	var copyAuxCount int
 	// Per-(b,t) target positions in the input, for the backward pass.
@@ -271,7 +271,7 @@ func TrainBatch(m *Seq2Seq, inputIDs, targetIDs [][]int, padID int) (float32, er
 				}
 			}
 		}
-		// ---- Pointer-generator aux backward: gradients of
+		// ---- Encoder-copy aux backward: gradients of
 		// -log(sum_{i:tok_i==target} w_i) through the copy softmax.
 		// Accumulates into the same dMoeOutEncCopy / dEncOutCopy tensors.
 		if copyAuxCount > 0 {

@@ -5,53 +5,51 @@ import (
 	"strings"
 )
 
-// Consistency checking (round 15, stage 4): the round's
-// one new capability. The readers each speak for their
-// own evidence; nothing, until now, checked a finished
-// reading against the declared shape of the domain —
-// the ontology (ontology.go) — so a reading could be
-// internally incoherent and still be ACTED ON, its
-// incoherence visible only in fields nobody consulted.
-// Three incoherence classes, all decidable from the
-// ontology and the reading alone:
+// Consistency checking. The readers each speak for
+// their own evidence; until the checker, nothing held a
+// finished reading against the declared shape of the
+// domain — the ontology (ontology.go) — so a reading
+// could be internally incoherent and still be acted on,
+// its incoherence visible only in fields nobody
+// consulted. Three incoherence classes, all decidable
+// from the ontology and the reading alone:
 //
 //   - KIND-PATH CLASH: the label head files the line
 //     under a concept whose declared kind is the
 //     OPPOSITE of the kind the kind head reads
 //     (KindsDisjoint: make×remove, play×remove,
-//     schedule×remove). Two heads of the same read
-//     assert opposite polarities; at most one can be
-//     right, and the read names no winner.
+//     schedule×remove). Two heads of one read assert
+//     opposite polarities; at most one can be right,
+//     and the read names no winner.
 //   - UNMET RELATION: a command reading still carrying
 //     relation violations — a seated value whose type
 //     fails its relation's declared range. The
-//     violations were computed and recorded (session.go)
-//     and then ignored by every consumer.
+//     violations were computed and recorded, then
+//     ignored by every consumer.
 //   - SESSION TYPE MISMATCH: the same, where the
 //     violation is the session layer's: a value seated
 //     under a type that contradicts the type the
 //     session already knows it by. Same field, same
 //     treatment; the reason names which.
 //
-// The checker's degradation follows round 12's shape —
-// shed to the next tier, visibly, never silently patch:
-// an incoherent LABEL read is set aside (the kind guess
-// stands, so the line can still take the kind tier, the
-// teach offer, or silence — the host's ordinary
-// abstention paths); an incoherent COMMAND reading is
-// withheld the way a torn relation withholds it
-// (WithheldCommand names what stood). The reason is
-// carried on the reading itself (Reading.Incoherent)
-// and in its trace, so any host can show it.
+// Degradation sheds to the next tier, visibly, never a
+// silent patch: an incoherent label read is set aside
+// (the kind guess stands, so the line can still take
+// the kind tier, the teach offer, or silence — the
+// host's ordinary abstention paths); an incoherent
+// command reading is withheld the way a torn relation
+// withholds it (WithheldCommand names what stood). The
+// reason is carried on the reading itself
+// (Reading.Incoherent) and in its trace, so any host
+// can show it.
 //
-// Jurisdiction, stated plainly: the checker judges the
-// TRAINED read's internal coherence and a command
-// reading's standing against its own declarations. A
-// matcher claim's tension with the kind head is NOT
-// judged here — in the demo that tension belongs to
-// the arbitration and the talk guard, whose resolutions
-// are the declared policy's (policy.json), and the
-// frozen fences pin them.
+// Jurisdiction: the checker judges the trained read's
+// internal coherence and a command reading's standing
+// against its own declarations. A matcher claim's
+// tension with the kind head is NOT judged here — that
+// tension belongs to the arbitration and the talk
+// guard, whose resolutions are the declared policy's
+// (policy.json), and the frozen fences pin them.
 //
 // A Checker is built from an ontology; a host attaches
 // it (Interpreter.AttachOntology, or its own call on a
@@ -71,20 +69,25 @@ type Checker struct {
 // carries.
 func NewChecker(o *Ontology) *Checker { return &Checker{onto: o} }
 
+// labelKind is the kind a reading's label is filed
+// under: the ontology's declaration when it knows the
+// label, else the kind the reading itself carries.
+func (c *Checker) labelKind(r *Reading) string {
+	if c != nil && c.onto != nil {
+		if kind := c.onto.KindOf(r.Label); kind != "" {
+			return kind
+		}
+	}
+	return r.Kind
+}
+
 // Check reports a reading's incoherence: the reasons
 // it is incoherent, or none. Pure inspection — Degrade
 // is the applying form.
 func (c *Checker) Check(r *Reading) []string {
 	var reasons []string
 	if r.Label != "" && r.KindGuess != "" {
-		kind := ""
-		if c != nil && c.onto != nil {
-			kind = c.onto.KindOf(r.Label)
-		}
-		if kind == "" {
-			kind = r.Kind
-		}
-		if KindsDisjoint(kind, r.KindGuess) {
+		if kind := c.labelKind(r); KindsDisjoint(kind, r.KindGuess) {
 			reasons = append(reasons, fmt.Sprintf("kind-path clash: the concept %s is filed under %s, but the kind head reads %s — opposite kinds in one read", r.Label, kind, r.KindGuess))
 		}
 	}
@@ -116,14 +119,7 @@ func (c *Checker) Degrade(r *Reading) []string {
 	}
 	r.Incoherent = strings.Join(reasons, "; ")
 	if r.Label != "" && r.KindGuess != "" {
-		kind := ""
-		if c != nil && c.onto != nil {
-			kind = c.onto.KindOf(r.Label)
-		}
-		if kind == "" {
-			kind = r.Kind
-		}
-		if KindsDisjoint(kind, r.KindGuess) {
+		if kind := c.labelKind(r); KindsDisjoint(kind, r.KindGuess) {
 			r.Label, r.LabelConf, r.Kind = "", 0, ""
 		}
 	}

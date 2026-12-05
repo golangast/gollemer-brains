@@ -1,35 +1,35 @@
 package seq2seq
 
-// Pointer-generator head over the ENCODER's input positions.
-//
-// The copy probe (2026-10-29) tests the one mechanism the decl and
-// spec experiments had not: their decoders generated every output
+// Pointer-generator head over the encoder's input positions
+// (See et al. 2017). A plain decoder generates every output
 // token from a learned distribution over the vocabulary, and on
-// unseen combinations they failed exactly on the tokens that were
-// already present in the input — member names (~45% slot accuracy)
-// and member types (28.9%). A pointer-generator (See et al. 2017)
-// makes copying part of the ARCHITECTURE: at each decoder step the
-// output distribution is a learned mixture
+// unseen combinations it fails exactly on the tokens already
+// present in the input. A pointer-generator makes copying part
+// of the architecture: at each decoder step the output
+// distribution is a learned mixture
 //
 //	final = p_gen * p_vocab + (1 - p_gen) * copyDist
 //
-// where p_vocab is the usual softmax over the vocabulary, copyDist
-// scatters the step's attention weights over the encoder positions
-// onto the tokens sitting at those positions, and p_gen is a learned
-// scalar gate over [decoder state; attention context]. The mixture
-// is the trained output distribution itself — gradients flow through
-// p_gen, the attention scores, and both branches (see train_ptrgen.go
-// and ptrGenBackward). This is deliberately NOT the CopyGate in
-// copy.go (an additive logit bias over the decoder's own history) and
-// NOT an eval-time mask: at inference the model sees only the input
-// token sequence, and greedy decoding reads this same distribution.
+// where p_vocab is the usual softmax over the vocabulary,
+// copyDist scatters the step's attention weights over the
+// encoder positions onto the tokens sitting at those positions,
+// and p_gen is a learned scalar gate over [decoder state;
+// attention context]. The mixture is the trained output
+// distribution itself — gradients flow through p_gen, the
+// attention scores, and both branches (see train_ptrgen.go and
+// ptrGenBackward). This is not the CopyGate in copy.go (an
+// additive logit bias over the decoder's own history) and not
+// an eval-time mask: at inference the model sees only the input
+// token sequence, and greedy decoding reads this same
+// distribution.
 //
-// Stability design (a mixture copy variant diverged in this codebase
-// before, at the gocode model size): the gate weights start at zero
-// and the gate bias at +2, so p_gen ~= 0.88 at initialization — the
-// model starts as (mostly) the baseline generator and must LEARN to
-// copy where copying pays. The loss clamps the target probability at
-// 1e-12, so a confidently wrong step costs ~27 nats, never NaN/Inf.
+// The gate weights start at zero and the gate bias at +2, so
+// p_gen ≈ 0.88 at initialization: the model starts as (mostly)
+// the baseline generator and must learn to copy where copying
+// pays. (A mixture copy variant diverged at this model size
+// before; starting near the baseline is the guard.) The loss
+// clamps the target probability at 1e-12, so a confidently
+// wrong step costs ~27 nats, never NaN/Inf.
 
 import (
 	"fmt"
@@ -45,8 +45,7 @@ import (
 const ptrGenProbFloor = 1e-12
 
 // PointerGen holds the learnable parameters of the pointer-generator
-// head. It is carried on the Decoder (nil = mechanism absent, the
-// pre-probe behavior for every other domain).
+// head. It is carried on the Decoder (nil = mechanism absent).
 type PointerGen struct {
 	Wq        *tensor.Tensor // [H*H] attention query projection, row-major [H][H]
 	Wg        *tensor.Tensor // [2H] generation gate over [decoder state; context]
@@ -305,10 +304,8 @@ func softmax32(x []float32) []float32 {
 // PredictPtrGen greedily decodes from the pointer-generator mixture.
 // It mirrors Predict's decoding discipline — same input
 // normalization, same anti-repeat masking (no immediate repeat, no
-// repeated bigram) — because the spec probe's numbers were produced
-// under that discipline and the copy probe must compare head-to-head.
-// There is NO constrained decoding and NO retry: the mixture itself
-// is the only mechanism under test.
+// repeated bigram). There is no constrained decoding and no retry:
+// the mixture itself is the only mechanism.
 func (m *Seq2Seq) PredictPtrGen(query string, maxLen int) (string, error) {
 	if m.Decoder == nil || m.Decoder.PtrGen == nil {
 		return "", fmt.Errorf("seq2seq PredictPtrGen: model has no pointer-generator head")
