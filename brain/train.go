@@ -28,7 +28,6 @@ package brain
 // repo does not compute.
 
 import (
-	"encoding/json"
 	"fmt"
 	"log"
 	"math"
@@ -40,7 +39,6 @@ import (
 
 	"github.com/golangast/gollemer-brains/bpe"
 	"github.com/golangast/gollemer-brains/data"
-	"github.com/golangast/gollemer-brains/intent"
 	"github.com/golangast/gollemer-brains/nn"
 	"github.com/golangast/gollemer-brains/seq2seq"
 	"github.com/golangast/gollemer-brains/tokenizer"
@@ -64,19 +62,6 @@ var SupportedLayers = []string{"char", "copy"}
 // droppedLayers are layers whose derivations this repo does
 // not compute; naming one is a clear error, not a silent no-op.
 var droppedLayers = []string{"class", "frame", "frame-top", "frame-slots", "frame-soft", "turn", "memory"}
-
-// ckptMeta is the sidecar written next to every checkpoint. It
-// records exactly where a killed run stopped so -resume can
-// pick up with the same learning rate, best-loss tracking, and
-// vocabulary it had.
-type ckptMeta struct {
-	Epoch              int     `json:"epoch"`
-	Best               float64 `json:"best"`
-	LastCheckpointBest float64 `json:"last_checkpoint_best"`
-	LR                 float32 `json:"lr"`
-	EpochsNoImprove    int     `json:"epochs_no_improve"`
-	VocabFP            uint64  `json:"vocab_fp"`
-}
 
 // TrainOptions configures one training run.
 type TrainOptions struct {
@@ -111,239 +96,6 @@ type TrainOptions struct {
 	// The best checkpoint (<out>.ckpt) is not affected — it
 	// is already gated on improvement.
 	CheckpointEvery int
-}
-
-// ckptPathsFor returns the checkpoint paths living next to the
-// output model: best (.ckpt) and latest (.latest), each with a
-// JSON sidecar.
-func ckptPathsFor(out string) (ckptPath, metaPath, latestPath, latestMetaPath string) {
-	return out + ".ckpt", out + ".ckpt.json", out + ".latest", out + ".latest.json"
-}
-
-// latestDue reports whether the <out>.latest checkpoint is
-// written at this epoch under the given cadence (1 = every
-// epoch). saveCheckpoint writes
-// the weights and the sidecar together, so the pair stays
-// consistent at any cadence; a sparser cadence only means a
-// resumed run replays a few more epochs.
-func latestDue(epoch, every int) bool {
-	if every < 1 {
-		every = 1
-	}
-	return epoch%every == 0
-}
-
-func saveCheckpoint(model *seq2seq.LayersModel, meta ckptMeta, ckptPath, metaPath string) error {
-	if err := os.MkdirAll(filepath.Dir(ckptPath), 0o755); err != nil {
-		return err
-	}
-	tmp := ckptPath + ".tmp"
-	if err := model.Save(tmp); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, ckptPath); err != nil {
-		return err
-	}
-	data, err := json.Marshal(meta)
-	if err != nil {
-		return err
-	}
-	return os.WriteFile(metaPath, data, 0o644)
-}
-
-func loadCheckpoint(tok *tokenizer.Tokenizer, curFP uint64, ckptPath, metaPath string) (*seq2seq.LayersModel, ckptMeta, error) {
-	var meta ckptMeta
-	raw, err := os.ReadFile(metaPath)
-	if err != nil {
-		return nil, meta, fmt.Errorf("no checkpoint sidecar: %w", err)
-	}
-	if err := json.Unmarshal(raw, &meta); err != nil {
-		return nil, meta, fmt.Errorf("bad checkpoint sidecar: %w", err)
-	}
-	if meta.VocabFP != curFP {
-		return nil, meta, fmt.Errorf("checkpoint vocab fingerprint %d != current %d; refusing to resume across data changes", meta.VocabFP, curFP)
-	}
-	model, err := seq2seq.LoadLayers(ckptPath, tok)
-	if err != nil {
-		return nil, meta, err
-	}
-	return model, meta, nil
-}
-
-// copyWeightsInto copies src's parameter values into dst,
-// in place.
-func copyWeightsInto(dst, src *seq2seq.LayersModel) error {
-	dp := dst.Parameters()
-	sp := src.Parameters()
-	if len(dp) != len(sp) {
-		return fmt.Errorf("parameter count mismatch on resume (%d vs %d)", len(dp), len(sp))
-	}
-	for i := range dp {
-		if len(dp[i].Data) != len(sp[i].Data) {
-			return fmt.Errorf("parameter %d size mismatch on resume", i)
-		}
-		copy(dp[i].Data, sp[i].Data)
-	}
-	return nil
-}
-
-// encodedPair is one training pair with everything the batch
-// needs precomputed.
-type encodedPair struct {
-	input       []int
-	inputSurfs  []string
-	target      []int
-	targetSurfs []string
-	// srcInput is the pair's original input text, kept so the
-	// mutation augmentation can re-roll a mangled variant of
-	// it each epoch (mutate.go). Unused when Augment is 0.
-	srcInput string
-}
-
-// encodeInputSide encodes an input line into the ids and
-// surface forms the encoder consumes — the input half of
-// encodePair, shared with the mutation re-encode.
-func encodeInputSide(input string, v *vocab.Vocabulary, tok *tokenizer.Tokenizer) ([]int, []string) {
-	words := TokenizeLower(seq2seq.NormalizeQuery(input))
-	ids := EncodeInput(tok, input)
-	var surfs []string
-	if len(words) == len(ids) {
-		surfs = append([]string{}, words...)
-	} else {
-		surfs = make([]string, len(ids))
-		for i, id := range ids {
-			surfs[i] = v.GetWord(id)
-		}
-	}
-	return ids, surfs
-}
-
-// encoder is the text<->id layer training goes through:
-// the word tokenizer, or BPE when bpe is non-nil. The
-// seq2seq model only ever sees ids; which tokenizer made
-// them is entirely this type's business.
-type encoder struct {
-	v   *vocab.Vocabulary
-	tok *tokenizer.Tokenizer
-	bpe *bpe.Tokenizer
-}
-
-// inputSide encodes an input line for training.
-func (e *encoder) inputSide(input string) ([]int, []string) {
-	if e.bpe != nil {
-		return bpeEncodeText(e.bpe, e.v, TokenizeLower(seq2seq.NormalizeQuery(input)))
-	}
-	return encodeInputSide(input, e.v, e.tok)
-}
-
-// target encodes a reply for training: [BOS, ids..., EOS],
-// like EncodeTarget.
-func (e *encoder) target(output string) []int {
-	if e.bpe != nil {
-		ids, _ := bpeEncodeText(e.bpe, e.v, TokenizeLower(strings.ToLower(output)))
-		out := make([]int, 0, len(ids)+2)
-		out = append(out, e.v.BosID)
-		out = append(out, ids...)
-		out = append(out, e.v.EosID)
-		return out
-	}
-	return EncodeTarget(e.tok, e.v, output)
-}
-
-// bpeEncodeText splits pre-tokenized words into BPE pieces
-// and maps the forms to ids. A form the vocabulary lacks
-// (a piece combination training never produced) maps to
-// the unknown id, exactly as an unknown word does in word
-// mode.
-func bpeEncodeText(bt *bpe.Tokenizer, v *vocab.Vocabulary, words []string) ([]int, []string) {
-	var ids []int
-	var surfs []string
-	for _, w := range words {
-		for _, form := range bt.EncodeForms(w) {
-			ids = append(ids, v.GetTokenID(form))
-			surfs = append(surfs, form)
-		}
-	}
-	return ids, surfs
-}
-
-// mergesOf returns a BPE tokenizer's merges, or nil for
-// the word tokenizer (whose brains save unwrapped).
-func mergesOf(bt *bpe.Tokenizer) []bpe.Merge {
-	if bt == nil {
-		return nil
-	}
-	return bt.Merges()
-}
-
-// encodePair encodes one pair for training. A pair is skipped
-// when its target encodes to fewer than 2 tokens (BOS+EOS) or
-// more than 60.
-func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
-	ids, surfs := e.inputSide(p.Input)
-	tg := e.target(p.Output)
-	if len(ids) == 0 || len(tg) < 2 || len(tg) > 60 {
-		return encodedPair{}, false
-	}
-	ep := encodedPair{target: tg, srcInput: p.Input}
-	ep.inputSurfs = surfs
-	ep.input = ids
-	ep.targetSurfs = make([]string, len(tg))
-	for i, id := range tg {
-		ep.targetSurfs[i] = e.v.GetWord(id)
-	}
-	return ep, true
-}
-
-// makeBatches pads a length-sorted slice of encoded pairs
-// into batches.
-func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
-	var out []seq2seq.LayersBatch
-	for i := 0; i < len(enc); i += size {
-		end := i + size
-		if end > len(enc) {
-			end = len(enc)
-		}
-		grp := enc[i:end]
-		maxIn, maxTg := 0, 0
-		for _, p := range grp {
-			if len(p.input) > maxIn {
-				maxIn = len(p.input)
-			}
-			if len(p.target) > maxTg {
-				maxTg = len(p.target)
-			}
-		}
-		b := seq2seq.LayersBatch{PadID: padID}
-		for _, p := range grp {
-			in := make([]int, maxIn)
-			copy(in, p.input)
-			inS := make([]string, maxIn)
-			copy(inS, p.inputSurfs)
-			for k := len(p.input); k < maxIn; k++ {
-				in[k] = padID
-				inS[k] = ""
-			}
-			tg := make([]int, maxTg)
-			copy(tg, p.target)
-			tgS := make([]string, maxTg)
-			copy(tgS, p.targetSurfs)
-			for k := len(p.target); k < maxTg; k++ {
-				tg[k] = padID
-				tgS[k] = ""
-			}
-			b.InputIDs = append(b.InputIDs, in)
-			b.InputSurfaces = append(b.InputSurfaces, inS)
-			b.TargetIDs = append(b.TargetIDs, tg)
-			b.TargetSurfs = append(b.TargetSurfs, tgS)
-			b.TopCodes = append(b.TopCodes, -1)
-			b.ActLabels = append(b.ActLabels, 0)
-			b.ToneLabels = append(b.ToneLabels, 0)
-			b.PrevTop = append(b.PrevTop, -1)
-		}
-		out = append(out, b)
-	}
-	return out
 }
 
 // Train trains a brain on pairs and writes it to outPath.
@@ -685,59 +437,6 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		log.Printf("[train] held-out Q: %s\n[train] held-out A: %s (reference: %s)", heldPairs[i].Input, ans, heldPairs[i].Output)
 	}
 	return trainIntents(pairs, outPath)
-}
-
-// trainIntents fits the intent classifier on every row that
-// carries an intent (label-only rows included — they exist
-// for exactly this) and writes it as the brain's sidecar,
-// <out>.intents.json, where LoadBrain picks it up. When the
-// data carries no intents, any sidecar an earlier run left
-// at this path is removed: a stale classifier must never be
-// mistaken for this brain's.
-func trainIntents(pairs []data.Pair, outPath string) error {
-	sidecar := intentsPathFor(outPath)
-	counts := intent.CountByLabel(pairs)
-	if len(counts) == 0 {
-		if err := os.Remove(sidecar); err != nil && !os.IsNotExist(err) {
-			log.Printf("[train] warning: could not remove stale intent sidecar %s: %v", sidecar, err)
-		}
-		return nil
-	}
-	clf, err := intent.Train(pairs, intent.DefaultThreshold)
-	if err != nil {
-		return err
-	}
-	if err := clf.Save(sidecar); err != nil {
-		return fmt.Errorf("saving intent classifier: %w", err)
-	}
-	labels := make([]string, 0, len(counts))
-	total := 0
-	for l, n := range counts {
-		labels = append(labels, l)
-		total += n
-	}
-	sort.Strings(labels)
-	log.Printf("[train] intents: %d labels from %d rows -> %s", len(labels), total, sidecar)
-	for _, l := range labels {
-		log.Printf("[train] intent %-16s %d rows", l, counts[l])
-	}
-	if clf.HasKinds() {
-		byKind := map[string][]string{}
-		for label, kind := range clf.LabelKinds() {
-			byKind[kind] = append(byKind[kind], label)
-		}
-		kinds := make([]string, 0, len(byKind))
-		for k := range byKind {
-			sort.Strings(byKind[k])
-			kinds = append(kinds, k)
-		}
-		sort.Strings(kinds)
-		log.Printf("[train] kinds: %d kinds over %d labels", len(kinds), len(clf.LabelKinds()))
-		for _, k := range kinds {
-			log.Printf("[train] kind %-16s %s", k, strings.Join(byKind[k], ", "))
-		}
-	}
-	return nil
 }
 
 func contains(xs []string, x string) bool {

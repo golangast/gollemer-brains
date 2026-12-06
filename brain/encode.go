@@ -1,0 +1,170 @@
+package brain
+
+import (
+	"strings"
+
+	"github.com/golangast/gollemer-brains/bpe"
+	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-brains/seq2seq"
+	"github.com/golangast/gollemer-brains/tokenizer"
+	"github.com/golangast/gollemer-brains/vocab"
+)
+
+// encodedPair is one training pair with everything the batch
+// needs precomputed.
+type encodedPair struct {
+	input       []int
+	inputSurfs  []string
+	target      []int
+	targetSurfs []string
+	// srcInput is the pair's original input text, kept so the
+	// mutation augmentation can re-roll a mangled variant of
+	// it each epoch (mutate.go). Unused when Augment is 0.
+	srcInput string
+}
+
+// encodeInputSide encodes an input line into the ids and
+// surface forms the encoder consumes — the input half of
+// encodePair, shared with the mutation re-encode.
+func encodeInputSide(input string, v *vocab.Vocabulary, tok *tokenizer.Tokenizer) ([]int, []string) {
+	words := TokenizeLower(seq2seq.NormalizeQuery(input))
+	ids := EncodeInput(tok, input)
+	var surfs []string
+	if len(words) == len(ids) {
+		surfs = append([]string{}, words...)
+	} else {
+		surfs = make([]string, len(ids))
+		for i, id := range ids {
+			surfs[i] = v.GetWord(id)
+		}
+	}
+	return ids, surfs
+}
+
+// encoder is the text<->id layer training goes through:
+// the word tokenizer, or BPE when bpe is non-nil. The
+// seq2seq model only ever sees ids; which tokenizer made
+// them is entirely this type's business.
+type encoder struct {
+	v   *vocab.Vocabulary
+	tok *tokenizer.Tokenizer
+	bpe *bpe.Tokenizer
+}
+
+// inputSide encodes an input line for training.
+func (e *encoder) inputSide(input string) ([]int, []string) {
+	if e.bpe != nil {
+		return bpeEncodeText(e.bpe, e.v, TokenizeLower(seq2seq.NormalizeQuery(input)))
+	}
+	return encodeInputSide(input, e.v, e.tok)
+}
+
+// target encodes a reply for training: [BOS, ids..., EOS],
+// like EncodeTarget.
+func (e *encoder) target(output string) []int {
+	if e.bpe != nil {
+		ids, _ := bpeEncodeText(e.bpe, e.v, TokenizeLower(strings.ToLower(output)))
+		out := make([]int, 0, len(ids)+2)
+		out = append(out, e.v.BosID)
+		out = append(out, ids...)
+		out = append(out, e.v.EosID)
+		return out
+	}
+	return EncodeTarget(e.tok, e.v, output)
+}
+
+// bpeEncodeText splits pre-tokenized words into BPE pieces
+// and maps the forms to ids. A form the vocabulary lacks
+// (a piece combination training never produced) maps to
+// the unknown id, exactly as an unknown word does in word
+// mode.
+func bpeEncodeText(bt *bpe.Tokenizer, v *vocab.Vocabulary, words []string) ([]int, []string) {
+	var ids []int
+	var surfs []string
+	for _, w := range words {
+		for _, form := range bt.EncodeForms(w) {
+			ids = append(ids, v.GetTokenID(form))
+			surfs = append(surfs, form)
+		}
+	}
+	return ids, surfs
+}
+
+// mergesOf returns a BPE tokenizer's merges, or nil for
+// the word tokenizer (whose brains save unwrapped).
+func mergesOf(bt *bpe.Tokenizer) []bpe.Merge {
+	if bt == nil {
+		return nil
+	}
+	return bt.Merges()
+}
+
+// encodePair encodes one pair for training. A pair is skipped
+// when its target encodes to fewer than 2 tokens (BOS+EOS) or
+// more than 60.
+func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
+	ids, surfs := e.inputSide(p.Input)
+	tg := e.target(p.Output)
+	if len(ids) == 0 || len(tg) < 2 || len(tg) > 60 {
+		return encodedPair{}, false
+	}
+	ep := encodedPair{target: tg, srcInput: p.Input}
+	ep.inputSurfs = surfs
+	ep.input = ids
+	ep.targetSurfs = make([]string, len(tg))
+	for i, id := range tg {
+		ep.targetSurfs[i] = e.v.GetWord(id)
+	}
+	return ep, true
+}
+
+// makeBatches pads a length-sorted slice of encoded pairs
+// into batches.
+func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
+	var out []seq2seq.LayersBatch
+	for i := 0; i < len(enc); i += size {
+		end := i + size
+		if end > len(enc) {
+			end = len(enc)
+		}
+		grp := enc[i:end]
+		maxIn, maxTg := 0, 0
+		for _, p := range grp {
+			if len(p.input) > maxIn {
+				maxIn = len(p.input)
+			}
+			if len(p.target) > maxTg {
+				maxTg = len(p.target)
+			}
+		}
+		b := seq2seq.LayersBatch{PadID: padID}
+		for _, p := range grp {
+			in := make([]int, maxIn)
+			copy(in, p.input)
+			inS := make([]string, maxIn)
+			copy(inS, p.inputSurfs)
+			for k := len(p.input); k < maxIn; k++ {
+				in[k] = padID
+				inS[k] = ""
+			}
+			tg := make([]int, maxTg)
+			copy(tg, p.target)
+			tgS := make([]string, maxTg)
+			copy(tgS, p.targetSurfs)
+			for k := len(p.target); k < maxTg; k++ {
+				tg[k] = padID
+				tgS[k] = ""
+			}
+			b.InputIDs = append(b.InputIDs, in)
+			b.InputSurfaces = append(b.InputSurfaces, inS)
+			b.TargetIDs = append(b.TargetIDs, tg)
+			b.TargetSurfs = append(b.TargetSurfs, tgS)
+			b.TopCodes = append(b.TopCodes, -1)
+			b.ActLabels = append(b.ActLabels, 0)
+			b.ToneLabels = append(b.ToneLabels, 0)
+			b.PrevTop = append(b.PrevTop, -1)
+		}
+		out = append(out, b)
+	}
+	return out
+}
