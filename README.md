@@ -74,4 +74,52 @@ far as that domain's meanings have been declared, and no further.
 It does not read arbitrary text and understand it — a line
 outside the declared meanings gets an abstention, not a guess.
 
+## Repository overview
+
+```
+The packages are four layers. A line travels down them —
+words, then the model, then the brain, then meaning — and
+the examples are the apps on top.
+
+data        the example lines (pairs), loaded      layer 1: words
+vocab       every word the model knows, and its number
+tokenizer   text to token numbers, and back
+bpe         subword pieces for words the vocab never saw
+
+tensor      tensors and autograd: the arithmetic   layer 2: the model
+nn          the net pieces: LSTM, attention, experts, norms
+seq2seq     the encoder-decoder model those pieces build
+
+brain       a trained model, loaded and ready      layer 3: the brain
+intent      a line to its meaning label, or an abstention
+
+interpret   lines to Readings, against declared    layer 4: meaning
+            meanings
+cmdmatch    your commands, matched by your descriptions
+
+cmd         the trainer and small tools
+examples    the apps: customcmd, assistant, filecmd,
+            thoughtsort, triage, garden
+```
+
+## Overview of the code
+
+Two paths explain most of the repo.
+
+How a line becomes a reply:
+
+1. `brain.LoadBrain` — a .gob file becomes a Brain: the model, its vocabulary, its tokenizer.
+2. `brain.TokenizeLower` — the line becomes tokens, split the way training split them.
+3. `brain.Brain.Answer` — the greedy reply. `AnswerChecked` redraws when a reply drops the line's subject.
+4. `seq2seq.LayersModel.PredictLayers` — the transformer reads the tokens and generates the reply.
+5. Underneath, every number is a `tensor` op that can pass a gradient back. That is how training works.
+
+How a line becomes a meaning:
+
+1. `interpret.Open` — a declarations file and a pairs file become an Interpreter.
+2. `intent.Classifier` — trained in memory from the pairs: a line to a label you defined, or an abstention under 0.5.
+3. `cmdmatch.Matcher` — the line against your commands' descriptions, weighted toward rare words.
+4. `interpret.Interpreter.Interpret` — the readers composed into one Reading: kind, label, command, and the values lifted from the line.
+5. `interpret.Checker` — a Reading that contradicts itself is shed to silence, never acted on.
+
 License: GPL-3.0.

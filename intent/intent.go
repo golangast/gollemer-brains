@@ -32,6 +32,8 @@
 // worse than none. With pieces, "shares no words with
 // training" no longer means "no evidence" — the threshold
 // is the guard.
+//
+// Layer 3 of 4 (the brain) — see the repository map in the README.
 package intent
 
 import (

@@ -46,6 +46,8 @@
 // the same line produce the same Reading in every
 // process. Standard library only, like the rest of the
 // repo.
+//
+// Layer 4 of 4 (meaning) — see the repository map in the README.
 package interpret
 
 import (

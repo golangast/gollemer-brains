@@ -1,5 +1,8 @@
-// Package vocab provides functions for creating and managing vocabularies
-// for natural language processing tasks.
+// Package vocab is the model's word list: every word the
+// model knows, the number it goes by, and the special
+// tokens (BOS, EOS, unknown).
+//
+// Layer 1 of 4 (words) — see the repository map in the README.
 
 package vocab
 

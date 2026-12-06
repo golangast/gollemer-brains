@@ -20,6 +20,8 @@
 // model new topics: a brain that never saw a line about
 // sailing still has nothing to say about sailing, it just
 // has a way to spell the word.
+//
+// Layer 1 of 4 (words) — see the repository map in the README.
 package bpe
 
 import (

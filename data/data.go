@@ -28,6 +28,8 @@
 // Extra fields (for example "domain", which Gollemer's own
 // dataset carries) are ignored, so a Gollemer chat_pairs.jsonl
 // file drops in unchanged.
+//
+// Layer 1 of 4 (words) — see the repository map in the README.
 package data
 
 import (

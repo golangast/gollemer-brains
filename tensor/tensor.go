@@ -2,6 +2,8 @@
 // operations the transformer is built from: each operation
 // records its inputs and knows how to pass a gradient back
 // through itself.
+//
+// Layer 2 of 4 (the model) — see the repository map in the README.
 package tensor
 
 import (

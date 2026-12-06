@@ -2,6 +2,8 @@
 // lines: it builds the vocabulary, encodes a line, generates a
 // reply, and loads a brain from its .gob file. Training is in
 // train.go.
+//
+// Layer 3 of 4 (the brain) — see the repository map in the README.
 package brain
 
 import (

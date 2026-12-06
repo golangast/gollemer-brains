@@ -14,6 +14,8 @@
 // brain that knows sentence shapes ("from X to Y") but has
 // never seen the user's scripts. This package is the half
 // that needs no training at all.
+//
+// Layer 4 of 4 (meaning) — see the repository map in the README.
 package cmdmatch
 
 import (

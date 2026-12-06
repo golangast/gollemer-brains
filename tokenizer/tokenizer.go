@@ -1,3 +1,9 @@
+// Package tokenizer turns text into token numbers and back
+// over a vocabulary. The brains use the word tokenizer in
+// tokenizer.go; a Go-source lexer (go_tokenizer.go) and a
+// BPE variant (bpe.go) live alongside it.
+//
+// Layer 1 of 4 (words) — see the repository map in the README.
 package tokenizer
 
 import (
