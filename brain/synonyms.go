@@ -26,7 +26,7 @@ import (
 	"math/rand"
 	"strings"
 
-	"github.com/golangast/gollemer-brains/vocab"
+	"github.com/golangast/gollemer-model/vocab"
 )
 
 // synonymPairs are the built-in near-synonym pairs, applied

@@ -3,7 +3,7 @@ package intent_test
 import (
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 	"github.com/golangast/gollemer-brains/intent"
 )
 

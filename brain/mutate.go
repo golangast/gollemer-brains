@@ -21,7 +21,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/golangast/gollemer-brains/seq2seq"
+	"github.com/golangast/gollemer-model/seq2seq"
 )
 
 // augmentSeed fixes the mutation stream: the same corpus

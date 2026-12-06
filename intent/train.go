@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math/rand"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // trainSeed fixes the SGD shuffle stream: the same rows

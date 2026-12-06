@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/golangast/gollemer-brains/cmdmatch"
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // All the brains: the matcher is the first call on a line,

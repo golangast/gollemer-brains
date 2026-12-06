@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
-	"github.com/golangast/gollemer-brains/seq2seq"
+	"github.com/golangast/gollemer-model/data"
+	"github.com/golangast/gollemer-model/seq2seq"
 )
 
 // mutateSamples are lines of the shapes the example corpus

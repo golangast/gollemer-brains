@@ -77,18 +77,17 @@ outside the declared meanings gets an abstention, not a guess.
 ## Repository overview
 
 ```
-The packages are four layers. A line travels down them —
+The design is four layers. A line travels down them —
 words, then the model, then the brain, then meaning — and
-the examples are the apps on top.
+the examples are the apps on top. Layers 1 and 2 are the
+engine, a separate module this repo imports:
+github.com/golangast/gollemer-model
 
-data        the example lines (pairs), loaded      layer 1: words
-vocab       every word the model knows, and its number
-tokenizer   text to token numbers, and back
-bpe         subword pieces for words the vocab never saw
-
-tensor      tensors and autograd: the arithmetic   layer 2: the model
-nn          the net pieces: LSTM, attention, experts, norms
-seq2seq     the encoder-decoder model those pieces build
+gollemer-model   the engine                        layers 1–2
+  data, vocab,      the words: example lines, the word
+  tokenizer, bpe    list, text to token numbers
+  tensor, nn,       the model: tensors and autograd,
+  seq2seq           the net pieces, the encoder-decoder
 
 brain       a trained model, loaded and ready      layer 3: the brain
 intent      a line to its meaning label, or an abstention
@@ -102,6 +101,10 @@ examples    the apps: customcmd, assistant, filecmd,
             thoughtsort, triage, garden
 ```
 
+Working on the engine too? Clone gollemer-model beside this
+repo and add a `go.work` file here — the engine's README
+shows how, and the build then uses your local engine.
+
 ## Overview of the code
 
 Two paths explain most of the repo.
@@ -111,8 +114,8 @@ How a line becomes a reply:
 1. `brain.LoadBrain` — a .gob file becomes a Brain: the model, its vocabulary, its tokenizer.
 2. `brain.TokenizeLower` — the line becomes tokens, split the way training split them.
 3. `brain.Brain.Answer` — the greedy reply. `AnswerChecked` redraws when a reply drops the line's subject.
-4. `seq2seq.LayersModel.PredictLayers` — the transformer reads the tokens and generates the reply.
-5. Underneath, every number is a `tensor` op that can pass a gradient back. That is how training works.
+4. `seq2seq.LayersModel.PredictLayers` (in gollemer-model) — the transformer reads the tokens and generates the reply.
+5. Underneath, every number is a `tensor` op (also gollemer-model) that can pass a gradient back. That is how training works.
 
 How a line becomes a meaning:
 

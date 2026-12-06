@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
-	"github.com/golangast/gollemer-brains/vocab"
+	"github.com/golangast/gollemer-model/data"
+	"github.com/golangast/gollemer-model/vocab"
 )
 
 func TestSynonymTableShape(t *testing.T) {

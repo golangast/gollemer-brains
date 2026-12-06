@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/golangast/gollemer-brains/seq2seq"
-	"github.com/golangast/gollemer-brains/tokenizer"
+	"github.com/golangast/gollemer-model/seq2seq"
+	"github.com/golangast/gollemer-model/tokenizer"
 )
 
 // ckptMeta is the sidecar written next to every checkpoint. It

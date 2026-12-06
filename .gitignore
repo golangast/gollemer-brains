@@ -16,3 +16,8 @@
 # matched by the *.gob rules and travel normally.)
 !/brain.gob
 !/filebrain.gob
+
+# A workspace file is local setup for working on the engine
+# (gollemer-model) and the brains side by side; never commit it.
+go.work
+go.work.sum

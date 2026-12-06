@@ -49,7 +49,7 @@ import (
 	"strings"
 
 	"github.com/golangast/gollemer-brains/brain"
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // The standard recipe: the flag values -dir trains with

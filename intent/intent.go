@@ -41,7 +41,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/golangast/gollemer-brains/bpe"
+	"github.com/golangast/gollemer-model/bpe"
 )
 
 // DefaultThreshold is the confidence below which Predict

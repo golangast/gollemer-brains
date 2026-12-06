@@ -8,7 +8,7 @@ import (
 
 	"github.com/golangast/gollemer-brains/cmdmatch"
 	"github.com/golangast/gollemer-brains/intent"
-	"github.com/golangast/gollemer-brains/tokenizer"
+	"github.com/golangast/gollemer-model/tokenizer"
 )
 
 // The factorized fallback read. The classifier's label

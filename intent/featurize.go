@@ -5,9 +5,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/golangast/gollemer-brains/bpe"
-	"github.com/golangast/gollemer-brains/data"
-	"github.com/golangast/gollemer-brains/tokenizer"
+	"github.com/golangast/gollemer-model/bpe"
+	"github.com/golangast/gollemer-model/data"
+	"github.com/golangast/gollemer-model/tokenizer"
 )
 
 // Scheme names a feature scheme: which features a line is

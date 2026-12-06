@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/seq2seq"
-	"github.com/golangast/gollemer-brains/tokenizer"
-	"github.com/golangast/gollemer-brains/vocab"
+	"github.com/golangast/gollemer-model/seq2seq"
+	"github.com/golangast/gollemer-model/tokenizer"
+	"github.com/golangast/gollemer-model/vocab"
 )
 
 func typoTestVocab(words ...string) *vocab.Vocabulary {

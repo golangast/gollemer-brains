@@ -32,7 +32,7 @@ package brain
 // told otherwise.
 
 import (
-	"github.com/golangast/gollemer-brains/vocab"
+	"github.com/golangast/gollemer-model/vocab"
 )
 
 // TypoFix records one replacement the seat made.

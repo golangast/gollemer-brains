@@ -47,7 +47,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 	"github.com/golangast/gollemer-brains/intent"
 )
 

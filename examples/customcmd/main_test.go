@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/golangast/gollemer-brains/cmdmatch"
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // TestGenericDataSeparation pins the design's guarantee:

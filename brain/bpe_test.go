@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 func bpeToyPairs() []data.Pair {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // TestTrainSaveLoadGenerate is the tiny end-to-end: train a

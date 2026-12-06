@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/golangast/gollemer-brains/bpe"
+	"github.com/golangast/gollemer-model/bpe"
 )
 
 // Save writes the classifier as JSON — the sidecar that

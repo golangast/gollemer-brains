@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/golangast/gollemer-brains/bpe"
-	"github.com/golangast/gollemer-brains/seq2seq"
+	"github.com/golangast/gollemer-model/bpe"
+	"github.com/golangast/gollemer-model/seq2seq"
 )
 
 // Brain file format. A word-tokenizer brain is the bare

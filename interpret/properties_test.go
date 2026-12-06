@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/golangast/gollemer-brains/cmdmatch"
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 	"github.com/golangast/gollemer-brains/intent"
 	"github.com/golangast/gollemer-brains/interpret"
 )

@@ -14,12 +14,12 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/golangast/gollemer-brains/bpe"
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/bpe"
+	"github.com/golangast/gollemer-model/data"
 	"github.com/golangast/gollemer-brains/intent"
-	"github.com/golangast/gollemer-brains/seq2seq"
-	"github.com/golangast/gollemer-brains/tokenizer"
-	"github.com/golangast/gollemer-brains/vocab"
+	"github.com/golangast/gollemer-model/seq2seq"
+	"github.com/golangast/gollemer-model/tokenizer"
+	"github.com/golangast/gollemer-model/vocab"
 )
 
 // The two punctuation sets differ on purpose: ?!. form a token

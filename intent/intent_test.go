@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/golangast/gollemer-brains/data"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // toyPairs is a two-meaning command set: greetings and
