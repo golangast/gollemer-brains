@@ -76,9 +76,14 @@ func (d *demo) disambiguate(line string, ranked []cmdmatch.Scored) bool {
 	}
 	switch strings.ToLower(strings.TrimSpace(ans)) {
 	case "1", strings.ToLower(top.Script.Name):
+		// The pick is the line's winning claim: the
+		// session ledger notes it (ledger.go), as it
+		// notes a claim the matcher settled outright.
+		d.feedLedger(d.claimRead(top.Script, top.Score))
 		d.presentMatch(top.Script, top.Score, line)
 		return true
 	case "2", strings.ToLower(second.Script.Name):
+		d.feedLedger(d.claimRead(second.Script, second.Score))
 		d.presentMatch(second.Script, second.Score, line)
 		return true
 	}

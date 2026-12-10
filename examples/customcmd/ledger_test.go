@@ -2,8 +2,11 @@ package main
 
 import (
 	"bytes"
+	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/golangast/gollemer-brains/cmdmatch"
 )
 
 // The ledger tests pin the bookkeeping, not the brains:
@@ -35,7 +38,13 @@ func TestLedgerBucketsFromKind(t *testing.T) {
 		{ledgerRead("work_talk", 0.9, "talk"), bucketTopic, true},
 		{ledgerRead("greeting", 0.9, "talk"), "", false}, // unlisted talk: no bucket
 		{ledgerRead("help_ask", 0.9, "talk"), "", false}, // meta talk: no bucket
-		{ledgerRead("ask_files_here", 0.9, "show"), "", false},
+		// show is the file neighbourhood — requests to
+		// be shown something file as wants to see it.
+		{ledgerRead("ask_files_here", 0.9, "show"), bucketWant, true},
+		{ledgerRead("list_files", 0.9, "show"), bucketWant, true},
+		// A claim with no bound intent files under the
+		// claim kind, as a want, at the claim's score.
+		{ledgerRead("start-dev-server", 1.5, claimKind), bucketWant, true},
 		{ledgerRead("", 0, ""), "", false}, // an abstention files nothing
 	}
 	for _, c := range cases {
@@ -104,6 +113,160 @@ func TestTopicFlowEmptyAndStanding(t *testing.T) {
 	}
 	if strings.Contains(got, "want:") {
 		t.Errorf("topic answer %q names a want none was noted", got)
+	}
+}
+
+// TestLedgerNoteAllDecaysOnce: a plan line's several
+// claims are noted under ONE decay — the standing
+// weight from before the line fades by a single line's
+// worth, not once per step the line carried.
+func TestLedgerNoteAllDecaysOnce(t *testing.T) {
+	l := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}}
+	l.note(ledgerRead("explain_http_server", 0.9, "find"))
+	l.noteAll([]intentRead{
+		ledgerRead("explain_slice", 0.9, "find"),
+		ledgerRead("explain_array", 0.9, "find"),
+	})
+	if got, want := l.weights["explain_http_server"], 0.9*ledgerDecay; got != want {
+		t.Errorf("standing weight after a two-claim line = %v; want %v (one decay)", got, want)
+	}
+	if l.lines != 2 {
+		t.Errorf("lines noted = %d; want 2 (the plan is ONE line)", l.lines)
+	}
+	if got := l.standing(bucketTopic, 3); len(got) != 3 {
+		t.Errorf("standing topic = %v; want all three concepts standing", got)
+	}
+}
+
+// TestClaimReadBoundAndUnbound: a claim files under
+// its declaration's declared data — the bound intent's
+// label and kind where the registry declares one, the
+// command's own name under the claim kind where it
+// does not. Both land in the want bucket.
+func TestClaimReadBoundAndUnbound(t *testing.T) {
+	d := &demo{clf: brainsClf(t)}
+	bound := d.claimRead(cmdmatch.Declaration{Name: "make-file", Intent: "create_file"}, 0.77)
+	if bound.label != "create_file" || bound.kind != "make" || bound.conf != 0.77 {
+		t.Errorf("bound claim read = %+v; want label create_file, kind make, conf 0.77", bound)
+	}
+	unbound := d.claimRead(cmdmatch.Declaration{Name: "start-dev-server"}, 1.5)
+	if unbound.label != "start-dev-server" || unbound.kind != claimKind || unbound.conf != 1.5 {
+		t.Errorf("unbound claim read = %+v; want the name, the claim kind, the score", unbound)
+	}
+	for _, r := range []intentRead{bound, unbound} {
+		if b, ok := ledgerBucketFor(r); !ok || b != bucketWant {
+			t.Errorf("claim read %+v filed %q, %v; want the want bucket", r, b, ok)
+		}
+	}
+}
+
+// TestFeedLedgerOncePerLine: the shared door notes a
+// line once — a second route's feed on the same line
+// adds nothing — and handle()'s per-line reset (the
+// flag cleared here by hand, as handle clears it)
+// lets the next line feed again.
+func TestFeedLedgerOncePerLine(t *testing.T) {
+	d, _ := brainsDemo(t, nil)
+	d.feedLedger(ledgerRead("explain_widget", 0.9, "find"))
+	d.feedLedger(ledgerRead("feelings", 0.9, "talk")) // same line: turned away
+	d.feedLedgerAll([]intentRead{ledgerRead("build_server", 0.9, "make")})
+	l := d.ledgerFor()
+	if _, ok := l.weights["feelings"]; ok {
+		t.Error("the second feed on one line was noted; want one note per line")
+	}
+	if _, ok := l.weights["build_server"]; ok {
+		t.Error("feedLedgerAll fed a line feedLedger had already noted")
+	}
+	d.ledgerFed = false // handle() clearing the guard for the next line
+	d.feedLedger(ledgerRead("feelings", 0.9, "talk"))
+	if got := l.standing(bucketTone, 1); len(got) != 1 || got[0] != "feelings" {
+		t.Errorf("after the reset, standing tone = %v; want [feelings]", got)
+	}
+}
+
+// TestClaimFeedsLedgerThroughHandle: a line the
+// matcher claims outright notes its claim — an unbound
+// command under its own name, in the want bucket —
+// through the ordinary handle path.
+func TestClaimFeedsLedgerThroughHandle(t *testing.T) {
+	reg := &cmdmatch.Registry{Scripts: []cmdmatch.Declaration{
+		{Name: "start-dev-server", Command: "./scripts/dev-server.sh", Description: "starts the local development server for my website"},
+	}}
+	dir := t.TempDir()
+	path := filepath.Join(dir, "commands.json")
+	if err := reg.Save(path); err != nil {
+		t.Fatal(err)
+	}
+	d, out := queueDemo(t, path, reg, nil)
+	if !d.handle("start the dev server") {
+		t.Fatal("handle returned false")
+	}
+	if !strings.Contains(out.String(), "understood: start-dev-server") {
+		t.Fatalf("the line was not claimed:\n%s", out.String())
+	}
+	if got := d.ledgerFor().standing(bucketWant, 1); len(got) != 1 || got[0] != "start-dev-server" {
+		t.Errorf("standing want after a claim = %v; want [start-dev-server]", got)
+	}
+}
+
+// TestTeachReadFeedsLedger: a want-kind read no brain
+// takes still reaches the ledger — the teach offer
+// feeds the read that produced it, so an unmet want
+// stands in the want bucket.
+func TestTeachReadFeedsLedger(t *testing.T) {
+	d, _ := brainsDemo(t, []string{""}) // skip the offer it makes
+	d.handle("remind me to call mother")
+	// No output assertion can see the offer here (the
+	// test queue's nextLine never prints its prompt) —
+	// and none is needed: on this line's path the teach
+	// offer is the ONLY feed point (a schedule-kind
+	// read is routed nowhere else), so the standing
+	// want is itself the proof the offer fed its read.
+	if got := d.ledgerFor().standing(bucketWant, 1); len(got) != 1 || got[0] != "set_reminder" {
+		t.Errorf("standing want after a teach offer = %v; want [set_reminder]", got)
+	}
+}
+
+// TestFileRouteFeedsLedger: the file route notes the
+// FILE BRAIN's own read — its label at its confidence
+// (the stub's 0.9), not the intent read's.
+func TestFileRouteFeedsLedger(t *testing.T) {
+	d, _ := brainsDemo(t, nil)
+	d.handle("create a file named x")
+	if got := d.ledgerFor().weights["create_file"]; got != 0.9 {
+		t.Errorf("create_file weight = %v; want 0.9 (the file brain's confidence)", got)
+	}
+	if got := d.ledgerFor().standing(bucketWant, 1); len(got) != 1 || got[0] != "create_file" {
+		t.Errorf("standing want after a file line = %v; want [create_file]", got)
+	}
+}
+
+// TestPlanClaimsFeedLedger: a plan line notes each
+// matched step's claim — both commands stand in the
+// want bucket, and the line counts once.
+func TestPlanClaimsFeedLedger(t *testing.T) {
+	reg := &cmdmatch.Registry{Scripts: []cmdmatch.Declaration{
+		{Name: "check-tests", Command: "./check.sh", Description: "checks the test results and reports failures", Stage: "verify"},
+		{Name: "stash-photos", Command: "./stash.sh", Description: "stashes the photos on the spare drive", Stage: "prepare"},
+	}}
+	dir := t.TempDir()
+	path := filepath.Join(dir, "commands.json")
+	if err := reg.Save(path); err != nil {
+		t.Fatal(err)
+	}
+	reg, err := cmdmatch.LoadRegistry(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, _ := planDemo(t, path, reg, nil)
+	d.handle("check the tests and stash the photos")
+	l := d.ledgerFor()
+	got := l.standing(bucketWant, 3)
+	if len(got) != 2 {
+		t.Errorf("standing want after a plan = %v; want both step claims", got)
+	}
+	if l.lines != 1 {
+		t.Errorf("lines noted = %d; want 1 (one plan line)", l.lines)
 	}
 }
 

@@ -137,12 +137,20 @@ type demo struct {
 	objects *interpret.ObjectTable
 
 	// ledger is the session ledger (ledger.go): the
-	// standing tally of the chat route's reads — what
-	// the conversation is about, what he is after, how
-	// he feels — answered only by the bare line `topic`.
-	// Created lazily by ledgerFor(). It changes no
-	// answer; it only accumulates.
+	// standing tally of the winning read or claim of
+	// every handled line — what the conversation is
+	// about, what he is after, how he feels — answered
+	// only by the bare line `topic`. Created lazily by
+	// ledgerFor(). It changes no answer; it only
+	// accumulates.
 	ledger *sessionLedger
+
+	// ledgerFed is the session ledger's one-note guard:
+	// set by the first route that feeds a line, reset
+	// by handle() as the next line begins, so a line is
+	// noted once however many routes touched it
+	// (ledger.go's feedLedger).
+	ledgerFed bool
 
 	// lastPresent is the single-line match most recently
 	// presented — the only thing a correction ("no, …")
@@ -253,6 +261,7 @@ func (d *demo) handle(line string) bool {
 	// printed after the line's ordinary output. Off,
 	// both the collection and the printing are no-ops.
 	d.trace = nil
+	d.ledgerFed = false // a new line: its one ledger note is unspent
 	defer d.flushInspect()
 	line = strings.TrimSpace(line)
 	if line == "" {
@@ -398,6 +407,14 @@ func (d *demo) handle(line string) bool {
 	}
 
 	d.traceMatch(line, decl, score)
+	// The settled claim is the line's winning read: the
+	// session ledger notes it here (ledger.go), at the
+	// one point every claim presentation passes —
+	// direct, guard-surviving, arbitration-replaced,
+	// and a routine's claim alike (presentMatch expands
+	// a routine, but the claim that was settled is the
+	// routine's own).
+	d.feedLedger(d.claimRead(decl, score))
 	d.presentMatch(decl, score, line)
 	return true
 }

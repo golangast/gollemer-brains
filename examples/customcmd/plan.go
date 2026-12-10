@@ -303,6 +303,19 @@ func (d *demo) handlePlan(line string) {
 	steps, _ := d.buildPlan(line)
 	ordered, cycle := orderSteps(steps)
 	shareContext(ordered)
+	// The session ledger notes the plan's claims
+	// (ledger.go): every matched step is a want this
+	// one line stated, so they are noted together,
+	// under the line's single decay — and the reprint
+	// after a gap is taught below does not note the
+	// line a second time (the shared door's guard).
+	var reads []intentRead
+	for _, s := range ordered {
+		if s.matched {
+			reads = append(reads, d.claimRead(s.decl, s.score))
+		}
+	}
+	d.feedLedgerAll(reads)
 	d.printPlan(ordered, planNotes(ordered, cycle))
 
 	var firstGap *planStep

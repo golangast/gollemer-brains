@@ -401,9 +401,12 @@ func (d *demo) chatRoute(line string, ranked []cmdmatch.Scored, read intentRead)
 	// of its job, and it touches nothing the route
 	// prints: the note only tallies, and the inspect
 	// line rides the trace, which is silent unless
-	// -inspect is on.
-	d.ledgerFor().note(read)
-	d.tracef("%s", d.standingLine())
+	// -inspect is on. The note goes through the shared
+	// door (feedLedger): should this route shed the
+	// line to the teach offer below, the offer's own
+	// feed finds the line already noted and adds
+	// nothing — one line, one note.
+	d.feedLedger(read)
 	ans, framed, err := d.answerChat(line, read)
 	if err != nil || strings.TrimSpace(ans) == "" {
 		fmt.Fprintf(d.out, "%s (it could not answer that)\n", d.paint(ansiLabel, "chat brain:"))
@@ -449,9 +452,27 @@ func (d *demo) chatRoute(line string, ranked []cmdmatch.Scored, read intentRead)
 // nothing is created, deleted, or listed here.
 func (d *demo) fileRoute(line string, read intentRead) {
 	label := read.label
-	if lp, _ := d.filePredict(line); lp != "" {
+	conf := read.conf
+	kind := read.kind
+	if lp, lc := d.filePredict(line); lp != "" {
 		label = lp // the file brain's own read leads its block
+		conf = lc
+		if lp != read.label {
+			kind = ""
+			if d.clf != nil {
+				kind = d.clf.KindOf(lp)
+			}
+		}
 	}
+	// The session ledger notes the file brain's own
+	// read — the label and confidence that lead the
+	// block below — as this line's winning read
+	// (ledger.go). Whichever door brought the line here
+	// (the intent read's file label, or the file
+	// brain's own classifier on a label-less line), the
+	// read that determined the printed answer is this
+	// one, so it is the one the ledger tallies.
+	d.feedLedger(intentRead{label: label, conf: conf, kind: kind})
 	what := label
 	if label == "create_file" || label == "delete_file" {
 		if raw, err := d.fileExtract(line); err == nil {
@@ -510,6 +531,15 @@ func (d *demo) teachOffer(line string, ranked []cmdmatch.Scored, read intentRead
 		return false
 	}
 	d.tracef("route: teach offer — an unmatched want no brain took")
+	// The session ledger notes the read that produced
+	// the offer (ledger.go): the want the classifier
+	// saw is the line's winning read, even though no
+	// brain could serve it — a conversation's point is
+	// made of its unmet wants too. The note goes
+	// through the shared door: a line the chat route
+	// shed to this offer was already noted there, and
+	// is not noted twice.
+	d.feedLedger(read)
 	d.teachFlow(line)
 	return true
 }

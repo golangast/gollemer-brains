@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	"github.com/golangast/gollemer-brains/cmdmatch"
 )
 
 // The session ledger: the conversation's memory of its
@@ -21,17 +23,55 @@ import (
 // learned from the lines themselves beyond the reads the
 // classifier already made of them.
 //
-// What it keeps, per CHAT-routed line only (chatRoute in
-// brains.go is the one funnel those lines pass through;
-// lines the matcher claims, file wants, and teach
-// territory never feed it): the line's read — a label
-// and its confidence — added to that label's standing
-// weight. Before each addition every weight decays a
-// little (ledgerDecay per line), so recent lines count
-// more than old ones and a topic change can take over
-// without the old topic being erased all at once. An
-// abstention adds nothing but still lets a line's worth
-// of decay pass: silence is time passing too.
+// What it keeps: ONE note per handled line, taken
+// from the route that actually handled the line — the
+// winning read or claim, never the candidates that
+// lost. Every route that settles a line feeds it, at
+// the point the route is chosen:
+//
+//   - the chat route feeds the line's intent read
+//     (chatRoute in brains.go), abstentions included;
+//   - a matcher claim feeds the CLAIM (claimRead
+//     below): the declaration's bound intent where it
+//     declares one, at the claim's own score — fed in
+//     handle() where the settled claim is presented,
+//     and at the near-tie pick in tie.go, whose chosen
+//     claim is the line's winner the same way;
+//   - a plan feeds each matched step's claim, the
+//     line's decay taken once for the whole line
+//     (handlePlan in plan.go): a plan line genuinely
+//     carries several wants, one per step — that is
+//     not double-counting candidates, it is the line's
+//     own contents;
+//   - the teach offer feeds the read that produced
+//     the offer (teachOffer in brains.go) — the want
+//     the classifier saw, which is why the line is
+//     being offered teaching at all;
+//   - the file route feeds the FILE BRAIN's own read
+//     (fileRoute in brains.go): the label its
+//     classifier chose and the confidence it chose it
+//     with, the read that leads its printed block.
+//
+// The guard that keeps it to one note is demo's
+// ledgerFed flag, reset by handle() for each line:
+// the first feed point a line reaches is its note,
+// and later points on the same line — a chat reply
+// shed to the teach offer, a claim re-presented by
+// the teach flow it just taught — find the flag set
+// and add nothing. Lines no route reads feed nothing:
+// corrections (a re-presentation of an EARLIER line,
+// not a read of this one), declarations, the kind
+// tier (a kind guess with no label — there is no
+// concept to tally), and the bare commands.
+//
+// A note adds its read — a label and its confidence —
+// to that label's standing weight. Before each
+// addition every weight decays a little (ledgerDecay
+// per line), so recent lines count more than old ones
+// and a topic change can take over without the old
+// topic being erased all at once. An abstention adds
+// nothing but still lets a line's worth of decay
+// pass: silence is time passing too.
 //
 // Labels land in three buckets — topic (what the
 // conversation is about), want (what he is trying to
@@ -43,10 +83,18 @@ import (
 //   - a want kind (wantKinds in brains.go: make,
 //     remove, schedule, play, communicate, travel) is a
 //     WANT — the bucket the teach offer already treats
-//     as "trying to get something done";
+//     as "trying to get something done". A registry
+//     claim with no bound intent files here too, under
+//     the claim kind (claimKind below): a claim is a
+//     want the matcher could name, and the command's
+//     own name is its label;
 //   - kind find is TOPIC — its labels are the concepts
 //     themselves (explain_*, ask_*, read_code …), the
 //     things questions are about;
+//   - kind show is a WANT: the ontology's whole show
+//     kind is the file neighbourhood (list_files,
+//     ask_files_here) — requests to be shown something
+//     are wants to see it;
 //   - kind talk is split by the one small declared
 //     table below, because the ontology files every
 //     talk label under the one kind with no sub-kind:
@@ -107,21 +155,32 @@ const (
 	bucketTone  = "tone"
 )
 
+// claimKind is the kind a registry claim carries into
+// the ledger when no trained intent binds its command
+// (claimRead below). It is the ledger's own declared
+// word for "a want the matcher named": not a corpus
+// kind — no classifier ever returns it — and it files
+// under want like the corpus's want kinds, because a
+// claim is a want by construction: the line asked for
+// the command the claim presents.
+const claimKind = "claim"
+
 // ledgerBucketFor files one read into its bucket, from
 // the read's declared kind (and, within talk, the
 // declared table above). ok is false when the read
 // feeds no bucket: an abstention, or a kind the point
-// is not made of (show — the file neighbourhood — and
-// the unlisted talk labels).
+// is not made of (the unlisted talk labels).
 func ledgerBucketFor(read intentRead) (bucket string, ok bool) {
 	if read.label == "" {
 		return "", false
 	}
 	switch {
-	case wantKinds[read.kind]:
+	case wantKinds[read.kind] || read.kind == claimKind:
 		return bucketWant, true
 	case read.kind == "find":
 		return bucketTopic, true
+	case read.kind == "show":
+		return bucketWant, true
 	case read.kind == "talk":
 		if talkToneLabels[read.label] {
 			return bucketTone, true
@@ -141,7 +200,7 @@ func ledgerBucketFor(read intentRead) (bucket string, ok bool) {
 type sessionLedger struct {
 	weights map[string]float64 // label -> standing weight
 	buckets map[string]string  // label -> the bucket it feeds
-	lines   int                // chat lines noted, abstains included
+	lines   int                // handled lines noted, abstains included
 }
 
 // ledgerFor returns the demo's session ledger, created
@@ -157,13 +216,24 @@ func (d *demo) ledgerFor() *sessionLedger {
 	return d.ledger
 }
 
-// note folds one chat-routed line's read into the
-// ledger: every standing weight decays by one line,
-// entries faded under the pruning weight are dropped,
-// and the read — if it files into a bucket — adds its
+// note folds one handled line's read into the ledger:
+// every standing weight decays by one line, entries
+// faded under the pruning weight are dropped, and the
+// read — if it files into a bucket — adds its
 // confidence to its label. It prints nothing and
 // changes nothing outside the ledger.
 func (l *sessionLedger) note(read intentRead) {
+	l.noteAll([]intentRead{read})
+}
+
+// noteAll is note for a line that carries several
+// winning reads at once — a plan, whose every matched
+// step is a want the line itself stated. The line's
+// decay is taken ONCE, however many reads it carries:
+// decay prices the passage of a line, not of a read.
+// Each read then files exactly as a single note's
+// would.
+func (l *sessionLedger) noteAll(reads []intentRead) {
 	l.lines++
 	for label, w := range l.weights {
 		w *= ledgerDecay
@@ -174,12 +244,76 @@ func (l *sessionLedger) note(read intentRead) {
 		}
 		l.weights[label] = w
 	}
-	bucket, ok := ledgerBucketFor(read)
-	if !ok {
+	for _, read := range reads {
+		bucket, ok := ledgerBucketFor(read)
+		if !ok {
+			continue
+		}
+		l.buckets[read.label] = bucket
+		l.weights[read.label] += read.conf
+	}
+}
+
+// claimRead files a registry claim as the read the
+// ledger notes for its line. The claim's declared data
+// is what it has: a command that declares an intent
+// binding (Declaration.Intent — the trained meaning it
+// serves) files under that label, with the label's own
+// declared kind and the claim's score for confidence.
+// A command with no binding — every taught command,
+// and shipped ones no label serves — files under its
+// own name with the claim kind: the registry entry is
+// the only declared data there is, and the claim is a
+// want by construction. The score is the matcher's,
+// in the matcher's units (it can pass 1.0): the tally
+// only ever compares weights with each other, and a
+// claim the matcher scored double a read's confidence
+// standing double in the tally is the honest shape of
+// how sure the route was.
+func (d *demo) claimRead(decl cmdmatch.Declaration, score float64) intentRead {
+	if decl.Intent != "" {
+		kind := ""
+		if d.clf != nil {
+			kind = d.clf.KindOf(decl.Intent)
+		}
+		return intentRead{label: decl.Intent, conf: score, kind: kind}
+	}
+	return intentRead{label: decl.Name, conf: score, kind: claimKind}
+}
+
+// feedLedger is the one door every route's note comes
+// through: the line's first feed is its note, and the
+// demo's ledgerFed flag — reset by handle() as each
+// line begins — turns every later feed on the same
+// line away. That is what keeps a line to one note
+// however many routes touched it: the chat route's
+// shed reply falling through to the teach offer, the
+// teach flow re-presenting the claim it just taught,
+// a plan reprinted after its gap was taught. The
+// inspect trace rides the note, in the same words at
+// every door: what stands, after this line.
+func (d *demo) feedLedger(read intentRead) {
+	if d.ledgerFed {
 		return
 	}
-	l.buckets[read.label] = bucket
-	l.weights[read.label] += read.conf
+	d.ledgerFed = true
+	d.ledgerFor().note(read)
+	d.tracef("%s", d.standingLine())
+}
+
+// feedLedgerAll is feedLedger for the one line shape
+// that carries several winning reads — a plan: every
+// matched step's claim, noted together under the
+// line's single decay (noteAll). The guard is the
+// same: a plan reprinted after teaching its gap does
+// not note the line twice.
+func (d *demo) feedLedgerAll(reads []intentRead) {
+	if d.ledgerFed || len(reads) == 0 {
+		return
+	}
+	d.ledgerFed = true
+	d.ledgerFor().noteAll(reads)
+	d.tracef("%s", d.standingLine())
 }
 
 // standing is one bucket's labels at or over the
