@@ -396,6 +396,14 @@ func (d *demo) answerChat(line string, read intentRead) (ans string, framed bool
 // when the line is settled here, false when the caller
 // should continue to the teach offer.
 func (d *demo) chatRoute(line string, ranked []cmdmatch.Scored, read intentRead) bool {
+	// The session ledger (ledger.go) notes every line
+	// this route takes — the accumulation is the whole
+	// of its job, and it touches nothing the route
+	// prints: the note only tallies, and the inspect
+	// line rides the trace, which is silent unless
+	// -inspect is on.
+	d.ledgerFor().note(read)
+	d.tracef("%s", d.standingLine())
 	ans, framed, err := d.answerChat(line, read)
 	if err != nil || strings.TrimSpace(ans) == "" {
 		fmt.Fprintf(d.out, "%s (it could not answer that)\n", d.paint(ansiLabel, "chat brain:"))

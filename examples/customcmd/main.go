@@ -136,6 +136,14 @@ type demo struct {
 	// back to them. Created lazily by objectTable().
 	objects *interpret.ObjectTable
 
+	// ledger is the session ledger (ledger.go): the
+	// standing tally of the chat route's reads — what
+	// the conversation is about, what he is after, how
+	// he feels — answered only by the bare line `topic`.
+	// Created lazily by ledgerFor(). It changes no
+	// answer; it only accumulates.
+	ledger *sessionLedger
+
 	// lastPresent is the single-line match most recently
 	// presented — the only thing a correction ("no, …")
 	// can refer to. handle consumes it on the very next
@@ -284,6 +292,15 @@ func (d *demo) handle(line string) bool {
 	switch line {
 	case "add":
 		d.addFlow()
+		return true
+	case "topic":
+		// The session ledger's one voice (ledger.go):
+		// the bare word asks what the conversation's
+		// point is so far, and the ledger answers from
+		// its standing tally. Like `list`, it is a
+		// question about the session, answered before
+		// matching is consulted.
+		d.topicFlow()
 		return true
 	case "list":
 		for _, s := range d.reg.Scripts {
