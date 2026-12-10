@@ -27,6 +27,22 @@ import (
 //	POINTREAD_MODE=emit   go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=score  go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=anchor go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=anchor2-emit  go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=anchor2-score go test ./examples/customcmd/ -run TestPointRead -v
+//
+// anchor2 is the follow-up experiment: train the read on
+// anchor-shaped conversations (anchor-conversations.json:
+// one late challenger vs a genuine shift, points declared
+// by scenario intent) and judge it against the ANCHORED
+// ledger — the shipped rule — not the unanchored tally.
+// anchor2-emit writes pointpairs-anchor.jsonl (the
+// original 160 train conversations plus the new
+// anchor/shift/gray corpus); anchor2-score loads
+// pointbrain-anchor.gob and scores trained vs anchored
+// ledger on the new fresh holdout (primary), the original
+// holdout, and the anchor round's fresh holdout, with
+// per-shape subsets on the new fresh set. Results land in
+// anchor2-results.json.
 //
 // anchor scores the session ledger with and without its
 // topic anchor (topicAnchor in ledger.go) over the train
@@ -248,8 +264,9 @@ func parsePoint(raw string) [3]string {
 
 func TestPointRead(t *testing.T) {
 	mode := os.Getenv("POINTREAD_MODE")
-	if mode != "emit" && mode != "score" && mode != "anchor" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor to run")
+	if mode != "emit" && mode != "score" && mode != "anchor" &&
+		mode != "anchor2-emit" && mode != "anchor2-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -269,6 +286,10 @@ func TestPointRead(t *testing.T) {
 
 	if mode == "anchor" {
 		scoreAnchor(t, d, corpus.Train, corpus.Holdout)
+		return
+	}
+	if mode == "anchor2-emit" || mode == "anchor2-score" {
+		runAnchor2(t, d, mode, corpus.Train, corpus.Holdout)
 		return
 	}
 
@@ -494,6 +515,175 @@ func scoreAnchor(t *testing.T, d *demo, train, holdout []pointConv) {
 	out, _ := json.MarshalIndent(rows, "", " ")
 	if err := os.WriteFile(filepath.Join(pointreadRoot(), "anchor-results.json"), out, 0o644); err != nil {
 		t.Fatalf("write anchor results: %v", err)
+	}
+}
+
+// anchor2Row is one conversation's trained-vs-anchored
+// record, written to anchor2-results.json.
+type anchor2Row struct {
+	Set      string    `json:"set"`
+	ID       string    `json:"id"`
+	Scenario string    `json:"scenario"`
+	Shape    string    `json:"shape"`
+	Stream   []string  `json:"stream"`
+	Declared [3]string `json:"declared"`
+	Ledger   [3]string `json:"ledger"` // the ANCHORED ledger
+	Trained  [3]string `json:"trained"`
+	RawOut   string    `json:"raw_out"`
+}
+
+func loadAnchorCorpus(t *testing.T) (trainNew, fresh []pointConv) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "anchor-conversations.json"))
+	if err != nil {
+		t.Fatalf("read anchor conversations: %v", err)
+	}
+	var corpus struct {
+		TrainNew []pointConv `json:"train_new"`
+		Fresh    []pointConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(raw, &corpus); err != nil {
+		t.Fatalf("parse anchor conversations: %v", err)
+	}
+	return corpus.TrainNew, corpus.Fresh
+}
+
+func loadFresh42(t *testing.T) []pointConv {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "fresh-holdout.json"))
+	if err != nil {
+		t.Fatalf("read fresh holdout: %v", err)
+	}
+	var corpus struct {
+		Fresh []pointConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(raw, &corpus); err != nil {
+		t.Fatalf("parse fresh holdout: %v", err)
+	}
+	return corpus.Fresh
+}
+
+// runAnchor2 drives the anchor-trained experiment:
+// anchor2-emit writes the training pairs (original train
+// + new anchor/shift/gray corpus, streams from the real
+// pipeline, declared points as targets); anchor2-score
+// judges pointbrain-anchor.gob against the anchored
+// ledger on the new fresh holdout (primary), the original
+// holdout, and the anchor round's fresh holdout.
+func runAnchor2(t *testing.T, d *demo, mode string, train, holdout []pointConv) {
+	t.Helper()
+	trainNew, freshNew := loadAnchorCorpus(t)
+
+	if mode == "anchor2-emit" {
+		all := append(append([]pointConv{}, train...), trainNew...)
+		var buf bytes.Buffer
+		for _, c := range all {
+			stream, _ := runConversation(d, c.Lines)
+			row, _ := json.Marshal(map[string]string{
+				"input":  strings.Join(stream, " "),
+				"output": pointString([3]string{c.Point.Topic, c.Point.Want, c.Point.Tone}),
+			})
+			buf.Write(row)
+			buf.WriteByte('\n')
+		}
+		if err := os.WriteFile(filepath.Join(pointreadRoot(), "pointpairs-anchor.jsonl"), buf.Bytes(), 0o644); err != nil {
+			t.Fatalf("write pointpairs-anchor: %v", err)
+		}
+		t.Logf("anchor2-emit: %d train pairs (%d original + %d new)", len(all), len(train), len(trainNew))
+		return
+	}
+
+	pb, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-anchor.gob"))
+	if err != nil {
+		t.Fatalf("load pointbrain-anchor: %v", err)
+	}
+	sets := []struct {
+		name  string
+		convs []pointConv
+	}{
+		{"fresh-new", freshNew},
+		{"holdout62", holdout},
+		{"fresh42", loadFresh42(t)},
+	}
+	slotNames := [3]string{"topic", "want", "tone"}
+	var rows []anchor2Row
+	score := func(name string, subset []anchor2Row) {
+		var lHits, tHits [3]int
+		var lAll, tAll int
+		for _, r := range subset {
+			la, ta := true, true
+			for s := 0; s < 3; s++ {
+				if r.Ledger[s] == r.Declared[s] {
+					lHits[s]++
+				} else {
+					la = false
+				}
+				if r.Trained[s] == r.Declared[s] {
+					tHits[s]++
+				} else {
+					ta = false
+				}
+			}
+			if la {
+				lAll++
+			}
+			if ta {
+				tAll++
+			}
+		}
+		n := len(subset)
+		t.Logf("%s: %d conversations", name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s anchored %d/%d   trained %d/%d", slotNames[s], lHits[s], n, tHits[s], n)
+		}
+		t.Logf("  all-three  anchored %d/%d   trained %d/%d", lAll, n, tAll, n)
+	}
+	for _, set := range sets {
+		var subset []anchor2Row
+		for _, c := range set.convs {
+			stream, ledger := runConversationAnchor(d, c.Lines, topicAnchor)
+			raw := mustAnswer(t, pb, strings.Join(stream, " "))
+			row := anchor2Row{
+				Set: set.name, ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+				Stream:   stream,
+				Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+				Ledger:   ledger,
+				Trained:  parsePoint(raw),
+				RawOut:   raw,
+			}
+			subset = append(subset, row)
+			rows = append(rows, row)
+			if c.ID == "holdout-johns-arc" || c.ID == "holdout-demo2-shift" {
+				t.Logf("%s stream %v declared %v anchored %v trained-raw %q",
+					c.ID, stream, row.Declared, ledger, raw)
+			}
+		}
+		score(set.name, subset)
+	}
+	// Per-shape subsets on the new fresh holdout: does the
+	// trained read hold the opener on anchor cases, move
+	// on shift cases, and what does it do in the gray zone?
+	for _, shape := range []string{"anchor", "shift", "gray", "plain"} {
+		var subset []anchor2Row
+		for _, r := range rows {
+			if r.Set == "fresh-new" && r.Shape == shape {
+				subset = append(subset, r)
+			}
+		}
+		if len(subset) > 0 {
+			score("fresh-new/"+shape, subset)
+		}
+	}
+	// Every trained miss on the primary set, named.
+	for _, r := range rows {
+		if r.Set == "fresh-new" && r.Trained != r.Declared {
+			t.Logf("trained miss %s (%s): stream %v declared %v anchored %v trained %v raw %q",
+				r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, r.Trained, r.RawOut)
+		}
+	}
+	out, _ := json.MarshalIndent(rows, "", " ")
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), "anchor2-results.json"), out, 0o644); err != nil {
+		t.Fatalf("write anchor2 results: %v", err)
 	}
 }
 

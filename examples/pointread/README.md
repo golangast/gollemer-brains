@@ -77,6 +77,51 @@ systems' answers per conversation. The one shared-file
 change the prototype needed is the ledger's notedReads
 accessor — the tally itself is untouched.
 
+## Round 2 — can training learn the anchor?
+
+The shipped ledger later gained a declared topic anchor
+(topicAnchor = 1.4 on the first topic note; see
+ledger.go), because the tally's topic misses were one
+late challenger read stealing the subject the
+conversation opened on. Round 2 asks whether training
+can learn that boundary if the data teaches it on
+purpose, judged against the ANCHORED ledger.
+
+gen_anchor_conversations.py declares 208 new training
+conversations — 88 anchor (subject A, one late
+challenger, topic stays A), 88 shift (opens on A, a
+pile of B reads moves the point to B), 32 gray (two
+challengers; still-A returns to A afterward, moved-to-B
+ends on the challengers) — plus a new 42-conversation
+fresh holdout (14/14/6/8 anchor/shift/gray/plain),
+generated and frozen (md5 50eabf425ff3ea8ca7bcce7520153d02)
+before any training, zero lines overlapping any prior
+corpus. Points are declared by scenario intent, never
+by simulating the anchor arithmetic. Training data is
+the original 160 plus the 208 (pointpairs-anchor.jsonl,
+368 pairs); same recipe as round 1, plus one documented
+retry at 120 epochs after the 60-epoch run's tone slot
+collapsed into over-predicting feelings.
+
+    POINTREAD_MODE=anchor2-emit  go test ./examples/customcmd/ -run TestPointRead -v
+    go run ./cmd/train -data examples/pointread/pointpairs-anchor.jsonl \
+        -out examples/pointread/pointbrain-anchor.gob \
+        -epochs 120 -layers copy -augment 0.3 -synonyms 0.3 -ckpt-every 10
+    POINTREAD_MODE=anchor2-score go test ./examples/customcmd/ -run TestPointRead -v
+
+Measured (trained vs anchored ledger, all-three):
+fresh-new 19/42 vs 25/42 (60 epochs: 18/42), holdout
+59/62 vs 60/62 (60 epochs: 54/62), anchor-round fresh
+37/42 vs 35/42 (60 epochs: 33/42). The trained read
+did learn the anchor's direction — John's arc topic is
+now right, and on the fresh anchor subset it holds the
+opener 9/14 against the anchored ledger's 5/14 — but
+it over-anchors on shifts (9/14 vs 11/14), loses the
+gray zone (2/6 vs 3/6), and pays in tone/want noise.
+It approximates the rule; it does not beat declaring
+it. Per-conversation detail: anchor2-results.json
+(120-epoch run).
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -85,3 +130,8 @@ accessor — the tally itself is untouched.
 - streams-holdout.jsonl — holdout streams + ledger points (emit)
 - pointbrain.gob — the trained read (60 epochs, best loss 0.020376)
 - holdout-results.json — per-conversation scoring detail
+- gen_anchor_conversations.py — round-2 corpus generator
+- anchor-conversations.json — round-2 corpus (train_new + fresh)
+- pointpairs-anchor.jsonl — round-2 training pairs (emit)
+- pointbrain-anchor.gob — the round-2 trained read (gitignored, like pointbrain.gob)
+- anchor2-results.json — round-2 scoring detail

@@ -1,0 +1,4279 @@
+{
+ "train_new": [
+  {
+   "id": "train_new-shift-0",
+   "scenario": "shift-defer-to-panic",
+   "shape": "shift",
+   "lines": [
+    "in what order do deferred calls run",
+    "hey, can you describe a panic",
+    "how are errors dealt with in go",
+    "can you explain a panic"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-1",
+   "scenario": "shift-struct-to-string_rune",
+   "shape": "shift",
+   "lines": [
+    "how do structs work in go",
+    "how does a method work in go",
+    "how do i count how many times a word appears",
+    "how do i think about type conversion",
+    "explain a byte",
+    "how do you use the range keyword"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-2",
+   "scenario": "anchor-interface-to-struct",
+   "shape": "anchor",
+   "lines": [
+    "can you explain interfaces simply",
+    "help me understand generics",
+    "i lost my umbrella on the bus",
+    "how do you use generics",
+    "can a struct hold different types of data"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-3",
+   "scenario": "shift-panic-to-testing",
+   "shape": "shift",
+   "lines": [
+    "explain a panic to me",
+    "what is test driven development",
+    "why measure before optimising",
+    "hey, i do not understand a variable",
+    "what does a test tell me about my code"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-4",
+   "scenario": "anchor-defer-to-context",
+   "shape": "anchor",
+   "lines": [
+    "when does a deferred call run",
+    "does recover work outside a deferred function",
+    "what does panic mean in go",
+    "when do i reach for defer in go",
+    "hey, when do you use the context package"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-5",
+   "scenario": "anchor-find_file_location-to-ask_directory",
+   "shape": "anchor",
+   "lines": [
+    "what folder holds the menu.pdf",
+    "where is the licence file kept",
+    "what folder holds the index.html",
+    "quick question, what directory are we in"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-6",
+   "scenario": "anchor-map-to-struct",
+   "shape": "anchor",
+   "lines": [
+    "is a map like a dictionary",
+    "how do slices share their data",
+    "tell me about an array",
+    "what kinds of things become structs in go"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-7",
+   "scenario": "shift-pointer-to-struct",
+   "shape": "shift",
+   "lines": [
+    "what does the star mean in go",
+    "i feel inspired",
+    "tell me what a field is in a struct",
+    "explain a method to me",
+    "how does a struct work in go"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-8",
+   "scenario": "anchor-json-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "can you explain json encoding",
+    "what is a template in plain words",
+    "how can i create a file from my program"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-9",
+   "scenario": "shift-variable-to-for_loop",
+   "shape": "shift",
+   "lines": [
+    "how do i declare a variable in go",
+    "i want you to tidy up the downloads folder",
+    "can you explain a for loop",
+    "hey, when do you use if else",
+    "how do i repeat something in go"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-10",
+   "scenario": "anchor-json-to-ask_directory",
+   "shape": "anchor",
+   "lines": [
+    "what are the basics of json encoding",
+    "why use templates instead of printing strings",
+    "i feel so tired today",
+    "how do i turn a struct into json in go",
+    "put the homepage live on the server",
+    "what folder is this terminal in right now"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "deploy_site",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-11",
+   "scenario": "shift-array-to-map",
+   "shape": "shift",
+   "lines": [
+    "why would i use an array in go",
+    "how do i store key and value pairs in go",
+    "can a struct change after i make it",
+    "hey, explain a map to me"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-12",
+   "scenario": "shift-struct-to-map",
+   "shape": "shift",
+   "lines": [
+    "explain a struct to me",
+    "methods in go explained",
+    "give me an example of a map",
+    "how do i make an empty slice",
+    "can you explain a map"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-13",
+   "scenario": "shift-code-to-interface",
+   "shape": "shift",
+   "lines": [
+    "what is go used for",
+    "back up my photos to the drive",
+    "what does compilation produce for libraries",
+    "hey, thanks a lot",
+    "interfaces in go explained",
+    "hey, what is generics used for",
+    "what does interface mean in go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-14",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "my project right now is a go web server",
+    "why does my go server need a handler",
+    "the dev server is not starting",
+    "how does a request reach my go handler",
+    "i am thrilled about the trip",
+    "tried that, still broken",
+    "how much memory does a goroutine use"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-15",
+   "scenario": "gray-still-media-to-food",
+   "shape": "gray",
+   "lines": [
+    "i downloaded a song yesterday",
+    "the choir concert was beautiful",
+    "i watched the match highlights last night",
+    "i am making soup from leftovers",
+    "my favorite food is pasta",
+    "i bought tickets to the theatre"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-16",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "i am coding the backend server in go",
+    "explain serving web pages with go",
+    "get the website server going",
+    "explain how go serves a web page",
+    "no luck starting it yet",
+    "can you describe a goroutine"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-17",
+   "scenario": "anchor-mutex-to-context",
+   "shape": "anchor",
+   "lines": [
+    "mutex in go explained",
+    "what happens when two goroutines write the same variable",
+    "what is ctx in go code"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-18",
+   "scenario": "anchor-interface-to-code",
+   "shape": "anchor",
+   "lines": [
+    "how do interfaces work in go",
+    "what is generics in plain words",
+    "transfer the database over to personal",
+    "what kind of language is go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-19",
+   "scenario": "anchor-variable-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "what is the zero value for a string in go",
+    "what is the zero value of a number",
+    "i feel homesick when i travel",
+    "values in go explained",
+    "hey, how do i think about a variable",
+    "tell me about a for loop"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-20",
+   "scenario": "shift-interface-to-variable",
+   "shape": "shift",
+   "lines": [
+    "when do you use an interface",
+    "what does embedding help with",
+    "would you play a song for me",
+    "i had a strange dream last night",
+    "what value does a fresh variable hold in go",
+    "why does go give variables a starting value",
+    "where can the short form not be used in go"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-21",
+   "scenario": "gray-moved-pet-to-media",
+   "shape": "gray",
+   "lines": [
+    "my parrot learned his name",
+    "everyone gets my dog's name wrong",
+    "i downloaded a video of the concert",
+    "the library has a new reading room"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-22",
+   "scenario": "shift-json-to-find_file_location",
+   "shape": "shift",
+   "lines": [
+    "how do i rename a json key in go",
+    "thanks, that was kind",
+    "can you explain templates in go",
+    "which folder is the server.go in",
+    "why do computers have directories",
+    "what is this terminal's folder"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-23",
+   "scenario": "shift-channel-to-slice",
+   "shape": "shift",
+   "lines": [
+    "who should close a channel in go",
+    "what is a waitgroup in go",
+    "why do slices have a capacity",
+    "what is range for in go",
+    "what is the difference between a map and a struct"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-24",
+   "scenario": "anchor-string_rune-to-map",
+   "shape": "anchor",
+   "lines": [
+    "tell me about strings and runes in go",
+    "what happens when i convert a value",
+    "can i visit a map in a set order"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-25",
+   "scenario": "anchor-variable-to-function",
+   "shape": "anchor",
+   "lines": [
+    "what does assignment do",
+    "i feel hungry after the long walk",
+    "why would i use values in go",
+    "what happens when a function is called"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-26",
+   "scenario": "anchor-string_rune-to-pointer",
+   "shape": "anchor",
+   "lines": [
+    "what do strings and runes mean in go",
+    "thanks, i mean it",
+    "how do i turn a number into text in go",
+    "why does my program print a memory address"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-27",
+   "scenario": "anchor-food-to-ask_time",
+   "shape": "anchor",
+   "lines": [
+    "my dad makes pancakes every sunday morning",
+    "my cousin is getting married in june",
+    "i like cooking rice",
+    "i copied the recipe into my notebook",
+    "what time is it"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-28",
+   "scenario": "shift-function-to-interface",
+   "shape": "shift",
+   "lines": [
+    "what does a function do",
+    "i am worried about work",
+    "what is an interface",
+    "how do generics work in go",
+    "can a method change its receiver"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-29",
+   "scenario": "anchor-pet-to-channel",
+   "shape": "anchor",
+   "lines": [
+    "we renamed the kitten after my grandmother",
+    "hey, my dog is called rex",
+    "i saw a heron by the canal",
+    "what does closing a channel mean"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-30",
+   "scenario": "anchor-testing-to-defer",
+   "shape": "anchor",
+   "lines": [
+    "explain go testing in simple words",
+    "how does go run benchmarks",
+    "hey, give me an example of the defer statement"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-31",
+   "scenario": "shift-function-to-code",
+   "shape": "shift",
+   "lines": [
+    "what does a function mean in go",
+    "explain the go language to me",
+    "what does the compiler optimise",
+    "can you explain a variable in go",
+    "tell me about coding in go"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-32",
+   "scenario": "shift-file_io-to-find_file_location",
+   "shape": "shift",
+   "lines": [
+    "explain file input and output in simple words",
+    "help me understand json encoding",
+    "where is the main file",
+    "which folder is the main.go in",
+    "where is the checksum file stored"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-33",
+   "scenario": "shift-testing-to-defer",
+   "shape": "shift",
+   "lines": [
+    "can you explain go testing",
+    "what is the point of writing defer",
+    "what is recover for in go",
+    "why would i defer a call in go"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-34",
+   "scenario": "shift-file_io-to-ask_directory",
+   "shape": "shift",
+   "lines": [
+    "how do i think about file input and output",
+    "which folder is under our feet here",
+    "show me which directory we are working in",
+    "what folder are we inside at the moment"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-35",
+   "scenario": "anchor-array-to-string_rune",
+   "shape": "anchor",
+   "lines": [
+    "give me an example of an array",
+    "how do i slice a slice in go",
+    "i feel overwhelmed",
+    "how big is an array in go",
+    "tell me how strings work in go"
+   ],
+   "point": {
+    "topic": "explain_array",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-36",
+   "scenario": "shift-json-to-find_file_location",
+   "shape": "shift",
+   "lines": [
+    "give me an example of json encoding",
+    "back up the letter please",
+    "which directory has the server.go",
+    "so, what is the point of folders on a disk",
+    "where can i find the server.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-37",
+   "scenario": "anchor-food-to-pet",
+   "shape": "anchor",
+   "lines": [
+    "i enjoy baking cakes",
+    "i had soup for lunch",
+    "we had pasta last night",
+    "i named my goldfish after a singer"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-38",
+   "scenario": "anchor-json-to-ask_directory",
+   "shape": "anchor",
+   "lines": [
+    "when do you use json encoding",
+    "templates in go explained",
+    "where are we in the folder tree"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-39",
+   "scenario": "shift-array-to-struct",
+   "shape": "shift",
+   "lines": [
+    "what is an array used for",
+    "i feel calm when i walk by the river",
+    "can a struct contain itself",
+    "is embedding inheritance in go",
+    "what is a field in a struct"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-40",
+   "scenario": "shift-defer-to-testing",
+   "shape": "shift",
+   "lines": [
+    "how do multiple defers behave in go",
+    "back up the report to the shared folder",
+    "tell me how testing works in go",
+    "explain benchmarks in go",
+    "explain an error value in simple words",
+    "what does go testing mean in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-41",
+   "scenario": "shift-defer-to-mutex",
+   "shape": "shift",
+   "lines": [
+    "what does the defer statement mean in go",
+    "how does a mutex work in go",
+    "how do races happen with goroutines",
+    "i do not understand a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-42",
+   "scenario": "shift-string_rune-to-struct",
+   "shape": "shift",
+   "lines": [
+    "how do i count the letters in a word",
+    "what is an anonymous struct in go",
+    "when do i use a pointer receiver",
+    "tell me what embedding is in go"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-43",
+   "scenario": "gray-moved-struct-to-string_rune",
+   "shape": "gray",
+   "lines": [
+    "how does a struct work",
+    "how does go reuse behaviour without classes",
+    "many thanks",
+    "hey, i do not understand a method",
+    "tell me about a struct in go",
+    "what is a byte in simple words",
+    "how do i check if a word starts with a letter"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-44",
+   "scenario": "shift-food-to-map",
+   "shape": "shift",
+   "lines": [
+    "i had stir fry for lunch",
+    "breakfast is my favourite meal",
+    "stash my pictures on the backup drive",
+    "help me understand a map",
+    "what does append do to a slice",
+    "how do you store things in a map"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-45",
+   "scenario": "shift-goroutine-to-array",
+   "shape": "shift",
+   "lines": [
+    "how do goroutines run in go",
+    "can you explain an array in go",
+    "can you explain range in go",
+    "help me understand an array"
+   ],
+   "point": {
+    "topic": "explain_array",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-46",
+   "scenario": "shift-media-to-pet",
+   "shape": "shift",
+   "lines": [
+    "my downloads folder on my phone is full of memes",
+    "the dog needs a walk",
+    "my dog answers to his new name already",
+    "i saw a fox in the garden at dawn"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-47",
+   "scenario": "shift-ask_directory-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "where are we standing in the filesystem",
+    "clean out downloads please",
+    "what are the basics of file input and output",
+    "how do i send data as json in go",
+    "what is json encoding in plain words",
+    "what is file input and output"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-48",
+   "scenario": "anchor-for_loop-to-interface",
+   "shape": "anchor",
+   "lines": [
+    "how does a loop know when to stop",
+    "what does if else help with",
+    "what is a type switch used for",
+    "how do i repeat something ten times",
+    "explain an interface in simple words"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-49",
+   "scenario": "shift-goroutine-to-map",
+   "shape": "shift",
+   "lines": [
+    "what does launching a goroutine mean",
+    "how do i delete a map entry",
+    "explain slices in go to me",
+    "how do i think about an array"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-50",
+   "scenario": "gray-still-channel-to-defer",
+   "shape": "gray",
+   "lines": [
+    "how does a channel work in go",
+    "what does a buffered channel help with",
+    "what does waitgroup add do in go",
+    "run the server so i can test it",
+    "help me understand the recover function",
+    "why write defer at all",
+    "how does a channel hand values over"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-51",
+   "scenario": "shift-mutex-to-channel",
+   "shape": "shift",
+   "lines": [
+    "what does the race detector look for",
+    "i need the database transferred from jim to jake",
+    "i found a four leaf clover",
+    "how do i think about a channel",
+    "give me an example of a buffered channel",
+    "how does select work in go",
+    "how do values move through channels"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-52",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "building my site server in go this week",
+    "how does go route a request to a handler",
+    "fire up my local dev server",
+    "what is the difference between a server and a handler in go",
+    "the server still sits there dead",
+    "what happens when a goroutine finishes"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-53",
+   "scenario": "shift-context-to-channel",
+   "shape": "shift",
+   "lines": [
+    "what does the context package mean in go",
+    "i need you to transfer the database over to work",
+    "what does the word defer mean in go",
+    "how does a channel carry values",
+    "why would i buffer a channel in go",
+    "explain a waitgroup to me",
+    "how does a channel pass values around"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-54",
+   "scenario": "anchor-panic-to-testing",
+   "shape": "anchor",
+   "lines": [
+    "how do i think about a panic",
+    "remind me to copy the file before friday",
+    "give me an example of error handling",
+    "what is the point of the recover function",
+    "when should i write a test first in go"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-55",
+   "scenario": "anchor-pet-to-channel",
+   "shape": "anchor",
+   "lines": [
+    "the kids renamed our rabbit",
+    "i renamed my cat because the old name was silly",
+    "i think dogs are better than cats",
+    "i have been feeling sad lately",
+    "tell me about a channel in go"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-56",
+   "scenario": "anchor-panic-to-defer",
+   "shape": "anchor",
+   "lines": [
+    "what does a segmentation fault mean",
+    "hey, help me understand an error value",
+    "when do i return an error instead of panicking",
+    "when do you use a panic",
+    "can you explain the defer statement"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-57",
+   "scenario": "shift-pointer-to-map",
+   "shape": "shift",
+   "lines": [
+    "hey, what are the basics of a pointer",
+    "play some classical music please",
+    "what can be a map key in go",
+    "how do i fill an array in go",
+    "how do i look up a map value"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-58",
+   "scenario": "gray-moved-for_loop-to-variable",
+   "shape": "gray",
+   "lines": [
+    "how do i loop over a list of things",
+    "how does a switch work in go",
+    "would you tidy downloads for me",
+    "thank you very much",
+    "how do you use a value",
+    "how does assignment order work"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-59",
+   "scenario": "anchor-slice-to-struct",
+   "shape": "anchor",
+   "lines": [
+    "when does a slice share memory",
+    "what does the range keyword help with",
+    "what does the word struct mean"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-60",
+   "scenario": "shift-defer-to-mutex",
+   "shape": "shift",
+   "lines": [
+    "should i write defer in every function",
+    "could you back up my pictures",
+    "what does a mutex do",
+    "what makes data race different from a race condition",
+    "why would i use a mutex in go"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-61",
+   "scenario": "shift-ask_directory-to-json",
+   "shape": "shift",
+   "lines": [
+    "tell me where we are in the filesystem",
+    "hey, what does directory mean",
+    "tell me about json in go",
+    "what is a template used for",
+    "how do i skip a field in json output"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-62",
+   "scenario": "shift-function-to-variable",
+   "shape": "shift",
+   "lines": [
+    "tell me about a function in go",
+    "i feel so nervous today",
+    "how do variables work in go",
+    "what are the basics of a value",
+    "what does a variable start as in go"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-63",
+   "scenario": "shift-panic-to-defer",
+   "shape": "shift",
+   "lines": [
+    "what happens when the program panics",
+    "how do i add context to an error in go",
+    "remind me when the bread is done",
+    "what does defer mean in go",
+    "give me an example of a function",
+    "can you explain defer in go"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-64",
+   "scenario": "anchor-media-to-pet",
+   "shape": "anchor",
+   "lines": [
+    "hey, we saw a great movie at the weekend",
+    "i bought a great book yesterday",
+    "could you clean the downloads folder",
+    "i am thinking about getting a dog"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-65",
+   "scenario": "anchor-defer-to-channel",
+   "shape": "anchor",
+   "lines": [
+    "what does the defer statement do",
+    "back up the contract",
+    "what is the recover function in plain words",
+    "explain a panic in simple words",
+    "how does a function work in go",
+    "hey, what does a channel mean in go"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-66",
+   "scenario": "shift-testing-to-panic",
+   "shape": "shift",
+   "lines": [
+    "how are tests written in go",
+    "thank you for the talk",
+    "how does a panic work",
+    "what is a sentinel error in go",
+    "why not panic for normal errors in go"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-67",
+   "scenario": "shift-file_io-to-json",
+   "shape": "shift",
+   "lines": [
+    "how do i read a file in go",
+    "where is the server.go",
+    "hey, why would i use json encoding",
+    "what are the basics of a template",
+    "how do i split a sentence into words"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-68",
+   "scenario": "anchor-pet-to-work",
+   "shape": "anchor",
+   "lines": [
+    "the cat slept all day",
+    "i renamed my dog last week",
+    "i finished my report a day early"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-69",
+   "scenario": "shift-media-to-food",
+   "shape": "shift",
+   "lines": [
+    "we watched a great movie last night",
+    "could you play my favorite song",
+    "i am hungry for salad",
+    "what do you think about vegetarian food",
+    "i am hungry after my long walk"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-70",
+   "scenario": "anchor-pointer-to-array",
+   "shape": "anchor",
+   "lines": [
+    "tell me about a pointer in go",
+    "what is nil in simple words",
+    "where do values live while a program runs",
+    "explain fixed size arrays in go"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-71",
+   "scenario": "shift-find_file_location-to-json",
+   "shape": "shift",
+   "lines": [
+    "which folder holds the changelog",
+    "my server will not come up",
+    "she felt proud of her garden",
+    "how does go handle json",
+    "tell me about templates in go",
+    "hey, i do not understand json encoding"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-72",
+   "scenario": "gray-moved-function-to-pointer",
+   "shape": "gray",
+   "lines": [
+    "what is a function for",
+    "explain a closure in simple words",
+    "explain multiple return values in simple words",
+    "what does the three dots do when calling",
+    "what does nil actually mean",
+    "when do you use a pointer"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-73",
+   "scenario": "anchor-context-to-defer",
+   "shape": "anchor",
+   "lines": [
+    "how do you use the context package",
+    "what are the basics of the select statement",
+    "tell me what a channel is",
+    "hey, thanks for your help",
+    "tell me what defer does in go"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-74",
+   "scenario": "shift-struct-to-string_rune",
+   "shape": "shift",
+   "lines": [
+    "what is a composite type",
+    "give me an example of a rune",
+    "byte meaning in computing",
+    "what does a rune mean in go"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-75",
+   "scenario": "gray-still-map-to-pointer",
+   "shape": "gray",
+   "lines": [
+    "why use a map instead of a slice",
+    "what does a slice header hold",
+    "what does an array index mean",
+    "explain make and new",
+    "explain a pointer in simple words",
+    "what is a map in go"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-76",
+   "scenario": "gray-still-pet-to-food",
+   "shape": "gray",
+   "lines": [
+    "we might rename our puppy",
+    "they adopted a puppy last week",
+    "we gave our puppy a new name",
+    "i love a good sandwich",
+    "i am making jam from the plums",
+    "i found a stray cat near the bins"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-77",
+   "scenario": "gray-moved-string_rune-to-struct",
+   "shape": "gray",
+   "lines": [
+    "why does len count bytes in a string",
+    "cheers for that",
+    "conversions in go explained",
+    "what are bytes made of",
+    "don't forget to pick up the parcel",
+    "can i put methods on a named type",
+    "what happens to fields i leave out of a struct"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "set_reminder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-78",
+   "scenario": "anchor-ask_directory-to-find_file_location",
+   "shape": "anchor",
+   "lines": [
+    "what directory have we landed in",
+    "hey, can you tell me which folder we are in",
+    "i feel so hopeful today",
+    "start up the development server",
+    "what folder are we in",
+    "where did we put the essay.docx"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-79",
+   "scenario": "anchor-channel-to-context",
+   "shape": "anchor",
+   "lines": [
+    "when would i use a channel in go",
+    "explain a buffered channel to me",
+    "how do i pause until my goroutines are done",
+    "what is a context in go"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-80",
+   "scenario": "gray-still-variable-to-interface",
+   "shape": "gray",
+   "lines": [
+    "hey, what does a variable do",
+    "how do i think about a constant",
+    "what is the zero value of a string",
+    "when do you use embedding",
+    "explain interfaces in simple words",
+    "give me an example of a variable"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-81",
+   "scenario": "anchor-interface-to-function",
+   "shape": "anchor",
+   "lines": [
+    "can you explain an interface in go",
+    "how do type parameters work in go",
+    "i slept really badly last night",
+    "give me the idea behind interfaces briefly",
+    "what does this function do"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-82",
+   "scenario": "gray-still-weather-to-pet",
+   "shape": "gray",
+   "lines": [
+    "the sky is clear tonight",
+    "the rain let up this afternoon",
+    "the sky looks grey this morning",
+    "i think i will rename my dog",
+    "my cat needs a new name, she ignores the old one",
+    "snow could fall tonight"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-83",
+   "scenario": "shift-array-to-pointer",
+   "shape": "shift",
+   "lines": [
+    "tell me what arrays are for",
+    "how does ranging over a slice work",
+    "please back up the photo library",
+    "why would i use a pointer",
+    "which jobs is new for",
+    "how do pointers work in go"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-84",
+   "scenario": "anchor-mutex-to-defer",
+   "shape": "anchor",
+   "lines": [
+    "hey, what does a mutex help with",
+    "the local server keeps failing to start",
+    "why is a race condition dangerous",
+    "what should i defer in go"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-85",
+   "scenario": "shift-media-to-food",
+   "shape": "shift",
+   "lines": [
+    "the choir needs more singers",
+    "hey, i had stir fry for lunch",
+    "we ordered breakfast before the long drive",
+    "i love the smell of fresh bread"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-86",
+   "scenario": "shift-variable-to-interface",
+   "shape": "shift",
+   "lines": [
+    "how does a variable work in go",
+    "thanks for listening",
+    "how does a type satisfy an interface",
+    "what is embedding",
+    "why would i use an interface in go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-87",
+   "scenario": "anchor-channel-to-context",
+   "shape": "anchor",
+   "lines": [
+    "what are the basics of a channel",
+    "help me understand a buffered channel",
+    "i am a little nervous",
+    "what happens when the waitgroup counter hits zero",
+    "explain the context package to me"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-88",
+   "scenario": "anchor-weather-to-media",
+   "shape": "anchor",
+   "lines": [
+    "the sun finally came out",
+    "a storm rolled through last night",
+    "the show last week was completely sold out",
+    "thanks for taking the time"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-89",
+   "scenario": "anchor-json-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "what do json tags do in go",
+    "i feel content",
+    "why would i use templates in go",
+    "what reads a file line by line in go"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-90",
+   "scenario": "shift-struct-to-function",
+   "shape": "shift",
+   "lines": [
+    "what does a struct mean in go",
+    "how do you use embedding",
+    "what are the basics of a function",
+    "tell me what variadic means in go",
+    "what is this function for"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-91",
+   "scenario": "shift-for_loop-to-variable",
+   "shape": "shift",
+   "lines": [
+    "hey, how do you use a for loop",
+    "i do not understand if else",
+    "explain a variable in simple words",
+    "why use constants in go",
+    "can i declare a variable without a value in go"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-92",
+   "scenario": "shift-function-to-variable",
+   "shape": "shift",
+   "lines": [
+    "how do i get a value back from a function",
+    "what is the underscore for in go",
+    "does go leave variables uninitialised",
+    "what is a constant used for",
+    "why do people assign things to underscore"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-93",
+   "scenario": "anchor-interface-to-variable",
+   "shape": "anchor",
+   "lines": [
+    "what is a type assertion",
+    "how does generics work",
+    "what is a variable in plain words"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-94",
+   "scenario": "anchor-food-to-pet",
+   "shape": "anchor",
+   "lines": [
+    "we tried the new curry place last week",
+    "my mum makes the best apple pie",
+    "copy the pictures to the backup drive",
+    "a salad and a coffee were my lunch today",
+    "our kitten is growing fast"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-95",
+   "scenario": "gray-still-ask_directory-to-json",
+   "shape": "gray",
+   "lines": [
+    "which folder is this terminal in exactly",
+    "my car would not start this morning",
+    "what is a directory, as a concept",
+    "can you say which directory this is",
+    "when do you use a template",
+    "can you describe json encoding",
+    "where in the filesystem are we now"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-96",
+   "scenario": "anchor-pointer-to-function",
+   "shape": "anchor",
+   "lines": [
+    "help me understand a pointer",
+    "my program uses too much memory what does that mean",
+    "how do you use a pointer",
+    "what does this function need"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-97",
+   "scenario": "shift-mutex-to-context",
+   "shape": "shift",
+   "lines": [
+    "how do races happen in go",
+    "how do i stop everything when one part fails",
+    "select in go explained",
+    "how does context work in go"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-98",
+   "scenario": "anchor-variable-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "variables in go explained",
+    "migrate my database",
+    "my car passed its test today",
+    "how do i declare a constant in go",
+    "what is a variable",
+    "does go have a while loop"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-99",
+   "scenario": "gray-moved-defer-to-testing",
+   "shape": "gray",
+   "lines": [
+    "at what moment does a deferred call fire",
+    "recover in go explained",
+    "which deferred call runs first",
+    "how do you measure how fast code is",
+    "what is go testing in plain words"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-100",
+   "scenario": "shift-struct-to-array",
+   "shape": "shift",
+   "lines": [
+    "when would i use a struct in go",
+    "thank you for explaining",
+    "what is an array length in go",
+    "how do i add entries to a map",
+    "what does range give for a string"
+   ],
+   "point": {
+    "topic": "explain_array",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-101",
+   "scenario": "shift-json-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "how do i parse json into a struct in go",
+    "could you set a reminder for tonight",
+    "what is file input and output for",
+    "so, can you explain what a folder is",
+    "can you explain file input and output"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-102",
+   "scenario": "gray-moved-for_loop-to-variable",
+   "shape": "gray",
+   "lines": [
+    "what stops a loop early in go",
+    "how do i think about if else",
+    "what is the switch statement in plain words",
+    "shift the database from recipes into birthdays",
+    "how do i loop while a condition is true in go",
+    "what is a literal in code",
+    "help me understand a variable"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-103",
+   "scenario": "anchor-food-to-media",
+   "shape": "anchor",
+   "lines": [
+    "i had eggs this morning",
+    "the neighbours are having a barbecue on saturday",
+    "fruit salad sounds good",
+    "i have been feeling tired lately",
+    "i backed up my phone photos to my computer yesterday"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-104",
+   "scenario": "shift-defer-to-context",
+   "shape": "shift",
+   "lines": [
+    "explain the defer statement to me",
+    "when do you use the context package",
+    "what is select for in go",
+    "what are the basics of the context package"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-105",
+   "scenario": "gray-still-map-to-string_rune",
+   "shape": "gray",
+   "lines": [
+    "explain maps in go to me",
+    "feeling excited this morning",
+    "how do i remove an item from a slice",
+    "what does a byte hold",
+    "how is a rune different from a byte",
+    "when should i use a map in go"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-106",
+   "scenario": "anchor-media-to-food",
+   "shape": "anchor",
+   "lines": [
+    "i synced my calendar with my laptop",
+    "i feel lucky today",
+    "i streamed a wonderful show last night",
+    "i had pancakes for breakfast"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-107",
+   "scenario": "anchor-string_rune-to-struct",
+   "shape": "anchor",
+   "lines": [
+    "why are strings immutable in go",
+    "why are files measured in bytes",
+    "how do i change a value's type in go",
+    "i bought a warm coat for the winter",
+    "what is the point of a rune",
+    "what does a struct help with"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-108",
+   "scenario": "shift-pet-to-media",
+   "shape": "shift",
+   "lines": [
+    "i just adopted a kitten from the shelter",
+    "what do you think of reality television",
+    "i synced my watch with my phone",
+    "i sorted the family albums by year"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-109",
+   "scenario": "anchor-interface-to-error",
+   "shape": "anchor",
+   "lines": [
+    "what does an interface value hold",
+    "i do not understand embedding",
+    "take the site to the real server",
+    "what does cannot use as type mean"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-110",
+   "scenario": "anchor-file_io-to-json",
+   "shape": "anchor",
+   "lines": [
+    "how do i check a folder exists",
+    "find the file called app.go somewhere",
+    "play a tune, please",
+    "i do not understand json encoding",
+    "grateful for the help, thanks"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "play_music",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-111",
+   "scenario": "anchor-testing-to-panic",
+   "shape": "anchor",
+   "lines": [
+    "how do i run one case of many in a test",
+    "benchmark meaning",
+    "what does a panic help with"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-112",
+   "scenario": "shift-food-to-media",
+   "shape": "shift",
+   "lines": [
+    "i am hungry for pancakes",
+    "i watched a great film yesterday evening",
+    "do you think books are better than films",
+    "what do you think about social media"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-113",
+   "scenario": "anchor-json-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "json in go explained",
+    "what do templates mean in go",
+    "tell me about json encoding",
+    "how do i check if a file exists"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-114",
+   "scenario": "anchor-string_rune-to-slice",
+   "shape": "anchor",
+   "lines": [
+    "what is a code point in go",
+    "why would i use type conversion in go",
+    "what does slicing do to the original"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-115",
+   "scenario": "anchor-function-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "help me understand a function",
+    "when would i throw away a return value",
+    "loops in go explained"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-116",
+   "scenario": "gray-moved-interface-to-function",
+   "shape": "gray",
+   "lines": [
+    "how does an interface work",
+    "explain generics in simple words",
+    "explain interfaces for a beginner",
+    "how does a closure keep state",
+    "tell me what a function does"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-117",
+   "scenario": "gray-still-string_rune-to-struct",
+   "shape": "gray",
+   "lines": [
+    "help me understand a rune",
+    "clean out downloads",
+    "how does type conversion work in go",
+    "we were tired after the long drive home",
+    "what is a byte used for",
+    "help me understand the range keyword",
+    "what is a method for",
+    "what does a struct do",
+    "how do i trim spaces from a string"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "clean_downloads",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-118",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "my website backend is a go server i am building",
+    "how do routes work in a go web server",
+    "i need the dev server running",
+    "what does the net http package give me",
+    "i am content",
+    "same problem, it will not start",
+    "what is concurrency with goroutines"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-119",
+   "scenario": "anchor-defer-to-panic",
+   "shape": "anchor",
+   "lines": [
+    "how does defer work in go",
+    "how do i define a function in go",
+    "do deferred calls run in reverse order",
+    "what does a stack trace show"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-120",
+   "scenario": "anchor-struct-to-interface",
+   "shape": "anchor",
+   "lines": [
+    "when should i make a struct in go",
+    "how do i create a struct value in go",
+    "explain a struct in simple words",
+    "put a copy of my photos on the spare drive",
+    "how do interfaces work in simple words"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-121",
+   "scenario": "shift-ask_directory-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "can you tell me the current directory",
+    "do not forget to book a haircut",
+    "which directory is this session in",
+    "files in go explained",
+    "hey, can you describe json encoding",
+    "what is the point of json encoding",
+    "how do i open a file for appending"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-122",
+   "scenario": "shift-file_io-to-json",
+   "shape": "shift",
+   "lines": [
+    "what is file input and output in plain words",
+    "what package does json in go",
+    "what does a template mean in go",
+    "can you explain strings and runes in go",
+    "what does json mean in go"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-123",
+   "scenario": "shift-map-to-work",
+   "shape": "shift",
+   "lines": [
+    "how do map keys work",
+    "the server room is cold and loud",
+    "i have a presentation on friday",
+    "the log files at work are huge"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-124",
+   "scenario": "shift-food-to-media",
+   "shape": "shift",
+   "lines": [
+    "i am craving chocolate",
+    "my aunt is teaching me to drive",
+    "make a backup of my documents",
+    "i renamed all the files in that folder by hand",
+    "my phone backs up its photos automatically",
+    "my downloads have two installers in them"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "backup_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-125",
+   "scenario": "anchor-function-to-struct",
+   "shape": "anchor",
+   "lines": [
+    "what does this function return",
+    "i feel a bit nervous about tomorrow",
+    "what do the three dots mean in a function",
+    "closures in go explained",
+    "can a function be passed as an argument in go",
+    "structs in go explained"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-126",
+   "scenario": "shift-context-to-defer",
+   "shape": "shift",
+   "lines": [
+    "where does the context go in a function",
+    "why would i use defer in go",
+    "how can a server survive a panic in go",
+    "how does panic work in go",
+    "tell me about a function"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-127",
+   "scenario": "shift-mutex-to-array",
+   "shape": "shift",
+   "lines": [
+    "when is sync map better than a mutex",
+    "explain a race condition",
+    "explain arrays in go to me",
+    "how do i loop over a map in go",
+    "when is an array too small"
+   ],
+   "point": {
+    "topic": "explain_array",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-128",
+   "scenario": "shift-file_io-to-ask_directory",
+   "shape": "shift",
+   "lines": [
+    "how do i write text into a file",
+    "sing something cheerful for me",
+    "i am annoyed with myself for forgetting",
+    "give me the path of the current folder",
+    "tell me where we are in the directory tree",
+    "print the working directory for me"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-129",
+   "scenario": "gray-still-for_loop-to-function",
+   "shape": "gray",
+   "lines": [
+    "can you explain a for loop in go",
+    "tell me about a switch in go",
+    "what is multiple return values in plain words",
+    "tell me what a function is in go",
+    "what is a for loop in plain words"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-130",
+   "scenario": "shift-slice-to-pointer",
+   "shape": "shift",
+   "lines": [
+    "what does cap tell me about a slice",
+    "could you back up the test folder to the drive",
+    "why would i use range in go",
+    "thank you, that makes sense",
+    "why give a function a pointer instead of a value",
+    "what does make return",
+    "how does a pointer work"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-131",
+   "scenario": "anchor-file_io-to-json",
+   "shape": "anchor",
+   "lines": [
+    "when do you use file input and output",
+    "many thanks for that",
+    "hey, what is a directory",
+    "can you explain reading and writing files in go",
+    "can you explain json in go"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-132",
+   "scenario": "anchor-file_io-to-json",
+   "shape": "anchor",
+   "lines": [
+    "i do not understand file input and output",
+    "the children were excited about the trip",
+    "hey, what is the difference between a file and a directory",
+    "what are struct tags for in go"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-133",
+   "scenario": "gray-moved-media-to-food",
+   "shape": "gray",
+   "lines": [
+    "hey, that show last night was funny",
+    "my sister writes childrens books",
+    "i printed the photos at the shop",
+    "my favorite drink is tea",
+    "we are making elderflower cordial"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-134",
+   "scenario": "anchor-variable-to-code",
+   "shape": "anchor",
+   "lines": [
+    "what does the blank identifier discard",
+    "thanks, that helps",
+    "what does zero initialisation guarantee",
+    "what are the two boolean values in go",
+    "how do i think about a variable",
+    "explain writing programs in go"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-135",
+   "scenario": "shift-work-to-pet",
+   "shape": "shift",
+   "lines": [
+    "the office was quiet today",
+    "who moved the database at work",
+    "get my local server running",
+    "we are thinking of a name for the new puppy",
+    "hey, we might rename our puppy",
+    "my dog keeps escaping into next doors garden"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-136",
+   "scenario": "anchor-slice-to-string_rune",
+   "shape": "anchor",
+   "lines": [
+    "explain slice growth in go",
+    "the children are building a den",
+    "what happens if a map key is not there",
+    "how are arrays copied in go",
+    "how do i split a string in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-137",
+   "scenario": "anchor-variable-to-interface",
+   "shape": "anchor",
+   "lines": [
+    "why would i use a variable in go",
+    "what do if statements test in go",
+    "when do you use a variable",
+    "the bus driver was very kind today",
+    "what is inside an interface value"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-138",
+   "scenario": "shift-food-to-media",
+   "shape": "shift",
+   "lines": [
+    "the soup at that cafe is delicious",
+    "we are cooking pancakes tonight",
+    "my son started school this autumn",
+    "i downloaded a great song last night",
+    "i downloaded a podcast episode for the train",
+    "i got a great film from the library sale"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-139",
+   "scenario": "anchor-ask_directory-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "name the folder we are in",
+    "which folder did the shell start in",
+    "publish the website to production",
+    "which directory are we in right now at the moment",
+    "how do i ask the user a question in the terminal"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-140",
+   "scenario": "anchor-json-to-http_server",
+   "shape": "anchor",
+   "lines": [
+    "how does json work in go",
+    "what is a scanner for in go",
+    "hey, what is the point of a rune",
+    "tell me about file input and output",
+    "put the new site version live",
+    "what does an http handler receive",
+    "thanks, i needed that"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "deploy_site",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-shift-141",
+   "scenario": "shift-error-to-variable",
+   "shape": "shift",
+   "lines": [
+    "my program says too many arguments what does that mean",
+    "what are the basics of a variable",
+    "explain the zero value idea",
+    "how do i remember a value for later"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-142",
+   "scenario": "anchor-interface-to-pointer",
+   "shape": "anchor",
+   "lines": [
+    "what is an interface in simple terms",
+    "what does embedding mean in go",
+    "what is the point of generics",
+    "what does the ampersand give me in go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-143",
+   "scenario": "shift-for_loop-to-interface",
+   "shape": "shift",
+   "lines": [
+    "why would i use a for loop",
+    "what are the basics of if else",
+    "tell me about an interface in go",
+    "how do constraints keep generics safe",
+    "what does a method do",
+    "what is the empty interface in go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-144",
+   "scenario": "shift-interface-to-variable",
+   "shape": "shift",
+   "lines": [
+    "how does an interface work in go",
+    "can you describe a method",
+    "keep a backup of the photos folder",
+    "tell me about a variable",
+    "explain zero values",
+    "hey, what is a value",
+    "how is a constant different from a variable"
+   ],
+   "point": {
+    "topic": "explain_variable",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-145",
+   "scenario": "gray-still-function-to-interface",
+   "shape": "gray",
+   "lines": [
+    "what does a function do in a program",
+    "can a function have no name in go",
+    "start the dev server for me please",
+    "what is a constraint in go generics",
+    "what is the point of an interface",
+    "what is a function used for"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-146",
+   "scenario": "anchor-find_file_location-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "which directory has the budget.xlsx",
+    "save my photos to shared",
+    "which directory has the go.mod",
+    "how do reading and writing files work in go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-147",
+   "scenario": "gray-moved-file_io-to-find_file_location",
+   "shape": "gray",
+   "lines": [
+    "how do i read a big file in go",
+    "what does omitempty do in go",
+    "i am worried about my exam results",
+    "tell me about reading and writing files in go",
+    "where did the installer end up",
+    "where is the go.mod"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-148",
+   "scenario": "shift-function-to-struct",
+   "shape": "shift",
+   "lines": [
+    "what is the point of a function",
+    "move the site onto the live server",
+    "what is a struct",
+    "can methods be declared on any type",
+    "can you explain a struct in go"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-149",
+   "scenario": "shift-channel-to-map",
+   "shape": "shift",
+   "lines": [
+    "how does a channel pass values in go",
+    "can you explain select in go",
+    "tell me what maps are for in go",
+    "what is a slice in go",
+    "how do i make an array in go",
+    "explain looking things up in a map"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-150",
+   "scenario": "shift-food-to-media",
+   "shape": "shift",
+   "lines": [
+    "breakfast was eggs and toast this morning",
+    "do you enjoy fruit",
+    "my sister adopted twins last year",
+    "i read a brilliant book over the weekend",
+    "how many photos do i have in total",
+    "the library book sale is on friday"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-151",
+   "scenario": "anchor-interface-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "what makes a type fit an interface",
+    "dinner made everyone happy",
+    "play some music",
+    "what does embedding do",
+    "what does an interface mean in go",
+    "how do i skip a loop pass in go"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-152",
+   "scenario": "anchor-defer-to-error",
+   "shape": "anchor",
+   "lines": [
+    "tell me about the defer statement",
+    "can you explain a function in go",
+    "can a function take another function as input",
+    "when should a function return an error"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-153",
+   "scenario": "shift-interface-to-struct",
+   "shape": "shift",
+   "lines": [
+    "how does go call a method through an interface",
+    "back up the form to taxes",
+    "how do i group data together in go",
+    "help me understand a struct",
+    "why would i use a struct in go"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-154",
+   "scenario": "gray-moved-panic-to-testing",
+   "shape": "gray",
+   "lines": [
+    "tell me about a panic",
+    "why would i use recover in go",
+    "my code takes forever on big inputs how do i think",
+    "why write tests first in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-155",
+   "scenario": "shift-work-to-code",
+   "shape": "shift",
+   "lines": [
+    "what is the database password at work",
+    "the website was down for an hour",
+    "i am a bit anxious",
+    "what does writing go code involve",
+    "what does compile mean exactly",
+    "what parts make up a go program"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-156",
+   "scenario": "shift-work-to-media",
+   "shape": "shift",
+   "lines": [
+    "work was busy today",
+    "keep a spare copy of my photos at home",
+    "when did i last back up my photos",
+    "when does the backup usually run",
+    "the cloud storage bill went up this month"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-157",
+   "scenario": "shift-context-to-mutex",
+   "shape": "shift",
+   "lines": [
+    "context in go explained",
+    "what does the select statement help with",
+    "play something relaxing",
+    "can you describe a mutex",
+    "can two goroutines share a map safely",
+    "i do not understand a mutex"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-158",
+   "scenario": "anchor-code-to-variable",
+   "shape": "anchor",
+   "lines": [
+    "how do i start writing go code",
+    "what does the compiler check",
+    "can you explain a variable"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-159",
+   "scenario": "gray-moved-panic-to-error",
+   "shape": "gray",
+   "lines": [
+    "what does a panic mean in go",
+    "can you put on some jazz",
+    "tell me what a panic is in go",
+    "what does it mean when a program panics",
+    "why does go return errors",
+    "what is an error value in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-160",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "i am putting a go server together for my site",
+    "what does an http server do in go",
+    "start the server on my machine",
+    "explain http servers in go to me",
+    "my neighbour is moving to scotland",
+    "no, still nothing from the server",
+    "explain goroutines to me"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-161",
+   "scenario": "gray-moved-media-to-ask_time",
+   "shape": "gray",
+   "lines": [
+    "i watched a documentary about penguins",
+    "my external drive is nearly full",
+    "my photos are all on the old laptop",
+    "i lost my gloves at the station",
+    "hey, which files are modified right now",
+    "hey, have you got the time"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-162",
+   "scenario": "anchor-string_rune-to-array",
+   "shape": "anchor",
+   "lines": [
+    "how does a program store text",
+    "how many bytes in a character",
+    "i do not understand type conversion",
+    "how do i think about a rune",
+    "how do arrays hold values in go"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-163",
+   "scenario": "anchor-file_io-to-ask_directory",
+   "shape": "anchor",
+   "lines": [
+    "help me understand file input and output",
+    "when would i encode something as json",
+    "what is json encoding",
+    "explain file input and output to me",
+    "tell me, what is our present directory",
+    "thank you so much for that"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-164",
+   "scenario": "anchor-pointer-to-interface",
+   "shape": "anchor",
+   "lines": [
+    "how do i think about a pointer",
+    "what is memory in a computer program",
+    "explain a nil pointer",
+    "tell me about an interface"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-165",
+   "scenario": "gray-still-panic-to-testing",
+   "shape": "gray",
+   "lines": [
+    "what happens when i index past the end",
+    "what does a nil error mean",
+    "what is a panic for",
+    "what does benchmarking tell you",
+    "what does a flaky test mean",
+    "what happens when a goroutine panics"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-166",
+   "scenario": "gray-moved-find_file_location-to-file_io",
+   "shape": "gray",
+   "lines": [
+    "which directory has the app.go",
+    "move the old stuff to the trash",
+    "where does the data.csv live",
+    "which folder is that document in",
+    "explain json encoding in simple words",
+    "how do i write to a file in go"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-167",
+   "scenario": "anchor-function-to-error",
+   "shape": "anchor",
+   "lines": [
+    "can you describe a function",
+    "what is a function literal in go",
+    "tell me about multiple return values in go",
+    "hey, explain a variadic function in simple words",
+    "how do i make my own error in go"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-168",
+   "scenario": "anchor-context-to-mutex",
+   "shape": "anchor",
+   "lines": [
+    "why would i use context in go",
+    "what does select mean in go",
+    "i feel a little lonely in the evenings",
+    "what happens if i write defer at the top",
+    "can you launch the dev server",
+    "how do you use a mutex"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-169",
+   "scenario": "anchor-food-to-media",
+   "shape": "anchor",
+   "lines": [
+    "i had curry for lunch",
+    "the plums from our tree are sour",
+    "i had soup for dinner",
+    "we watched the game at my brother's place"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-170",
+   "scenario": "shift-testing-to-panic",
+   "shape": "shift",
+   "lines": [
+    "what is go testing used for",
+    "i got sunburnt at the beach",
+    "what happens if my program panics at runtime",
+    "can you describe error handling",
+    "where does recover have to be called",
+    "what are the basics of a panic"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-171",
+   "scenario": "shift-error-to-panic",
+   "shape": "shift",
+   "lines": [
+    "how do errors work in go",
+    "what happens at a panic in go",
+    "should i panic on bad input in go",
+    "what does an exception mean in other languages"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-172",
+   "scenario": "shift-channel-to-goroutine",
+   "shape": "shift",
+   "lines": [
+    "explain channels like i am five",
+    "how many goroutines can go run",
+    "what is a goroutine in go",
+    "can goroutines run at the same time"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-173",
+   "scenario": "anchor-interface-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "what is duck typing in go",
+    "can you explain a method in go",
+    "how many loop kinds does go have"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-174",
+   "scenario": "shift-ask_directory-to-json",
+   "shape": "shift",
+   "lines": [
+    "what is our current directory named",
+    "explain the idea of a directory to me",
+    "tell me what json tags do",
+    "can a template render a web page in go",
+    "how does go read json data"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-175",
+   "scenario": "gray-still-struct-to-slice",
+   "shape": "gray",
+   "lines": [
+    "what is the point of a struct",
+    "is embedding the same as inheritance",
+    "what does a method mean in go",
+    "what is an interface for",
+    "shift the database from letters into downloads",
+    "how do i walk through a slice in go",
+    "what happens when a slice grows",
+    "tell me about a struct"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-176",
+   "scenario": "shift-media-to-work",
+   "shape": "shift",
+   "lines": [
+    "the concert was loud and the crowd loved it",
+    "i saw a brilliant play at the weekend",
+    "i feel tired but happy",
+    "i got a small pay rise this month",
+    "the server at work went down this morning",
+    "our database at work holds ten years of orders"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-177",
+   "scenario": "shift-code-to-error",
+   "shape": "shift",
+   "lines": [
+    "what makes go code different",
+    "what is the error type in go",
+    "how do i think about error handling",
+    "can a server recover from a panic in go",
+    "how do i check an error in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-178",
+   "scenario": "shift-json-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "how do i turn a struct into json",
+    "how do i read a file line by line in go",
+    "do you know where my photo file went",
+    "what does the word directory mean on a computer"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-179",
+   "scenario": "anchor-mutex-to-defer",
+   "shape": "anchor",
+   "lines": [
+    "give me an example of a mutex",
+    "i feel sleepy after lunch",
+    "what makes a race condition happen",
+    "explain a mutex in simple words",
+    "set a reminder to take my vitamins",
+    "what is the defer statement used for"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "set_reminder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-gray-180",
+   "scenario": "gray-moved-for_loop-to-error",
+   "shape": "gray",
+   "lines": [
+    "tell me about a for loop in go",
+    "i am trying to eat less sugar",
+    "when would i use switch instead of if",
+    "tell me how errors work in go",
+    "explain the err check pattern in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-181",
+   "scenario": "shift-ask_time-to-work",
+   "shape": "shift",
+   "lines": [
+    "can you tell me the time",
+    "is the working tree clean right now",
+    "it was a long day at work",
+    "the office was quiet this morning",
+    "work was busy all day"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-182",
+   "scenario": "shift-pointer-to-string_rune",
+   "shape": "shift",
+   "lines": [
+    "what does a pointer do",
+    "what does a rune do",
+    "what is a byte in a computer",
+    "what is a rune in go"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-183",
+   "scenario": "anchor-struct-to-interface",
+   "shape": "anchor",
+   "lines": [
+    "i do not understand a struct",
+    "i miss my old house sometimes",
+    "when should i define a struct",
+    "what is a struct in go",
+    "explain an interface in plain words"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-184",
+   "scenario": "anchor-struct-to-function",
+   "shape": "anchor",
+   "lines": [
+    "tell me what structs are for",
+    "hey, when do you use embedding",
+    "how do struct fields work",
+    "what is a function"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-185",
+   "scenario": "shift-goroutine-to-slice",
+   "shape": "shift",
+   "lines": [
+    "tell me what goroutines are for",
+    "how do i wait for the first channel that is ready",
+    "when does append grow a slice",
+    "how does range work in go",
+    "what is an array in go",
+    "what is the length of a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-186",
+   "scenario": "shift-ask_directory-to-find_file_location",
+   "shape": "shift",
+   "lines": [
+    "tell me the folder we are working out of",
+    "i am nervous about tomorrow",
+    "can you back up my photos",
+    "where did i put that file",
+    "help me locate that spreadsheet",
+    "can you find where my notes file is"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-shift-187",
+   "scenario": "shift-interface-to-for_loop",
+   "shape": "shift",
+   "lines": [
+    "hey, how do you use an interface",
+    "how do i think about generics",
+    "bin the ancient setup files sitting in downloads",
+    "how do you use a for loop",
+    "what is if else used for",
+    "can you explain a switch in go",
+    "how does a for loop work in go"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-188",
+   "scenario": "anchor-weather-to-ask_time",
+   "shape": "anchor",
+   "lines": [
+    "what a bright sunny afternoon",
+    "thanks a bunch",
+    "it feels colder out today",
+    "remind me at noon to charge my phone",
+    "is it late already"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "set_reminder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-189",
+   "scenario": "anchor-channel-to-mutex",
+   "shape": "anchor",
+   "lines": [
+    "why would i use a channel in go",
+    "buffered or unbuffered channel in go",
+    "when do i need a mutex in go"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-190",
+   "scenario": "gray-moved-food-to-pet",
+   "shape": "gray",
+   "lines": [
+    "i had a really good sandwich for lunch",
+    "what do you think of spicy food",
+    "the farmers market is worth the trip",
+    "my cat likes the garden",
+    "my neighbour adopted a rescue dog"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-191",
+   "scenario": "anchor-json-to-ask_directory",
+   "shape": "anchor",
+   "lines": [
+    "explain json encoding in go",
+    "tell me what templates are in go",
+    "how do i split text on commas",
+    "which folder is the terminal sitting in right now"
+   ],
+   "point": {
+    "topic": "explain_json",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-192",
+   "scenario": "anchor-file_io-to-json",
+   "shape": "anchor",
+   "lines": [
+    "how does go read files",
+    "so, what does the word directory mean",
+    "where is the file i saved yesterday",
+    "show me which directory we are working in at the moment",
+    "what does marshal mean in go json"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-193",
+   "scenario": "shift-pet-to-food",
+   "shape": "shift",
+   "lines": [
+    "our dog has a silly name",
+    "the cat slept all afternoon",
+    "my neighbour makes excellent chutney",
+    "i do not like mushrooms",
+    "lunch was soup and bread today"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-194",
+   "scenario": "gray-still-mutex-to-context",
+   "shape": "gray",
+   "lines": [
+    "what is a data race in go",
+    "waitgroups in go explained",
+    "tell me about the select statement",
+    "how does a worker know when to stop in go",
+    "tell me about a mutex in go"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-195",
+   "scenario": "shift-variable-to-function",
+   "shape": "shift",
+   "lines": [
+    "tell me about a variable in go",
+    "what happens when i divide integers in go",
+    "why would i use a function in go",
+    "what does a closure do",
+    "describe what this function does"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-196",
+   "scenario": "shift-testing-to-error",
+   "shape": "shift",
+   "lines": [
+    "how does go testing work",
+    "please play some jazz",
+    "what is a benchmark for",
+    "explain error handling in go",
+    "how do you handle errors in go",
+    "what does err mean in go code"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-197",
+   "scenario": "shift-channel-to-defer",
+   "shape": "shift",
+   "lines": [
+    "why does go have channels",
+    "would you migrate the database from live to recipes",
+    "hey, what does the defer statement mean in go",
+    "give me an example of the recover function",
+    "what is printed when a program panics",
+    "what does the defer keyword do"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-198",
+   "scenario": "anchor-testing-to-panic",
+   "shape": "anchor",
+   "lines": [
+    "i do not understand go testing",
+    "what is a benchmark in go",
+    "what do tests do in go",
+    "when is panicking the right move in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-199",
+   "scenario": "anchor-arc-server-to-goroutine",
+   "shape": "anchor",
+   "lines": [
+    "i started a web server in go for my page",
+    "how does a go server answer a web request",
+    "please bring the dev server up",
+    "what is a handler function in a go server",
+    "i feel frustrated with my code today",
+    "still failing to start",
+    "explain running things at once in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_new-anchor-200",
+   "scenario": "anchor-weather-to-food",
+   "shape": "anchor",
+   "lines": [
+    "the clouds are clearing up",
+    "don't forget to book the tickets",
+    "the heat is hard to take today",
+    "i am hungry for pasta"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-201",
+   "scenario": "anchor-code-to-weather",
+   "shape": "anchor",
+   "lines": [
+    "explain go as a language",
+    "what does go build produce",
+    "clean up downloads, the old files can go in the trash",
+    "it is warm for this time of year",
+    "i appreciate it, thanks"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_new-anchor-202",
+   "scenario": "anchor-panic-to-testing",
+   "shape": "anchor",
+   "lines": [
+    "what happens after a panic in a go program",
+    "i want my photos backed up",
+    "can you explain errors in go",
+    "what is go testing for"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-203",
+   "scenario": "gray-still-media-to-food",
+   "shape": "gray",
+   "lines": [
+    "how big is my photo library",
+    "i downloaded a bunch of wallpapers last night",
+    "i printed a calendar with our photos",
+    "we had pancakes for breakfast on sunday",
+    "we had tacos for dinner yesterday",
+    "the game went to the final minute"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-gray-204",
+   "scenario": "gray-still-for_loop-to-function",
+   "shape": "gray",
+   "lines": [
+    "explain a for loop to me",
+    "how do you use the switch statement",
+    "please back up the files to the cloud",
+    "what is a variadic function for",
+    "can i store a function in a variable",
+    "what is a for loop for"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-205",
+   "scenario": "shift-testing-to-panic",
+   "shape": "shift",
+   "lines": [
+    "can you describe go testing",
+    "the database needs to live in the other folder",
+    "what is a panic",
+    "why does go return error values",
+    "when do you use the recover function"
+   ],
+   "point": {
+    "topic": "explain_panic",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-shift-206",
+   "scenario": "shift-ask_directory-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "what is the working directory here",
+    "what package works with files in go",
+    "what is json in go",
+    "what do reading and writing files mean in go"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_new-anchor-207",
+   "scenario": "anchor-food-to-media",
+   "shape": "anchor",
+   "lines": [
+    "breakfast was eggs and toast",
+    "this has me feeling discouraged",
+    "i drink my coffee without sugar",
+    "the cheese from the market is wonderful",
+    "do not forget to email the landlord",
+    "my neighbour plays bagpipes at dawn"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "set_reminder",
+    "tone": "feelings"
+   }
+  }
+ ],
+ "fresh": [
+  {
+   "id": "fresh-plain-0",
+   "scenario": "plain-pet",
+   "shape": "plain",
+   "lines": [
+    "my dog is called rex",
+    "thank you for the chat",
+    "i found a hedgehog in the garden last night",
+    "hey, the cat slept all day"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-1",
+   "scenario": "anchor-string_rune-to-pointer",
+   "shape": "anchor",
+   "lines": [
+    "rune versus byte what is the difference",
+    "what is the point of type conversion",
+    "how big is a byte",
+    "what does the word pointer mean"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-2",
+   "scenario": "plain-goroutine",
+   "shape": "plain",
+   "lines": [
+    "what are the basics of a goroutine",
+    "what does the default case do in a select",
+    "what does buffering a channel mean",
+    "how does a goroutine work in go",
+    "hey, many thanks"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-shift-3",
+   "scenario": "shift-goroutine-to-slice",
+   "shape": "shift",
+   "lines": [
+    "why would i use a goroutine in go",
+    "tell me about a waitgroup",
+    "hey, i do not understand a slice",
+    "tell me what range does in go",
+    "how long can an array be in go",
+    "how do i store yes no answers for many people"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-4",
+   "scenario": "anchor-defer-to-testing",
+   "shape": "anchor",
+   "lines": [
+    "when should i write defer in my code",
+    "what does the recover function do",
+    "where must recover be called in go",
+    "how do i benchmark code in go"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-5",
+   "scenario": "shift-work-to-weather",
+   "shape": "shift",
+   "lines": [
+    "my friend runs a small cafe",
+    "would you clean the downloads and throw away the junk",
+    "what is the weather like at the coast",
+    "hey, a grey and rainy day today",
+    "we had a thunderstorm last night"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-6",
+   "scenario": "shift-ask_time-to-food",
+   "shape": "shift",
+   "lines": [
+    "tell me the date",
+    "my development server is not starting",
+    "so, what have we not committed yet",
+    "my folder of recipes is in the kitchen drawer",
+    "i ate sushi with my sister on friday",
+    "fresh bread smells wonderful to me"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-7",
+   "scenario": "shift-work-to-ask_time",
+   "shape": "shift",
+   "lines": [
+    "i had a long meeting this morning",
+    "the database exam was really hard",
+    "move the database from holidays into letters",
+    "tell me the time",
+    "did we change any files today",
+    "what day is today"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-8",
+   "scenario": "anchor-pointer-to-slice",
+   "shape": "anchor",
+   "lines": [
+    "pointers in go explained",
+    "i found my old school report",
+    "memory meaning in computing",
+    "what does new do in go",
+    "send the site to the real server",
+    "can you explain a slice"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "deploy_site",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-plain-9",
+   "scenario": "plain-interface",
+   "shape": "plain",
+   "lines": [
+    "what is an interface in plain words",
+    "what does a constraint do in generics",
+    "help me understand an interface"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-10",
+   "scenario": "plain-find_file_location",
+   "shape": "plain",
+   "lines": [
+    "where did the index.html go",
+    "so, how do directories work",
+    "which directory did we end up in right now",
+    "migrate the database to the new server",
+    "is there a file called readme in this folder"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-11",
+   "scenario": "plain-struct",
+   "shape": "plain",
+   "lines": [
+    "give me an example of a struct",
+    "why would i use embedding in go",
+    "what is a receiver in go",
+    "why would i use a struct"
+   ],
+   "point": {
+    "topic": "explain_struct",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-12",
+   "scenario": "shift-defer-to-mutex",
+   "shape": "shift",
+   "lines": [
+    "why would you write defer in go",
+    "how do i think about a mutex",
+    "what is a race condition",
+    "can two goroutines hold a mutex at once"
+   ],
+   "point": {
+    "topic": "explain_mutex",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-13",
+   "scenario": "shift-error-to-defer",
+   "shape": "shift",
+   "lines": [
+    "why would i use an error value",
+    "why would i use the defer statement",
+    "explain a function in simple words",
+    "defer in go explained"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-14",
+   "scenario": "gray-still-channel-to-mutex",
+   "shape": "gray",
+   "lines": [
+    "how does a channel work",
+    "how is a buffered channel different from a normal one",
+    "hey, i am feeling lucky",
+    "hey, what is a channel",
+    "tidy the downloads folder and bin the old files",
+    "is a map safe for reading from many goroutines",
+    "help me understand a mutex",
+    "i do not understand a channel"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "clean_downloads",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-plain-15",
+   "scenario": "plain-weather",
+   "shape": "plain",
+   "lines": [
+    "it rained all day yesterday",
+    "we are expecting a heatwave next week",
+    "hey, it is sunny today"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-16",
+   "scenario": "anchor-ask_time-to-media",
+   "shape": "anchor",
+   "lines": [
+    "hey, tell me the time",
+    "tell me what changed in this project",
+    "what state is this repo in right now",
+    "i downloaded a new album this morning"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-17",
+   "scenario": "gray-still-map-to-array",
+   "shape": "gray",
+   "lines": [
+    "explain a map to me",
+    "how do you use a struct",
+    "can you explain a struct",
+    "don't forget to water the plants",
+    "when do you use the range keyword",
+    "what does an array do",
+    "what does a map mean in go"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-18",
+   "scenario": "anchor-defer-to-panic",
+   "shape": "anchor",
+   "lines": [
+    "when would i write defer",
+    "i need you to put some rock on",
+    "hey, thank you",
+    "what is a function in go",
+    "what does return do in a function",
+    "stack traces in go explained"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "play_music",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-19",
+   "scenario": "anchor-food-to-map",
+   "shape": "anchor",
+   "lines": [
+    "hey, i am hungry for pancakes",
+    "she cooked a big pot of soup on sunday",
+    "i do not understand a map"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-20",
+   "scenario": "shift-map-to-slice",
+   "shape": "shift",
+   "lines": [
+    "why would i use a map in go",
+    "i am feeling cheerful",
+    "when should i use a slice in go",
+    "range in go explained",
+    "tell me how slices hold values"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-gray-21",
+   "scenario": "gray-moved-ask_time-to-pet",
+   "shape": "gray",
+   "lines": [
+    "what date is it today",
+    "what have we not committed yet",
+    "quick question, what is the git status",
+    "which files are modified right now",
+    "hey, our kitten is growing fast",
+    "hey, my cat likes the garden"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-22",
+   "scenario": "gray-still-function-to-for_loop",
+   "shape": "gray",
+   "lines": [
+    "can you explain a function",
+    "multiple returns in go explained",
+    "can you explain a closure in go",
+    "what are the basics of a variadic function",
+    "tell me how if works in go",
+    "can you explain what a loop does",
+    "how do functions work in go"
+   ],
+   "point": {
+    "topic": "explain_function",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-23",
+   "scenario": "anchor-pointer-to-string_rune",
+   "shape": "anchor",
+   "lines": [
+    "when is a pointer nil in go",
+    "i feel much better today",
+    "what is the difference between new and make",
+    "what is the difference between a byte and a rune"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-24",
+   "scenario": "shift-json-to-file_io",
+   "shape": "shift",
+   "lines": [
+    "how do struct fields become json keys",
+    "how do i read input from the keyboard",
+    "quick question, tell me what a directory means",
+    "which folder is the app.go in",
+    "what is the point of file input and output"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-25",
+   "scenario": "anchor-http_server-to-json",
+   "shape": "anchor",
+   "lines": [
+    "why does a go server need routes",
+    "how do handlers get registered in go",
+    "what happens inside a go server when a browser connects",
+    "why would i use json in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-26",
+   "scenario": "plain-error",
+   "shape": "plain",
+   "lines": [
+    "why does the compiler say this is not a type",
+    "can you back up the photo library",
+    "how are mistakes handled in go programs",
+    "how do i stop a panic from crashing my program",
+    "what is an error value in plain words"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-27",
+   "scenario": "anchor-testing-to-panic",
+   "shape": "anchor",
+   "lines": [
+    "how do tests run in go",
+    "i am excited for the weekend",
+    "my code is too slow how do i think about that",
+    "how do i read a stack trace"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-28",
+   "scenario": "shift-json-to-ask_directory",
+   "shape": "shift",
+   "lines": [
+    "how do i decode json in go",
+    "help me understand a template",
+    "what directory are we standing in please",
+    "explain what a directory is",
+    "where is that file i was editing",
+    "can you tell me which folder we are in"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-29",
+   "scenario": "anchor-for_loop-to-code",
+   "shape": "anchor",
+   "lines": [
+    "what kinds of for loops does go have",
+    "explain if else in simple words",
+    "remind me tonight to charge my phone",
+    "i do not understand the switch statement",
+    "i do not understand the range keyword",
+    "what does running a go program take"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-30",
+   "scenario": "shift-pet-to-food",
+   "shape": "shift",
+   "lines": [
+    "renaming the puppy was my daughter's idea",
+    "breakfast is my favorite meal",
+    "the bakery on our street makes wonderful rolls",
+    "we are cooking dumplings tonight"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-31",
+   "scenario": "anchor-pet-to-weather",
+   "shape": "anchor",
+   "lines": [
+    "i renamed the puppy last month",
+    "hey, the dog needs a walk",
+    "i changed my cat's name last month",
+    "the weather turned warm again"
+   ],
+   "point": {
+    "topic": "pet_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-32",
+   "scenario": "gray-moved-context-to-channel",
+   "shape": "gray",
+   "lines": [
+    "what is the context package in plain words",
+    "tell me about defer in go",
+    "launch the dev server for me",
+    "help me understand a waitgroup",
+    "can a channel be closed in go"
+   ],
+   "point": {
+    "topic": "explain_channel",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-33",
+   "scenario": "shift-pointer-to-map",
+   "shape": "shift",
+   "lines": [
+    "when would i pass a pointer in go",
+    "i feel calm and happy",
+    "why is my map nil",
+    "how do maps work in go",
+    "how do i copy a slice in go",
+    "when would i use an array in go",
+    "tell me how to use a map in go"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-anchor-34",
+   "scenario": "anchor-fresh-arc",
+   "shape": "anchor",
+   "lines": [
+    "i have been coding in go since this morning",
+    "my little website needs a server so i am building one in go",
+    "the local dev server keeps refusing to come up",
+    "what does a port actually do on a server",
+    "how does a go http server answer requests",
+    "i am getting frustrated with this server today",
+    "tried starting it again and still nothing",
+    "what does a goroutine do exactly"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-35",
+   "scenario": "shift-slice-to-array",
+   "shape": "shift",
+   "lines": [
+    "explain what a slice is in go",
+    "i feel relaxed after the trip",
+    "how does append change a slice",
+    "how do i create an array in go",
+    "what values does a new array hold",
+    "why do people rarely use arrays in go"
+   ],
+   "point": {
+    "topic": "explain_array",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-anchor-36",
+   "scenario": "anchor-food-to-work",
+   "shape": "anchor",
+   "lines": [
+    "i love fresh bread",
+    "i had toast and jam for breakfast",
+    "i had porridge with honey for breakfast",
+    "i finished a big project at work"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-37",
+   "scenario": "gray-moved-find_file_location-to-ask_directory",
+   "shape": "gray",
+   "lines": [
+    "can you locate my resume file",
+    "which directory holds that file",
+    "quick question, which directory are we in right now",
+    "what directory is open in this window"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-38",
+   "scenario": "shift-for_loop-to-interface",
+   "shape": "shift",
+   "lines": [
+    "help me understand a for loop",
+    "what is the switch statement used for",
+    "i want you to back up the picture to photos",
+    "i appreciate your help",
+    "what does an interface do",
+    "how do methods work in go",
+    "tell me about embedding in go",
+    "give me an example of an interface"
+   ],
+   "point": {
+    "topic": "explain_interface",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-39",
+   "scenario": "anchor-http_server-to-file_io",
+   "shape": "anchor",
+   "lines": [
+    "what is a web server in go made of",
+    "what does a template do",
+    "what is a template for",
+    "i want to hear some music",
+    "thank you for being here",
+    "hey, explain a template in simple words",
+    "how can my program open a text file"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "play_music",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-shift-40",
+   "scenario": "shift-variable-to-error",
+   "shape": "shift",
+   "lines": [
+    "what does initialise mean",
+    "when do you use a constant",
+    "give me an example of an error value",
+    "what does wrapping an error do",
+    "can you explain this error to me"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-41",
+   "scenario": "plain-error",
+   "shape": "plain",
+   "lines": [
+    "what does it mean when the build fails",
+    "what is the recover function used for",
+    "what is the way errors are handled in go",
+    "what happens when my code panics",
+    "that helped, thanks",
+    "how do i read an error message in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "thanks"
+   }
+  }
+ ]
+}
