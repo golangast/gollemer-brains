@@ -1,0 +1,1500 @@
+[
+ {
+  "set": "dev",
+  "id": "fresh-plain-0",
+  "scenario": "plain-pet",
+  "shape": "plain",
+  "stream": [
+   "pet_talk@low",
+   "thanks@med",
+   "pet_talk@med",
+   "rename_photos@low"
+  ],
+  "confidences": [
+   0.7426628461544827,
+   0.8853780483206909,
+   0.8210945669494187,
+   0.5
+  ],
+  "declared": [
+   "pet_talk",
+   "none",
+   "thanks"
+  ],
+  "ledger": [
+   "pet_talk",
+   "rename_photos",
+   "thanks"
+  ],
+  "trained": [
+   "pet_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic pet_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-1",
+  "scenario": "anchor-string_rune-to-pointer",
+  "shape": "anchor",
+  "stream": [
+   "explain_string_rune@low",
+   "explain_conversion@high",
+   "explain_byte@med",
+   "explain_pointer@low"
+  ],
+  "confidences": [
+   0.7159374279105675,
+   0.9335884575108122,
+   0.8747324481493526,
+   0.7879930746599987
+  ],
+  "declared": [
+   "explain_string_rune",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_pointer",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_string_rune",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_string_rune want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-2",
+  "scenario": "plain-goroutine",
+  "shape": "plain",
+  "stream": [
+   "explain_goroutine@high",
+   "explain_select@high",
+   "explain_buffered_channel@high",
+   "explain_goroutine@med",
+   "thanks@med"
+  ],
+  "confidences": [
+   0.9312341695148363,
+   0.9338054403471441,
+   0.9432520916856383,
+   0.8364271872549919,
+   0.8967396374897673
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "thanks"
+  ],
+  "ledger": [
+   "explain_goroutine",
+   "none",
+   "thanks"
+  ],
+  "trained": [
+   "explain_map",
+   "none",
+   "thanks"
+  ],
+  "raw_out": "topic explain_map want none tone thanks"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-3",
+  "scenario": "shift-goroutine-to-slice",
+  "shape": "shift",
+  "stream": [
+   "explain_goroutine@med",
+   "explain_waitgroup@low",
+   "explain_slice@low",
+   "explain_range@med",
+   "explain_array@high",
+   "explain_slice@med"
+  ],
+  "confidences": [
+   0.8553876542082999,
+   0.7801107988862888,
+   0.7349038414532544,
+   0.8624521522617948,
+   0.990343773913284,
+   0.8195525019035528
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_slice want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-4",
+  "scenario": "anchor-defer-to-testing",
+  "shape": "anchor",
+  "stream": [
+   "explain_defer@med",
+   "explain_recover@high",
+   "explain_recover@med"
+  ],
+  "confidences": [
+   0.9039213929070896,
+   0.950999598229311,
+   0.9136099592216486
+  ],
+  "declared": [
+   "explain_defer",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_recover",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_defer",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_defer want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-5",
+  "scenario": "shift-work-to-weather",
+  "shape": "shift",
+  "stream": [
+   "work_talk@low",
+   "clean_downloads@high",
+   "weather_talk@med",
+   "weather_talk@high",
+   "weather_talk@med"
+  ],
+  "confidences": [
+   0.6839125164327585,
+   1.5,
+   0.8392409671397456,
+   0.9636967334226624,
+   0.9132479416053949
+  ],
+  "declared": [
+   "weather_talk",
+   "clean_downloads",
+   "none"
+  ],
+  "ledger": [
+   "weather_talk",
+   "clean_downloads",
+   "none"
+  ],
+  "trained": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic weather_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-6",
+  "scenario": "shift-ask_time-to-food",
+  "shape": "shift",
+  "stream": [
+   "ask_time@low",
+   "start-dev-server@high",
+   "ask_status@high",
+   "list_files@med",
+   "food_talk@low"
+  ],
+  "confidences": [
+   0.5909953920711873,
+   1.5000000000000002,
+   0.9626287044247369,
+   0.8380292408538316,
+   0.5180070639451646
+  ],
+  "declared": [
+   "food_talk",
+   "start-dev-server",
+   "none"
+  ],
+  "ledger": [
+   "ask_status",
+   "start-dev-server",
+   "none"
+  ],
+  "trained": [
+   "ask_time",
+   "set_reminder",
+   "feelings"
+  ],
+  "raw_out": "topic ask_time want set_reminder tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-7",
+  "scenario": "shift-work-to-ask_time",
+  "shape": "shift",
+  "stream": [
+   "work_talk@med",
+   "work_talk@med",
+   "migrate_database@low",
+   "ask_time@med",
+   "ask_status@med"
+  ],
+  "confidences": [
+   0.8085461302544087,
+   0.8640493529540504,
+   0.5428994884120605,
+   0.8768984430487335,
+   0.9212491357746526
+  ],
+  "declared": [
+   "ask_time",
+   "migrate_database",
+   "none"
+  ],
+  "ledger": [
+   "work_talk",
+   "migrate_database",
+   "none"
+  ],
+  "trained": [
+   "ask_directory",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic ask_directory want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-8",
+  "scenario": "anchor-pointer-to-slice",
+  "shape": "anchor",
+  "stream": [
+   "explain_pointer@low",
+   "feelings@med",
+   "explain_memory@low",
+   "deploy_site@high",
+   "explain_slice@low"
+  ],
+  "confidences": [
+   0.496276770996494,
+   0.8554100591528313,
+   0.7688412028498112,
+   0.9837475712083356,
+   0.575380592775512
+  ],
+  "declared": [
+   "explain_pointer",
+   "deploy_site",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_memory",
+   "deploy_site",
+   "feelings"
+  ],
+  "trained": [
+   "explain_interface",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic explain_interface want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-9",
+  "scenario": "plain-interface",
+  "shape": "plain",
+  "stream": [
+   "explain_interface@high",
+   "explain_generics@med",
+   "explain_interface@high"
+  ],
+  "confidences": [
+   0.9682576270819658,
+   0.9265750143183945,
+   0.9495516804792867
+  ],
+  "declared": [
+   "explain_interface",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_interface",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_interface",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_interface want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-10",
+  "scenario": "plain-find_file_location",
+  "shape": "plain",
+  "stream": [
+   "find_file_location@high",
+   "explain_directory@med",
+   "ask_directory@high",
+   "migrate_database@low",
+   "find_file_location@low"
+  ],
+  "confidences": [
+   0.9890411749350354,
+   0.9052020657800112,
+   0.993621677455769,
+   0.7799667730359219,
+   0.6546625454517848
+  ],
+  "declared": [
+   "find_file_location",
+   "migrate_database",
+   "none"
+  ],
+  "ledger": [
+   "find_file_location",
+   "migrate_database",
+   "none"
+  ],
+  "trained": [
+   "find_file_location",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic find_file_location want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-11",
+  "scenario": "plain-struct",
+  "shape": "plain",
+  "stream": [
+   "explain_struct@high",
+   "explain_embedding@high",
+   "explain_method@low",
+   "explain_struct@med"
+  ],
+  "confidences": [
+   0.930026372523814,
+   0.9857332582287648,
+   0.5422585727895383,
+   0.9123958046693442
+  ],
+  "declared": [
+   "explain_struct",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_struct",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_struct",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_struct want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-12",
+  "scenario": "shift-defer-to-mutex",
+  "shape": "shift",
+  "stream": [
+   "explain_defer@high",
+   "explain_mutex@med",
+   "explain_race_condition@low",
+   "explain_mutex@med"
+  ],
+  "confidences": [
+   0.9596406817026233,
+   0.8796105863166185,
+   0.7345861150337031,
+   0.8976565596709526
+  ],
+  "declared": [
+   "explain_mutex",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_mutex",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_mutex",
+   "set_reminder",
+   "none"
+  ],
+  "raw_out": "topic explain_mutex want set_reminder tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-13",
+  "scenario": "shift-error-to-defer",
+  "shape": "shift",
+  "stream": [
+   "explain_error@high",
+   "explain_defer@high",
+   "explain_function@med",
+   "explain_defer@med"
+  ],
+  "confidences": [
+   0.9934138004411494,
+   0.9618383221950189,
+   0.8025828097054899,
+   0.870827613113548
+  ],
+  "declared": [
+   "explain_defer",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_defer",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_defer",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_defer want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-14",
+  "scenario": "gray-still-channel-to-mutex",
+  "shape": "gray",
+  "stream": [
+   "explain_buffered_channel@low",
+   "explain_buffered_channel@high",
+   "feelings@low",
+   "explain_channel@low",
+   "clean_downloads@high",
+   "explain_race_condition@low",
+   "explain_mutex@med",
+   "explain_channel@low"
+  ],
+  "confidences": [
+   0.6861152858242212,
+   0.9986619761648245,
+   0.7815912391633678,
+   0.537243712478778,
+   1.3028053116869909,
+   0.6585982818381471,
+   0.9062174870436983,
+   0.39301804403318213
+  ],
+  "declared": [
+   "explain_channel",
+   "clean_downloads",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_buffered_channel",
+   "clean_downloads",
+   "feelings"
+  ],
+  "trained": [
+   "explain_channel",
+   "migrate_database",
+   "feelings"
+  ],
+  "raw_out": "topic explain_channel want migrate_database tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-15",
+  "scenario": "plain-weather",
+  "shape": "plain",
+  "stream": [
+   "weather_talk@med",
+   "weather_talk@low",
+   "weather_talk@med"
+  ],
+  "confidences": [
+   0.8212032422745649,
+   0.5777000445182815,
+   0.8940150935258118
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic weather_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-16",
+  "scenario": "anchor-ask_time-to-media",
+  "shape": "anchor",
+  "stream": [
+   "ask_time@med",
+   "ask_status@med",
+   "ask_status@high",
+   "media_talk@med"
+  ],
+  "confidences": [
+   0.9146968172109229,
+   0.9144657228189895,
+   0.9478911625366141,
+   0.9043823506300753
+  ],
+  "declared": [
+   "ask_time",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "ask_status",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_file_io",
+   "set_reminder",
+   "feelings"
+  ],
+  "raw_out": "topic explain_file_io want set_reminder tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-17",
+  "scenario": "gray-still-map-to-array",
+  "shape": "gray",
+  "stream": [
+   "explain_map@med",
+   "explain_struct@med",
+   "explain_struct@med",
+   "set_reminder@med",
+   "explain_range@high",
+   "explain_array@high",
+   "explain_map@med"
+  ],
+  "confidences": [
+   0.856422603181583,
+   0.8799341051555366,
+   0.9042687374287982,
+   0.914246433449979,
+   0.9475168817848805,
+   0.9690922377111097,
+   0.8369266350537324
+  ],
+  "declared": [
+   "explain_map",
+   "set_reminder",
+   "none"
+  ],
+  "ledger": [
+   "explain_map",
+   "set_reminder",
+   "none"
+  ],
+  "trained": [
+   "explain_map",
+   "set_reminder",
+   "none"
+  ],
+  "raw_out": "topic explain_map want set_reminder tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-18",
+  "scenario": "anchor-defer-to-panic",
+  "shape": "anchor",
+  "stream": [
+   "explain_defer@high",
+   "play_music@med",
+   "thanks@low",
+   "explain_function@low",
+   "explain_function@med",
+   "explain_panic@low"
+  ],
+  "confidences": [
+   0.9305254925338536,
+   0.9177950751818161,
+   0.5991314641707055,
+   0.7765184877769372,
+   0.8899047177918564,
+   0.6850963698995892
+  ],
+  "declared": [
+   "explain_defer",
+   "play_music",
+   "thanks"
+  ],
+  "ledger": [
+   "explain_function",
+   "play_music",
+   "thanks"
+  ],
+  "trained": [
+   "explain_defer",
+   "set_reminder",
+   "none"
+  ],
+  "raw_out": "topic explain_defer want set_reminder tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-19",
+  "scenario": "anchor-food-to-map",
+  "shape": "anchor",
+  "stream": [
+   "food_talk@low",
+   "food_talk@low",
+   "explain_map@med"
+  ],
+  "confidences": [
+   0.6963135671210905,
+   0.7315416870069815,
+   0.9072839137647212
+  ],
+  "declared": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic food_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-20",
+  "scenario": "shift-map-to-slice",
+  "shape": "shift",
+  "stream": [
+   "explain_map@med",
+   "feelings@med",
+   "explain_slice@low",
+   "explain_range@low"
+  ],
+  "confidences": [
+   0.8863549326483787,
+   0.8290092512664266,
+   0.3685665416820277,
+   0.7949579821458007
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_map",
+   "none",
+   "feelings"
+  ],
+  "trained": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic work_talk want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-21",
+  "scenario": "gray-moved-ask_time-to-pet",
+  "shape": "gray",
+  "stream": [
+   "ask_time@med",
+   "ask_status@med",
+   "ask_status@high",
+   "ask_status@med",
+   "pet_talk@low",
+   "pet_talk@high"
+  ],
+  "confidences": [
+   0.9188033193423233,
+   0.903295280475676,
+   0.9274560003056409,
+   0.9006118957310193,
+   0.7690036398220148,
+   0.9409045463546353
+  ],
+  "declared": [
+   "pet_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "ask_status",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_for_loop",
+   "set_reminder",
+   "none"
+  ],
+  "raw_out": "topic explain_for_loop want set_reminder tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-22",
+  "scenario": "gray-still-function-to-for_loop",
+  "shape": "gray",
+  "stream": [
+   "explain_function@low",
+   "explain_multiple_return@low",
+   "explain_closure@high",
+   "explain_variadic@high",
+   "explain_if_else@low",
+   "explain_for_loop@low",
+   "explain_function@low"
+  ],
+  "confidences": [
+   0.7864925423136028,
+   0.3160895761548742,
+   0.9655214768931321,
+   0.9369366637843344,
+   0.7877135893430683,
+   0.6825108643959348,
+   0.1636442048740626
+  ],
+  "declared": [
+   "explain_function",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_function",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_variable",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_variable want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-23",
+  "scenario": "anchor-pointer-to-string_rune",
+  "shape": "anchor",
+  "stream": [
+   "explain_pointer@med",
+   "feelings@high",
+   "explain_make_new@med",
+   "explain_string_rune@high"
+  ],
+  "confidences": [
+   0.8749431660424819,
+   0.9397238758609513,
+   0.8785607750326683,
+   0.9613429413610172
+  ],
+  "declared": [
+   "explain_pointer",
+   "none",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_string_rune",
+   "none",
+   "feelings"
+  ],
+  "trained": [
+   "explain_string_rune",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic explain_string_rune want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-24",
+  "scenario": "shift-json-to-file_io",
+  "shape": "shift",
+  "stream": [
+   "explain_json@med",
+   "explain_file_io@med",
+   "explain_directory@med",
+   "find_file_location@med",
+   "explain_file_io@high"
+  ],
+  "confidences": [
+   0.8656493138825112,
+   0.8115483387494241,
+   0.8193420305889156,
+   0.8605922766567055,
+   0.9639695569845518
+  ],
+  "declared": [
+   "explain_file_io",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_file_io",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_file_io",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_file_io want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-25",
+  "scenario": "anchor-http_server-to-json",
+  "shape": "anchor",
+  "stream": [
+   "explain_json@low"
+  ],
+  "confidences": [
+   0.7512072207414519
+  ],
+  "declared": [
+   "explain_http_server",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_json",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_file_io",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_file_io want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-26",
+  "scenario": "plain-error",
+  "shape": "plain",
+  "stream": [
+   "explain_error@high",
+   "backup_photos@high",
+   "explain_errors@low",
+   "explain_recover@low",
+   "explain_error@high"
+  ],
+  "confidences": [
+   0.9695872130741757,
+   1.5,
+   0.6070910332149597,
+   0.6292613776533499,
+   0.9824964092118178
+  ],
+  "declared": [
+   "explain_error",
+   "backup_photos",
+   "none"
+  ],
+  "ledger": [
+   "explain_error",
+   "backup_photos",
+   "none"
+  ],
+  "trained": [
+   "explain_for_loop",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic explain_for_loop want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-27",
+  "scenario": "anchor-testing-to-panic",
+  "shape": "anchor",
+  "stream": [
+   "explain_testing@med",
+   "explain_benchmark@low",
+   "explain_panic@low"
+  ],
+  "confidences": [
+   0.8020644101070379,
+   0.6497652837178033,
+   0.6092778531452792
+  ],
+  "declared": [
+   "explain_testing",
+   "none",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_testing",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_testing",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_testing want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-28",
+  "scenario": "shift-json-to-ask_directory",
+  "shape": "shift",
+  "stream": [
+   "explain_json@low",
+   "explain_templates@med",
+   "ask_directory@high",
+   "explain_directory@med",
+   "ask_directory@high"
+  ],
+  "confidences": [
+   0.7437997558868042,
+   0.8617058567601271,
+   0.9802933275594786,
+   0.9015767297121486,
+   0.9928560591090969
+  ],
+  "declared": [
+   "ask_directory",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "ask_directory",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_json",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_json want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-29",
+  "scenario": "anchor-for_loop-to-code",
+  "shape": "anchor",
+  "stream": [
+   "explain_for_loop@med",
+   "explain_if_else@high",
+   "set_reminder@high",
+   "explain_switch@med",
+   "explain_range@high",
+   "explain_code@low"
+  ],
+  "confidences": [
+   0.8984063595020932,
+   0.9540023700206383,
+   0.9927022768701741,
+   0.9052473745248595,
+   0.9730165584875643,
+   0.5746585089455262
+  ],
+  "declared": [
+   "explain_for_loop",
+   "set_reminder",
+   "none"
+  ],
+  "ledger": [
+   "explain_range",
+   "set_reminder",
+   "none"
+  ],
+  "trained": [
+   "explain_array",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic explain_array want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-30",
+  "scenario": "shift-pet-to-food",
+  "shape": "shift",
+  "stream": [
+   "pet_talk@med",
+   "food_talk@low",
+   "food_talk@low",
+   "food_talk@low"
+  ],
+  "confidences": [
+   0.8518068070649037,
+   0.7734338174238069,
+   0.7479999671449853,
+   0.5711914955209653
+  ],
+  "declared": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic food_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-31",
+  "scenario": "anchor-pet-to-weather",
+  "shape": "anchor",
+  "stream": [
+   "pet_talk@med",
+   "pet_talk@med",
+   "pet_talk@med",
+   "weather_talk@med"
+  ],
+  "confidences": [
+   0.9081040819113284,
+   0.8913577084019925,
+   0.8909547137430744,
+   0.9037605032997093
+  ],
+  "declared": [
+   "pet_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "pet_talk",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "pet_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic pet_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-32",
+  "scenario": "gray-moved-context-to-channel",
+  "shape": "gray",
+  "stream": [
+   "explain_context@high",
+   "explain_defer@med",
+   "start-dev-server@high",
+   "explain_waitgroup@med",
+   "explain_channel@low"
+  ],
+  "confidences": [
+   0.9890128920695399,
+   0.9085584766737593,
+   1.2916429486058432,
+   0.8772801503918267,
+   0.64831437348433
+  ],
+  "declared": [
+   "explain_channel",
+   "start-dev-server",
+   "none"
+  ],
+  "ledger": [
+   "explain_context",
+   "start-dev-server",
+   "none"
+  ],
+  "trained": [
+   "explain_mutex",
+   "start-dev-server",
+   "none"
+  ],
+  "raw_out": "topic explain_mutex want start-dev-server tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-33",
+  "scenario": "shift-pointer-to-map",
+  "shape": "shift",
+  "stream": [
+   "explain_pointer@high",
+   "feelings@high",
+   "explain_nil@low",
+   "explain_map@low",
+   "explain_slice@med",
+   "explain_array@high",
+   "explain_map@high"
+  ],
+  "confidences": [
+   0.9599724523059576,
+   0.963353576154644,
+   0.6751841027599694,
+   0.6328634052326753,
+   0.8242005957767338,
+   0.9962479151355493,
+   0.9294932361867575
+  ],
+  "declared": [
+   "explain_map",
+   "none",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_map",
+   "none",
+   "feelings"
+  ],
+  "trained": [
+   "explain_map",
+   "none",
+   "thanks"
+  ],
+  "raw_out": "topic explain_map want none tone thanks"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-34",
+  "scenario": "anchor-fresh-arc",
+  "shape": "anchor",
+  "stream": [
+   "build_server@med",
+   "start-dev-server@med",
+   "explain_http_server@high",
+   "feelings@low",
+   "explain_goroutine@med"
+  ],
+  "confidences": [
+   0.8372428598697795,
+   0.818139480693894,
+   0.998570790041409,
+   0.80097747481343,
+   0.912520741329589
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "trained": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "raw_out": "topic explain_http_server want start-dev-server tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-35",
+  "scenario": "shift-slice-to-array",
+  "shape": "shift",
+  "stream": [
+   "explain_slice@med",
+   "feelings@high",
+   "explain_slice@med",
+   "explain_array@high",
+   "explain_array@med",
+   "explain_array@med"
+  ],
+  "confidences": [
+   0.8616664249193753,
+   0.953524877432105,
+   0.8846872715114739,
+   0.9931291422836352,
+   0.8772931490625508,
+   0.9200759412928101
+  ],
+  "declared": [
+   "explain_array",
+   "none",
+   "feelings"
+  ],
+  "ledger": [
+   "explain_array",
+   "none",
+   "feelings"
+  ],
+  "trained": [
+   "explain_map",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic explain_map want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-36",
+  "scenario": "anchor-food-to-work",
+  "shape": "anchor",
+  "stream": [
+   "food_talk@low",
+   "food_talk@high",
+   "food_talk@low",
+   "work_talk@high"
+  ],
+  "confidences": [
+   0.6555025142924921,
+   0.9579324206266572,
+   0.7552712055469561,
+   0.9818829110775642
+  ],
+  "declared": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "food_talk",
+   "none",
+   "none"
+  ],
+  "raw_out": "topic food_talk want none tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-gray-37",
+  "scenario": "gray-moved-find_file_location-to-ask_directory",
+  "shape": "gray",
+  "stream": [
+   "chat@low",
+   "find_file_location@low",
+   "ask_directory@high",
+   "ask_directory@med"
+  ],
+  "confidences": [
+   0.782330826547277,
+   0.7470239609115309,
+   0.992665235154603,
+   0.9024403594126279
+  ],
+  "declared": [
+   "ask_directory",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "ask_directory",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "ask_directory",
+   "backup_files",
+   "none"
+  ],
+  "raw_out": "topic ask_directory want backup_files tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-38",
+  "scenario": "shift-for_loop-to-interface",
+  "shape": "shift",
+  "stream": [
+   "explain_for_loop@med",
+   "explain_switch@high",
+   "backup_files@low",
+   "thanks@low",
+   "explain_interface@med",
+   "explain_method@low",
+   "explain_embedding@high",
+   "explain_interface@high"
+  ],
+  "confidences": [
+   0.881128605072774,
+   0.9339704442714958,
+   0.5005881943399795,
+   0.6943851559896191,
+   0.8956087703934297,
+   0.5689543281589802,
+   0.9662864775194787,
+   0.9698126114780593
+  ],
+  "declared": [
+   "explain_interface",
+   "backup_files",
+   "thanks"
+  ],
+  "ledger": [
+   "explain_interface",
+   "backup_files",
+   "thanks"
+  ],
+  "trained": [
+   "explain_for_loop",
+   "clean_downloads",
+   "none"
+  ],
+  "raw_out": "topic explain_for_loop want clean_downloads tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-anchor-39",
+  "scenario": "anchor-http_server-to-file_io",
+  "shape": "anchor",
+  "stream": [
+   "explain_http_server@low",
+   "explain_templates@med",
+   "explain_templates@med",
+   "play_music@high",
+   "thanks@med",
+   "explain_templates@med",
+   "explain_file_io@high"
+  ],
+  "confidences": [
+   0.8014116244111568,
+   0.8394758254694251,
+   0.8204054710564009,
+   0.9717388331071289,
+   0.8909232203780393,
+   0.8503842943884286,
+   0.9421597413606119
+  ],
+  "declared": [
+   "explain_http_server",
+   "play_music",
+   "thanks"
+  ],
+  "ledger": [
+   "explain_templates",
+   "play_music",
+   "thanks"
+  ],
+  "trained": [
+   "explain_json",
+   "deploy_site",
+   "none"
+  ],
+  "raw_out": "topic explain_json want deploy_site tone none"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-shift-40",
+  "scenario": "shift-variable-to-error",
+  "shape": "shift",
+  "stream": [
+   "explain_constant@high",
+   "explain_error@high",
+   "explain_error@low",
+   "explain_error@low"
+  ],
+  "confidences": [
+   0.9301212190671309,
+   0.9797111384876261,
+   0.4495729944232627,
+   0.7273307165657874
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "none"
+  ],
+  "ledger": [
+   "explain_error",
+   "none",
+   "none"
+  ],
+  "trained": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "raw_out": "topic explain_code want none tone feelings"
+ },
+ {
+  "set": "dev",
+  "id": "fresh-plain-41",
+  "scenario": "plain-error",
+  "shape": "plain",
+  "stream": [
+   "explain_error@med",
+   "explain_recover@high",
+   "explain_errors@med",
+   "explain_panic@med",
+   "thanks@med",
+   "explain_error@low"
+  ],
+  "confidences": [
+   0.8084685261496903,
+   0.9398222983193417,
+   0.9176778755110971,
+   0.9134756316767386,
+   0.9099328899193653,
+   0.7127233896219423
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "thanks"
+  ],
+  "ledger": [
+   "explain_error",
+   "none",
+   "thanks"
+  ],
+  "trained": [
+   "explain_panic",
+   "none",
+   "thanks"
+  ],
+  "raw_out": "topic explain_panic want none tone thanks"
+ }
+]

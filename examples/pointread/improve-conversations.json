@@ -1,0 +1,3561 @@
+{
+ "train_add": [
+  {
+   "id": "train_add-gray-0",
+   "scenario": "gray-moved-context-to-buffered_channel",
+   "shape": "gray",
+   "lines": [
+    "what does context mean in go",
+    "i feel excited this evening",
+    "how does context cancellation work",
+    "can you explain context in go",
+    "what is a context timeout",
+    "is a buffered channel a queue",
+    "can a buffered channel hold many values"
+   ],
+   "point": {
+    "topic": "explain_buffered_channel",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-1",
+   "scenario": "gray-still-recursion-to-method",
+   "shape": "gray",
+   "lines": [
+    "hey, what is recursion in plain words",
+    "what happens without a base case",
+    "how does a function call itself in go",
+    "many thanks for the reminder",
+    "how does recursion end in go",
+    "i do not understand a method",
+    "what does a receiver do for a method",
+    "how do i think about recursion"
+   ],
+   "point": {
+    "topic": "explain_recursion",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-2",
+   "scenario": "gray-still-read_code-to-ask_branch",
+   "shape": "gray",
+   "lines": [
+    "walk me through this code",
+    "describe what this code is for",
+    "can you make a folder for receipts",
+    "describe this code in plain words",
+    "explain this code to me",
+    "i appreciate the advice",
+    "what branch did we check out at the moment",
+    "tell me which branch this project is on at the moment",
+    "tell me what this code does"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "create_folder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-3",
+   "scenario": "shift-printing-to-math_help-pile3",
+   "shape": "shift",
+   "lines": [
+    "what is fmt printf in go",
+    "can you explain printing in go",
+    "i appreciate your kindness",
+    "what is 28 divided by 2",
+    "how much is 2 times 4",
+    "what is 39 minus 6"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-4",
+   "scenario": "shift-recursion-to-errors-pile4",
+   "shape": "shift",
+   "lines": [
+    "can you explain recursion in go",
+    "when is recursion a good fit in go",
+    "i feel content right now",
+    "error or panic in go which should i use",
+    "what does it mean to handle an error in go",
+    "explain error handling to me",
+    "how does error handling work in go"
+   ],
+   "point": {
+    "topic": "explain_errors",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-5",
+   "scenario": "gray-still-convert_units-to-find_directions",
+   "shape": "gray",
+   "lines": [
+    "what is 3 hours in minutes",
+    "play a song",
+    "thank you for walking me through it",
+    "what is 5 litres in gallons",
+    "how many litres are in two gallons",
+    "directions to the coast",
+    "how do i get to the station",
+    "convert 45 kilograms to pounds"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "play_music",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-6",
+   "scenario": "anchor-recover-to-closure",
+   "shape": "anchor",
+   "lines": [
+    "explain the recover function to me",
+    "hey, how do you use the recover function",
+    "can you describe the recover function",
+    "i feel restless this morning",
+    "what does recover do in go",
+    "help me understand a closure"
+   ],
+   "point": {
+    "topic": "explain_recover",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-7",
+   "scenario": "plain-search_web",
+   "shape": "plain",
+   "lines": [
+    "find the opening hours of the library",
+    "count from 1 to 10",
+    "please how do i make omelettes",
+    "thank you for the reminder",
+    "could you can you look up visa-free countries"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-8",
+   "scenario": "shift-exported-to-generics-pile2",
+   "shape": "shift",
+   "lines": [
+    "what decides if a name is visible in go",
+    "i feel overwhelmed right now",
+    "time ten minutes for the eggs",
+    "what do exported names mean in go",
+    "what do generics mean in go",
+    "when did go get generics"
+   ],
+   "point": {
+    "topic": "explain_generics",
+    "want": "set_timer",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-9",
+   "scenario": "shift-closure-to-method-pile5",
+   "shape": "shift",
+   "lines": [
+    "what does a closure help with",
+    "i am grateful for being patient",
+    "can you explain a method",
+    "what are the basics of a method",
+    "what is a method",
+    "give me an example of a method",
+    "how do you use a method"
+   ],
+   "point": {
+    "topic": "explain_method",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-10",
+   "scenario": "anchor-closure-to-errors",
+   "shape": "anchor",
+   "lines": [
+    "when would i use a closure in go",
+    "how do closures work in go",
+    "how do i write a function without a name",
+    "i feel bored this morning",
+    "i do not understand error handling"
+   ],
+   "point": {
+    "topic": "explain_closure",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-11",
+   "scenario": "gray-still-testing-to-errors",
+   "shape": "gray",
+   "lines": [
+    "how does go test find my tests",
+    "i feel anxious this evening",
+    "why would i use testing in go",
+    "how should errors be handled",
+    "how does go handle errors",
+    "how do i test my code in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-12",
+   "scenario": "gray-still-summarize_text-to-spell_word",
+   "shape": "gray",
+   "lines": [
+    "sum up this email for me",
+    "what is the short version of this article",
+    "i am grateful for the reminder",
+    "back up all the photos from the trip",
+    "how is curious spelled",
+    "spell the word vegetable",
+    "give me a summary of this text"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-13",
+   "scenario": "anchor-find_place-to-search_web",
+   "shape": "anchor",
+   "lines": [
+    "where is the nearest supermarket",
+    "i feel cheerful after work",
+    "remove a file called my essay, please",
+    "find me a quiet cafe nearby",
+    "find a bakery nearby",
+    "find the tallest mountain on the internet"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "delete_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-14",
+   "scenario": "gray-still-convert_units-to-ask_status",
+   "shape": "gray",
+   "lines": [
+    "convert forty ounces into grams for me",
+    "what is 20 inches in centimetres",
+    "convert 65 miles into kilometres",
+    "many thanks for your honesty",
+    "which files did we change",
+    "any changes left uncommitted",
+    "convert 53 degrees fahrenheit to celsius"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-15",
+   "scenario": "gray-still-convert_units-to-define_word",
+   "shape": "gray",
+   "lines": [
+    "convert 54 degrees fahrenheit to celsius",
+    "i am grateful for talking it through",
+    "convert 20 degrees celsius to fahrenheit",
+    "how many ounces in a pound",
+    "what is the meaning of sturdy",
+    "what does gentle mean",
+    "what is 39 inches in centimetres"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-16",
+   "scenario": "gray-still-reader-to-if_else",
+   "shape": "gray",
+   "lines": [
+    "writers in go explained",
+    "hey, what is a reader in plain words",
+    "send the photos to my sister",
+    "i appreciate your care",
+    "can you explain a reader",
+    "how do i think about a reader",
+    "help me understand if else",
+    "how does a program make choices",
+    "tell me about a reader in go"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "send_message",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-17",
+   "scenario": "shift-reader-to-testing-pile4",
+   "shape": "shift",
+   "lines": [
+    "what sources can i read bytes from in go",
+    "i feel overwhelmed before bed",
+    "hey, explain a reader in simple words",
+    "hey, why would i use go testing",
+    "hey, what does go testing mean in go",
+    "what is the point of go testing",
+    "what are subtests for in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-18",
+   "scenario": "shift-recursion-to-exported-pile3",
+   "shape": "shift",
+   "lines": [
+    "recursion in go explained",
+    "many thanks for your time",
+    "how do exported names work in go",
+    "how does an exported name work",
+    "what does unexported mean in go"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-19",
+   "scenario": "shift-recover-to-variadic-pile5",
+   "shape": "shift",
+   "lines": [
+    "tell me what recover does in go",
+    "why recover instead of crashing in go",
+    "i feel happy today",
+    "do not forget the tickets",
+    "what do three dots mean in go",
+    "what do dots after a slice do in a call",
+    "how do i pass a slice to a variadic function",
+    "what is a variadic function in plain words",
+    "what is the point of a variadic function"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "set_reminder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-20",
+   "scenario": "shift-comment-to-file_io-pile2",
+   "shape": "shift",
+   "lines": [
+    "how are comments used by godoc",
+    "thanks a lot for talking it through",
+    "copy the song onto the phone",
+    "why would i use reading and writing files in go",
+    "what writes a file in go"
+   ],
+   "point": {
+    "topic": "explain_file_io",
+    "want": "copy_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-21",
+   "scenario": "anchor-ask_status-to-translate_text",
+   "shape": "anchor",
+   "lines": [
+    "are there uncommitted changes",
+    "show me what is modified",
+    "what files have i changed today",
+    "what does gracias mean in english"
+   ],
+   "point": {
+    "topic": "ask_status",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-22",
+   "scenario": "anchor-spell_word-to-search_web",
+   "shape": "anchor",
+   "lines": [
+    "what is the spelling of library",
+    "i feel anxious right now",
+    "spell out the word island",
+    "how do you spell because",
+    "i want you to look up visa-free countries online"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-23",
+   "scenario": "plain-read_code",
+   "shape": "plain",
+   "lines": [
+    "read this code and tell me what it does",
+    "i feel homesick before bed",
+    "when do you use a method",
+    "what should i look at first when reading code",
+    "make me a folder called trips"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "create_folder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-24",
+   "scenario": "shift-ask_branch-to-sorting-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is the branch name for this repo exactly",
+    "name the branch we are on",
+    "thank you for your time",
+    "when should i sort a slice in go",
+    "how do i sort a slice in go"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-25",
+   "scenario": "shift-defer-to-scope-pile4",
+   "shape": "shift",
+   "lines": [
+    "what are the basics of the defer statement",
+    "thank you for being patient",
+    "what is scope in programming",
+    "what is shadowing in go",
+    "what is the scope of a name",
+    "what does out of scope mean for a variable"
+   ],
+   "point": {
+    "topic": "explain_scope",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-26",
+   "scenario": "shift-read_code-to-embedding-pile5",
+   "shape": "shift",
+   "lines": [
+    "hey, can you read this snippet",
+    "thank you so much for your support",
+    "tell me about embedding",
+    "what is the point of embedding",
+    "can you explain embedding in go",
+    "what does it mean to embed a struct",
+    "what is struct embedding in go"
+   ],
+   "point": {
+    "topic": "explain_embedding",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-27",
+   "scenario": "shift-spell_word-to-find_recipe-pile2",
+   "shape": "shift",
+   "lines": [
+    "how is the word rhythm spelled",
+    "i feel anxious before bed",
+    "how do i make pasta please",
+    "i need a recipe for banana bread"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-28",
+   "scenario": "plain-math_help",
+   "shape": "plain",
+   "lines": [
+    "what is 14 divided by 10",
+    "tell me what serene means",
+    "what is 15 plus 27"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-29",
+   "scenario": "gray-still-select-to-branch",
+   "shape": "gray",
+   "lines": [
+    "why would i use select in go",
+    "tell me about select in go",
+    "i feel drained lately",
+    "so, what is a branch in version control",
+    "how does branching work in git",
+    "why would i use the select statement"
+   ],
+   "point": {
+    "topic": "explain_select",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-30",
+   "scenario": "gray-moved-multiple_return-to-exported",
+   "shape": "gray",
+   "lines": [
+    "how many values can a function return in go",
+    "how do i ignore a return value in go",
+    "i do not understand multiple return values",
+    "what does it mean to return two values",
+    "how do i make a name exported",
+    "hey, explain an exported name to me"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-31",
+   "scenario": "gray-still-printing-to-translate_text",
+   "shape": "gray",
+   "lines": [
+    "when do i use printf instead of println",
+    "keep a backup of the work folder",
+    "what does printing output help with",
+    "thanks for your kindness",
+    "how do you say thank you in german",
+    "what is thank you in french",
+    "why does gofmt matter to teams"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-32",
+   "scenario": "plain-pointer",
+   "shape": "plain",
+   "lines": [
+    "what does the ampersand do in go",
+    "why does my program freeze solid and stay there",
+    "what is an endless loop called",
+    "can you describe a pointer",
+    "i feel grateful lately"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-33",
+   "scenario": "plain-conversion",
+   "shape": "plain",
+   "lines": [
+    "can go change types on its own",
+    "tell me about variadic functions in go",
+    "does go convert types automatically",
+    "i feel proud right now"
+   ],
+   "point": {
+    "topic": "explain_conversion",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-34",
+   "scenario": "shift-embedding-to-constant-pile2",
+   "shape": "shift",
+   "lines": [
+    "does go have inheritance",
+    "i feel hopeful lately",
+    "move my database from jim to jake",
+    "why does go use composition",
+    "hey, what are the basics of a constant",
+    "what does a constant help with"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-35",
+   "scenario": "shift-multiple_return-to-waitgroup-pile4",
+   "shape": "shift",
+   "lines": [
+    "what are multiple return values in go",
+    "how do i hand back two results from a function",
+    "i am grateful for the explanation",
+    "move the junk to the trash",
+    "how do i think about a waitgroup",
+    "can you explain a waitgroup in go",
+    "what does done do in a waitgroup",
+    "what is a waitgroup in plain words"
+   ],
+   "point": {
+    "topic": "explain_waitgroup",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-36",
+   "scenario": "anchor-math_help-to-printing",
+   "shape": "anchor",
+   "lines": [
+    "how much is 8 times 6",
+    "thank you so much for the reminder",
+    "how much is 49 times 10",
+    "launch the local website",
+    "what is 18 minus 9",
+    "what does printing output mean in go"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "start-dev-server",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-37",
+   "scenario": "anchor-convert_units-to-math_help",
+   "shape": "anchor",
+   "lines": [
+    "how many inches in a foot",
+    "what is six feet in metres",
+    "hey, what is 64 divided by 5",
+    "thank you for your kindness"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-38",
+   "scenario": "gray-still-find_recipe-to-sorting",
+   "shape": "gray",
+   "lines": [
+    "find me a recipe for carrot cake",
+    "search for the best hiking boots",
+    "thanks for your support",
+    "readers in go explained",
+    "why would i use sorting in go",
+    "what is a good recipe for pancakes"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-39",
+   "scenario": "gray-moved-buffered_channel-to-conversion",
+   "shape": "gray",
+   "lines": [
+    "what is a buffered channel",
+    "what does a buffered channel mean in go",
+    "i am grateful for the suggestion",
+    "what is a buffered channel used for",
+    "can you empty out downloads completely",
+    "what is a channel buffer for",
+    "hey, explain type conversion to me",
+    "how do you convert a value in go"
+   ],
+   "point": {
+    "topic": "explain_conversion",
+    "want": "empty_trash",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-40",
+   "scenario": "shift-define_word-to-convert_units-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is the meaning of humble",
+    "thanks for your patience",
+    "what is 85 inches in centimetres",
+    "convert 41 miles into kilometres"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-41",
+   "scenario": "gray-still-enum-to-recursion",
+   "shape": "gray",
+   "lines": [
+    "how do enums work in go",
+    "what is iota in go",
+    "thanks for walking me through it",
+    "explain an enum in simple words",
+    "why would i use recursion in go",
+    "what is a base case in recursion",
+    "does go have enums"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-42",
+   "scenario": "anchor-ask_branch-to-for_loop",
+   "shape": "anchor",
+   "lines": [
+    "what is the current branch",
+    "can you tell me the branch we are working on at the moment",
+    "what branch are we on exactly",
+    "hey, what branch is this repo on",
+    "why would i use a for loop in go",
+    "many thanks for walking me through it"
+   ],
+   "point": {
+    "topic": "ask_branch",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-43",
+   "scenario": "anchor-recursion-to-generics",
+   "shape": "anchor",
+   "lines": [
+    "can you describe recursion",
+    "what problems suit recursion",
+    "i feel happy right now",
+    "why would i use generics in go"
+   ],
+   "point": {
+    "topic": "explain_recursion",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-44",
+   "scenario": "shift-if_else-to-select-pile5",
+   "shape": "shift",
+   "lines": [
+    "why does go skip parentheses in if",
+    "how do timeouts work in go",
+    "what does select do in go",
+    "i do not understand the select statement",
+    "can you explain the select statement",
+    "explain the select statement to me"
+   ],
+   "point": {
+    "topic": "explain_select",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-45",
+   "scenario": "anchor-infinite_loop-to-type",
+   "shape": "anchor",
+   "lines": [
+    "explain an infinite loop",
+    "i need you to clean out downloads",
+    "what is an endless loop in code",
+    "why is my loop running forever",
+    "why does my loop never stop",
+    "types in plain words please"
+   ],
+   "point": {
+    "topic": "explain_infinite_loop",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-46",
+   "scenario": "anchor-conversion-to-constant",
+   "shape": "anchor",
+   "lines": [
+    "what does type conversion mean in go",
+    "what does conversion do to a value",
+    "what are the basics of type conversion",
+    "what does a constant mean in go",
+    "thanks a lot for the explanation"
+   ],
+   "point": {
+    "topic": "explain_conversion",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-47",
+   "scenario": "gray-still-sorting-to-generics",
+   "shape": "gray",
+   "lines": [
+    "sorting in go explained",
+    "many thanks for your kindness",
+    "explain sorting to me",
+    "how do i sort people by name in go",
+    "hey, explain sorting to me",
+    "tell me what generics are in go",
+    "i do not understand generics",
+    "what does sorting mean in go"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-48",
+   "scenario": "anchor-values-to-if_else",
+   "shape": "anchor",
+   "lines": [
+    "tell me what a boolean is",
+    "what basic data does go have",
+    "i feel worried this morning",
+    "how do numbers work in go",
+    "why would i use if else in go"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-49",
+   "scenario": "shift-search_web-to-math_help-pile5",
+   "shape": "shift",
+   "lines": [
+    "i want to search for the tallest mountain",
+    "i feel homesick right now",
+    "what is 100 minus 37",
+    "calculate 10 plus 6",
+    "what is 41 minus 12",
+    "what is 6 squared",
+    "what is 29 minus 11"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-50",
+   "scenario": "shift-ask_status-to-search_web-pile3",
+   "shape": "shift",
+   "lines": [
+    "tell me, are there uncommitted changes",
+    "thank you so much for your care",
+    "search for go modules on the web",
+    "google the nearest library",
+    "search the web for plant care"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-51",
+   "scenario": "gray-moved-search_web-to-summarize_text",
+   "shape": "gray",
+   "lines": [
+    "look up the capital of norway",
+    "find plant care online for me",
+    "i feel worried today",
+    "find information about bees online",
+    "summarize this article for me",
+    "what is the summary of this document"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-52",
+   "scenario": "shift-recursion-to-reader-pile3",
+   "shape": "shift",
+   "lines": [
+    "help me understand recursion",
+    "a timer for ten minutes for the eggs",
+    "i feel lonely before bed",
+    "what does recursion help with",
+    "give me an example of a reader",
+    "why does go use reader interfaces",
+    "what can be a reader in go"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "set_timer",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-53",
+   "scenario": "shift-find_recipe-to-find_place-pile4",
+   "shape": "shift",
+   "lines": [
+    "what is the recipe for dumplings",
+    "find me a recipe for banana bread",
+    "i am grateful for your honesty",
+    "find a lake where i can swim",
+    "where is a good cafe near here",
+    "where is the nearest pharmacy",
+    "where can i find a bookshop"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-54",
+   "scenario": "plain-translate_text",
+   "shape": "plain",
+   "lines": [
+    "what is thank you in portuguese",
+    "i appreciate the explanation",
+    "please search for how to bake bread",
+    "any nice walks near here",
+    "how do you say thank you in portuguese"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-55",
+   "scenario": "anchor-branch-to-ask_branch",
+   "shape": "anchor",
+   "lines": [
+    "why do people use branches in git exactly",
+    "i am grateful for your time",
+    "tell me, can you explain git branches",
+    "so, tell me what a branch is in git",
+    "what is a branch used for in git exactly",
+    "so, show me which branch we are on"
+   ],
+   "point": {
+    "topic": "explain_branch",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-56",
+   "scenario": "shift-find_place-to-define_word-pile5",
+   "shape": "shift",
+   "lines": [
+    "please find a bakery nearby",
+    "i feel inspired lately",
+    "find a bakery nearby please",
+    "what is the meaning of the word gentle",
+    "hey, what is the meaning of vivid",
+    "what does the word ephemeral mean",
+    "define the word scarce",
+    "tell me what humble means"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-57",
+   "scenario": "gray-still-main-to-select",
+   "shape": "gray",
+   "lines": [
+    "what happens when main finishes in go",
+    "where does execution begin in go",
+    "what does the main function mean in go",
+    "tell me what select does in go",
+    "when would i write a select in go",
+    "main function in go explained"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-58",
+   "scenario": "anchor-enum-to-sorting",
+   "shape": "anchor",
+   "lines": [
+    "why would i use an enum in go",
+    "what is iota used for",
+    "iota in go explained",
+    "i feel sad this week",
+    "copy the spreadsheet to the finance folder",
+    "what is an enum in plain words",
+    "hey, what is sorting for"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "copy_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-59",
+   "scenario": "anchor-sorting-to-ask_branch",
+   "shape": "anchor",
+   "lines": [
+    "how do i check if a slice is sorted",
+    "what is the point of sorting",
+    "i feel bored lately",
+    "tell me about sorting",
+    "which branch are we on right now"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-60",
+   "scenario": "gray-still-package-to-branch",
+   "shape": "gray",
+   "lines": [
+    "hey, what is a package",
+    "what is a package in plain words",
+    "what are the basics of a package",
+    "i feel hopeful before bed",
+    "explain what a branch is in git please",
+    "what is a branch in version control at the moment",
+    "how does a package work in go"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-61",
+   "scenario": "gray-still-find_place-to-convert_units",
+   "shape": "gray",
+   "lines": [
+    "find a park near the river",
+    "do you know where the cafe is",
+    "where can i find a bakery",
+    "show all the files",
+    "i feel grateful after work",
+    "convert three inches into centimetres please",
+    "convert five miles into kilometres",
+    "is there a bank nearby"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "list_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-62",
+   "scenario": "gray-still-directory-to-garbage_collection",
+   "shape": "gray",
+   "lines": [
+    "tell me, explain directories in simple words",
+    "why do computers have directories please",
+    "thanks a lot for your kindness",
+    "can you define the term directory",
+    "what is garbage collection in go",
+    "what is a gc pause",
+    "what is the difference between a file and a directory"
+   ],
+   "point": {
+    "topic": "explain_directory",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-63",
+   "scenario": "shift-scope-to-compiler-pile2",
+   "shape": "shift",
+   "lines": [
+    "where is a variable in scope",
+    "boot my site locally",
+    "i feel anxious this week",
+    "what does go vet check",
+    "what does executing a program mean"
+   ],
+   "point": {
+    "topic": "explain_compiler",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-64",
+   "scenario": "gray-moved-errors-to-ask_branch",
+   "shape": "gray",
+   "lines": [
+    "tell me about errors in go",
+    "start my local site",
+    "many thanks for your support",
+    "what is error handling for",
+    "how do i create an error in go",
+    "show me which branch we are on",
+    "quick question, what branch are we using at the moment"
+   ],
+   "point": {
+    "topic": "ask_branch",
+    "want": "start-dev-server",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-65",
+   "scenario": "anchor-ask_status-to-printing",
+   "shape": "anchor",
+   "lines": [
+    "what does git status say at the moment",
+    "so, what changed in the repo",
+    "i am grateful for your care",
+    "what is waiting to be committed",
+    "gofmt in go explained"
+   ],
+   "point": {
+    "topic": "ask_status",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-66",
+   "scenario": "anchor-constant-to-embedding",
+   "shape": "anchor",
+   "lines": [
+    "tell me about a constant in go",
+    "what are the basics of a constant",
+    "i feel overwhelmed this morning",
+    "tell me about a constant",
+    "what are the basics of embedding"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-67",
+   "scenario": "gray-moved-branch-to-select",
+   "shape": "gray",
+   "lines": [
+    "explain a git branch in simple words",
+    "i feel tired this week",
+    "what happens when you make a new branch in git please",
+    "what does branching mean in git",
+    "how do timeouts work with channels in go",
+    "what is the point of the select statement"
+   ],
+   "point": {
+    "topic": "explain_select",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-68",
+   "scenario": "anchor-summarize_text-to-find_place",
+   "shape": "anchor",
+   "lines": [
+    "give me the short version of this text please",
+    "make this shorter",
+    "where is a good cafe near here please"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-69",
+   "scenario": "anchor-if_else-to-context",
+   "shape": "anchor",
+   "lines": [
+    "how do i make a decision in code",
+    "tell me about if else",
+    "what is an else if in go",
+    "when do i use else if in go",
+    "how do i think about the context package",
+    "thanks a lot for the suggestion"
+   ],
+   "point": {
+    "topic": "explain_if_else",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-70",
+   "scenario": "shift-string_rune-to-package-pile3",
+   "shape": "shift",
+   "lines": [
+    "how long can a string be",
+    "could you create a file called budget.xlsx",
+    "i am grateful for the encouragement",
+    "what is the point of a package",
+    "how do i import a package in go",
+    "hey, how do you use a package"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "create_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-71",
+   "scenario": "gray-moved-multiple_return-to-generics",
+   "shape": "gray",
+   "lines": [
+    "how do i think about multiple return values",
+    "what do multiple return values mean in go",
+    "how do multiple return values work in go",
+    "i appreciate walking me through it",
+    "why did go add generics",
+    "what is a generic type in go"
+   ],
+   "point": {
+    "topic": "explain_generics",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-72",
+   "scenario": "gray-still-printing-to-ask_status",
+   "shape": "gray",
+   "lines": [
+    "how do i show a value on screen in go",
+    "many thanks for your care",
+    "why does go reformat my code for me",
+    "show me the working tree state",
+    "quick question, what is waiting to be committed",
+    "why would i use printing in go"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-73",
+   "scenario": "shift-recursion-to-if_else-pile4",
+   "shape": "shift",
+   "lines": [
+    "what does recursive mean in go",
+    "tell me what recursion is",
+    "many thanks for the company",
+    "does go have a ternary operator",
+    "what is if else for",
+    "how do i make a yes or no choice in code",
+    "how do i choose between two paths in code"
+   ],
+   "point": {
+    "topic": "explain_if_else",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-74",
+   "scenario": "plain-waitgroup",
+   "shape": "plain",
+   "lines": [
+    "what lowers a waitgroup counter",
+    "shift the database from backups into travel",
+    "what is the select statement",
+    "so, what does a branch mean in git",
+    "when must add be called on a waitgroup",
+    "i feel overwhelmed lately"
+   ],
+   "point": {
+    "topic": "explain_waitgroup",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-75",
+   "scenario": "shift-reader-to-closure-pile2",
+   "shape": "shift",
+   "lines": [
+    "hey, what are the basics of a reader",
+    "i appreciate talking it through",
+    "how does a reader work in go",
+    "what is a closure",
+    "what can i do with a closure in go"
+   ],
+   "point": {
+    "topic": "explain_closure",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-76",
+   "scenario": "gray-moved-find_directions-to-translate_text",
+   "shape": "gray",
+   "lines": [
+    "how do we get to the museum",
+    "thank you for the explanation",
+    "show me the way to the hotel",
+    "show me the way to the village",
+    "show me the way to the lake",
+    "can you remind me to send the email",
+    "translate the folder names into spanish",
+    "how do you say hello in french"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "set_reminder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-77",
+   "scenario": "gray-still-package-to-conversion",
+   "shape": "gray",
+   "lines": [
+    "how does a package work",
+    "thank you so much for being patient",
+    "shift the report.pdf from downloads to holidays",
+    "what does package main mean",
+    "tell me what a package is in go",
+    "how does type conversion work",
+    "what does converting a type mean in go",
+    "can you explain a package in go"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "move_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-78",
+   "scenario": "shift-exported-to-main-pile4",
+   "shape": "shift",
+   "lines": [
+    "can another package use a lower-case name",
+    "thanks for being patient",
+    "hey, what does main.go do",
+    "how does the main function work in go",
+    "what does main.go do",
+    "hey, what does the main.go file hold"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-79",
+   "scenario": "gray-moved-branch-to-multiple_return",
+   "shape": "gray",
+   "lines": [
+    "what is a git branch",
+    "what is the idea behind a git branch at the moment",
+    "many thanks for the advice",
+    "hey, what happens when you make a new branch in git",
+    "help me understand multiple return values",
+    "how can a function return two things in go"
+   ],
+   "point": {
+    "topic": "explain_multiple_return",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-80",
+   "scenario": "gray-moved-testing-to-package",
+   "shape": "gray",
+   "lines": [
+    "what does go testing help with",
+    "what are subtests in go",
+    "could you book a flight to new york",
+    "thanks for the explanation",
+    "how does testing work in go",
+    "why would i use a package in go",
+    "why does go organise code into packages"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "book_travel",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-81",
+   "scenario": "anchor-search_web-to-hobby",
+   "shape": "anchor",
+   "lines": [
+    "look up the train times for me",
+    "compress the log files please",
+    "printing in go explained",
+    "look for the game score on the web",
+    "she played the piano at the school concert",
+    "i am grateful for your help"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "compress_logs",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-82",
+   "scenario": "gray-moved-for_loop-to-templates",
+   "shape": "gray",
+   "lines": [
+    "why do programs need loops at all",
+    "i feel cheerful lately",
+    "hey, what is a for loop for",
+    "what kind of text can a template make",
+    "what is the difference between the two template packages"
+   ],
+   "point": {
+    "topic": "explain_templates",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-83",
+   "scenario": "shift-for_loop-to-variadic-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is a for loop in go",
+    "i feel peaceful after work",
+    "what is a variadic function used for",
+    "why would i use variadic functions in go"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-84",
+   "scenario": "shift-spell_word-to-ask_status-pile3",
+   "shape": "shift",
+   "lines": [
+    "what is the spelling of the word queue",
+    "thanks for your care",
+    "spell the word autumn",
+    "what is waiting to be committed please",
+    "what has changed since the last commit at the moment",
+    "did we change any files today right now"
+   ],
+   "point": {
+    "topic": "ask_status",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-85",
+   "scenario": "shift-find_recipe-to-translate_text-pile3",
+   "shape": "shift",
+   "lines": [
+    "find me a recipe for tomato soup",
+    "i want a recipe for lemon cake",
+    "thanks for talking it through",
+    "say thank you in spanish",
+    "please translate thank you into german",
+    "what does bonjour mean"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-86",
+   "scenario": "anchor-main-to-if_else",
+   "shape": "anchor",
+   "lines": [
+    "can you explain the main function in go",
+    "why is package main special",
+    "what does the main.go file hold",
+    "what is the main function for",
+    "does go need parentheses around if conditions",
+    "i appreciate the company"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-87",
+   "scenario": "shift-recover-to-enum-pile4",
+   "shape": "shift",
+   "lines": [
+    "i do not understand the recover function",
+    "what does recover return in go",
+    "i appreciate your support",
+    "give me an example of an enum",
+    "how do i think about an enum",
+    "can you explain an enum",
+    "can you describe an enum"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-88",
+   "scenario": "plain-translate_text",
+   "shape": "plain",
+   "lines": [
+    "translate this into portuguese please",
+    "what is printing output",
+    "could you translate this into portuguese",
+    "i feel restless today"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-89",
+   "scenario": "shift-variadic-to-for_loop-pile2",
+   "shape": "shift",
+   "lines": [
+    "variadic functions in go explained",
+    "thanks for the reminder",
+    "what is a for loop",
+    "how do i make a countdown from ten"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-90",
+   "scenario": "anchor-find_directions-to-find_recipe",
+   "shape": "anchor",
+   "lines": [
+    "where is the nearest station",
+    "which road goes to the airport",
+    "reserve a room near the beach",
+    "how do i make carrot soup",
+    "i am grateful for your kindness"
+   ],
+   "point": {
+    "topic": "find_directions",
+    "want": "book_travel",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-91",
+   "scenario": "anchor-testing-to-switch",
+   "shape": "anchor",
+   "lines": [
+    "what does testing mean in go",
+    "thanks a lot for the advice",
+    "tell me about testing in go",
+    "why does my test file get skipped",
+    "how do i match one value against many in go"
+   ],
+   "point": {
+    "topic": "explain_testing",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-92",
+   "scenario": "anchor-method-to-generics",
+   "shape": "anchor",
+   "lines": [
+    "hey, what is a method used for",
+    "when should a receiver be a pointer",
+    "what is the difference between a method and a function",
+    "many thanks for listening",
+    "what are the basics of generics"
+   ],
+   "point": {
+    "topic": "explain_method",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-93",
+   "scenario": "gray-still-enum-to-multiple_return",
+   "shape": "gray",
+   "lines": [
+    "how does an enum work",
+    "how does iota work",
+    "hey, what are the basics of an enum",
+    "thank you for your help",
+    "when would i fake an enum in go",
+    "when do you use multiple return values",
+    "what is the point of multiple return values",
+    "tell me about an enum in go"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-94",
+   "scenario": "shift-main-to-package-pile3",
+   "shape": "shift",
+   "lines": [
+    "where does a go program start",
+    "i feel calm lately",
+    "explain a package in simple words",
+    "what does the first line of a go file mean",
+    "what is fmt in go"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-95",
+   "scenario": "anchor-sorting-to-context",
+   "shape": "anchor",
+   "lines": [
+    "can i sort with my own comparison in go",
+    "i do not understand sorting",
+    "i feel overwhelmed today",
+    "can you explain sorting",
+    "i need you to empty the trash folder",
+    "how does the context package work"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "empty_trash",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-96",
+   "scenario": "shift-directory-to-import-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is the point of folders on a disk right now",
+    "message my brother about dinner",
+    "what does import mean at the top of a file",
+    "why does my import fail"
+   ],
+   "point": {
+    "topic": "explain_import",
+    "want": "send_message",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-97",
+   "scenario": "anchor-find_place-to-ask_status",
+   "shape": "anchor",
+   "lines": [
+    "where is the closest post office",
+    "thank you so much for your kindness",
+    "is there a pharmacy around here please",
+    "find me a bookshop",
+    "is there a library nearby",
+    "so, tell me the state of the repo"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-98",
+   "scenario": "gray-moved-conversion-to-sorting",
+   "shape": "gray",
+   "lines": [
+    "explain type conversion in simple words",
+    "what does type conversion help with",
+    "how do i convert an int to a string in go",
+    "make a timer for twenty minutes",
+    "tell me what type conversion is",
+    "can you explain sorting in go",
+    "what is the easiest way to sort in go"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "set_timer",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-99",
+   "scenario": "gray-moved-embedding-to-generics",
+   "shape": "gray",
+   "lines": [
+    "what is embedding in plain words",
+    "can you describe embedding",
+    "i feel grateful this week",
+    "tell me about generics in go",
+    "how do type parameters get inferred"
+   ],
+   "point": {
+    "topic": "explain_generics",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-100",
+   "scenario": "anchor-sorting-to-recursion",
+   "shape": "anchor",
+   "lines": [
+    "what is sorting in plain words",
+    "what are the basics of sorting",
+    "i am grateful for the guidance",
+    "what is sorting for",
+    "can a function call itself in go"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-101",
+   "scenario": "gray-moved-main-to-closure",
+   "shape": "gray",
+   "lines": [
+    "what is func main in go",
+    "hey, what goes in the main file",
+    "where does a go program begin",
+    "i feel excited right now",
+    "why would i use a closure in go",
+    "how does a closure remember things"
+   ],
+   "point": {
+    "topic": "explain_closure",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-102",
+   "scenario": "gray-still-math_help-to-food",
+   "shape": "gray",
+   "lines": [
+    "what is 43 plus 3",
+    "convert 40 kilograms to pounds",
+    "can you summarize this page for me",
+    "what is 81 minus 4",
+    "i like reading books",
+    "homemade pizza is the best",
+    "what is half of 90"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-103",
+   "scenario": "gray-still-find_recipe-to-spell_word",
+   "shape": "gray",
+   "lines": [
+    "recipe for vegetable curry please",
+    "thank you for checking on me",
+    "look up a recipe for vegetable curry",
+    "do you have a recipe for bean chilli",
+    "spell the word beautiful",
+    "spell the word bicycle",
+    "how do you cook pancakes"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-104",
+   "scenario": "gray-still-summarize_text-to-ask_status",
+   "shape": "gray",
+   "lines": [
+    "can you summarize this article",
+    "i feel proud today",
+    "sum up this report for me",
+    "can you sum up this document",
+    "show me the status of the repo please",
+    "tell me, show me the status of the repo",
+    "can you summarize this review"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-105",
+   "scenario": "anchor-math_help-to-search_web",
+   "shape": "anchor",
+   "lines": [
+    "what is 88 divided by 6",
+    "i feel worried before bed",
+    "how much is 43 times 5",
+    "how many is 4 dozen",
+    "search the internet for cake recipes"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-106",
+   "scenario": "shift-buffered_channel-to-branch-pile3",
+   "shape": "shift",
+   "lines": [
+    "what are the basics of a buffered channel",
+    "why would i use a buffered channel",
+    "i appreciate listening",
+    "hey, explain a git branch in simple words",
+    "hey, what is a branch in git",
+    "what does a branch mean in git"
+   ],
+   "point": {
+    "topic": "explain_branch",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-107",
+   "scenario": "shift-package-to-switch-pile5",
+   "shape": "shift",
+   "lines": [
+    "how do packages work in go",
+    "help me understand the switch statement",
+    "what does the switch statement do",
+    "type switches in go explained",
+    "what is a type switch in go",
+    "how do i think about the switch statement"
+   ],
+   "point": {
+    "topic": "explain_switch",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-plain-108",
+   "scenario": "plain-algorithm",
+   "shape": "plain",
+   "lines": [
+    "how do you write an algorithm down",
+    "how can two goroutines deadlock each other",
+    "i feel drained today",
+    "why do values have types",
+    "i want you to list the files in invoices",
+    "what are comments for in code",
+    "why do programmers talk about algorithms"
+   ],
+   "point": {
+    "topic": "explain_algorithm",
+    "want": "list_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-109",
+   "scenario": "gray-moved-ask_branch-to-recover",
+   "shape": "gray",
+   "lines": [
+    "what branch is checked out here please",
+    "thanks for the clear answer",
+    "tell me, which branch is this folder on",
+    "empty my downloads folder",
+    "explain the recover function in simple words",
+    "can you explain recover in go"
+   ],
+   "point": {
+    "topic": "explain_recover",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-110",
+   "scenario": "shift-closure-to-exported-pile3",
+   "shape": "shift",
+   "lines": [
+    "when are closures useful in go",
+    "what is a closure used for",
+    "i feel relieved lately",
+    "hey, when do you use an exported name",
+    "can you explain exported names in go",
+    "what is the point of an exported name"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-111",
+   "scenario": "anchor-context-to-ask_branch",
+   "shape": "anchor",
+   "lines": [
+    "tell me about context in go",
+    "why pass context as the first argument",
+    "i feel cheerful this evening",
+    "i do not understand the context package",
+    "back up all my photos to work",
+    "what branch is this repo on at the moment"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "backup_photos",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-112",
+   "scenario": "anchor-exported-to-reader",
+   "shape": "anchor",
+   "lines": [
+    "exported names in go explained",
+    "what does an exported name help with",
+    "sync the notes to taxes",
+    "thanks for the encouragement",
+    "i do not understand a reader"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "sync_notes",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-113",
+   "scenario": "anchor-for_loop-to-ask_branch",
+   "shape": "anchor",
+   "lines": [
+    "is there a while loop in go",
+    "how do you make a loop that counts to ten",
+    "could you back up my pictures please",
+    "thank you so much for the advice",
+    "when do you use a for loop",
+    "which branch is this folder on exactly"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-114",
+   "scenario": "shift-define_word-to-translate_text-pile5",
+   "shape": "shift",
+   "lines": [
+    "tell me what scarce means",
+    "thank you for listening",
+    "how do you say where is the station in german",
+    "what is where is the station in german",
+    "translate cat into japanese",
+    "what is hello in spanish",
+    "in english, what is merci"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-115",
+   "scenario": "gray-moved-search_web-to-find_place",
+   "shape": "gray",
+   "lines": [
+    "find plant care online for me please",
+    "look up the score of the game",
+    "move the database from travel into personal",
+    "can you look up train times",
+    "look up plant care online",
+    "i feel tired today",
+    "find a quiet cafe near the park please",
+    "is there a park near here"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-116",
+   "scenario": "gray-still-errors-to-method",
+   "shape": "gray",
+   "lines": [
+    "what is errors.is for in go",
+    "what does error handling mean in go",
+    "thank you so much for the suggestion",
+    "tell me about a method in go",
+    "how do i know which methods a type has",
+    "how do you use error handling"
+   ],
+   "point": {
+    "topic": "explain_errors",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-117",
+   "scenario": "anchor-multiple_return-to-buffered_channel",
+   "shape": "anchor",
+   "lines": [
+    "can you describe multiple return values",
+    "why would i use multiple return values in go",
+    "hey, explain multiple return values to me",
+    "what is multiple return values",
+    "i feel tired after work",
+    "hey, what is a buffered channel"
+   ],
+   "point": {
+    "topic": "explain_multiple_return",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-118",
+   "scenario": "anchor-constant-to-main",
+   "shape": "anchor",
+   "lines": [
+    "can you explain a constant in go",
+    "can you describe a constant",
+    "i feel restless right now",
+    "hey, when do you use a constant",
+    "how does a go program start running"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-119",
+   "scenario": "shift-search_web-to-find_recipe-pile5",
+   "shape": "shift",
+   "lines": [
+    "search the web for go modules",
+    "thank you for your honesty",
+    "what is the recipe for stir fry",
+    "find a recipe for apple pie please",
+    "what can i cook with leftover rice",
+    "look up how to make a cheese omelette",
+    "how do you make pancakes"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-120",
+   "scenario": "gray-moved-package-to-reader",
+   "shape": "gray",
+   "lines": [
+    "why would i use a package",
+    "i am grateful for checking on me",
+    "squash the server logs down",
+    "how do you use a package",
+    "what does a reader mean in go",
+    "can you describe a reader"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "compress_logs",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-121",
+   "scenario": "gray-still-enum-to-constant",
+   "shape": "gray",
+   "lines": [
+    "can you explain an enum in go",
+    "i feel homesick this evening",
+    "what is the point of an enum",
+    "tell me what a constant is in go",
+    "what is the point of a constant",
+    "how do i list a set of named values in go"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-122",
+   "scenario": "plain-main",
+   "shape": "plain",
+   "lines": [
+    "what is the difference between package main and a library",
+    "why would i use error handling",
+    "thank you so much for the guidance",
+    "i do not understand a closure",
+    "what is main in a go program"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-123",
+   "scenario": "shift-define_word-to-printing-pile4",
+   "shape": "shift",
+   "lines": [
+    "define vivid for me",
+    "i feel frustrated after work",
+    "what is the fmt package for",
+    "what does printing output do",
+    "can you describe printing output",
+    "what are format verbs in go"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-124",
+   "scenario": "gray-moved-closure-to-buffered_channel",
+   "shape": "gray",
+   "lines": [
+    "can you explain a closure",
+    "i feel relieved after work",
+    "why would i write a closure",
+    "when should a channel be buffered in go",
+    "can you explain a buffered channel in go"
+   ],
+   "point": {
+    "topic": "explain_buffered_channel",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-125",
+   "scenario": "plain-generics",
+   "shape": "plain",
+   "lines": [
+    "when would i write a generic function",
+    "how does recover work in go",
+    "what does generics mean in go",
+    "thank you so much for walking me through it"
+   ],
+   "point": {
+    "topic": "explain_generics",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-126",
+   "scenario": "gray-moved-if_else-to-conversion",
+   "shape": "gray",
+   "lines": [
+    "can a statement run before an if condition",
+    "remove the spreadsheet",
+    "do i need brackets around an if condition in go",
+    "thank you so much for the clear answer",
+    "explain type conversion to me",
+    "tell me about type conversion"
+   ],
+   "point": {
+    "topic": "explain_conversion",
+    "want": "delete_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-127",
+   "scenario": "shift-ask_branch-to-reader-pile5",
+   "shape": "shift",
+   "lines": [
+    "tell me, is this the main branch or another one",
+    "what branch are we using at the moment right now",
+    "i am grateful for walking me through it",
+    "what is a reader for",
+    "tell me what a reader is in go",
+    "what is a reader in go",
+    "what is a writer in go",
+    "tell me what a writer is in go"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-128",
+   "scenario": "anchor-read_code-to-exported",
+   "shape": "anchor",
+   "lines": [
+    "hey, what is this code doing",
+    "go through this function with me",
+    "thanks a lot for your honesty",
+    "shift my photos to the external drive",
+    "explain an exported name in simple words"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "move_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-129",
+   "scenario": "shift-package-to-read_code-pile3",
+   "shape": "shift",
+   "lines": [
+    "can several files share one package",
+    "how do i explain code in plain words",
+    "what happens inside this function",
+    "hey, what does this code do"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-130",
+   "scenario": "gray-moved-spell_word-to-find_directions",
+   "shape": "gray",
+   "lines": [
+    "hey, how do you spell separate",
+    "can you spell tomorrow",
+    "would you empty the trash bin",
+    "can you spell the word calendar",
+    "hey, how do we get to the island from here",
+    "directions to the city"
+   ],
+   "point": {
+    "topic": "find_directions",
+    "want": "empty_trash",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-shift-131",
+   "scenario": "shift-main-to-find_place-pile5",
+   "shape": "shift",
+   "lines": [
+    "why would i use the main function in go",
+    "i feel sad today",
+    "give me an example of an exported name",
+    "i want you to where can i find a bookshop",
+    "how do you spell necessary",
+    "show me the state of the working tree",
+    "what is the way to the park",
+    "can you is there a pharmacy around here"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-132",
+   "scenario": "shift-printing-to-find_place-pile2",
+   "shape": "shift",
+   "lines": [
+    "tell me how printing works in go",
+    "move the receipts out of the inbox folder",
+    "i feel frustrated this morning",
+    "would you where is a good cafe near here",
+    "is there a hospital near here"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "move_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-133",
+   "scenario": "shift-find_directions-to-find_place-pile3",
+   "shape": "shift",
+   "lines": [
+    "which way is the village",
+    "i am grateful for the company",
+    "i need you to is there a pharmacy around here",
+    "find a pharmacy open now",
+    "where is the closest gym"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-134",
+   "scenario": "plain-garbage_collection",
+   "shape": "plain",
+   "lines": [
+    "what is garbage collection",
+    "how do i save bytes to a file in go",
+    "start some music",
+    "what is a workspace in go",
+    "why does go collect garbage",
+    "thank you for your patience"
+   ],
+   "point": {
+    "topic": "explain_garbage_collection",
+    "want": "play_music",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-135",
+   "scenario": "shift-reader-to-hobby-pile5",
+   "shape": "shift",
+   "lines": [
+    "when would my code take a reader",
+    "the database ought to be backed up to the spare drive",
+    "tell me about exported names in go",
+    "tell me about birds",
+    "my recipe folder is a battered old binder",
+    "i love spicy food",
+    "i baked bread yesterday",
+    "we are taking the train to the city on friday"
+   ],
+   "point": {
+    "topic": "hobby_talk",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-shift-136",
+   "scenario": "shift-method-to-values-pile5",
+   "shape": "shift",
+   "lines": [
+    "how is a method called in go",
+    "compress my log files into a bundle",
+    "i am grateful for listening",
+    "what is a value in plain words",
+    "what does a value help with",
+    "explain a value to me",
+    "what are values in go",
+    "why would i use a value"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "compress_logs",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-137",
+   "scenario": "shift-templates-to-context-pile4",
+   "shape": "shift",
+   "lines": [
+    "which template package is safe for web pages",
+    "i feel inspired after work",
+    "how do i think about a template",
+    "make a folder called babyphotos",
+    "why do functions take a context in go",
+    "can you describe the context package",
+    "hey, what is the context package in plain words",
+    "help me understand the context package"
+   ],
+   "point": {
+    "topic": "explain_context",
+    "want": "create_folder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-138",
+   "scenario": "shift-queue-to-stack-pile4",
+   "shape": "shift",
+   "lines": [
+    "where are queues used in programs",
+    "can a channel act like a queue",
+    "stack meaning in computing",
+    "where does the call stack live",
+    "what is a stack in simple words",
+    "why do function calls use a stack"
+   ],
+   "point": {
+    "topic": "explain_stack",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-shift-139",
+   "scenario": "shift-summarize_text-to-translate_text-pile2",
+   "shape": "shift",
+   "lines": [
+    "please give me the short version of this text",
+    "summarise this long email thread",
+    "could you keep a backup of the drafts folder",
+    "thank you for your support",
+    "how do you say i would like a coffee in french",
+    "translate thank you into french"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-140",
+   "scenario": "anchor-switch-to-conversion",
+   "shape": "anchor",
+   "lines": [
+    "why use switch in go",
+    "what is a switch statement in go",
+    "many thanks for the guidance",
+    "what does the switch statement help with",
+    "why does go make me convert types myself"
+   ],
+   "point": {
+    "topic": "explain_switch",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-141",
+   "scenario": "gray-still-conversion-to-templates",
+   "shape": "gray",
+   "lines": [
+    "how do i parse digits into a number in go",
+    "what is type conversion in plain words",
+    "i feel cheerful today",
+    "can you explain type conversion in go",
+    "when would i use a template in go",
+    "what is the difference between text and html templates in go",
+    "tell me about type conversion in go"
+   ],
+   "point": {
+    "topic": "explain_conversion",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-142",
+   "scenario": "gray-moved-buffered_channel-to-read_code",
+   "shape": "gray",
+   "lines": [
+    "what is a buffered channel for",
+    "i feel nervous after work",
+    "how do you use a buffered channel",
+    "show me the contents of this folder",
+    "what does this function do in the code",
+    "what task does this code perform"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "list_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-143",
+   "scenario": "anchor-summarize_text-to-find_recipe",
+   "shape": "anchor",
+   "lines": [
+    "summarize this page for me",
+    "summarize the page for me please",
+    "how do i bake banana bread",
+    "thanks for the advice"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-144",
+   "scenario": "gray-moved-find_directions-to-convert_units",
+   "shape": "gray",
+   "lines": [
+    "how do we get to the park from here",
+    "show me the way to the coast",
+    "thank you so much for the explanation",
+    "what is twenty pounds in kilos",
+    "how many metres is a mile"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-145",
+   "scenario": "gray-moved-branch-to-string_rune",
+   "shape": "gray",
+   "lines": [
+    "what is a branch in git please",
+    "thanks a lot for listening",
+    "what does branching do in git",
+    "can you explain git branches exactly",
+    "what are the basics of a rune",
+    "why would i use strings and runes in go"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-146",
+   "scenario": "gray-moved-variadic-to-values",
+   "shape": "gray",
+   "lines": [
+    "help me understand a variadic function",
+    "what is a variadic function",
+    "what do variadic functions mean in go",
+    "how do i think about a value",
+    "how do i compare numbers for equality safely"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-shift-147",
+   "scenario": "shift-switch-to-select-pile3",
+   "shape": "shift",
+   "lines": [
+    "what does switch do in go",
+    "i feel bored right now",
+    "how do i make a select not wait",
+    "what is time.after for in go",
+    "what does the select statement do"
+   ],
+   "point": {
+    "topic": "explain_select",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-148",
+   "scenario": "shift-if_else-to-values-pile2",
+   "shape": "shift",
+   "lines": [
+    "what does an if statement do",
+    "tell me about if else in go",
+    "create a fresh file called main.go in holidays",
+    "what do values mean in go",
+    "how is integer math different from float math in go"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "create_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-149",
+   "scenario": "gray-moved-switch-to-constant",
+   "shape": "gray",
+   "lines": [
+    "what does the switch statement mean in go",
+    "thank you for the guidance",
+    "switch in go explained",
+    "explain the switch statement in simple words",
+    "what is the switch statement",
+    "constants in go explained",
+    "explain a constant to me"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-150",
+   "scenario": "shift-translate_text-to-spell_word-pile5",
+   "shape": "shift",
+   "lines": [
+    "how would you say goodbye in italian",
+    "i feel hopeful today",
+    "translate my name into korean",
+    "what is the spelling of friend",
+    "how do you spell separate",
+    "spell address for me please",
+    "how is calendar spelled",
+    "how do you spell enough"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-151",
+   "scenario": "plain-food",
+   "shape": "plain",
+   "lines": [
+    "they served cake at the office party",
+    "i picked blackberries along the lane",
+    "i drink tea every morning"
+   ],
+   "point": {
+    "topic": "food_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-152",
+   "scenario": "anchor-summarize_text-to-convert_units",
+   "shape": "anchor",
+   "lines": [
+    "could you sum up this document",
+    "summarize this paragraph for me",
+    "book a cabin for the weekend",
+    "summarize the report in a few lines",
+    "convert two litres into pints"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "book_travel",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-153",
+   "scenario": "gray-moved-select-to-reader",
+   "shape": "gray",
+   "lines": [
+    "when do you use the select statement",
+    "i appreciate being patient",
+    "can select time out in go",
+    "tell me about a reader",
+    "what does a reader help with"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-154",
+   "scenario": "anchor-closure-to-recursion",
+   "shape": "anchor",
+   "lines": [
+    "what does closure mean in go",
+    "what are the basics of a closure",
+    "thank you so much for your honesty",
+    "when do you use a closure",
+    "what does a closure mean in go",
+    "what does recursion do"
+   ],
+   "point": {
+    "topic": "explain_closure",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-155",
+   "scenario": "plain-branch",
+   "shape": "plain",
+   "lines": [
+    "quick question, what does the word branch mean in git",
+    "hey, what does recursion mean in go",
+    "show me the current git branch",
+    "i appreciate the encouragement",
+    "what does it mean to branch in git",
+    "could you back up the photos from my phone"
+   ],
+   "point": {
+    "topic": "explain_branch",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-156",
+   "scenario": "shift-deadlock-to-defer-pile2",
+   "shape": "shift",
+   "lines": [
+    "my goroutines all stop and nothing moves what is happening",
+    "can i defer more than one call",
+    "when do you use the defer statement"
+   ],
+   "point": {
+    "topic": "explain_defer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-157",
+   "scenario": "gray-still-templates-to-main",
+   "shape": "gray",
+   "lines": [
+    "why does html template escape values",
+    "what is a template",
+    "i feel happy lately",
+    "what are templates in go",
+    "hey, what is the main function for",
+    "hey, tell me about the main file",
+    "hey, give me an example of a template"
+   ],
+   "point": {
+    "topic": "explain_templates",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-158",
+   "scenario": "anchor-exported-to-buffered_channel",
+   "shape": "anchor",
+   "lines": [
+    "what is an exported name in plain words",
+    "what is an exported name for",
+    "why does capitalisation matter in go",
+    "i feel restless after work",
+    "how do i think about an exported name",
+    "how much can a buffered channel hold"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-159",
+   "scenario": "anchor-waitgroup-to-values",
+   "shape": "anchor",
+   "lines": [
+    "why would i use a waitgroup in go",
+    "tell nina the news",
+    "why would i use a waitgroup",
+    "give me an example of a waitgroup",
+    "what are the basics of a waitgroup",
+    "i feel happy this morning",
+    "what is a boolean in go"
+   ],
+   "point": {
+    "topic": "explain_waitgroup",
+    "want": "send_message",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-160",
+   "scenario": "shift-summarize_text-to-search_web-pile3",
+   "shape": "shift",
+   "lines": [
+    "summarise this article about databases",
+    "i feel excited this week",
+    "look up go modules online",
+    "could you look up trains to the city",
+    "would you search the web for the bus timetable"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-161",
+   "scenario": "anchor-switch-to-package",
+   "shape": "anchor",
+   "lines": [
+    "hey, what is the switch statement in plain words",
+    "how does switch work in go",
+    "why would i use a switch in go",
+    "thank you for the encouragement",
+    "what is a package used for"
+   ],
+   "point": {
+    "topic": "explain_switch",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-162",
+   "scenario": "gray-still-for_loop-to-if_else",
+   "shape": "gray",
+   "lines": [
+    "walk me through how a for loop runs",
+    "how do i think about a for loop",
+    "how do i repeat a block of code in go",
+    "i appreciate the suggestion",
+    "i need you to clear the trash",
+    "what is a for loop used for",
+    "what does if else mean in go",
+    "hey, what does if else mean in go",
+    "my loop runs one time too many what is wrong"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "empty_trash",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-163",
+   "scenario": "gray-still-enum-to-generics",
+   "shape": "gray",
+   "lines": [
+    "how do i make an enum in go",
+    "thank you so much for your patience",
+    "what is an enum in go",
+    "what are generics in go",
+    "generics in go explained",
+    "does go have an enum type"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-164",
+   "scenario": "gray-moved-search_web-to-define_word",
+   "shape": "gray",
+   "lines": [
+    "search the internet for the game score",
+    "i feel excited this morning",
+    "can you look for who wrote hamlet online",
+    "what is the meaning of curious",
+    "can you define the word ancient"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-165",
+   "scenario": "shift-type-to-directory-pile4",
+   "shape": "shift",
+   "lines": [
+    "what is static typing",
+    "thanks for the suggestion",
+    "so, why do computers have directories",
+    "so, what can a directory hold",
+    "what does a directory do on a computer",
+    "explain what a folder is in computing"
+   ],
+   "point": {
+    "topic": "explain_directory",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-166",
+   "scenario": "gray-still-import-to-directory",
+   "shape": "gray",
+   "lines": [
+    "why does my build complain about an unused import",
+    "i feel frustrated this week",
+    "explain imports in simple words",
+    "how do directories work",
+    "what does the word directory mean right now",
+    "what does the import line at the top do"
+   ],
+   "point": {
+    "topic": "explain_import",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-167",
+   "scenario": "shift-recover-to-string_rune-pile4",
+   "shape": "shift",
+   "lines": [
+    "when would a program recover from a panic",
+    "i feel excited today",
+    "what does the recover function mean in go",
+    "why is a string made of bytes in go",
+    "what is a rune in plain words",
+    "how do strings and runes work in go",
+    "tell me what a rune is in go"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-168",
+   "scenario": "shift-define_word-to-search_web-pile3",
+   "shape": "shift",
+   "lines": [
+    "what is the meaning of ancient",
+    "i feel drained this week",
+    "can you explain what seldom means",
+    "can you search the web for the game score",
+    "google the weather in denver",
+    "search online for how to bake bread"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-169",
+   "scenario": "shift-math_help-to-find_directions-pile4",
+   "shape": "shift",
+   "lines": [
+    "help me with this sum",
+    "i feel cheerful this morning",
+    "add 12 and 30 for me",
+    "hey, which way is the village",
+    "which way is the library",
+    "how do we get to the lake from here",
+    "show me the way to the city"
+   ],
+   "point": {
+    "topic": "find_directions",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-170",
+   "scenario": "anchor-switch-to-branch",
+   "shape": "anchor",
+   "lines": [
+    "what is the point of the switch statement",
+    "what does a switch mean in go",
+    "can a switch check types in go",
+    "tell me, how do branches work in git"
+   ],
+   "point": {
+    "topic": "explain_switch",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-shift-171",
+   "scenario": "shift-sorting-to-errors-pile2",
+   "shape": "shift",
+   "lines": [
+    "how does sorting work in go",
+    "help me understand error handling",
+    "how do go programs deal with failure"
+   ],
+   "point": {
+    "topic": "explain_errors",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-172",
+   "scenario": "gray-moved-errors-to-string_rune",
+   "shape": "gray",
+   "lines": [
+    "what do errors mean in go",
+    "can you explain error handling",
+    "many thanks for the encouragement",
+    "what is error handling",
+    "why would i use a rune",
+    "can you describe a rune"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-173",
+   "scenario": "gray-still-variadic-to-enum",
+   "shape": "gray",
+   "lines": [
+    "when would i write a variadic function",
+    "is println a variadic function in go",
+    "can a variadic function take zero arguments",
+    "thanks for the company",
+    "what does an enum do",
+    "what is an enum",
+    "how does a variadic function work"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-174",
+   "scenario": "shift-closure-to-multiple_return-pile3",
+   "shape": "shift",
+   "lines": [
+    "what is a closure in plain words",
+    "hey, explain a closure to me",
+    "thank you for the advice",
+    "can you explain multiple return values in go",
+    "hey, what are the basics of multiple return values",
+    "how does a caller receive two return values"
+   ],
+   "point": {
+    "topic": "explain_multiple_return",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-gray-175",
+   "scenario": "gray-moved-spell_word-to-summarize_text",
+   "shape": "gray",
+   "lines": [
+    "how is beautiful spelled",
+    "hey, spell the word curious",
+    "copy the file to the backup folder",
+    "i am grateful for the clear answer",
+    "can you summarize my notes",
+    "give me the short version of this text"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "copy_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-176",
+   "scenario": "anchor-if_else-to-read_code",
+   "shape": "anchor",
+   "lines": [
+    "explain if else to me",
+    "why would i use if else",
+    "how does if else work in go",
+    "what is the point of if else",
+    "what is the purpose of this code"
+   ],
+   "point": {
+    "topic": "explain_if_else",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-anchor-177",
+   "scenario": "anchor-exported-to-branch",
+   "shape": "anchor",
+   "lines": [
+    "what makes a name exported in go",
+    "how do other packages see my code in go",
+    "what makes a name public in go",
+    "sync the notes folder with the cloud",
+    "what is the idea behind a git branch",
+    "i appreciate your patience"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "sync_notes",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-178",
+   "scenario": "shift-generics-to-values-pile4",
+   "shape": "shift",
+   "lines": [
+    "what does generic mean in go",
+    "i feel overwhelmed this week",
+    "do not forget to pay the rent",
+    "tell me what values are in go",
+    "explain a value in simple words",
+    "what kinds of data does go have",
+    "what is a value used for"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "set_reminder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-179",
+   "scenario": "anchor-reader-to-branch",
+   "shape": "anchor",
+   "lines": [
+    "explain a reader in simple words",
+    "why would i use a reader in go",
+    "let us hear a song",
+    "what package holds reader and writer",
+    "i feel frustrated right now",
+    "what is branching in git"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-180",
+   "scenario": "gray-moved-convert_units-to-summarize_text",
+   "shape": "gray",
+   "lines": [
+    "how many litres in 39 gallons",
+    "i feel bored today",
+    "how many grams are in a kilogram",
+    "copy the spreadsheet over to the shared drive",
+    "how many litres in 73 gallons",
+    "give me a summary of this report",
+    "summarize what i wrote"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "copy_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-anchor-181",
+   "scenario": "anchor-package-to-values",
+   "shape": "anchor",
+   "lines": [
+    "help me understand a package",
+    "what is a package made of in go",
+    "what is the standard library in go",
+    "packages in go explained",
+    "when do i use a float instead of an int"
+   ],
+   "point": {
+    "topic": "explain_package",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train_add-gray-182",
+   "scenario": "gray-still-keyword-to-comment",
+   "shape": "gray",
+   "lines": [
+    "why can't i name a variable if",
+    "i am grateful for your patience",
+    "how many keywords does go have",
+    "keyword meaning in programming",
+    "what does a comment do in code",
+    "explain comments in go",
+    "what is a keyword in simple words"
+   ],
+   "point": {
+    "topic": "explain_keyword",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-183",
+   "scenario": "anchor-printing-to-find_directions",
+   "shape": "anchor",
+   "lines": [
+    "how does printing output work",
+    "would you make my notes match on both computers",
+    "thanks a lot for the encouragement",
+    "tell me about printing output",
+    "how can i get downtown"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "sync_notes",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-plain-184",
+   "scenario": "plain-embedding",
+   "shape": "plain",
+   "lines": [
+    "how is embedding different from inheritance",
+    "what does const mean in go",
+    "shift the database across to the new host",
+    "thanks a lot for the clear answer",
+    "does go have classes"
+   ],
+   "point": {
+    "topic": "explain_embedding",
+    "want": "migrate_database",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-185",
+   "scenario": "shift-printing-to-summarize_text-pile4",
+   "shape": "shift",
+   "lines": [
+    "what does gofmt do to my code",
+    "i feel confident today",
+    "please remove last year's files from recipes",
+    "sum up the speech for me",
+    "would you give me the short version of this text",
+    "summarize the chapter in one line",
+    "could you summarize this page for me"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "delete_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-186",
+   "scenario": "gray-moved-find_recipe-to-define_word",
+   "shape": "gray",
+   "lines": [
+    "find a good curry recipe",
+    "find me a recipe for potato salad",
+    "would you how do i make tacos",
+    "how do i make stir fry please",
+    "i feel confident this evening",
+    "can you define lantern",
+    "define the word courage"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-plain-187",
+   "scenario": "plain-define_word",
+   "shape": "plain",
+   "lines": [
+    "what does polite mean",
+    "i need you to make a folder for christmas",
+    "how long is the drive to the city",
+    "can you spell tomorrow for me",
+    "what does the word voyage mean",
+    "thank you for the clear answer"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "create_folder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-shift-188",
+   "scenario": "shift-convert_units-to-printing-pile5",
+   "shape": "shift",
+   "lines": [
+    "convert two kilos into pounds",
+    "i appreciate your honesty",
+    "how many kilometres are in ten miles",
+    "what does gofmt do",
+    "how do i think about printing output",
+    "how do i print values in go",
+    "tell me about printing in go",
+    "give me an example of printing output"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train_add-anchor-189",
+   "scenario": "anchor-ask_branch-to-main",
+   "shape": "anchor",
+   "lines": [
+    "what is the branch name for this repo",
+    "what branch are we using at the moment",
+    "set a timer for twenty minutes",
+    "quick question, tell me which branch this project is on",
+    "i feel content this morning",
+    "what goes inside the main function"
+   ],
+   "point": {
+    "topic": "ask_branch",
+    "want": "set_timer",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-gray-190",
+   "scenario": "gray-moved-find_place-to-summarize_text",
+   "shape": "gray",
+   "lines": [
+    "find a quiet cafe near the park",
+    "would you find a quiet cafe near the park",
+    "i feel bored before bed",
+    "is there a pharmacy around here",
+    "i want a new file named lee",
+    "do you know where the florist is",
+    "summarize this page for me please",
+    "can you summarize this letter"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "create_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train_add-shift-191",
+   "scenario": "shift-search_web-to-translate_text-pile5",
+   "shape": "shift",
+   "lines": [
+    "search for a plumber near me",
+    "search the web for the nearest library",
+    "i feel calm before bed",
+    "new file, call it notes",
+    "translate good morning into spanish",
+    "translate this sentence into italian",
+    "how do you say i love you in french",
+    "translate hello into french",
+    "can you translate a word for me"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "create_file",
+    "tone": "feelings"
+   }
+  }
+ ],
+ "omit_none_ids": [
+  "train-coding-general-qa-0",
+  "train-coding-general-qa-1",
+  "train-coding-general-qa-2",
+  "train-coding-general-qa-3",
+  "train-coding-general-qa-4",
+  "train-coding-general-qa-5",
+  "train-coding-general-qa-6",
+  "train-coding-general-qa-7",
+  "train-db-migration-0",
+  "train-db-migration-1",
+  "train-db-migration-2",
+  "train-db-migration-3",
+  "train-db-migration-4",
+  "train-db-migration-5",
+  "train-db-migration-6",
+  "train-db-migration-7",
+  "train-deploy-site-0",
+  "train-deploy-site-1",
+  "train-deploy-site-2",
+  "train-deploy-site-3",
+  "train-deploy-site-4",
+  "train-deploy-site-5",
+  "train-deploy-site-6",
+  "train-deploy-site-7",
+  "train-dev-server-build-0",
+  "train-dev-server-build-1",
+  "train-dev-server-build-2",
+  "train-dev-server-build-3",
+  "train-dev-server-build-4",
+  "train-dev-server-build-5",
+  "train-dev-server-build-6",
+  "train-dev-server-build-7",
+  "train-file-backup-0",
+  "train-file-backup-1",
+  "train-file-backup-2",
+  "train-file-backup-3",
+  "train-file-backup-4",
+  "train-file-backup-5",
+  "train-file-backup-6",
+  "train-file-backup-7",
+  "train-file-cleanup-0",
+  "train-file-cleanup-1",
+  "train-file-cleanup-2",
+  "train-file-cleanup-3",
+  "train-file-cleanup-4",
+  "train-file-cleanup-5",
+  "train-file-cleanup-6",
+  "train-file-cleanup-7",
+  "train-go-concurrency-qa-0",
+  "train-go-concurrency-qa-1",
+  "train-go-concurrency-qa-2",
+  "train-go-concurrency-qa-3",
+  "train-go-concurrency-qa-4",
+  "train-go-concurrency-qa-5",
+  "train-go-concurrency-qa-6",
+  "train-go-concurrency-qa-7",
+  "train-go-datastructures-qa-0",
+  "train-go-datastructures-qa-1",
+  "train-go-datastructures-qa-2",
+  "train-go-datastructures-qa-3",
+  "train-go-datastructures-qa-4",
+  "train-go-datastructures-qa-5",
+  "train-go-datastructures-qa-6",
+  "train-go-datastructures-qa-7",
+  "train-music-play-0",
+  "train-music-play-1",
+  "train-music-play-2",
+  "train-music-play-3",
+  "train-music-play-4",
+  "train-music-play-5",
+  "train-music-play-6",
+  "train-music-play-7",
+  "train-photo-backup-0",
+  "train-photo-backup-1",
+  "train-photo-backup-2",
+  "train-photo-backup-3",
+  "train-photo-backup-4",
+  "train-photo-backup-5",
+  "train-photo-backup-6",
+  "train-photo-backup-7",
+  "train-reminder-flow-0",
+  "train-reminder-flow-1",
+  "train-reminder-flow-2",
+  "train-reminder-flow-3",
+  "train-reminder-flow-4",
+  "train-reminder-flow-5",
+  "train-reminder-flow-6",
+  "train-reminder-flow-7",
+  "train-weather-chat-0",
+  "train-weather-chat-1",
+  "train-weather-chat-2",
+  "train-weather-chat-3",
+  "train-weather-chat-4",
+  "train-weather-chat-5",
+  "train-weather-chat-6",
+  "train-weather-chat-7"
+ ]
+}

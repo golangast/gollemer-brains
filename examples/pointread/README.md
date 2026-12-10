@@ -122,6 +122,79 @@ It approximates the rule; it does not beat declaring
 it. Per-conversation detail: anchor2-results.json
 (120-epoch run).
 
+## Improvement round — levers, measured one at a time
+
+Dev is round 2's fresh-new 42. Keep rule, declared before
+tuning: keep a lever if dev all-three improves, or dev
+tone improves by at least 2 with all-three not regressing.
+A new 42-conversation fresh holdout (14 anchor / 14 shift /
+6 gray / 8 plain; tone 14 none / 14 feelings / 14 thanks)
+was generated and frozen before tuning (canonical md5
+8215ae8b7a35437617f9dfb922ccff12), with zero line overlap
+against training, dev, and prior holdouts.
+
+Dev, trained topic/want/tone/all-three:
+
+- step 0, round-2 recipe: 28/39/34/19; invalid slots 3.
+- A, augmentation and synonyms off: 31/40/37/26;
+  invalid slots 0. **Kept.**
+- B, balanced data on top of A: 30/41/36/25;
+  invalid slots 0. **Dropped** — all-three and tone both
+  regressed from A.
+- C, confidence-bucketed tokens on top of A:
+  23/27/31/14; invalid slots 0. **Dropped.**
+- D, slot discipline: **skipped.** A already eliminated
+  invented-want/invalid-slot errors on dev; its two want
+  misses were `none` for a declared want.
+
+Lever B added 192 conversations (48 anchor, 64 shift with
+16 each at B-pile sizes 2–5, 64 gray split 32 still-A /
+32 moved-to-B, 16 plain; tones 24 none / 72 feelings /
+96 thanks) and omitted 96 majority-tone originals. The
+balanced selection was 464 conversations with tones
+180 none / 161 feelings / 123 thanks. Subject/want lines
+came from unused pairs lines; feelings/thanks pools were
+exhausted, so tone lines are hand-written templates, with
+different phrasing families in fresh and training data.
+Points were declared by scenario intent.
+
+Lever C rendered reads as `label@low|med|high`. Cuts were
+tertiles of the 1,789 noted-read confidences in the
+round-2 training selection: low < 0.8019, med < 0.9271,
+high >= 0.9271 (min 0.0769, max 1.5000). Tripling the
+stream vocabulary made the read much worse, not better.
+
+Final model is step 0 + A only
+(pointbrain-improve-a.gob, best loss 0.019845).
+Trained vs anchored ledger:
+
+- new fresh 42: topic 14 vs 33, want 26 vs 42,
+  tone 18 vs 19, all-three 4 vs 15; invalid slots 23.
+  Subset all-three: anchor 1 vs 6, shift 0 vs 5,
+  gray 1 vs 1, plain 2 vs 3.
+- dev 42: topic 31 vs 27, want 40 vs 41,
+  tone 37 vs 41, all-three 26 vs 25; invalid slots 0.
+- holdout62: topic 62 vs 61, want 62 vs 61,
+  tone 60 vs 62, all-three 60 vs 60.
+
+The fresh set is a warning about distribution, not just a
+score: 24 of its 71 stream labels never appeared in the
+training pairs, 9 declared topics were unseen labels, and
+23 of 28 conversations with declared non-none tone had no
+feelings/thanks read in the stream at all. The ledger's
+tone score fell to 19/42 for the same reason. But the
+comparison still stands: the tally copies unseen labels
+by construction, while the trained read often cannot,
+including five raw outputs of just `topic`. Augmentation
+off closed and slightly reversed the six-conversation dev
+gap; it did not close the gap on genuinely fresh labels.
+Declaring the rule remains the better form.
+
+John's arc raw output:
+`topic explain_http_server want start-dev-server tone feelings`
+Demo2 raw output:
+`topic explain_map want none tone none`
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -135,3 +208,10 @@ it. Per-conversation detail: anchor2-results.json
 - pointpairs-anchor.jsonl — round-2 training pairs (emit)
 - pointbrain-anchor.gob — the round-2 trained read (gitignored, like pointbrain.gob)
 - anchor2-results.json — round-2 scoring detail
+- gen_improve_conversations.py — improvement-round generator
+- improve-fresh-holdout.json — frozen final fresh holdout
+- improve-conversations.json — lever-B additions + omissions
+- pointpairs-improve-*.jsonl — improvement training pairs
+- pointbrain-improve-*.gob — lever models (gitignored)
+- improve-*-dev.json — per-lever dev scoring detail
+- improve-final-results.json — final scoring detail

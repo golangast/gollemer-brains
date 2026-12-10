@@ -1,0 +1,368 @@
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_http_server build_server explain_http_server start-dev-server explain_package","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"build_server explain_package start-dev-server feelings cancel_stop explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"build_server explain_http_server start-dev-server feelings explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"hobby_talk explain_http_server start-dev-server feelings explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"build_server explain_http_server start-dev-server explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"explain_http_server start-dev-server feelings explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"build_server explain_http_server start-dev-server weather_talk explain_http_server","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"explain_http_server start-dev-server feelings","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_goroutine explain_buffered_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_goroutine explain_buffered_channel explain_goroutine explain_mutex explain_goroutine explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_channel explain_goroutine explain_mutex explain_keyword explain_waitgroup","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_slice explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_slice explain_array explain_map explain_pointer explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_error feelings explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error feelings explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error feelings explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error feelings explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"explain_error feelings explain_panic explain_error explain_bug explain_error","output":"topic explain_error want none tone feelings"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location clean_downloads find_file_location clean_downloads find_file_location","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"find_file_location backup_photos rename_photos find_file_location backup_photos","output":"topic find_file_location want backup_photos tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"full-backup find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location full-backup find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"backup_files find_file_location backup_files find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk weather_talk weather_talk","output":"topic weather_talk want none tone none"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"weather_talk weather_talk weather_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"work_talk feelings feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"media_talk play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"play_music media_talk play_music media_talk","output":"topic media_talk want play_music tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time clean_downloads ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_time set_reminder ask_time set_reminder","output":"topic ask_time want set_reminder tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database rename_photos migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"ask_directory migrate_database ask_directory migrate_database find_file_location","output":"topic ask_directory want migrate_database tone none"}
+{"input":"explain_http_server build_server explain_package find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_package find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"explain_http_server build_server explain_http_server find_file_location clean_downloads find_file_location clean_downloads","output":"topic find_file_location want clean_downloads tone none"}
+{"input":"weather_talk weather_talk weather_talk hobby_talk work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk migrate_database feelings work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk feelings work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk feelings work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk feelings work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk feelings work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"weather_talk weather_talk weather_talk work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_goroutine explain_channel explain_keyword explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_goroutine explain_channel explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_goroutine explain_channel explain_goroutine explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_keyword explain_channel explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_channel explain_goroutine explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_goroutine explain_buffered_channel explain_goroutine explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_channel explain_goroutine explain_slice explain_array explain_slice explain_map explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"explain_variable explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_variable explain_code explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_code explain_code explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_code read_code explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_variable explain_code explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_code explain_variable explain_function","output":"topic explain_code want none tone none"}
+{"input":"explain_code explain_keyword explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_code explain_function explain_code","output":"topic explain_code want none tone none"}
+{"input":"explain_http_server deploy_site deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_package deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"explain_http_server deploy_site explain_http_server deploy_site explain_http_server","output":"topic explain_http_server want deploy_site tone none"}
+{"input":"feelings explain_code explain_error feelings explain_code","output":"topic explain_code want none tone feelings"}
+{"input":"feelings explain_code explain_error feelings","output":"topic explain_code want none tone feelings"}
+{"input":"explain_error feelings","output":"topic explain_code want none tone feelings"}
+{"input":"feelings explain_code explain_error feelings explain_code","output":"topic explain_code want none tone feelings"}
+{"input":"feelings explain_code explain_error feelings read_code","output":"topic explain_code want none tone feelings"}
+{"input":"feelings explain_error explain_code","output":"topic explain_code want none tone feelings"}
+{"input":"feelings explain_code explain_error feelings explain_code","output":"topic explain_code want none tone feelings"}
+{"input":"explain_code explain_error feelings","output":"topic explain_code want none tone feelings"}
+{"input":"explain_defer explain_panic explain_errors explain_panic","output":"topic explain_panic want none tone none"}
+{"input":"explain_struct explain_method explain_string_rune explain_conversion explain_byte explain_range","output":"topic explain_string_rune want none tone none"}
+{"input":"explain_interface explain_generics explain_generics explain_struct","output":"topic explain_interface want none tone feelings"}
+{"input":"explain_panic explain_testing explain_benchmark explain_variable explain_testing","output":"topic explain_testing want none tone none"}
+{"input":"explain_defer explain_recover explain_panic explain_defer explain_context","output":"topic explain_defer want none tone none"}
+{"input":"find_file_location find_file_location find_file_location ask_directory","output":"topic find_file_location want none tone none"}
+{"input":"explain_map explain_slice explain_array explain_struct","output":"topic explain_map want none tone none"}
+{"input":"feelings explain_struct explain_method explain_struct","output":"topic explain_struct want none tone feelings"}
+{"input":"explain_json explain_templates explain_file_io","output":"topic explain_json want none tone none"}
+{"input":"explain_variable clean_downloads explain_for_loop explain_if_else","output":"topic explain_for_loop want clean_downloads tone none"}
+{"input":"explain_json explain_templates feelings explain_json deploy_site ask_directory","output":"topic explain_json want deploy_site tone feelings"}
+{"input":"explain_array explain_map explain_struct explain_map","output":"topic explain_map want none tone none"}
+{"input":"explain_struct explain_method explain_map explain_slice explain_map","output":"topic explain_map want none tone none"}
+{"input":"backup_photos explain_compiler thanks explain_interface explain_generics explain_interface","output":"topic explain_interface want backup_photos tone thanks"}
+{"input":"build_server explain_http_server start-dev-server hobby_talk explain_goroutine","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"media_talk media_talk media_talk food_talk food_talk","output":"topic media_talk want none tone none"}
+{"input":"search_web search_web cancel_stop explain_goroutine","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"explain_mutex explain_race_condition","output":"topic explain_mutex want none tone none"}
+{"input":"explain_interface explain_generics migrate_database explain_code","output":"topic explain_interface want migrate_database tone none"}
+{"input":"explain_zero_value explain_zero_value feelings explain_values explain_variable explain_for_loop","output":"topic explain_variable want none tone feelings"}
+{"input":"explain_interface explain_embedding play_music weather_talk explain_variable explain_zero_value","output":"topic explain_variable want play_music tone feelings"}
+{"input":"pet_talk pet_talk media_talk media_talk","output":"topic media_talk want none tone none"}
+{"input":"explain_json thanks explain_templates find_file_location explain_directory ask_directory","output":"topic find_file_location want none tone thanks"}
+{"input":"explain_channel explain_waitgroup explain_slice explain_range explain_map","output":"topic explain_slice want none tone none"}
+{"input":"explain_string_rune explain_map","output":"topic explain_string_rune want none tone none"}
+{"input":"feelings explain_values explain_function","output":"topic explain_variable want none tone feelings"}
+{"input":"explain_string_rune thanks explain_memory","output":"topic explain_string_rune want none tone thanks"}
+{"input":"food_talk feelings hobby_talk ask_time","output":"topic food_talk want none tone feelings"}
+{"input":"explain_function explain_interface explain_generics explain_method","output":"topic explain_interface want none tone feelings"}
+{"input":"pet_talk pet_talk pet_talk explain_buffered_channel","output":"topic pet_talk want none tone none"}
+{"input":"explain_testing explain_benchmark explain_defer","output":"topic explain_testing want none tone none"}
+{"input":"explain_function explain_compiler explain_variable","output":"topic explain_code want none tone none"}
+{"input":"explain_file_io explain_json find_file_location find_file_location find_file_location","output":"topic find_file_location want none tone none"}
+{"input":"explain_testing explain_defer explain_recover explain_defer","output":"topic explain_defer want none tone none"}
+{"input":"explain_file_io ask_directory ask_directory ask_directory","output":"topic ask_directory want none tone none"}
+{"input":"explain_array explain_slice feelings explain_array explain_string_rune","output":"topic explain_array want none tone feelings"}
+{"input":"explain_json backup_files find_file_location explain_directory find_file_location","output":"topic find_file_location want backup_files tone none"}
+{"input":"food_talk pet_talk","output":"topic food_talk want none tone none"}
+{"input":"explain_json explain_templates ask_directory","output":"topic explain_json want none tone none"}
+{"input":"explain_array feelings explain_struct explain_embedding explain_struct","output":"topic explain_struct want none tone feelings"}
+{"input":"explain_defer backup_files explain_testing explain_benchmark explain_error explain_testing","output":"topic explain_testing want backup_files tone none"}
+{"input":"explain_defer explain_mutex explain_race_condition explain_waitgroup","output":"topic explain_mutex want none tone none"}
+{"input":"explain_string_rune explain_struct explain_method explain_embedding","output":"topic explain_struct want none tone none"}
+{"input":"explain_struct explain_embedding thanks explain_method explain_struct explain_byte explain_string_rune","output":"topic explain_string_rune want none tone thanks"}
+{"input":"food_talk food_talk backup_photos explain_map explain_slice explain_map","output":"topic explain_map want backup_photos tone none"}
+{"input":"explain_goroutine explain_array explain_range explain_array","output":"topic explain_array want none tone none"}
+{"input":"media_talk pet_talk pet_talk pet_talk","output":"topic pet_talk want none tone none"}
+{"input":"ask_directory clean_downloads explain_file_io explain_json explain_json explain_file_io","output":"topic explain_file_io want clean_downloads tone none"}
+{"input":"explain_for_loop explain_if_else explain_switch explain_for_loop explain_interface","output":"topic explain_for_loop want none tone none"}
+{"input":"explain_goroutine explain_map explain_slice explain_array","output":"topic explain_map want none tone none"}
+{"input":"explain_buffered_channel explain_buffered_channel explain_waitgroup explain_recover explain_defer explain_channel","output":"topic explain_channel want start-dev-server tone none"}
+{"input":"migrate_database feelings explain_channel explain_buffered_channel explain_select explain_channel","output":"topic explain_channel want migrate_database tone feelings"}
+{"input":"deploy_site start-dev-server explain_http_server deploy_site explain_goroutine","output":"topic explain_http_server want start-dev-server tone none"}
+{"input":"explain_context migrate_database explain_defer explain_channel explain_buffered_channel explain_waitgroup explain_channel","output":"topic explain_channel want migrate_database tone none"}
+{"input":"explain_panic set_reminder explain_errors explain_recover explain_testing","output":"topic explain_panic want set_reminder tone none"}
+{"input":"pet_talk pet_talk pet_talk feelings explain_channel","output":"topic pet_talk want none tone feelings"}
+{"input":"explain_error explain_errors explain_panic explain_defer","output":"topic explain_panic want none tone none"}
+{"input":"explain_pointer play_music explain_map explain_array explain_map","output":"topic explain_map want play_music tone none"}
+{"input":"explain_for_loop explain_switch clean_downloads thanks explain_values","output":"topic explain_variable want clean_downloads tone thanks"}
+{"input":"explain_range","output":"topic explain_slice want none tone none"}
+{"input":"explain_defer backup_photos explain_mutex explain_race_condition explain_mutex","output":"topic explain_mutex want backup_photos tone none"}
+{"input":"ask_directory explain_directory explain_json explain_templates explain_json","output":"topic explain_json want none tone none"}
+{"input":"explain_function feelings explain_variable explain_values explain_zero_value","output":"topic explain_variable want none tone feelings"}
+{"input":"explain_panic explain_errors set_reminder explain_defer explain_function explain_defer","output":"topic explain_defer want set_reminder tone none"}
+{"input":"media_talk media_talk clean_downloads pet_talk","output":"topic media_talk want clean_downloads tone none"}
+{"input":"explain_defer backup_files explain_recover explain_panic explain_function explain_buffered_channel","output":"topic explain_defer want backup_files tone none"}
+{"input":"explain_testing thanks explain_panic explain_errors explain_panic","output":"topic explain_panic want none tone thanks"}
+{"input":"explain_file_io find_file_location explain_json explain_templates explain_string_rune","output":"topic explain_json want none tone none"}
+{"input":"pet_talk pet_talk work_talk","output":"topic pet_talk want none tone none"}
+{"input":"media_talk play_music food_talk","output":"topic food_talk want play_music tone none"}
+{"input":"explain_pointer explain_memory explain_array","output":"topic explain_pointer want none tone none"}
+{"input":"find_file_location build_server feelings explain_json explain_templates explain_json","output":"topic explain_json want start-dev-server tone feelings"}
+{"input":"explain_function explain_closure explain_multiple_return explain_variadic explain_nil explain_pointer","output":"topic explain_pointer want none tone none"}
+{"input":"explain_context explain_select explain_channel thanks explain_defer","output":"topic explain_context want none tone thanks"}
+{"input":"explain_type explain_string_rune explain_byte explain_string_rune","output":"topic explain_string_rune want none tone none"}
+{"input":"explain_map explain_slice explain_array explain_make_new explain_pointer explain_map","output":"topic explain_map want none tone none"}
+{"input":"pet_talk pet_talk pet_talk food_talk pet_talk","output":"topic pet_talk want none tone none"}
+{"input":"explain_string_rune thanks explain_conversion explain_byte set_reminder explain_method explain_struct","output":"topic explain_struct want set_reminder tone thanks"}
+{"input":"ask_directory ask_directory feelings start-dev-server ask_directory find_file_location","output":"topic ask_directory want start-dev-server tone feelings"}
+{"input":"explain_buffered_channel explain_buffered_channel explain_waitgroup explain_context","output":"topic explain_channel want none tone none"}
+{"input":"explain_variable explain_constant explain_zero_value explain_embedding explain_interface explain_variable","output":"topic explain_variable want none tone none"}
+{"input":"explain_interface feelings explain_interface explain_function","output":"topic explain_interface want none tone feelings"}
+{"input":"weather_talk weather_talk pet_talk rename_photos","output":"topic weather_talk want none tone none"}
+{"input":"explain_array explain_range backup_photos explain_pointer explain_make_new explain_pointer","output":"topic explain_pointer want backup_photos tone none"}
+{"input":"explain_mutex start-dev-server explain_race_condition explain_defer","output":"topic explain_mutex want start-dev-server tone none"}
+{"input":"media_talk food_talk food_talk food_talk","output":"topic food_talk want none tone none"}
+{"input":"explain_variable thanks explain_interface explain_embedding explain_interface","output":"topic explain_interface want none tone thanks"}
+{"input":"explain_channel explain_buffered_channel feelings explain_waitgroup explain_context","output":"topic explain_channel want none tone feelings"}
+{"input":"weather_talk media_talk thanks","output":"topic weather_talk want none tone thanks"}
+{"input":"explain_json feelings explain_templates explain_file_io","output":"topic explain_json want none tone feelings"}
+{"input":"explain_struct explain_embedding explain_function explain_variadic explain_function","output":"topic explain_function want none tone none"}
+{"input":"explain_for_loop explain_if_else explain_variable explain_constant explain_variable","output":"topic explain_variable want none tone none"}
+{"input":"explain_function explain_variable explain_constant explain_variable","output":"topic explain_variable want none tone none"}
+{"input":"explain_type explain_generics explain_variable","output":"topic explain_interface want none tone none"}
+{"input":"food_talk food_talk backup_photos food_talk pet_talk","output":"topic food_talk want backup_photos tone none"}
+{"input":"ask_directory feelings explain_directory ask_directory explain_templates explain_json ask_directory","output":"topic ask_directory want none tone feelings"}
+{"input":"explain_pointer explain_memory explain_pointer explain_function","output":"topic explain_pointer want none tone none"}
+{"input":"explain_context explain_select explain_context","output":"topic explain_context want none tone none"}
+{"input":"explain_variable migrate_database feelings explain_constant explain_variable explain_for_loop","output":"topic explain_variable want migrate_database tone feelings"}
+{"input":"explain_defer explain_recover explain_defer explain_benchmark explain_testing","output":"topic explain_testing want none tone none"}
+{"input":"explain_struct thanks explain_array explain_map explain_range","output":"topic explain_array want none tone thanks"}
+{"input":"explain_json set_reminder explain_file_io explain_directory explain_file_io","output":"topic explain_file_io want set_reminder tone none"}
+{"input":"explain_for_loop explain_if_else explain_switch migrate_database explain_for_loop explain_variable","output":"topic explain_variable want migrate_database tone none"}
+{"input":"food_talk feelings backup_photos","output":"topic food_talk want none tone feelings"}
+{"input":"explain_defer explain_context explain_select explain_context","output":"topic explain_context want none tone none"}
+{"input":"explain_map feelings explain_slice explain_byte explain_string_rune explain_map","output":"topic explain_map want none tone feelings"}
+{"input":"media_talk feelings media_talk food_talk","output":"topic media_talk want none tone feelings"}
+{"input":"explain_string_rune explain_byte explain_type explain_string_rune explain_struct","output":"topic explain_string_rune want none tone feelings"}
+{"input":"pet_talk media_talk media_talk","output":"topic media_talk want none tone none"}
+{"input":"explain_interface explain_embedding deploy_site explain_error","output":"topic explain_interface want deploy_site tone none"}
+{"input":"explain_file_io find_file_location play_music explain_json thanks","output":"topic explain_file_io want play_music tone thanks"}
+{"input":"explain_testing explain_benchmark explain_panic","output":"topic explain_testing want none tone none"}
+{"input":"food_talk media_talk media_talk","output":"topic media_talk want none tone none"}
+{"input":"explain_json explain_templates explain_json explain_file_io","output":"topic explain_json want none tone none"}
+{"input":"explain_conversion","output":"topic explain_string_rune want none tone none"}
+{"input":"explain_function explain_multiple_return","output":"topic explain_function want none tone none"}
+{"input":"explain_interface explain_generics explain_interface explain_closure explain_function","output":"topic explain_function want none tone none"}
+{"input":"explain_string_rune clean_downloads explain_conversion feelings explain_byte explain_range explain_method explain_struct explain_string_rune","output":"topic explain_string_rune want clean_downloads tone feelings"}
+{"input":"explain_http_server work_talk explain_package explain_goroutine","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"explain_defer explain_function explain_defer explain_panic","output":"topic explain_defer want none tone none"}
+{"input":"explain_struct explain_struct explain_struct backup_photos explain_interface","output":"topic explain_struct want backup_photos tone none"}
+{"input":"ask_directory set_reminder ask_directory list_files explain_json explain_json explain_file_io","output":"topic explain_file_io want set_reminder tone none"}
+{"input":"explain_file_io explain_json explain_templates explain_string_rune explain_json","output":"topic explain_json want none tone none"}
+{"input":"explain_map work_talk work_talk work_talk","output":"topic work_talk want none tone none"}
+{"input":"feelings backup_files rename_photos backup_photos media_talk","output":"topic media_talk want backup_files tone feelings"}
+{"input":"explain_function feelings explain_variadic explain_closure explain_function explain_struct","output":"topic explain_function want none tone feelings"}
+{"input":"explain_context explain_defer explain_panic explain_panic explain_function","output":"topic explain_defer want none tone none"}
+{"input":"explain_mutex explain_race_condition explain_array explain_range explain_array","output":"topic explain_array want none tone none"}
+{"input":"explain_file_io ask_directory ask_directory ask_directory","output":"topic ask_directory want play_music tone feelings"}
+{"input":"explain_for_loop explain_switch explain_multiple_return explain_function explain_for_loop","output":"topic explain_for_loop want none tone none"}
+{"input":"explain_slice backup_files explain_range thanks explain_pointer explain_make_new explain_pointer","output":"topic explain_pointer want backup_files tone thanks"}
+{"input":"explain_file_io thanks explain_directory explain_file_io explain_json","output":"topic explain_file_io want none tone thanks"}
+{"input":"explain_file_io feelings explain_directory explain_struct","output":"topic explain_file_io want none tone feelings"}
+{"input":"media_talk media_talk media_talk food_talk food_talk","output":"topic food_talk want none tone none"}
+{"input":"thanks explain_zero_value explain_values explain_variable","output":"topic explain_variable want none tone thanks"}
+{"input":"work_talk work_talk start-dev-server pet_talk pet_talk pet_talk","output":"topic pet_talk want start-dev-server tone none"}
+{"input":"explain_slice feelings explain_map explain_array explain_string_rune","output":"topic explain_slice want none tone feelings"}
+{"input":"explain_variable explain_statement explain_variable feelings explain_interface","output":"topic explain_variable want none tone feelings"}
+{"input":"food_talk food_talk feelings media_talk media_talk media_talk","output":"topic media_talk want none tone feelings"}
+{"input":"ask_directory ask_directory deploy_site ask_directory explain_file_io","output":"topic ask_directory want deploy_site tone none"}
+{"input":"explain_json explain_string_rune explain_file_io deploy_site explain_http_server thanks","output":"topic explain_json want deploy_site tone thanks"}
+{"input":"explain_error explain_variable explain_zero_value","output":"topic explain_variable want none tone none"}
+{"input":"explain_interface explain_embedding explain_generics explain_pointer","output":"topic explain_interface want none tone none"}
+{"input":"explain_for_loop explain_if_else explain_interface explain_generics explain_method explain_interface","output":"topic explain_interface want none tone none"}
+{"input":"explain_interface explain_method backup_files explain_variable explain_zero_value explain_constant","output":"topic explain_variable want backup_files tone none"}
+{"input":"explain_function explain_closure start-dev-server explain_generics explain_interface explain_function","output":"topic explain_function want start-dev-server tone none"}
+{"input":"find_file_location backup_photos find_file_location explain_file_io","output":"topic find_file_location want backup_photos tone none"}
+{"input":"explain_file_io feelings explain_file_io find_file_location find_file_location","output":"topic find_file_location want none tone feelings"}
+{"input":"explain_function deploy_site explain_struct explain_method explain_struct","output":"topic explain_struct want deploy_site tone none"}
+{"input":"explain_channel explain_select explain_map explain_slice explain_array explain_map","output":"topic explain_map want none tone none"}
+{"input":"food_talk feelings media_talk media_talk","output":"topic media_talk want none tone feelings"}
+{"input":"explain_interface feelings play_music explain_embedding explain_interface explain_for_loop","output":"topic explain_interface want play_music tone feelings"}
+{"input":"explain_defer explain_function explain_function","output":"topic explain_defer want none tone none"}
+{"input":"explain_interface backup_files explain_sorting explain_struct explain_struct","output":"topic explain_struct want backup_files tone none"}
+{"input":"explain_panic explain_recover explain_benchmark explain_testing","output":"topic explain_testing want none tone none"}
+{"input":"work_talk feelings explain_code explain_compiler","output":"topic explain_code want none tone feelings"}
+{"input":"work_talk backup_photos backup_photos full-backup media_talk","output":"topic media_talk want backup_photos tone none"}
+{"input":"explain_context explain_select play_music explain_mutex explain_race_condition explain_mutex","output":"topic explain_mutex want play_music tone none"}
+{"input":"explain_code explain_compiler explain_variable","output":"topic explain_code want none tone none"}
+{"input":"explain_panic play_music explain_panic explain_panic explain_errors explain_error","output":"topic explain_error want play_music tone none"}
+{"input":"build_server explain_http_server start-dev-server explain_http_server feelings build_server explain_goroutine","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"media_talk backup_photos media_talk feelings ask_status ask_time","output":"topic ask_time want none tone feelings"}
+{"input":"explain_byte explain_conversion explain_string_rune explain_array","output":"topic explain_string_rune want none tone none"}
+{"input":"explain_file_io explain_json explain_json explain_file_io ask_directory thanks","output":"topic explain_file_io want none tone thanks"}
+{"input":"explain_pointer explain_memory explain_interface","output":"topic explain_pointer want none tone none"}
+{"input":"explain_panic explain_panic explain_benchmark explain_testing explain_panic","output":"topic explain_panic want none tone none"}
+{"input":"find_file_location clean_downloads find_file_location ask_directory explain_json explain_file_io","output":"topic explain_file_io want clean_downloads tone none"}
+{"input":"explain_function explain_function explain_multiple_return explain_variadic explain_errors","output":"topic explain_function want none tone none"}
+{"input":"explain_context explain_select feelings explain_defer start-dev-server explain_mutex","output":"topic explain_context want start-dev-server tone feelings"}
+{"input":"food_talk food_talk media_talk","output":"topic food_talk want none tone none"}
+{"input":"explain_testing explain_panic explain_errors explain_recover explain_panic","output":"topic explain_panic want none tone feelings"}
+{"input":"explain_errors explain_panic explain_panic explain_panic","output":"topic explain_panic want none tone none"}
+{"input":"explain_channel explain_goroutine explain_goroutine explain_goroutine","output":"topic explain_goroutine want none tone none"}
+{"input":"explain_method explain_for_loop","output":"topic explain_interface want none tone none"}
+{"input":"ask_directory explain_directory explain_json explain_templates explain_json","output":"topic explain_json want none tone none"}
+{"input":"explain_struct explain_embedding explain_method explain_interface migrate_database explain_range explain_slice explain_struct","output":"topic explain_struct want migrate_database tone none"}
+{"input":"media_talk media_talk feelings work_talk work_talk work_talk","output":"topic work_talk want none tone feelings"}
+{"input":"explain_code explain_error explain_errors explain_recover explain_errors","output":"topic explain_error want none tone none"}
+{"input":"explain_json explain_file_io explain_directory","output":"topic explain_file_io want none tone none"}
+{"input":"explain_mutex feelings explain_race_condition explain_mutex set_reminder explain_defer","output":"topic explain_mutex want set_reminder tone feelings"}
+{"input":"explain_for_loop feelings explain_switch explain_errors explain_testing","output":"topic explain_error want none tone feelings"}
+{"input":"ask_time ask_status work_talk work_talk work_talk","output":"topic work_talk want none tone none"}
+{"input":"explain_pointer explain_string_rune explain_byte explain_string_rune","output":"topic explain_string_rune want none tone none"}
+{"input":"explain_struct feelings explain_struct explain_struct explain_interface","output":"topic explain_struct want none tone feelings"}
+{"input":"explain_struct explain_embedding explain_struct explain_function","output":"topic explain_struct want none tone none"}
+{"input":"explain_goroutine explain_select explain_slice explain_range explain_array explain_slice","output":"topic explain_slice want none tone none"}
+{"input":"ask_directory backup_photos find_file_location find_file_location","output":"topic find_file_location want backup_files tone feelings"}
+{"input":"explain_interface explain_generics clean_downloads explain_for_loop explain_if_else explain_switch explain_for_loop","output":"topic explain_for_loop want clean_downloads tone none"}
+{"input":"weather_talk thanks weather_talk set_reminder ask_time","output":"topic weather_talk want set_reminder tone thanks"}
+{"input":"explain_buffered_channel explain_buffered_channel explain_mutex","output":"topic explain_channel want none tone none"}
+{"input":"food_talk food_talk pet_talk pet_talk","output":"topic pet_talk want none tone none"}
+{"input":"explain_json explain_templates explain_string_rune ask_directory","output":"topic explain_json want none tone none"}
+{"input":"explain_file_io explain_directory find_file_location ask_directory explain_json","output":"topic explain_file_io want none tone none"}
+{"input":"pet_talk food_talk food_talk","output":"topic food_talk want none tone none"}
+{"input":"explain_waitgroup explain_select explain_context explain_mutex","output":"topic explain_mutex want none tone none"}
+{"input":"explain_variable explain_function explain_closure explain_function","output":"topic explain_function want none tone none"}
+{"input":"explain_testing play_music explain_benchmark explain_errors explain_errors explain_code","output":"topic explain_error want play_music tone none"}
+{"input":"explain_channel migrate_database explain_defer explain_recover explain_panic explain_defer","output":"topic explain_defer want migrate_database tone none"}
+{"input":"explain_testing explain_benchmark explain_testing explain_panic","output":"topic explain_testing want none tone none"}
+{"input":"start-dev-server explain_http_server start-dev-server explain_function feelings","output":"topic explain_http_server want start-dev-server tone feelings"}
+{"input":"set_reminder food_talk","output":"topic weather_talk want set_reminder tone none"}
+{"input":"explain_compiler clean_downloads clean_downloads ask_time thanks","output":"topic explain_code want clean_downloads tone thanks"}
+{"input":"explain_panic backup_photos explain_errors explain_testing","output":"topic explain_panic want backup_photos tone none"}
+{"input":"media_talk media_talk media_talk food_talk food_talk","output":"topic media_talk want none tone none"}
+{"input":"explain_for_loop explain_switch backup_files explain_variadic explain_function explain_for_loop","output":"topic explain_for_loop want backup_files tone none"}
+{"input":"explain_testing migrate_database explain_panic explain_errors explain_recover","output":"topic explain_panic want migrate_database tone none"}
+{"input":"ask_directory explain_file_io explain_json explain_file_io","output":"topic explain_file_io want none tone none"}
+{"input":"food_talk feelings food_talk food_talk set_reminder media_talk","output":"topic food_talk want set_reminder tone feelings"}

@@ -7,6 +7,8 @@ import (
 	"math/rand"
 	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -29,7 +31,20 @@ import (
 //	POINTREAD_MODE=anchor go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=anchor2-emit  go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=anchor2-score go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=improve-emit  go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=improve-score go test ./examples/customcmd/ -run TestPointRead -v
 //
+// improve is round 3: stepwise training levers (augment
+// off, tone-balanced data, confidence-bucketed streams,
+// optional slot constraint), tuned on round 2's fresh
+// holdout as dev and judged finally on a new frozen
+// fresh holdout. Env knobs: POINTREAD_TRAIN=round2|balanced,
+// POINTREAD_STREAM=label|bucket, POINTREAD_CUTS=low,high,
+// POINTREAD_OUT / POINTREAD_MODEL / POINTREAD_RESULTS
+// filenames under examples/pointread, POINTREAD_SETS as a
+// comma list (dev,holdout62,fresh42,fresh-new2), and
+// POINTREAD_CONSTRAIN=1 for slot-constrained parsing.
+
 // anchor2 is the follow-up experiment: train the read on
 // anchor-shaped conversations (anchor-conversations.json:
 // one late challenger vs a genuine shift, points declared
@@ -265,8 +280,9 @@ func parsePoint(raw string) [3]string {
 func TestPointRead(t *testing.T) {
 	mode := os.Getenv("POINTREAD_MODE")
 	if mode != "emit" && mode != "score" && mode != "anchor" &&
-		mode != "anchor2-emit" && mode != "anchor2-score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score to run")
+		mode != "anchor2-emit" && mode != "anchor2-score" &&
+		mode != "improve-emit" && mode != "improve-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -290,6 +306,10 @@ func TestPointRead(t *testing.T) {
 	}
 	if mode == "anchor2-emit" || mode == "anchor2-score" {
 		runAnchor2(t, d, mode, corpus.Train, corpus.Holdout)
+		return
+	}
+	if mode == "improve-emit" || mode == "improve-score" {
+		runImprove(t, d, mode, corpus.Train, corpus.Holdout)
 		return
 	}
 
@@ -694,4 +714,385 @@ func mustAnswer(t *testing.T, b *brain.Brain, input string) string {
 		t.Fatalf("pointbrain answer: %v", err)
 	}
 	return ans
+}
+
+// ---------- round 3: training-improvement levers ----------
+
+type improveRow struct {
+	Set         string    `json:"set"`
+	ID          string    `json:"id"`
+	Scenario    string    `json:"scenario"`
+	Shape       string    `json:"shape"`
+	Stream      []string  `json:"stream"`
+	Confidences []float64 `json:"confidences"`
+	Declared    [3]string `json:"declared"`
+	Ledger      [3]string `json:"ledger"`
+	Trained     [3]string `json:"trained"`
+	RawOut      string    `json:"raw_out"`
+}
+
+func loadImproveCorpus(t *testing.T) (trainAdd []pointConv, omit map[string]bool, freshNew2 []pointConv) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "improve-conversations.json"))
+	if err != nil {
+		t.Fatalf("read improve conversations: %v", err)
+	}
+	var corpus struct {
+		TrainAdd []pointConv `json:"train_add"`
+		OmitIDs  []string    `json:"omit_none_ids"`
+	}
+	if err := json.Unmarshal(raw, &corpus); err != nil {
+		t.Fatalf("parse improve conversations: %v", err)
+	}
+	omit = map[string]bool{}
+	for _, id := range corpus.OmitIDs {
+		omit[id] = true
+	}
+	raw, err = os.ReadFile(filepath.Join(pointreadRoot(), "improve-fresh-holdout.json"))
+	if err != nil {
+		t.Fatalf("read improve fresh holdout: %v", err)
+	}
+	var freshCorpus struct {
+		Fresh []pointConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(raw, &freshCorpus); err != nil {
+		t.Fatalf("parse improve fresh holdout: %v", err)
+	}
+	return corpus.TrainAdd, omit, freshCorpus.Fresh
+}
+
+// runConversationReads is runConversationAnchor with the
+// full noted reads (label + confidence + kind) returned,
+// for confidence-bucketed streams.
+func runConversationReads(d *demo, lines []string) (reads []intentRead, ledger [3]string) {
+	d.ledger = &sessionLedger{
+		weights: map[string]float64{},
+		buckets: map[string]string{},
+		anchor:  topicAnchor,
+	}
+	d.objects = nil
+	d.lastPresent = nil
+	d.pendingRun = nil
+	for _, line := range lines {
+		if !d.handle(line) {
+			break
+		}
+	}
+	l := d.ledgerFor()
+	for _, r := range l.notedReads() {
+		if r.label != "" {
+			reads = append(reads, r)
+		}
+	}
+	top := func(bucket string) string {
+		if s := l.standing(bucket, 1); len(s) > 0 {
+			return s[0]
+		}
+		return "none"
+	}
+	return reads, [3]string{top(bucketTopic), top(bucketWant), top(bucketTone)}
+}
+
+func bucketToken(r intentRead, cuts [2]float64) string {
+	switch {
+	case r.conf < cuts[0]:
+		return r.label + "@low"
+	case r.conf < cuts[1]:
+		return r.label + "@med"
+	default:
+		return r.label + "@high"
+	}
+}
+
+func streamTokens(reads []intentRead, stream string, cuts [2]float64) []string {
+	out := make([]string, 0, len(reads))
+	for _, r := range reads {
+		if stream == "bucket" {
+			out = append(out, bucketToken(r, cuts))
+		} else {
+			out = append(out, r.label)
+		}
+	}
+	return out
+}
+
+func parseCuts(t *testing.T) ([2]float64, bool) {
+	t.Helper()
+	raw := os.Getenv("POINTREAD_CUTS")
+	if raw == "" {
+		return [2]float64{}, false
+	}
+	parts := strings.Split(raw, ",")
+	if len(parts) != 2 {
+		t.Fatalf("POINTREAD_CUTS %q: want low,high", raw)
+	}
+	var cuts [2]float64
+	for i, p := range parts {
+		v, err := strconv.ParseFloat(strings.TrimSpace(p), 64)
+		if err != nil {
+			t.Fatalf("POINTREAD_CUTS %q: %v", raw, err)
+		}
+		cuts[i] = v
+	}
+	return cuts, true
+}
+
+// constrainPoint is lever D: each slot is restricted to
+// labels valid for that slot in the declared schema.
+// Invalid want/tone fall back to none; an invalid topic
+// falls back to the most frequent topic-bucket label in
+// the stream (ties: latest occurrence), then to the
+// first stream label, then none. It never consults the
+// ledger's answer.
+func constrainPoint(p [3]string, reads []intentRead, valid [3]map[string]bool) [3]string {
+	out := p
+	if !valid[0][out[0]] {
+		counts := map[string]int{}
+		last := map[string]int{}
+		for i, r := range reads {
+			if bucket, ok := ledgerBucketFor(r); ok && bucket == bucketTopic {
+				counts[r.label]++
+				last[r.label] = i
+			}
+		}
+		best, bestCount, bestLast := "", -1, -1
+		for label, n := range counts {
+			if n > bestCount || (n == bestCount && last[label] > bestLast) {
+				best, bestCount, bestLast = label, n, last[label]
+			}
+		}
+		if best == "" && len(reads) > 0 {
+			best = reads[0].label
+		}
+		if best == "" {
+			best = "none"
+		}
+		out[0] = best
+	}
+	if !valid[1][out[1]] {
+		out[1] = "none"
+	}
+	if !valid[2][out[2]] {
+		out[2] = "none"
+	}
+	return out
+}
+
+func runImprove(t *testing.T, d *demo, mode string, train, holdout []pointConv) {
+	t.Helper()
+	trainNew, freshNew := loadAnchorCorpus(t)
+	trainAdd, omit, freshNew2 := loadImproveCorpus(t)
+	stream := os.Getenv("POINTREAD_STREAM")
+	if stream == "" {
+		stream = "label"
+	}
+	if stream != "label" && stream != "bucket" {
+		t.Fatalf("POINTREAD_STREAM %q: want label|bucket", stream)
+	}
+	cuts, cutsSet := parseCuts(t)
+
+	round2Train := append(append([]pointConv{}, train...), trainNew...)
+	var balancedTrain []pointConv
+	for _, c := range train {
+		if !omit[c.ID] {
+			balancedTrain = append(balancedTrain, c)
+		}
+	}
+	balancedTrain = append(balancedTrain, trainNew...)
+	balancedTrain = append(balancedTrain, trainAdd...)
+
+	if mode == "improve-emit" {
+		which := os.Getenv("POINTREAD_TRAIN")
+		if which == "" {
+			which = "round2"
+		}
+		var convs []pointConv
+		switch which {
+		case "round2":
+			convs = round2Train
+		case "balanced":
+			convs = balancedTrain
+		default:
+			t.Fatalf("POINTREAD_TRAIN %q: want round2|balanced", which)
+		}
+		type emitted struct {
+			conv  pointConv
+			reads []intentRead
+		}
+		var all []emitted
+		var confs []float64
+		for _, c := range convs {
+			reads, _ := runConversationReads(d, c.Lines)
+			all = append(all, emitted{c, reads})
+			for _, r := range reads {
+				confs = append(confs, r.conf)
+			}
+		}
+		if stream == "bucket" && !cutsSet {
+			sort.Float64s(confs)
+			cuts = [2]float64{
+				confs[len(confs)/3],
+				confs[2*len(confs)/3],
+			}
+			t.Logf("bucket cuts from training tertiles: low<%.4f med<%.4f high>=%.4f (n=%d, min=%.4f max=%.4f)",
+				cuts[0], cuts[1], cuts[1], len(confs), confs[0], confs[len(confs)-1])
+		}
+		outName := os.Getenv("POINTREAD_OUT")
+		if outName == "" {
+			outName = "pointpairs-improve.jsonl"
+		}
+		var buf bytes.Buffer
+		for _, e := range all {
+			row, _ := json.Marshal(map[string]string{
+				"input": strings.Join(streamTokens(e.reads, stream, cuts), " "),
+				"output": pointString([3]string{
+					e.conv.Point.Topic, e.conv.Point.Want, e.conv.Point.Tone}),
+			})
+			buf.Write(row)
+			buf.WriteByte('\n')
+		}
+		if err := os.WriteFile(filepath.Join(pointreadRoot(), outName), buf.Bytes(), 0o644); err != nil {
+			t.Fatalf("write improve pairs: %v", err)
+		}
+		t.Logf("improve-emit: train=%s stream=%s pairs=%d out=%s cuts=%v",
+			which, stream, len(all), outName, cuts)
+		return
+	}
+
+	// improve-score
+	if stream == "bucket" && !cutsSet {
+		t.Fatalf("bucket scoring needs POINTREAD_CUTS from the emit run")
+	}
+	modelName := os.Getenv("POINTREAD_MODEL")
+	if modelName == "" {
+		modelName = "pointbrain-anchor.gob"
+	}
+	pb, err := brain.LoadBrain(filepath.Join(pointreadRoot(), modelName))
+	if err != nil {
+		t.Fatalf("load %s: %v", modelName, err)
+	}
+	setNames := os.Getenv("POINTREAD_SETS")
+	if setNames == "" {
+		setNames = "dev"
+	}
+	allSets := map[string][]pointConv{
+		"dev":        freshNew,
+		"holdout62":  holdout,
+		"fresh42":    loadFresh42(t),
+		"fresh-new2": freshNew2,
+	}
+	// Valid slot labels from the declared schema across
+	// all training corpora (never from a judged set).
+	valid := [3]map[string]bool{{}, {}, {}}
+	for _, convs := range [][]pointConv{round2Train, trainAdd} {
+		for _, c := range convs {
+			valid[0][c.Point.Topic] = true
+			valid[1][c.Point.Want] = true
+			valid[2][c.Point.Tone] = true
+		}
+	}
+	valid[1]["none"] = true
+	valid[2]["none"] = true
+	constrain := os.Getenv("POINTREAD_CONSTRAIN") == "1"
+
+	slotNames := [3]string{"topic", "want", "tone"}
+	var rows []improveRow
+	score := func(name string, subset []improveRow) {
+		var lHits, tHits [3]int
+		var lAll, tAll, invalid int
+		for _, r := range subset {
+			la, ta := true, true
+			for s := 0; s < 3; s++ {
+				if r.Ledger[s] == r.Declared[s] {
+					lHits[s]++
+				} else {
+					la = false
+				}
+				if r.Trained[s] == r.Declared[s] {
+					tHits[s]++
+				} else {
+					ta = false
+				}
+				if !valid[s][r.Trained[s]] {
+					invalid++
+				}
+			}
+			if la {
+				lAll++
+			}
+			if ta {
+				tAll++
+			}
+		}
+		n := len(subset)
+		t.Logf("%s: %d conversations", name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s anchored %d/%d   trained %d/%d", slotNames[s], lHits[s], n, tHits[s], n)
+		}
+		t.Logf("  all-three  anchored %d/%d   trained %d/%d   invalid-slots %d",
+			lAll, n, tAll, n, invalid)
+	}
+	for _, name := range strings.Split(setNames, ",") {
+		name = strings.TrimSpace(name)
+		convs, ok := allSets[name]
+		if !ok {
+			t.Fatalf("POINTREAD_SETS: unknown set %q", name)
+		}
+		var subset []improveRow
+		for _, c := range convs {
+			reads, ledger := runConversationReads(d, c.Lines)
+			tokens := streamTokens(reads, stream, cuts)
+			raw := mustAnswer(t, pb, strings.Join(tokens, " "))
+			trained := parsePoint(raw)
+			if constrain {
+				trained = constrainPoint(trained, reads, valid)
+			}
+			confs := make([]float64, len(reads))
+			for i, r := range reads {
+				confs[i] = r.conf
+			}
+			row := improveRow{
+				Set: name, ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+				Stream: tokens, Confidences: confs,
+				Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+				Ledger:   ledger,
+				Trained:  trained,
+				RawOut:   raw,
+			}
+			subset = append(subset, row)
+			rows = append(rows, row)
+			if c.ID == "holdout-johns-arc" || c.ID == "holdout-demo2-shift" {
+				t.Logf("%s stream %v declared %v anchored %v trained %v raw %q",
+					c.ID, tokens, row.Declared, ledger, trained, raw)
+			}
+		}
+		score(name, subset)
+		for _, shape := range []string{"anchor", "shift", "gray", "plain"} {
+			var sub []improveRow
+			for _, r := range subset {
+				if r.Shape == shape {
+					sub = append(sub, r)
+				}
+			}
+			if len(sub) > 0 {
+				score(name+"/"+shape, sub)
+			}
+		}
+		for _, r := range subset {
+			if r.Trained != r.Declared {
+				t.Logf("trained miss %s/%s (%s): stream %v declared %v anchored %v trained %v raw %q",
+					name, r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, r.Trained, r.RawOut)
+			}
+		}
+	}
+	resultsName := os.Getenv("POINTREAD_RESULTS")
+	if resultsName == "" {
+		resultsName = "improve-results.json"
+	}
+	out, _ := json.MarshalIndent(rows, "", " ")
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), resultsName), out, 0o644); err != nil {
+		t.Fatalf("write improve results: %v", err)
+	}
+	t.Logf("improve-score: model=%s stream=%s cuts=%v constrain=%v sets=%s results=%s",
+		modelName, stream, cuts, constrain, setNames, resultsName)
 }

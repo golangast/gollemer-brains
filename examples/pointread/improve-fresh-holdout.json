@@ -1,0 +1,744 @@
+{
+ "fresh": [
+  {
+   "id": "fresh-plain-1",
+   "scenario": "plain-constant",
+   "shape": "plain",
+   "lines": [
+    "what is a constant",
+    "what is the job of this function",
+    "can you explain generics in go",
+    "there is a knot of worry in my stomach",
+    "if else in go explained",
+    "why would i use a constant in go"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-plain-39",
+   "scenario": "plain-queue",
+   "shape": "plain",
+   "lines": [
+    "queue meaning in computing",
+    "how do infinite loops happen",
+    "when would i use defer in go",
+    "what does a stack do",
+    "how does a queue store things",
+    "i owe you one for that answer"
+   ],
+   "point": {
+    "topic": "explain_queue",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-arc-variant",
+   "scenario": "anchor-fresh-arc",
+   "shape": "anchor",
+   "lines": [
+    "i have been putting together a small site in go",
+    "how does go answer a browser request",
+    "get my local site running again",
+    "the page still refuses to load",
+    "i am getting fed up with this server",
+    "what does a goroutine actually do"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-gray-25",
+   "scenario": "gray-moved-package-to-for_loop",
+   "shape": "gray",
+   "lines": [
+    "can you explain a package",
+    "where do go's built-in packages live",
+    "can you describe a package",
+    "how do i make a counter that goes up by one",
+    "how do i repeat something until a condition changes"
+   ],
+   "point": {
+    "topic": "explain_for_loop",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-35",
+   "scenario": "anchor-compiler-to-infinite_loop",
+   "shape": "anchor",
+   "lines": [
+    "what is cross compilation",
+    "i want you to clean the downloads folder",
+    "what is a build tag",
+    "why is a go binary so large",
+    "why is go called compiled",
+    "what is an infinite loop",
+    "that meant a lot, truly"
+   ],
+   "point": {
+    "topic": "explain_compiler",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-plain-22",
+   "scenario": "plain-embedding",
+   "shape": "plain",
+   "lines": [
+    "hey, can you describe embedding",
+    "kind of you to spell it out",
+    "i want you to show me the files in the work folder",
+    "how do you use a reader",
+    "what is a less function in sorting",
+    "where do templates get their data in go",
+    "when would i embed a type in go"
+   ],
+   "point": {
+    "topic": "explain_embedding",
+    "want": "list_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-shift-29",
+   "scenario": "shift-enum-to-read_code-pile3",
+   "shape": "shift",
+   "lines": [
+    "what does iota do in go",
+    "message my friend about dinner",
+    "what is this code doing",
+    "can you read this snippet",
+    "hey, read this code and tell me what it does"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "send_message",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-33",
+   "scenario": "shift-multiple_return-to-if_else-pile3",
+   "shape": "shift",
+   "lines": [
+    "what does multiple return values do",
+    "would you shift the budget.xlsx from test to downloads",
+    "can you explain if else in go",
+    "how do i test more than one condition",
+    "can you explain if else"
+   ],
+   "point": {
+    "topic": "explain_if_else",
+    "want": "move_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-9",
+   "scenario": "shift-translate_text-to-find_recipe-pile2",
+   "shape": "shift",
+   "lines": [
+    "translate this into spanish please",
+    "play some piano music",
+    "this has left me a bit shaky",
+    "how do i make lentil stew",
+    "a good recipe for tomato sauce"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-2",
+   "scenario": "shift-interface-to-algorithm-pile2",
+   "shape": "shift",
+   "lines": [
+    "why would i define an interface",
+    "i woke up feeling brighter than yesterday",
+    "can you explain an interface",
+    "algorithm meaning",
+    "what is an algorithm in simple words"
+   ],
+   "point": {
+    "topic": "explain_algorithm",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-gray-20",
+   "scenario": "gray-still-main-to-enum",
+   "shape": "gray",
+   "lines": [
+    "can the main function take arguments",
+    "what is the main.go file for",
+    "how do you use an enum",
+    "what is an enum used for",
+    "hey, what is the main.go file for"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-3",
+   "scenario": "anchor-variadic-to-closure",
+   "shape": "anchor",
+   "lines": [
+    "how do i think about a variadic function",
+    "i feel worn out after that long day",
+    "why would i use a variadic function",
+    "explain a closure to me"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-anchor-38",
+   "scenario": "anchor-statement-to-parameter",
+   "shape": "anchor",
+   "lines": [
+    "what is a statement in simple words",
+    "what counts as a statement",
+    "what is a statement in code",
+    "i am fed up and a little tearful",
+    "how is a parameter different from an argument"
+   ],
+   "point": {
+    "topic": "explain_statement",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-8",
+   "scenario": "shift-printing-to-spell_word-pile4",
+   "shape": "shift",
+   "lines": [
+    "what does go fmt change besides spacing",
+    "hey, spell the word occasion",
+    "hey, how is separate spelled",
+    "hey, how do you spell vegetable",
+    "how do you spell tomorrow"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-plain-32",
+   "scenario": "plain-constant",
+   "shape": "plain",
+   "lines": [
+    "help me understand a constant",
+    "why do go functions return an error with the value",
+    "what is a test file in go",
+    "why does every go file start with a package line",
+    "when should i use const in go",
+    "bring the development site back up",
+    "thanks for staying with the question"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "start-dev-server",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-shift-24",
+   "scenario": "shift-recursion-to-string_rune-pile5",
+   "shape": "shift",
+   "lines": [
+    "how does recursion work in go",
+    "i need a reminder to feed the cat",
+    "what is recursion in go",
+    "you have been very generous with your time",
+    "hey, explain a rune in simple words",
+    "what string functions does go have",
+    "what is a rune for",
+    "what can the strings package do",
+    "what is a string in programming"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "set_reminder",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-23",
+   "scenario": "anchor-statement-to-type",
+   "shape": "anchor",
+   "lines": [
+    "why are programs made of statements",
+    "explain statements in code",
+    "find and book a flight home",
+    "thanks for not rushing me",
+    "explain type to a beginner"
+   ],
+   "point": {
+    "topic": "explain_statement",
+    "want": "book_travel",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-plain-4",
+   "scenario": "plain-statement",
+   "shape": "plain",
+   "lines": [
+    "what does a statement end with in go",
+    "what does a directory do on a computer right now",
+    "i am quietly pleased with how today went",
+    "what does first in first out mean",
+    "give me the idea of a statement"
+   ],
+   "point": {
+    "topic": "explain_statement",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-gray-27",
+   "scenario": "gray-moved-multiple_return-to-variadic",
+   "shape": "gray",
+   "lines": [
+    "give me an example of multiple return values",
+    "what does multiple return values mean in go",
+    "explain multiple return values to me",
+    "your patience made this much easier",
+    "sync the notes to travel",
+    "explain a variadic function in simple words",
+    "how do you use a variadic function"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "sync_notes",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-26",
+   "scenario": "anchor-search_web-to-find_directions",
+   "shape": "anchor",
+   "lines": [
+    "find who wrote hamlet online",
+    "today has me feeling strangely peaceful",
+    "i need to look up how to fix a bike",
+    "would you search for go modules on the web",
+    "web search: the nearest library",
+    "what is the fastest way home"
+   ],
+   "point": {
+    "topic": "search_web",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-plain-21",
+   "scenario": "plain-errors",
+   "shape": "plain",
+   "lines": [
+    "tell me about error handling",
+    "can you explain values in go",
+    "enums in go explained",
+    "what does a waitgroup do in go",
+    "what is error handling in plain words",
+    "create a folder for the choir music"
+   ],
+   "point": {
+    "topic": "explain_errors",
+    "want": "create_folder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-19",
+   "scenario": "anchor-constant-to-context",
+   "shape": "anchor",
+   "lines": [
+    "what does a constant do",
+    "what are constants good for",
+    "when would i use const in go",
+    "how does a constant work in go",
+    "what is a deadline in a context",
+    "that was exactly what i needed to hear"
+   ],
+   "point": {
+    "topic": "explain_constant",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-6",
+   "scenario": "anchor-ask_status-to-convert_units",
+   "shape": "anchor",
+   "lines": [
+    "is there anything uncommitted",
+    "what changed in the repo",
+    "i am buzzing with energy tonight",
+    "what does git status say",
+    "what is 59 inches in centimetres"
+   ],
+   "point": {
+    "topic": "ask_status",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-7",
+   "scenario": "shift-math_help-to-convert_units-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is 64 plus 2",
+    "please make a backup of the report",
+    "divide 84 by 4",
+    "can you convert 100 fahrenheit to celsius",
+    "convert 73 miles into kilometres"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-14",
+   "scenario": "gray-still-waitgroup-to-ask_branch",
+   "shape": "gray",
+   "lines": [
+    "what is a waitgroup used for",
+    "the silence at home feels heavy",
+    "how do i wait for goroutines to finish",
+    "delete the note",
+    "which git branch is checked out",
+    "quick question, what is the current branch",
+    "what is the point of a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_waitgroup",
+    "want": "delete_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-variant",
+   "scenario": "shift-concurrency-to-data",
+   "shape": "shift",
+   "lines": [
+    "how do goroutines share work",
+    "what is a channel used for",
+    "how does append grow a slice",
+    "what does a map store in go",
+    "when is an array fixed in size",
+    "what does a pointer point at"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-31",
+   "scenario": "gray-moved-math_help-to-translate_text",
+   "shape": "gray",
+   "lines": [
+    "what is 25 percent of 200",
+    "what comes after 99",
+    "multiply 7 by 9",
+    "my head feels clearer this evening",
+    "how much is a third of 60",
+    "what is dog in french",
+    "say it in french"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-11",
+   "scenario": "shift-stack-to-pointer-pile5",
+   "shape": "shift",
+   "lines": [
+    "explain a stack in programming",
+    "how is a stack different from a queue",
+    "compress the logs in birthdays",
+    "that advice landed at the right moment",
+    "hey, explain a pointer in simple words",
+    "when should i pass a pointer in go",
+    "what does dereference mean in go",
+    "what does a pointer mean in go",
+    "what happens if i follow a nil pointer"
+   ],
+   "point": {
+    "topic": "explain_pointer",
+    "want": "compress_logs",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-plain-36",
+   "scenario": "plain-variadic",
+   "shape": "plain",
+   "lines": [
+    "why do some functions take any number of arguments",
+    "what goes in the main file",
+    "what is the switch statement for",
+    "how do variadic functions work in go"
+   ],
+   "point": {
+    "topic": "explain_variadic",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-18",
+   "scenario": "anchor-hobby-to-food",
+   "shape": "anchor",
+   "lines": [
+    "i think handwritten letters are special",
+    "the garden is full of roses this year",
+    "what do you think about houses made of glass",
+    "i moved my desk to the other side of the room",
+    "i have started making my own sourdough starter"
+   ],
+   "point": {
+    "topic": "hobby_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-gray-17",
+   "scenario": "gray-still-string_rune-to-read_code",
+   "shape": "gray",
+   "lines": [
+    "i do not understand a rune",
+    "my mood has been low all afternoon",
+    "what is a byte in go",
+    "how do i compare two pieces of text",
+    "explain each part of this function",
+    "hey, what does this function do in the code",
+    "what is a rune"
+   ],
+   "point": {
+    "topic": "explain_string_rune",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-15",
+   "scenario": "shift-for_loop-to-recursion-pile4",
+   "shape": "shift",
+   "lines": [
+    "tell me what a for loop is",
+    "what is the point of recursion",
+    "what does recursion mean in go",
+    "what is the base case for in recursion",
+    "what stops a recursive function"
+   ],
+   "point": {
+    "topic": "explain_recursion",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-16",
+   "scenario": "shift-generics-to-buffered_channel-pile4",
+   "shape": "shift",
+   "lines": [
+    "what is generics used for",
+    "your help today really mattered",
+    "tell me about a buffered channel in go",
+    "why would i use a buffered channel in go",
+    "how does a buffered channel compare to an unbuffered one",
+    "what is a buffered channel in go"
+   ],
+   "point": {
+    "topic": "explain_buffered_channel",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-10",
+   "scenario": "anchor-sorting-to-embedding",
+   "shape": "anchor",
+   "lines": [
+    "how do i sort by age in go",
+    "why would i use sorting",
+    "how does slices sort compare strings",
+    "how does embedding work in go"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-anchor-37",
+   "scenario": "anchor-parameter-to-scope",
+   "shape": "anchor",
+   "lines": [
+    "what is an argument when calling",
+    "what is a parameter in simple words",
+    "what is a parameter",
+    "i appreciate the careful explanation",
+    "why can't i use that variable here"
+   ],
+   "point": {
+    "topic": "explain_parameter",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-30",
+   "scenario": "anchor-sorting-to-variadic",
+   "shape": "anchor",
+   "lines": [
+    "tell me how sorting works in go",
+    "how do i sort strings in go",
+    "explain sorting in simple words",
+    "how many arguments can a variadic function take"
+   ],
+   "point": {
+    "topic": "explain_sorting",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-5",
+   "scenario": "shift-compiler-to-algorithm-pile5",
+   "shape": "shift",
+   "lines": [
+    "what is a release build",
+    "what does the compiler do with my code",
+    "the waiting is making me tense",
+    "is a recipe an algorithm",
+    "give me the idea of an algorithm",
+    "what makes a good algorithm",
+    "what is an algorithm",
+    "how is an algorithm different from a program"
+   ],
+   "point": {
+    "topic": "explain_algorithm",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-anchor-34",
+   "scenario": "anchor-values-to-testing",
+   "shape": "anchor",
+   "lines": [
+    "can you describe a value",
+    "what is a value",
+    "i do not understand a value",
+    "why write tests in go"
+   ],
+   "point": {
+    "topic": "explain_values",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "fresh-shift-28",
+   "scenario": "shift-buffered_channel-to-templates-pile2",
+   "shape": "shift",
+   "lines": [
+    "what is the point of a buffered channel",
+    "i am thankful you explained it plainly",
+    "when would i buffer a channel",
+    "what do templates do in go",
+    "can you describe a template"
+   ],
+   "point": {
+    "topic": "explain_templates",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-plain-12",
+   "scenario": "plain-directory",
+   "shape": "plain",
+   "lines": [
+    "so, what is a directory used for",
+    "explain parameters in go",
+    "what do people mean by a folder on a disk",
+    "grateful for the steady help here"
+   ],
+   "point": {
+    "topic": "explain_directory",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "fresh-anchor-13",
+   "scenario": "anchor-keyword-to-deadlock",
+   "shape": "anchor",
+   "lines": [
+    "what makes a word a keyword",
+    "are keywords the same in every language",
+    "i am smiling more than i expected to",
+    "how does a deadlock happen"
+   ],
+   "point": {
+    "topic": "explain_keyword",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "fresh-shift-0",
+   "scenario": "shift-templates-to-read_code-pile3",
+   "shape": "shift",
+   "lines": [
+    "how does a template work",
+    "that cleared things up beautifully",
+    "summarise what this code does",
+    "hey, tell me what this code does",
+    "hey, explain this code to me"
+   ],
+   "point": {
+    "topic": "read_code",
+    "want": "none",
+    "tone": "thanks"
+   }
+  }
+ ]
+}
