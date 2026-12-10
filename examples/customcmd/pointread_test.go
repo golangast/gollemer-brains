@@ -24,8 +24,18 @@ import (
 // the real pipeline the way main_test.go does; it runs
 // only when POINTREAD_MODE asks it to:
 //
-//	POINTREAD_MODE=emit  go test ./examples/customcmd/ -run TestPointRead -v
-//	POINTREAD_MODE=score go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=emit   go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=score  go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=anchor go test ./examples/customcmd/ -run TestPointRead -v
+//
+// anchor scores the session ledger with and without its
+// topic anchor (topicAnchor in ledger.go) over the train
+// and holdout conversations and the fresh holdout
+// (fresh-holdout.json, generated before the anchor was
+// wired in — the holdout the anchor's constant was fitted
+// on cannot prove it). Every conversation is driven
+// through the real pipeline twice, once per anchor value,
+// so both tallies see identical reads.
 //
 // emit drives every generated conversation (train and
 // holdout) through the pipeline and writes the noted-read
@@ -174,7 +184,19 @@ func buildPointreadDemo(t *testing.T) *demo {
 // examples/pointread/README.md) and the ledger's standing
 // point for it.
 func runConversation(d *demo, lines []string) (stream []string, ledger [3]string) {
-	d.ledger = nil
+	return runConversationAnchor(d, lines, 0)
+}
+
+// runConversationAnchor is runConversation with the
+// ledger's topic anchor set before the first line:
+// anchor 1.0 is the unanchored tally, topicAnchor the
+// shipped one, 0 the ledger's own default.
+func runConversationAnchor(d *demo, lines []string, anchor float64) (stream []string, ledger [3]string) {
+	d.ledger = &sessionLedger{
+		weights: map[string]float64{},
+		buckets: map[string]string{},
+		anchor:  anchor,
+	}
 	d.objects = nil
 	d.lastPresent = nil
 	d.pendingRun = nil
@@ -226,8 +248,8 @@ func parsePoint(raw string) [3]string {
 
 func TestPointRead(t *testing.T) {
 	mode := os.Getenv("POINTREAD_MODE")
-	if mode != "emit" && mode != "score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score to run")
+	if mode != "emit" && mode != "score" && mode != "anchor" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -244,6 +266,11 @@ func TestPointRead(t *testing.T) {
 	start := time.Now()
 	d := buildPointreadDemo(t)
 	t.Logf("demo wired in %s", time.Since(start).Round(time.Second))
+
+	if mode == "anchor" {
+		scoreAnchor(t, d, corpus.Train, corpus.Holdout)
+		return
+	}
 
 	run := func(convs []pointConv) []pointResult {
 		var results []pointResult
@@ -328,6 +355,145 @@ func TestPointRead(t *testing.T) {
 	out, _ := json.MarshalIndent(results, "", " ")
 	if err := os.WriteFile(filepath.Join(pointreadRoot(), "holdout-results.json"), out, 0o644); err != nil {
 		t.Fatalf("write results: %v", err)
+	}
+}
+
+// anchorRow is one conversation's anchored-vs-unanchored
+// record, written to anchor-results.json for inspection.
+type anchorRow struct {
+	Set        string    `json:"set"`
+	ID         string    `json:"id"`
+	Scenario   string    `json:"scenario"`
+	Stream     []string  `json:"stream"`
+	Declared   [3]string `json:"declared"`
+	Unanchored [3]string `json:"unanchored"`
+	Anchored   [3]string `json:"anchored"`
+}
+
+// scoreAnchor drives every conversation through the real
+// pipeline twice — anchor 1.0 (the unanchored tally) and
+// topicAnchor (the shipped ledger) — and scores both
+// against the declared points: the pointread train and
+// holdout sets, and the fresh holdout generated before
+// the anchor existed. The fresh arcs are also tallied
+// separately: they are the anchor's motivating shape,
+// and the headline fresh number should not silently
+// include them.
+func scoreAnchor(t *testing.T, d *demo, train, holdout []pointConv) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "fresh-holdout.json"))
+	if err != nil {
+		t.Fatalf("read fresh holdout: %v", err)
+	}
+	var freshCorpus struct {
+		Fresh []pointConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(raw, &freshCorpus); err != nil {
+		t.Fatalf("parse fresh holdout: %v", err)
+	}
+
+	sets := []struct {
+		name  string
+		convs []pointConv
+	}{
+		{"train", train},
+		{"holdout", holdout},
+		{"fresh", freshCorpus.Fresh},
+	}
+	slotNames := [3]string{"topic", "want", "tone"}
+	var rows []anchorRow
+	for _, set := range sets {
+		var unHits, anHits [3]int
+		var unAll, anAll int
+		for _, c := range set.convs {
+			declared := [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone}
+			stream, un := runConversationAnchor(d, c.Lines, 1.0)
+			_, an := runConversationAnchor(d, c.Lines, topicAnchor)
+			rows = append(rows, anchorRow{
+				Set: set.name, ID: c.ID, Scenario: c.Scenario,
+				Stream: stream, Declared: declared,
+				Unanchored: un, Anchored: an,
+			})
+			ua, aa := true, true
+			for s := 0; s < 3; s++ {
+				if un[s] == declared[s] {
+					unHits[s]++
+				} else {
+					ua = false
+				}
+				if an[s] == declared[s] {
+					anHits[s]++
+				} else {
+					aa = false
+				}
+			}
+			if ua {
+				unAll++
+			}
+			if aa {
+				anAll++
+			}
+		}
+		n := len(set.convs)
+		t.Logf("%s: %d conversations", set.name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s unanchored %d/%d   anchored %d/%d", slotNames[s], unHits[s], n, anHits[s], n)
+		}
+		t.Logf("  all-three  unanchored %d/%d   anchored %d/%d", unAll, n, anAll, n)
+	}
+	// The fresh arcs on their own, and the fresh set
+	// without them.
+	for _, sub := range []struct {
+		name string
+		keep func(anchorRow) bool
+	}{
+		{"fresh arcs only", func(r anchorRow) bool { return r.Set == "fresh" && r.Scenario == "fresh-arc" }},
+		{"fresh without arcs", func(r anchorRow) bool { return r.Set == "fresh" && r.Scenario != "fresh-arc" }},
+	} {
+		var unHits, anHits [3]int
+		var unAll, anAll, n int
+		for _, r := range rows {
+			if !sub.keep(r) {
+				continue
+			}
+			n++
+			ua, aa := true, true
+			for s := 0; s < 3; s++ {
+				if r.Unanchored[s] == r.Declared[s] {
+					unHits[s]++
+				} else {
+					ua = false
+				}
+				if r.Anchored[s] == r.Declared[s] {
+					anHits[s]++
+				} else {
+					aa = false
+				}
+			}
+			if ua {
+				unAll++
+			}
+			if aa {
+				anAll++
+			}
+		}
+		t.Logf("%s: %d conversations", sub.name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s unanchored %d/%d   anchored %d/%d", slotNames[s], unHits[s], n, anHits[s], n)
+		}
+		t.Logf("  all-three  unanchored %d/%d   anchored %d/%d", unAll, n, anAll, n)
+	}
+	// Every conversation where the anchor changed the
+	// topic answer, named — gains and losses alike.
+	for _, r := range rows {
+		if r.Unanchored[0] != r.Anchored[0] {
+			t.Logf("topic changed %s/%s: declared %s, unanchored %s, anchored %s (stream %v)",
+				r.Set, r.ID, r.Declared[0], r.Unanchored[0], r.Anchored[0], r.Stream)
+		}
+	}
+	out, _ := json.MarshalIndent(rows, "", " ")
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), "anchor-results.json"), out, 0o644); err != nil {
+		t.Fatalf("write anchor results: %v", err)
 	}
 }
 

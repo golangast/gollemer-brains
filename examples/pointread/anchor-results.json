@@ -1,0 +1,7150 @@
+[
+ {
+  "set": "train",
+  "id": "train-dev-server-build-0",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-1",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-2",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-3",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-4",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-5",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-6",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-build-7",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_package"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-0",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_package",
+   "start-dev-server",
+   "feelings",
+   "cancel_stop",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-1",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-2",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-3",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "hobby_talk",
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-4",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-5",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-6",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "weather_talk",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-dev-server-frustrated-7",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-0",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-1",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-2",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-3",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_buffered_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-4",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-5",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-6",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_buffered_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-concurrency-qa-7",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_keyword",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_waitgroup",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_waitgroup",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-0",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-1",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-2",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-3",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-4",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-5",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_pointer",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-6",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-datastructures-qa-7",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-0",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-1",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-2",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-3",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-4",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-5",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-6",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-go-errors-frustrated-7",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-0",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-1",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-2",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-3",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-4",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-5",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-6",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-cleanup-7",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-0",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-1",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-2",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-3",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-4",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-5",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-6",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-photo-backup-7",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-0",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-1",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-2",
+  "scenario": "file-backup",
+  "stream": [
+   "full-backup",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-3",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-4",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "full-backup",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-5",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-6",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-file-backup-7",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-0",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-1",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-2",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-3",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-4",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-5",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-6",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-chat-7",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-0",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-1",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-2",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-3",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-4",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-5",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-6",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-weather-thanks-7",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-0",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-1",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-2",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-3",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-4",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-5",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-6",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-work-feelings-7",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-0",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-1",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-2",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-3",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-4",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-5",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-6",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-music-play-7",
+  "scenario": "music-play",
+  "stream": [
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-0",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-1",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-2",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-3",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-4",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "clean_downloads",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-5",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-6",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-reminder-flow-7",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-0",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-1",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-2",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "rename_photos",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-3",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-4",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-5",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-6",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-db-migration-7",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-0",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_package",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-1",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-2",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-3",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-4",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-5",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-6",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_package",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-server-to-files-7",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-0",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "hobby_talk",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-1",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "migrate_database",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "migrate_database",
+   "feelings"
+  ],
+  "anchored": [
+   "weather_talk",
+   "migrate_database",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-2",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-3",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-4",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-5",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-6",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-weather-to-work-7",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-0",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-1",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_keyword",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-2",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-3",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-4",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_keyword",
+   "explain_channel",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-5",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-6",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_buffered_channel",
+   "explain_goroutine",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-shift-concurrency-to-datastructures-7",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-0",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_variable",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_variable",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_variable",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-1",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_variable",
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-2",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-3",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "read_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-4",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_variable",
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-5",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_variable",
+   "explain_function"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_function",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-6",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_keyword",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-coding-general-qa-7",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-0",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-1",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-2",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-3",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-4",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-5",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_package",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-6",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-deploy-site-7",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-0",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-1",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-2",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "explain_error",
+   "feelings"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-3",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-4",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "read_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-5",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_error",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-6",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "train",
+  "id": "train-frustrated-coding-7",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "explain_code",
+   "explain_error",
+   "feelings"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-build-0",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-build-1",
+  "scenario": "dev-server-build",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-build-2",
+  "scenario": "dev-server-build",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "build_server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "build_server",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-frustrated-0",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "create_file",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-frustrated-1",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-dev-server-frustrated-2",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings",
+   "create_file",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-concurrency-qa-0",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_keyword",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-concurrency-qa-1",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-concurrency-qa-2",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-datastructures-qa-0",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-datastructures-qa-1",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-datastructures-qa-2",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_slice",
+   "explain_array",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-errors-frustrated-0",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-errors-frustrated-1",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-go-errors-frustrated-2",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-cleanup-0",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-cleanup-1",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-cleanup-2",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-photo-backup-0",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-photo-backup-1",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-photo-backup-2",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-backup-0",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-backup-1",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_photos",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-file-backup-2",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-chat-0",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-chat-1",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-chat-2",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-thanks-0",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-thanks-1",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-weather-thanks-2",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-work-feelings-0",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-work-feelings-1",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-work-feelings-2",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-music-play-0",
+  "scenario": "music-play",
+  "stream": [
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-music-play-1",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-music-play-2",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "clean_downloads",
+   "play_music"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-reminder-flow-0",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-reminder-flow-1",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-reminder-flow-2",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-db-migration-0",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-db-migration-1",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-db-migration-2",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-server-to-files-0",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-server-to-files-1",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-server-to-files-2",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-weather-to-work-0",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-weather-to-work-1",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-weather-to-work-2",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-concurrency-to-datastructures-0",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-concurrency-to-datastructures-1",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-shift-concurrency-to-datastructures-2",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-coding-general-qa-0",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_function"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_function",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-coding-general-qa-1",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "explain_variable",
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-coding-general-qa-2",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_zero_value",
+   "explain_code",
+   "explain_function",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-deploy-site-0",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-deploy-site-1",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-deploy-site-2",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-frustrated-coding-0",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-frustrated-coding-1",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings",
+   "explain_code"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-frustrated-coding-2",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-johns-arc",
+  "scenario": "johns-arc",
+  "stream": [
+   "build_server",
+   "start-dev-server",
+   "explain_http_server",
+   "feelings",
+   "explain_goroutine"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "holdout-demo2-shift",
+  "scenario": "demo2-shift",
+  "stream": [
+   "explain_http_server",
+   "explain_goroutine",
+   "explain_channel",
+   "explain_slice",
+   "explain_array",
+   "explain_pointer",
+   "explain_map"
+  ],
+  "declared": [
+   "explain_map",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_array",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_array",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-dev-server-build-0",
+  "scenario": "dev-server-build",
+  "stream": [
+   "deploy_site",
+   "explain_http_server",
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "explain_package"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-dev-server-build-1",
+  "scenario": "dev-server-build",
+  "stream": [
+   "deploy_site",
+   "explain_package",
+   "build_server",
+   "start-dev-server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "none"
+  ],
+  "unanchored": [
+   "none",
+   "start-dev-server",
+   "none"
+  ],
+  "anchored": [
+   "none",
+   "start-dev-server",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-dev-server-frustrated-0",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-dev-server-frustrated-1",
+  "scenario": "dev-server-frustrated",
+  "stream": [
+   "build_server",
+   "start-dev-server",
+   "feelings",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-concurrency-qa-0",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_buffered_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-concurrency-qa-1",
+  "scenario": "go-concurrency-qa",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_mutex",
+   "explain_goroutine",
+   "explain_waitgroup"
+  ],
+  "declared": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-datastructures-qa-0",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-datastructures-qa-1",
+  "scenario": "go-datastructures-qa",
+  "stream": [
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_pointer",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-errors-frustrated-0",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-go-errors-frustrated-1",
+  "scenario": "go-errors-frustrated",
+  "stream": [
+   "explain_error",
+   "feelings",
+   "explain_panic",
+   "explain_error",
+   "explain_bug",
+   "explain_error"
+  ],
+  "declared": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-file-cleanup-0",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-file-cleanup-1",
+  "scenario": "file-cleanup",
+  "stream": [
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-photo-backup-0",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-photo-backup-1",
+  "scenario": "photo-backup",
+  "stream": [
+   "find_file_location",
+   "backup_photos",
+   "rename_photos",
+   "find_file_location",
+   "backup_photos"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-file-backup-0",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_photos",
+   "find_file_location",
+   "backup_photos",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_photos",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-file-backup-1",
+  "scenario": "file-backup",
+  "stream": [
+   "backup_files",
+   "find_file_location",
+   "backup_files",
+   "find_file_location"
+  ],
+  "declared": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "backup_files",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-weather-chat-0",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-weather-chat-1",
+  "scenario": "weather-chat",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "weather_talk"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-weather-thanks-0",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-weather-thanks-1",
+  "scenario": "weather-thanks",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "thanks"
+  ],
+  "declared": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "unanchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ],
+  "anchored": [
+   "weather_talk",
+   "none",
+   "thanks"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-work-feelings-0",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "work_talk",
+   "feelings",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-work-feelings-1",
+  "scenario": "work-feelings",
+  "stream": [
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "hobby_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-music-play-0",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "clean_downloads",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-music-play-1",
+  "scenario": "music-play",
+  "stream": [
+   "media_talk",
+   "play_music",
+   "media_talk",
+   "play_music",
+   "media_talk"
+  ],
+  "declared": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "unanchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ],
+  "anchored": [
+   "media_talk",
+   "play_music",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-reminder-flow-0",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-reminder-flow-1",
+  "scenario": "reminder-flow",
+  "stream": [
+   "ask_time",
+   "set_reminder",
+   "ask_time",
+   "set_reminder"
+  ],
+  "declared": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "unanchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ],
+  "anchored": [
+   "ask_time",
+   "set_reminder",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-db-migration-0",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-db-migration-1",
+  "scenario": "db-migration",
+  "stream": [
+   "ask_directory",
+   "migrate_database",
+   "ask_directory",
+   "migrate_database",
+   "find_file_location"
+  ],
+  "declared": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "unanchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ],
+  "anchored": [
+   "ask_directory",
+   "migrate_database",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-server-to-files-0",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "explain_http_server",
+   "build_server",
+   "explain_package",
+   "find_file_location",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-server-to-files-1",
+  "scenario": "shift-server-to-files",
+  "stream": [
+   "build_server",
+   "explain_http_server",
+   "find_file_location",
+   "clean_downloads",
+   "clean_downloads",
+   "find_file_location",
+   "clean_downloads"
+  ],
+  "declared": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "unanchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ],
+  "anchored": [
+   "find_file_location",
+   "clean_downloads",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-weather-to-work-0",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-weather-to-work-1",
+  "scenario": "shift-weather-to-work",
+  "stream": [
+   "weather_talk",
+   "weather_talk",
+   "weather_talk",
+   "work_talk",
+   "feelings",
+   "work_talk",
+   "work_talk"
+  ],
+  "declared": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "work_talk",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-concurrency-to-datastructures-0",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_channel",
+   "explain_goroutine",
+   "explain_slice",
+   "explain_array",
+   "explain_slice",
+   "explain_map",
+   "explain_slice"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_slice",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-shift-concurrency-to-datastructures-1",
+  "scenario": "shift-concurrency-to-datastructures",
+  "stream": [
+   "explain_goroutine",
+   "explain_goroutine",
+   "explain_array",
+   "explain_slice",
+   "explain_map"
+  ],
+  "declared": [
+   "explain_slice",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_goroutine",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-coding-general-qa-0",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_code",
+   "read_code",
+   "explain_function"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_function",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_function",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-coding-general-qa-1",
+  "scenario": "coding-general-qa",
+  "stream": [
+   "explain_variable",
+   "explain_function"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "none"
+  ],
+  "unanchored": [
+   "explain_variable",
+   "none",
+   "none"
+  ],
+  "anchored": [
+   "explain_variable",
+   "none",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-deploy-site-0",
+  "scenario": "deploy-site",
+  "stream": [
+   "explain_http_server",
+   "deploy_site",
+   "explain_package",
+   "deploy_site",
+   "explain_http_server"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-deploy-site-1",
+  "scenario": "deploy-site",
+  "stream": [
+   "deploy_site",
+   "explain_http_server",
+   "deploy_site",
+   "explain_package"
+  ],
+  "declared": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "deploy_site",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-frustrated-coding-0",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "explain_garbage_collection"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-frustrated-coding-1",
+  "scenario": "frustrated-coding",
+  "stream": [
+   "feelings",
+   "explain_code",
+   "explain_error",
+   "feelings"
+  ],
+  "declared": [
+   "explain_code",
+   "none",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_error",
+   "none",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_code",
+   "none",
+   "feelings"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-arc-a",
+  "scenario": "fresh-arc",
+  "stream": [
+   "build_server",
+   "start-dev-server",
+   "explain_http_server",
+   "explain_goroutine"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "build_server",
+   "none"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "build_server",
+   "none"
+  ]
+ },
+ {
+  "set": "fresh",
+  "id": "fresh-arc-b",
+  "scenario": "fresh-arc",
+  "stream": [
+   "work_talk",
+   "build_server",
+   "start-dev-server",
+   "explain_http_server",
+   "explain_http_server",
+   "feelings"
+  ],
+  "declared": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "unanchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ],
+  "anchored": [
+   "explain_http_server",
+   "start-dev-server",
+   "feelings"
+  ]
+ }
+]

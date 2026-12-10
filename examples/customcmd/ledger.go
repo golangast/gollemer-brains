@@ -71,7 +71,11 @@ import (
 // and a topic change can take over without the old
 // topic being erased all at once. An abstention adds
 // nothing but still lets a line's worth of decay
-// pass: silence is time passing too.
+// pass: silence is time passing too. The one
+// asymmetry: the session's first topic note counts
+// extra (topicAnchor below) — a conversation opens
+// on its subject, and the opening read is the
+// subject's anchor against one late sub-question.
 //
 // Labels land in three buckets — topic (what the
 // conversation is about), want (what he is trying to
@@ -124,6 +128,31 @@ const ledgerDecay = 0.9
 // under the floor are pruned as they fade, so the
 // ledger stays the size of the live conversation.
 const ledgerFloor = 0.2
+
+// topicAnchor is the extra weight the FIRST topic
+// note of a session carries: its confidence counts
+// this many times over, once, and then decays like
+// any other weight. A conversation usually opens on
+// its subject, and one late sub-question — a single
+// explain read near the end — should not be able to
+// crown itself the topic over the subject the
+// conversation opened on. A real topic change still
+// can: a pile of new-topic reads out-weighs one
+// anchored read easily, which is the shift the decay
+// exists to follow.
+//
+// The number, honestly sourced: a label-only
+// simulation over the pointread corpus (2026-12-10)
+// found every topic miss of the unanchored tally was
+// that one-late-read shape, and an anchor anywhere in
+// 1.3–1.75 repaired the holdout without hurting the
+// train split (2.0 broke both). 1.4 is the middle of
+// that range — and the range was fitted on that
+// holdout, so the holdout cannot prove the anchor
+// earns its place; a fresh holdout, generated before
+// this constant was wired in, is the measurement
+// that can (examples/pointread/gen_fresh_holdout.py).
+const topicAnchor = 1.4
 
 // The talk split, declared: within kind talk, the
 // labels whose content is the speaker's feeling or
@@ -202,6 +231,18 @@ type sessionLedger struct {
 	buckets map[string]string  // label -> the bucket it feeds
 	lines   int                // handled lines noted, abstains included
 	history []intentRead       // every read noted, in order (pointread prototype)
+
+	// anchored records whether the session's first
+	// topic note has taken its anchor weight. Once per
+	// session, never re-armed: a topic that faded and
+	// was asked about again is a new pile, not a new
+	// opening.
+	anchored bool
+	// anchor overrides topicAnchor when set (the
+	// pointread harness scores the anchored ledger
+	// against the unanchored one — anchor 1.0 — over
+	// the same conversations). Zero means topicAnchor.
+	anchor float64
 }
 
 // ledgerFor returns the demo's session ledger, created
@@ -234,6 +275,17 @@ func (l *sessionLedger) note(read intentRead) {
 // decay prices the passage of a line, not of a read.
 // Each read then files exactly as a single note's
 // would.
+//
+// The topic anchor (topicAnchor) is spent here, on
+// the first topic-bucket read the session ever notes:
+// its confidence counts topicAnchor times over, this
+// once. Want and tone notes never spend it — a
+// conversation that opens with a want or a feeling
+// has not named its subject yet — and neither do
+// abstentions or unfiled talk. Later notes of the
+// anchored label weigh normally, as does every other
+// topic read; in a multi-read line the first topic
+// read in the batch is the one that anchors.
 func (l *sessionLedger) noteAll(reads []intentRead) {
 	l.lines++
 	for label, w := range l.weights {
@@ -251,8 +303,17 @@ func (l *sessionLedger) noteAll(reads []intentRead) {
 		if !ok {
 			continue
 		}
+		weight := read.conf
+		if bucket == bucketTopic && !l.anchored {
+			l.anchored = true
+			anchor := l.anchor
+			if anchor == 0 {
+				anchor = topicAnchor
+			}
+			weight *= anchor
+		}
 		l.buckets[read.label] = bucket
-		l.weights[read.label] += read.conf
+		l.weights[read.label] += weight
 	}
 }
 

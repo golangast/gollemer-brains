@@ -58,13 +58,15 @@ func TestLedgerBucketsFromKind(t *testing.T) {
 func TestLedgerAccumulatesAndDecays(t *testing.T) {
 	l := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}}
 	l.note(ledgerRead("explain_http_server", 0.9, "find"))
-	if got := l.weights["explain_http_server"]; got != 0.9 {
-		t.Fatalf("after one note, weight = %v; want 0.9", got)
+	// The session's first topic note carries the anchor:
+	// its confidence counts topicAnchor times over.
+	if got, want := l.weights["explain_http_server"], 0.9*topicAnchor; got != want {
+		t.Fatalf("after one note, weight = %v; want %v (anchored)", got, want)
 	}
 	// A second line on another topic decays the first
 	// by one line's worth before adding its own.
 	l.note(ledgerRead("explain_code", 0.8, "find"))
-	if got, want := l.weights["explain_http_server"], 0.9*ledgerDecay; got != want {
+	if got, want := l.weights["explain_http_server"], 0.9*topicAnchor*ledgerDecay; got < want-1e-9 || got > want+1e-9 {
 		t.Errorf("decayed weight = %v; want %v", got, want)
 	}
 	if got := l.standing(bucketTopic, 3); len(got) != 2 || got[0] != "explain_http_server" {
@@ -127,7 +129,9 @@ func TestLedgerNoteAllDecaysOnce(t *testing.T) {
 		ledgerRead("explain_slice", 0.9, "find"),
 		ledgerRead("explain_array", 0.9, "find"),
 	})
-	if got, want := l.weights["explain_http_server"], 0.9*ledgerDecay; got != want {
+	// The standing weight is the anchored first note,
+	// decayed exactly once for the plan line.
+	if got, want := l.weights["explain_http_server"], 0.9*topicAnchor*ledgerDecay; got < want-1e-9 || got > want+1e-9 {
 		t.Errorf("standing weight after a two-claim line = %v; want %v (one decay)", got, want)
 	}
 	if l.lines != 2 {
@@ -267,6 +271,73 @@ func TestPlanClaimsFeedLedger(t *testing.T) {
 	}
 	if l.lines != 1 {
 		t.Errorf("lines noted = %d; want 1 (one plan line)", l.lines)
+	}
+}
+
+// TestTopicAnchorHoldsAgainstOneLateChallenger: the
+// shape the anchor exists for — the conversation's
+// subject, a tone line, then ONE late sub-question read
+// at higher confidence. Unanchored, the late read takes
+// the topic; anchored, the subject holds it.
+func TestTopicAnchorHoldsAgainstOneLateChallenger(t *testing.T) {
+	arc := []intentRead{
+		ledgerRead("explain_http_server", 0.9, "find"),
+		ledgerRead("feelings", 0.9, "talk"),
+		ledgerRead("explain_goroutine", 0.95, "find"),
+	}
+	anchored := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}}
+	for _, r := range arc {
+		anchored.note(r)
+	}
+	if got := anchored.standing(bucketTopic, 1); len(got) != 1 || got[0] != "explain_http_server" {
+		t.Errorf("anchored top topic = %v; want [explain_http_server]", got)
+	}
+	unanchored := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}, anchor: 1.0}
+	for _, r := range arc {
+		unanchored.note(r)
+	}
+	if got := unanchored.standing(bucketTopic, 1); len(got) != 1 || got[0] != "explain_goroutine" {
+		t.Errorf("unanchored top topic = %v; want [explain_goroutine] (the miss the anchor repairs)", got)
+	}
+}
+
+// TestTopicAnchorYieldsToAPile: the anchor defends the
+// opening subject against a stray read, not against a
+// real topic change — a pile of new-topic reads still
+// turns the standing topic over.
+func TestTopicAnchorYieldsToAPile(t *testing.T) {
+	l := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}}
+	l.note(ledgerRead("explain_http_server", 0.9, "find"))
+	for i := 0; i < 3; i++ {
+		l.note(ledgerRead("explain_slice", 0.9, "find"))
+	}
+	if got := l.standing(bucketTopic, 1); len(got) != 1 || got[0] != "explain_slice" {
+		t.Errorf("after a pile of slice reads, top topic = %v; want [explain_slice]", got)
+	}
+}
+
+// TestAnchorSpentOnlyByFirstTopicNote: want, tone,
+// abstention and unfiled-talk notes before the subject
+// is named do not spend the anchor; the first topic
+// note takes it, and every topic note after — the same
+// label included — weighs normally.
+func TestAnchorSpentOnlyByFirstTopicNote(t *testing.T) {
+	l := &sessionLedger{weights: map[string]float64{}, buckets: map[string]string{}}
+	l.note(ledgerRead("build_server", 0.9, "make")) // want: no anchor
+	l.note(ledgerRead("feelings", 0.9, "talk"))     // tone: no anchor
+	l.note(ledgerRead("", 0, ""))                   // abstention: no anchor
+	l.note(ledgerRead("greeting", 0.9, "talk"))     // unfiled talk: no anchor
+	l.note(ledgerRead("explain_http_server", 0.9, "find"))
+	if got, want := l.weights["explain_http_server"], 0.9*topicAnchor; got != want {
+		t.Errorf("first topic weight = %v; want %v (anchor unspent until now)", got, want)
+	}
+	l.note(ledgerRead("explain_http_server", 0.9, "find"))
+	if got, want := l.weights["explain_http_server"], 0.9*topicAnchor*ledgerDecay+0.9; got < want-1e-9 || got > want+1e-9 {
+		t.Errorf("second note of the anchored label = %v; want %v (normal weight)", got, want)
+	}
+	l.note(ledgerRead("explain_slice", 0.9, "find"))
+	if got := l.weights["explain_slice"]; got != 0.9 {
+		t.Errorf("later topic label weight = %v; want 0.9 (anchor spent once)", got)
 	}
 }
 
