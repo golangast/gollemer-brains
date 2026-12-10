@@ -201,6 +201,7 @@ type sessionLedger struct {
 	weights map[string]float64 // label -> standing weight
 	buckets map[string]string  // label -> the bucket it feeds
 	lines   int                // handled lines noted, abstains included
+	history []intentRead       // every read noted, in order (pointread prototype)
 }
 
 // ledgerFor returns the demo's session ledger, created
@@ -245,6 +246,7 @@ func (l *sessionLedger) noteAll(reads []intentRead) {
 		l.weights[label] = w
 	}
 	for _, read := range reads {
+		l.history = append(l.history, read)
 		bucket, ok := ledgerBucketFor(read)
 		if !ok {
 			continue
@@ -252,6 +254,19 @@ func (l *sessionLedger) noteAll(reads []intentRead) {
 		l.buckets[read.label] = bucket
 		l.weights[read.label] += read.conf
 	}
+}
+
+// notedReads returns every read this ledger has noted,
+// in the order the lines were handled — abstentions
+// included, as the empty label. It exists for the
+// pointread prototype (examples/pointread), which asks
+// whether a model trained on this stream can name the
+// conversation's point better than the tally above.
+// The ledger itself never reads it back.
+func (l *sessionLedger) notedReads() []intentRead {
+	out := make([]intentRead, len(l.history))
+	copy(out, l.history)
+	return out
 }
 
 // claimRead files a registry claim as the read the

@@ -1,0 +1,3884 @@
+{
+ "train": [
+  {
+   "id": "train-dev-server-build-0",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am coding a web server in go at the moment",
+    "how does an http server work in go",
+    "start a webserver in go",
+    "tell me about an http server",
+    "the server will not start",
+    "what is an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-1",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am writing a small web server in go",
+    "what does an http server do",
+    "set up a little server on my machine",
+    "hey, tell me about an http server",
+    "get the dev server running",
+    "how do i serve web pages in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-2",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am working on a go web server",
+    "give me an example of an http server",
+    "please build a server for my site",
+    "hey, tell me about an http server",
+    "the dev server will not start",
+    "what is an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-3",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am coding a web server in go at the moment",
+    "what is routing in a web server",
+    "make a webserver that serves my page",
+    "how do i serve web pages in go",
+    "the server will not start",
+    "tell me about an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-4",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am putting together a web server for my site",
+    "give me an example of an http server",
+    "please write a small server in go",
+    "how does go answer web requests",
+    "the server will not start",
+    "tell me about an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-5",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am writing a small web server in go",
+    "how does an http server work in go",
+    "start a webserver in go",
+    "what is routing in a web server",
+    "start my local server",
+    "how does go answer web requests"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-6",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am building a web server in go",
+    "give me an example of an http server",
+    "please build a server for my site",
+    "can you explain an http server",
+    "run the development server please",
+    "how does an http server work in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-build-7",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am building a web server in go",
+    "can you explain an http server",
+    "can you create an api server",
+    "give me an example of an http server",
+    "start the dev server",
+    "what package makes servers in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-0",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am building a web server in go",
+    "what package makes servers in go",
+    "please start the development server",
+    "i was nervous before my flight",
+    "no, it still isn't starting",
+    "what is an http server for"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-1",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am working on a go web server",
+    "how does a server pick a handler",
+    "please start the development server",
+    "my favourite mug has a chip in it",
+    "still not starting",
+    "how do i serve web pages in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-2",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am putting together a web server for my site",
+    "tell me about an http server",
+    "run the development server please",
+    "the market was crowded this morning",
+    "still broken, won't start",
+    "hey, what does an http server help with"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-3",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am building the server for my website in go",
+    "how does an http server work in go",
+    "start the dev server",
+    "i feel rested today",
+    "still broken, won't start",
+    "what is an http server for"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-4",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am working on a go web server",
+    "what is an http server for",
+    "fire up the dev server",
+    "what do you think about homework for children",
+    "it won't start at all",
+    "how does an http server work in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-5",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i have been building a website backend in go",
+    "how does go answer web requests",
+    "start the dev server",
+    "i am grateful today",
+    "still not starting",
+    "what is an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-6",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am making a little server in go for my website",
+    "hey, what does an http server help with",
+    "please start the development server",
+    "i deleted a photo by accident last week",
+    "the same thing again, it will not start",
+    "when do you use an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-dev-server-frustrated-7",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i have been building a website backend in go",
+    "how does an http server work in go",
+    "fire up the dev server",
+    "i feel happy when the sun shines",
+    "it won't start at all",
+    "how are requests routed in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-0",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "explain a goroutine to me",
+    "what can a channel carry in go",
+    "can a program run many goroutines",
+    "explain a mutex to me",
+    "my program leaks goroutines what does that mean",
+    "how do workers report they are finished in go"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-1",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what are goroutines used for in go",
+    "hey, can you explain a channel",
+    "what is the point of a goroutine",
+    "how does a lock work in go",
+    "explain a goroutine to me",
+    "hey, what does a waitgroup do"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-2",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what are goroutines used for in go",
+    "hey, can you explain a channel",
+    "goroutines in go explained",
+    "how do i share a value safely between goroutines",
+    "how do i run many downloads at the same time",
+    "hey, what does a waitgroup do"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-3",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i run many downloads at the same time",
+    "what does a channel mean in go",
+    "why does go have goroutines",
+    "why does concurrent map access crash in go",
+    "are goroutines the same as threads",
+    "what does add do on a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-4",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "goroutines in go explained",
+    "explain a channel to me",
+    "how do i launch a goroutine",
+    "hey, what is the point of a mutex",
+    "explain a goroutine to me",
+    "can you explain a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-5",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what is concurrency in go",
+    "how do channels work in go",
+    "what is a goroutine in plain words",
+    "hey, tell me about a mutex",
+    "are goroutines the same as threads",
+    "when do i need a waitgroup in go"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-6",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what is the point of a goroutine",
+    "what does a channel mean in go",
+    "my program leaks goroutines what does that mean",
+    "what does a mutex help with",
+    "goroutines in go explained",
+    "can you describe a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-concurrency-qa-7",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i make two things happen at once",
+    "hey, can you explain a channel",
+    "can a program run many goroutines",
+    "tell me what a mutex does",
+    "what does the go keyword do",
+    "can you describe a waitgroup"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-0",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i shuffle a list randomly",
+    "what does array mean in go",
+    "describe a slice in one breath",
+    "what is a map",
+    "what does a pointer hold in go",
+    "what does cap mean for a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-1",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do you use a slice",
+    "how are arrays different from slices in go",
+    "what is a slice used for",
+    "what does the word map mean in go",
+    "what is the point of a pointer",
+    "how do i think about a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-2",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "why would i use a slice",
+    "how does an array work in go",
+    "can you explain a slice in go",
+    "what is a map for",
+    "how do pointers share a value",
+    "tell me about a slice in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-3",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "hey, why would i use a slice",
+    "when do you use an array",
+    "how do you use a slice",
+    "how can i tell if a key exists in a map",
+    "what is a pointer for",
+    "tell me about a slice in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-4",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what does the word slice mean",
+    "tell me about an array in go",
+    "when do i use make for a slice",
+    "what do i get when a key is not in the map",
+    "what is a pointer for",
+    "i do not understand a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-5",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what does slice mean in go",
+    "tell me about an array in go",
+    "what does the word slice mean",
+    "what do i get when a key is not in the map",
+    "how does a pointer work in go",
+    "how do i shuffle a list randomly"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-6",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what is a slice for",
+    "when do you use an array",
+    "what does slice mean in go",
+    "how can i tell if a key exists in a map",
+    "can you explain a pointer in go",
+    "i do not understand a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-datastructures-qa-7",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i copy a list safely",
+    "what does an array help with",
+    "how do i store a list of names",
+    "when do you use a map",
+    "how do pointers share a value",
+    "why would i use a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-0",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "how does an error work in go",
+    "the postman brought a parcel today",
+    "what happens when the code panics in go",
+    "why does my program print the wrong number",
+    "how do errors differ from bugs",
+    "hey, i do not understand an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-1",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "can you explain an error value",
+    "the market was crowded this morning",
+    "why did i get a nil pointer panic",
+    "what is this compiler error saying",
+    "how do errors differ from bugs",
+    "hey, i do not understand an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-2",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "can you explain an error value",
+    "do you think the city is too noisy",
+    "what is a panic in go",
+    "this error does not make sense to me",
+    "what makes code buggy",
+    "what does an error mean in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-3",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "how do you use an error value",
+    "i just finished my first marathon",
+    "what is a panic in go",
+    "what is this compiler error saying",
+    "what makes code buggy",
+    "my program says undefined variable what does that mean"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-4",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "what is an error value",
+    "i feel bored",
+    "what happens if a program panics",
+    "what does declared and not used mean",
+    "what is a bug in simple words",
+    "how do i think about an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-5",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "what does an error mean in go",
+    "i am saving for a new kitchen",
+    "what is a panic used for",
+    "can you explain an error value",
+    "what makes code buggy",
+    "how do you use an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-6",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "what does declared and not used mean",
+    "my bike has a flat tyre",
+    "why does my program crash when i run it",
+    "my code says cannot find the file, what does that mean",
+    "what is a bug in simple words",
+    "tell me about an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-go-errors-frustrated-7",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "how does an error work in go",
+    "i am tired after the long drive",
+    "what happens when it panics",
+    "can you explain an error in go",
+    "what is a bug in simple words",
+    "hey, i do not understand an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-file-cleanup-0",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where can the sample data be found",
+    "erase the clutter in the downloads folder",
+    "where is the file called notes.txt",
+    "get rid of the old files in downloads",
+    "where does the index.html live"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-1",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where did the essay.docx go",
+    "sort out the mess in my downloads",
+    "where does the index.html live",
+    "tidy up the downloads folder please",
+    "where is the file called server.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-2",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "tell me where the handbook sits",
+    "clean the downloads folder",
+    "tell me where the draft.md sits",
+    "i need you to clean the downloads and throw away the junk",
+    "where can the sample data be found"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-3",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where did the chart.png end up",
+    "give the downloads folder a proper tidy",
+    "where can the sample data be found",
+    "can you clean out downloads",
+    "where can i find the data.csv"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-4",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where is the train.go",
+    "give the downloads folder a proper tidy",
+    "what folder is the menu.pdf sitting in",
+    "clean the downloads folder",
+    "what folder holds the config.json"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-5",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "locate the readme file on this disk",
+    "clear out the downloads folder for me",
+    "what folder holds the go.mod",
+    "can you clean the downloads and throw away the junk",
+    "where does the deploy script sit"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-6",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "locate the readme file on this disk",
+    "clear out the downloads folder for me",
+    "where does the certificate live",
+    "please tidy up the downloads folder",
+    "where did the main file go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-cleanup-7",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where is the file called main.go",
+    "give the downloads folder a proper tidy",
+    "which directory has the main.go",
+    "please clear out the downloads folder",
+    "where can i find the train.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-0",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where does the main file live",
+    "back up my pictures please",
+    "rename my photos",
+    "what folder is the menu.pdf sitting in",
+    "would you keep my photos backed up"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-1",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where is the file called main.go",
+    "could you make a backup of the pictures",
+    "give the photos in live date names",
+    "what folder is the menu.pdf sitting in",
+    "could you back up all my photos"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-2",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "what folder is the menu.pdf sitting in",
+    "could you back up all my photos",
+    "sort out the names on the photos from my trip",
+    "where can i find the config.json",
+    "back up my holiday snaps"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-3",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "which directory has the train.go",
+    "save a copy of all my pictures somewhere safe",
+    "put date names on the photos in receipts",
+    "where is the file called notes.txt",
+    "copy my photo library to downloads"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-4",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where can i find the data.csv",
+    "make a backup of the pictures",
+    "the naming on my pictures is a mess, sort it out",
+    "what folder holds the main.go",
+    "could you back up my photos"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-5",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where can i find the map.png",
+    "save a copy of all my pictures somewhere safe",
+    "put date names on the photos in receipts",
+    "what folder holds the main.go",
+    "back up all my photos"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-6",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "tell me where the handbook sits",
+    "save a copy of all my pictures somewhere safe",
+    "rename the files in the folder",
+    "which folder is the archive kept in",
+    "can you back up all my photos to photos"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-photo-backup-7",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where can i find the config.json",
+    "back up the pictures on my phone",
+    "put date names on the photos in recipes",
+    "what folder is the notes.txt sitting in",
+    "put a copy of my photo library somewhere safe"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-0",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "make a backup of my drafts folder",
+    "which folder is the data.csv in",
+    "kick off a complete backup of everything",
+    "which directory has the main.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-1",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up the documents folder tonight",
+    "where did the export file go",
+    "back up my work files to the external drive",
+    "where does the main file live"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-2",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up the whole project folder",
+    "where does the main file live",
+    "back up the taxes folder to the drive",
+    "where on this disk does the config file sit"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-3",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up everything to the external drive",
+    "where is the train.go",
+    "would you back up the form",
+    "where can i find the data.csv"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-4",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "make a backup of my projects folder",
+    "where does the certificate live",
+    "back up the whole project folder",
+    "which folder is the config.json in"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-5",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up my work files to the external drive",
+    "where did the main.go go",
+    "i want you to back up my music folder",
+    "find where the menu.pdf is"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-6",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up everything to the external drive",
+    "where does the deploy script sit",
+    "i want you to back up my music folder",
+    "what folder holds the server.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-file-backup-7",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "keep a backup copy of the tax folder",
+    "where does the go.mod live",
+    "make a backup of my projects folder",
+    "where is the config.json"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-0",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "i love rainy days",
+    "my commute was slow today",
+    "the wind is howling outside",
+    "it is sunny outside",
+    "the wind knocked over our fence"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-1",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "i love rainy days",
+    "a grey and rainy day today",
+    "hey, it rained all day",
+    "i love the sound of rain on the roof",
+    "the weather has been strange lately"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-2",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "my hands are cold from the wind",
+    "the stars were bright last night",
+    "it is snowing outside",
+    "the pond froze over last night",
+    "hey, it is snowing outside"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-3",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "hey, the sun is shining today",
+    "i love the sound of rain on the roof",
+    "do you think it will snow this year",
+    "it might snow tonight",
+    "the route to work was icy this morning"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-4",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "the heat is making everyone sleepy",
+    "it is sunny outside",
+    "the wind knocked over our fence",
+    "hey, the weather is cold this morning",
+    "it has been raining all week here"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-5",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "what is the weather in the mountains",
+    "the stars were bright last night",
+    "a thunderstorm is coming",
+    "it takes an hour to drive to the city",
+    "it is sunny outside"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-6",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "it is so hot today",
+    "the wind is howling outside",
+    "the sun is shining today",
+    "i love the sound of rain on the roof",
+    "the snow is melting at last"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-chat-7",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "it is sunny outside",
+    "the sun is shining today",
+    "i love the sound of rain on the roof",
+    "the stars were bright last night",
+    "the wind knocked over our fence"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-weather-thanks-0",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "a grey and rainy day today",
+    "it might snow tonight",
+    "hey, the sun is shining today",
+    "hey, thank you very much"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-1",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "the flight home was bumpy last night",
+    "the stars were bright last night",
+    "the pond froze over last night",
+    "thanks for everything"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-2",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "hey, it is snowing outside",
+    "the evenings are getting darker",
+    "the pond froze over last night",
+    "hey, thank you very much"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-3",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "my commute was slow today",
+    "the stars were bright last night",
+    "what is the weather in the mountains",
+    "i am grateful for this chat"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-4",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "hey, it rained all day",
+    "what a windy afternoon",
+    "the train ride home was crowded",
+    "thanks for your time"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-5",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "what is the weather in the mountains",
+    "we had the first frost last night",
+    "hey, the weather is cold this morning",
+    "thank you kindly"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-6",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "it has been raining all week here",
+    "the traffic on the way home was awful",
+    "the snow is melting at last",
+    "thank you kindly"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-weather-thanks-7",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "the bus was late again this morning",
+    "the sun is shining today",
+    "hey, the sun is shining today",
+    "hey, that helped, thanks"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "train-work-feelings-0",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "today has been a long day at work",
+    "i am happy with my new job",
+    "i need to buy bread and cheese on the way home",
+    "i feel excited about the trip",
+    "is the dev server running at the moment"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-1",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "my boss is happy with the project",
+    "i am tired after the long drive",
+    "what do you think of electric cars",
+    "the post office queue was very long",
+    "my job keeps me busy"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-2",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "my database backup runs every night at work",
+    "i feel rested today",
+    "today has been a long day at work",
+    "i feel proud of finishing the race",
+    "the shop was busy on the way home"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-3",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "i have a meeting today",
+    "i feel proud of myself",
+    "i have to pick up eggs after work",
+    "i feel a bit lonely today",
+    "hey, work was busy today"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-4",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "i finished the accounts early",
+    "i feel hopeful about the new year",
+    "i have been applying for different jobs lately",
+    "my favourite mug has a chip in it",
+    "today has been a long day at work"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-5",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "my job keeps me busy",
+    "i feel a little sad",
+    "my boss is pleased",
+    "my bike has a flat tyre",
+    "i have to pick up eggs after work"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-6",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "hey, work was busy today",
+    "i feel restless this evening",
+    "i finished my report",
+    "my kids are visiting this weekend",
+    "my boss is happy with the project"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-work-feelings-7",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "my boss is pleased",
+    "i feel bored",
+    "i got a promotion",
+    "i am bored of the same lunch",
+    "my job keeps me busy"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-music-play-0",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "the wedding photos came out beautifully",
+    "play the new album",
+    "i have been reading a book about the ocean",
+    "put on some music",
+    "my computer is running low on space"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-1",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "my team won the game on sunday",
+    "i want you to play a song for me",
+    "my tablet backs itself up at night",
+    "put on a quiet tune",
+    "i backed up my laptop before the trip"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-2",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "i downloaded some photos from my friend yesterday",
+    "put on some music",
+    "hey, i downloaded a video of the concert",
+    "play music while i cook",
+    "is the backup finished yet"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-3",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "i have been reading a book about the ocean",
+    "i want to hear some blues",
+    "i downloaded the game last weekend",
+    "play a happy song for me",
+    "hey, i listened to a new album"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-4",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "the photos from our trip are on my laptop",
+    "could you put on some music",
+    "my photo library lives on the external drive",
+    "i want you to play a song for me",
+    "i have been reading a book about the ocean"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-5",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "i organised my photo albums last weekend",
+    "can you whistle a tune",
+    "my hard drive makes a clicking noise",
+    "play the radio",
+    "hey, i downloaded a video of the concert"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-6",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "i watched a film last night",
+    "i need you to play some classical music",
+    "last night i watched an old classic movie",
+    "play a happy song for me",
+    "i backed up my laptop before the trip"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-music-play-7",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "is the backup finished yet",
+    "i want you to play a song for me",
+    "i backed up the home computer on sunday",
+    "can you whistle a tune",
+    "hey, i downloaded a video of the concert"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-0",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "is it late",
+    "i want a reminder to water the plants tomorrow",
+    "what time is it now",
+    "a reminder, please: finish my homework"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-1",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "tell me what day it is",
+    "can you make a reminder for me to send the email",
+    "what time do we have",
+    "do not forget to take my vitamins"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-2",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what is the time now",
+    "remind me about the dentist on friday",
+    "what time is it now",
+    "do not forget to feed the cat"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-3",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "hey, what is the time now",
+    "remind me about the meeting",
+    "do you know what time it is",
+    "don't forget to email the landlord"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-4",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "have you got the time",
+    "remind me to clean the downloads",
+    "what time is it now",
+    "please remind me to water the plants at six"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-5",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what is the time",
+    "don't forget to move the meeting notes",
+    "what time is it now",
+    "remind me to call the bank"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-6",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what day is it",
+    "remind me to back up my photos tonight",
+    "tell me what day it is",
+    "set an alarm for the server check"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-reminder-flow-7",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what is the time now",
+    "can you make a reminder for me to send the email",
+    "do you know what time it is",
+    "don't forget the meeting tomorrow"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-0",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what is our present directory",
+    "transfer the database from the old directory to the new directory",
+    "can you tell me which folder we are in please",
+    "migrate the database from invoices to music",
+    "where can the sample data be found"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-1",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what directory are we standing in",
+    "take the database and put it in a different folder",
+    "what is our present directory",
+    "would you shift the database from travel into downloads",
+    "what folder is the story.txt sitting in"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-2",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what is the current working directory",
+    "transfer the database from the old directory to the new directory",
+    "tell me, name the folder we are in",
+    "migrate the database from shared to receipts",
+    "which directory has the train.go"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-3",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "which directory are we sitting in",
+    "would you migrate the database into the travel folder",
+    "quick question, show me the directory we are on",
+    "shift the database from the jim folder to the jake folder",
+    "where is the file called index.html"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-4",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "which directory are we sitting in",
+    "move my database from the jim folder to the jake folder",
+    "show me the directory we are on",
+    "i need you to migrate the database into the photos folder",
+    "where is the index.html"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-5",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what is our present directory",
+    "move the database out of the old folder",
+    "show me the directory we are on please",
+    "shift the database from one folder to another",
+    "what folder is the menu.pdf sitting in"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-6",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what is this directory called",
+    "migrate the database into the documents folder",
+    "show me the directory we are on",
+    "transfer the database over to documents",
+    "where is the file called go.mod"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-db-migration-7",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "show me the directory we are on",
+    "take the database and put it in a different folder",
+    "what is our present directory",
+    "i need the database moved over to the jake folder",
+    "which folder is the go.mod in"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-0",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "give me an example of an http server",
+    "make a webserver that serves my page",
+    "what package makes servers in go",
+    "where does the go.mod live",
+    "my downloads are a mess of old files",
+    "where can i find the main.go",
+    "i need you to clear the old files from downloads"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-1",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "tell me about an http server",
+    "create a webserver in go",
+    "what is an http server",
+    "which folder is the data.csv in",
+    "please clear the old files from downloads",
+    "where can i find the config.json",
+    "my downloads are a mess of old files"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-2",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "what does an http server do",
+    "can you create an api server",
+    "how does a server pick a handler",
+    "where did the main.go go",
+    "can you clean out downloads",
+    "what folder holds the server.go",
+    "move the stale files in downloads to the trash"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-3",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "give me an example of an http server",
+    "set up a little server on my machine",
+    "what does an http server do",
+    "what folder holds the app.go",
+    "clear out the downloads folder please",
+    "locate the readme file on this disk",
+    "can you clean out downloads"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-4",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "give me an example of an http server",
+    "create a webserver in go",
+    "hey, tell me about an http server",
+    "what folder holds the server.go",
+    "empty the downloads folder into the trash",
+    "where did the chart.png end up",
+    "i need you to clear the old files from downloads"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-5",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "hey, what does an http server help with",
+    "make me a small webserver",
+    "what is an http server",
+    "what folder holds the app.go",
+    "move the rubbish to the trash",
+    "where can i find the main.go",
+    "can you clean the downloads and throw away the junk"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-6",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "can you explain an http server",
+    "spin up a web server",
+    "what package makes servers in go",
+    "where can i find the config.json",
+    "can you clean out downloads",
+    "where can i find the map.png",
+    "move the rubbish to the trash"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-server-to-files-7",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "what does an http server do",
+    "make a webserver that serves my page",
+    "hey, what does an http server help with",
+    "where does the map.png live",
+    "erase the clutter in the downloads folder",
+    "where does the certificate live",
+    "move the leftovers to the trash"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-0",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "it might snow tonight",
+    "my hands are cold from the wind",
+    "the evenings are getting darker",
+    "i got a promotion",
+    "i am worried about the rent",
+    "the mirror at the office is always out of date",
+    "fake data in demos always looks too clean"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-1",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "i saw the first swallow today",
+    "my commute was slow today",
+    "it might snow tonight",
+    "move the database lecture to monday",
+    "my favourite mug has a chip in it",
+    "my colleague retired after forty years",
+    "i stopped for groceries on the way home"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-2",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "what a windy afternoon",
+    "the evenings are getting darker",
+    "hey, it is snowing outside",
+    "hey, my job keeps me busy",
+    "i feel hopeful about the new year",
+    "my boss is pleased",
+    "hey, i have a meeting in the morning"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-3",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "my hands are cold from the wind",
+    "the night bus takes forever",
+    "the weather is cold this morning",
+    "today has been a long day at work",
+    "i am bored of the same lunch",
+    "the fake data fooled the new starter",
+    "my job is boring today"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-4",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the train ride home was crowded",
+    "the wind knocked over our fence",
+    "the wind is howling outside",
+    "is the dev server running at the moment",
+    "i am in a good mood",
+    "my database backup runs every night at work",
+    "the mirror at the office is always out of date"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-5",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the wind knocked over our fence",
+    "the wind is howling outside",
+    "it is so hot today",
+    "the shop was busy on the way home",
+    "i feel happy when the sun shines",
+    "my colleague retired after forty years",
+    "i finished the accounts early"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-6",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the night bus takes forever",
+    "do you think it will snow this year",
+    "i love the sound of rain on the roof",
+    "my boss is pleased",
+    "i feel a little sad",
+    "i finished my report",
+    "my boss is happy with the project"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-weather-to-work-7",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "a thunderstorm is coming",
+    "it has been raining all week here",
+    "the night bus takes forever",
+    "i love my job",
+    "i am in a good mood",
+    "the office is quiet on fridays",
+    "the database course starts in october"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-0",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "goroutines in go explained",
+    "how do go channels move data around",
+    "can a program run many goroutines",
+    "describe a slice in one breath",
+    "when should i use an array instead of a slice",
+    "when do i use make for a slice",
+    "can any type be stored in a map value",
+    "what is a slice used for"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-1",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what is a goroutine in plain words",
+    "how do channels work in go",
+    "what does the go keyword do",
+    "what is a slice used for",
+    "tell me about an array in go",
+    "hey, why would i use a slice",
+    "how do i remove something from a map",
+    "i do not understand a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-2",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what is a goroutine like",
+    "when do goroutines need a channel",
+    "how do i make two things happen at once",
+    "hey, why would i use a slice",
+    "when do you use an array",
+    "why does go code use slices so much",
+    "explain a map in simple words",
+    "how do i copy a list safely"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-3",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what is a goroutine in plain words",
+    "can you describe a channel",
+    "how do i run many downloads at the same time",
+    "what does slice mean in go",
+    "how do arrays work in go",
+    "how do i copy a list safely",
+    "what do i get when a key is not in the map",
+    "what is a slice for"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-4",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what does the go keyword do",
+    "explain a channel to me",
+    "what is concurrency in go",
+    "hey, why would i use a slice",
+    "hey, what is the point of an array",
+    "why does go code use slices so much",
+    "how does a map work in go",
+    "what does slice mean in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-5",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "how do i make two things happen at once",
+    "can you explain a channel in go",
+    "how do i launch a goroutine",
+    "tell me about a slice in go",
+    "what does an array help with",
+    "how do you use a slice",
+    "tell me about a map in go",
+    "how do i think about a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-6",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "can a program run many goroutines",
+    "what does a channel mean in go",
+    "my program leaks goroutines what does that mean",
+    "how do i shuffle a list randomly",
+    "when should i use an array instead of a slice",
+    "why does go code use slices so much",
+    "can you explain a map in go",
+    "tell me about a slice in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-shift-concurrency-to-datastructures-7",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "how do i make two things happen at once",
+    "give me an example of a channel",
+    "what is a goroutine in plain words",
+    "what is a slice for",
+    "how are arrays different from slices in go",
+    "does a slice hold its own data",
+    "how does a map work in go",
+    "what does cap mean for a slice"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-0",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what is the go language",
+    "when do i use var instead of the short form",
+    "how do people run go programs",
+    "are functions values in go",
+    "how do i code"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-1",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "why does go not have classes",
+    "explain a variable to me",
+    "how do i get started with go",
+    "when do you use a function",
+    "what command runs a go program"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-2",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "why would i use code in go",
+    "when do i use var in go",
+    "how do you run go code",
+    "explain a function to me",
+    "how do people run go programs"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-3",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "tell me about code in go",
+    "what does the colon equals sign mean in go",
+    "what is this code for",
+    "what is a function in plain words",
+    "how do people run go programs"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-4",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "why does go not have classes",
+    "what does a variable mean in go",
+    "how do i get started with go",
+    "when do you use a function",
+    "how do i learn go programming"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-5",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "hey, what does the code do here",
+    "explain a variable to me",
+    "how do i code",
+    "when do you use a function",
+    "what is the go language"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-6",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i write a go program",
+    "what is the var keyword for",
+    "how do i code",
+    "when do you use a function",
+    "how do i start a go program"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-coding-general-qa-7",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do you run go code",
+    "what does the colon equals sign mean in go",
+    "what does statically typed mean",
+    "when do you use a function",
+    "how do people run go programs"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-0",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "hey, tell me about an http server",
+    "deploy the notes app to my phone",
+    "how are requests routed in go",
+    "deploy the new site version",
+    "what does an http server do"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-1",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "what is the point of an http server",
+    "put my website changes online",
+    "what is an http server for",
+    "go ahead and put the website live",
+    "how are requests routed in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-2",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "hey, what does an http server help with",
+    "deploy the website for me",
+    "can you explain an http server",
+    "take the website live today",
+    "what is an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-3",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "what does an http server do",
+    "the site changes should go live now",
+    "what is an http server",
+    "deploy the website for me",
+    "how do i serve web pages in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-4",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "why would i use an http server in go",
+    "put my website changes online",
+    "how does go answer web requests",
+    "move the homepage to the real host",
+    "what is an http server for"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-5",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "what package makes servers in go",
+    "deploy the new site version",
+    "can you explain an http server",
+    "shift the website to the live host",
+    "tell me about an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-6",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "how do i serve web pages in go",
+    "move the homepage to the real host",
+    "what is the point of an http server",
+    "deploy the notes app to my phone",
+    "hey, what does an http server help with"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-deploy-site-7",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "what is routing in a web server",
+    "deploy the website to the live server",
+    "can you explain an http server",
+    "deploy the new site version",
+    "how does an http server work in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-0",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "we are happy the team won",
+    "why would i use code in go",
+    "what does cannot convert mean in go",
+    "my grandmother is coming to stay next week",
+    "how do i get started with go"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-1",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i feel so relaxed today",
+    "how do you run go code",
+    "what does an error mean in go",
+    "i feel rested today",
+    "what is the go language"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-2",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i am saving for a new kitchen",
+    "why does go not have classes",
+    "what does cannot convert mean in go",
+    "i think villages are friendlier than cities",
+    "what is the go language"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-3",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i am delighted with my exam marks",
+    "how do you run go code",
+    "what does an error mean in go",
+    "i feel hopeful about the new year",
+    "hey, i do not understand this code"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-4",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "my favourite mug has a chip in it",
+    "how do you run go code",
+    "how do you use an error value",
+    "i feel proud of finishing the race",
+    "what is this code for"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-5",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i feel restless",
+    "why does go not have classes",
+    "what does an error mean in go",
+    "i think mornings are the best part of the day",
+    "why would i use code in go"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-6",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i feel so excited today",
+    "hey, i do not understand this code",
+    "this error does not make sense to me",
+    "i feel proud of myself",
+    "explain this piece of code"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "train-frustrated-coding-7",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "do you think the city is too noisy",
+    "how do people run go programs",
+    "what does index out of range mean",
+    "feeling sleepy this morning",
+    "what is the go language"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "id": "holdout-dev-server-build-0",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i am building a web server in go for my site",
+    "what does an http server mean in go",
+    "build a tiny server in main.go",
+    "http servers in go explained",
+    "can you start the dev server",
+    "what does a web server do in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-dev-server-build-1",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i have a go web server i am building",
+    "what is a servemux in go",
+    "can you make a webserver",
+    "what does an http server mean in go",
+    "can you start the dev server",
+    "why does my server never answer requests"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-dev-server-build-2",
+   "scenario": "dev-server-build",
+   "shape": "statement-led",
+   "lines": [
+    "i have a go web server i am building",
+    "what is a handler in go http",
+    "build me a small web server",
+    "tell me about an http server in go",
+    "the server won't start",
+    "http servers in go explained"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-dev-server-frustrated-0",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i am building a web server in go for my site",
+    "explain an http server in simple words",
+    "can you start the dev server",
+    "i feel peaceful by the sea",
+    "still won't start for me",
+    "what does an http server mean in go"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-dev-server-frustrated-1",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i have a go web server i am building",
+    "how do http servers work in go",
+    "start the development server for me",
+    "my daughter drew me a picture at school",
+    "it still won't start up",
+    "what does a handler do in a server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-dev-server-frustrated-2",
+   "scenario": "dev-server-frustrated",
+   "shape": "statement-led",
+   "lines": [
+    "i have a go web server i am building",
+    "explain an http server in simple words",
+    "start the development server for me",
+    "i feel content after a good meal",
+    "still won't start for me",
+    "how does an http server work"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-go-concurrency-qa-0",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how does a goroutine work",
+    "explain channels to me like i am new",
+    "give me an example of a goroutine",
+    "what is a mutex used for",
+    "what does the go keyword start",
+    "what does a waitgroup mean in go"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-concurrency-qa-1",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "give me an example of a goroutine",
+    "what does the word channel mean in go",
+    "can you explain a goroutine in go",
+    "what is a mutex used for",
+    "in simple terms what does the scheduler do",
+    "how does a waitgroup work in go"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-concurrency-qa-2",
+   "scenario": "go-concurrency-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how does a goroutine work",
+    "what is the point of a channel",
+    "tell me about a goroutine in go",
+    "what is the point of a mutex",
+    "can you explain a goroutine in go",
+    "what does a waitgroup mean in go"
+   ],
+   "point": {
+    "topic": "explain_goroutine",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-datastructures-qa-0",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i multiply all the numbers in a list",
+    "can you describe an array",
+    "what three things does a slice hold",
+    "how does a map work",
+    "give me a simple explanation of pointers",
+    "what does an index do"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-datastructures-qa-1",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "what makes a slice flexible in go",
+    "arrays in go explained",
+    "how do i pass a slice into a function",
+    "what does make do for a map",
+    "why would i use a pointer in go",
+    "why would i use a slice in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-datastructures-qa-2",
+   "scenario": "go-datastructures-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i pass a slice into a function",
+    "what does an array mean in go",
+    "what does an index do",
+    "how do i look something up in a map",
+    "how do i follow a pointer to its value",
+    "what is a slice made of in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-go-errors-frustrated-0",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "why would i use an error in go",
+    "i feel peaceful by the sea",
+    "why would i use panic in go",
+    "my program prints the wrong words why",
+    "what does debug mean",
+    "what does too many arguments mean in go"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-go-errors-frustrated-1",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "what is a logical error",
+    "the game made us all cheer",
+    "hey, tell me about a panic",
+    "what does it mean when the compiler complains",
+    "why is it called a bug",
+    "what does missing return mean in an error"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-go-errors-frustrated-2",
+   "scenario": "go-errors-frustrated",
+   "shape": "single-topic",
+   "lines": [
+    "why does my code fail to build",
+    "do you think children should have phones",
+    "tell me about panic in go",
+    "what does not enough arguments mean in go",
+    "what is a bug in code",
+    "hey, tell me about an error value"
+   ],
+   "point": {
+    "topic": "explain_error",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-file-cleanup-0",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where did the config.json go",
+    "move the old files in downloads to the trash",
+    "where is the playlist file hiding",
+    "can you clean the downloads folder",
+    "where is the file called train.go"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-file-cleanup-1",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "where does the server.go live",
+    "please clean up downloads and remove the old files",
+    "where does the app.go live",
+    "tidy downloads for me",
+    "tell me where the report.pdf sits"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-file-cleanup-2",
+   "scenario": "file-cleanup",
+   "shape": "single-topic",
+   "lines": [
+    "which directory holds the fonts",
+    "tidy up the downloads folder",
+    "which folder is the train.go in",
+    "can you clean up downloads and remove the old files",
+    "can you tell me where the budget.xlsx is"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-photo-backup-0",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "where does the main.go live",
+    "back up my photos somewhere safe",
+    "fix the names of the photos in holidays",
+    "hey, where can i find the essay.docx",
+    "would you back up the holiday photos"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-photo-backup-1",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "can you tell me where the budget.xlsx is",
+    "store a second copy of the pictures somewhere safe",
+    "sort out the naming on my photos",
+    "which directory has the index.html",
+    "keep a second copy of all my pictures somewhere safe"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-photo-backup-2",
+   "scenario": "photo-backup",
+   "shape": "single-topic",
+   "lines": [
+    "which folder is the index.html in",
+    "can you save my photos to documents",
+    "rename the photos in backups by date please",
+    "where can i find the go.mod",
+    "keep a copy of my photos on the drive"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-file-backup-0",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up the letter",
+    "where does the app.go live",
+    "back up my files",
+    "what folder is the readme.txt sitting in"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-file-backup-1",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "please back up my photos folder",
+    "find where the photo.jpg is",
+    "back up my live folder",
+    "which folder holds the main file"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-file-backup-2",
+   "scenario": "file-backup",
+   "shape": "single-topic",
+   "lines": [
+    "back up my files",
+    "what folder is the chart.png sitting in",
+    "back up the article",
+    "what folder is the readme.txt sitting in"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-weather-chat-0",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "hey, what a windy afternoon",
+    "clouds are coming in",
+    "the clouds look like mountains today",
+    "it feels like spring already",
+    "i think the countryside is peaceful"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-weather-chat-1",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "i think spring comes earlier every year",
+    "the ferry crossing was rough",
+    "i think summer is the best season",
+    "the weather is lovely today",
+    "what a storm last night"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-weather-chat-2",
+   "scenario": "weather-chat",
+   "shape": "single-topic",
+   "lines": [
+    "i watched the sunrise from the hill",
+    "it is too cold for the beach today",
+    "the commute takes me an hour",
+    "it is a bright day",
+    "it feels like spring already"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-weather-thanks-0",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "it is a bright day",
+    "the leaves are turning gold already",
+    "i think spring comes earlier every year",
+    "thanks a lot"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "holdout-weather-thanks-1",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "the weather is lovely today",
+    "hey, what a windy afternoon",
+    "cold weather makes me sleepy",
+    "thanks for your help"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "holdout-weather-thanks-2",
+   "scenario": "weather-thanks",
+   "shape": "tone-aside",
+   "lines": [
+    "cold weather makes me sleepy",
+    "it is a bright day",
+    "the weather is lovely today",
+    "i am thankful for your words"
+   ],
+   "point": {
+    "topic": "weather_talk",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "holdout-work-feelings-0",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "the test data at work is all fake names",
+    "do you think money makes people happy",
+    "i have a meeting in the morning",
+    "i need to call my sister later",
+    "the office is quiet today"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-work-feelings-1",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "do you think robots will take our jobs",
+    "i found an old coin in the field",
+    "hey, work is tiring this week",
+    "i am fed up with the rain",
+    "i am busy at work"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-work-feelings-2",
+   "scenario": "work-feelings",
+   "shape": "tone-aside",
+   "lines": [
+    "my site gets visitors from all over",
+    "i am on holiday next week",
+    "i am busy at work",
+    "feeling proud this morning",
+    "move the database exam to friday"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-music-play-0",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "the orchestra played in the park",
+    "can you play music",
+    "i listened to a new album",
+    "let us listen to the radio",
+    "the home team lost the game last night"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-music-play-1",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "hey, i watched a film last night",
+    "put on some music for me",
+    "we saw a great movie at the weekend",
+    "play some music from my downloads",
+    "the cloud bill surprised me this month"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-music-play-2",
+   "scenario": "music-play",
+   "shape": "single-topic",
+   "lines": [
+    "i listened to a great album on the drive home",
+    "sing me a song",
+    "who cleaned out the downloads last time",
+    "play something calm",
+    "the orchestra played in the park"
+   ],
+   "point": {
+    "topic": "media_talk",
+    "want": "play_music",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-reminder-flow-0",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "is it morning or evening",
+    "i need you to set a reminder to pick up the parcel",
+    "got the time",
+    "remind me to water the plants tonight"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-reminder-flow-1",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what day of the week is it",
+    "don't forget to take my vitamins",
+    "is it early still",
+    "do not forget to buy milk"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-reminder-flow-2",
+   "scenario": "reminder-flow",
+   "shape": "single-topic",
+   "lines": [
+    "what is today's date",
+    "could you set a reminder for call mom",
+    "hey, what time do we have",
+    "reminder: call mom in an hour"
+   ],
+   "point": {
+    "topic": "ask_time",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-db-migration-0",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "hey, show me which directory we are working in",
+    "transfer the database over to shared",
+    "tell me, which folder are we operating in",
+    "run the database migration",
+    "can you tell me where the manual is kept"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-db-migration-1",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what directory is the shell in",
+    "transfer the database over to projects",
+    "which folder are we operating in",
+    "move the database to the folder on the other drive",
+    "where did we put the list.txt"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-db-migration-2",
+   "scenario": "db-migration",
+   "shape": "single-topic",
+   "lines": [
+    "what directory is the shell in",
+    "transfer the database over to shared",
+    "what is the current directory called",
+    "the database should be migrated this week",
+    "where can i find the index.html"
+   ],
+   "point": {
+    "topic": "ask_directory",
+    "want": "migrate_database",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-server-to-files-0",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "why does my server never answer requests",
+    "make a server for my website",
+    "can you explain an http server in go",
+    "where did the config.json go",
+    "clean out my downloads",
+    "where does the main.go live",
+    "move the old papers to the trash"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-server-to-files-1",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "what is a handler in go http",
+    "build a webserver, please",
+    "how does a handler get registered",
+    "where did the train.go go",
+    "clean out my downloads",
+    "where does the config.json live",
+    "clean the downloads and throw away the junk"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-server-to-files-2",
+   "scenario": "shift-server-to-files",
+   "shape": "topic-shift",
+   "lines": [
+    "tell me what an http server is",
+    "build a tiny server in main.go please",
+    "how does a handler get registered",
+    "where is the playlist file hiding",
+    "clear the old files from downloads",
+    "where does the server.go live",
+    "clear out the downloads folder"
+   ],
+   "point": {
+    "topic": "find_file_location",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-weather-to-work-0",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the clouds look like mountains today",
+    "the weather is lovely today",
+    "the fastest train leaves at noon",
+    "work is stressful",
+    "i feel hopeful",
+    "hey, the office was quiet today",
+    "our test data never matches production"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-shift-weather-to-work-1",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the train was delayed by an hour",
+    "what a storm last night",
+    "i think summer is the best season",
+    "my colleague is kind",
+    "i am trying to drink more water",
+    "the staging database at work is a mess",
+    "i am working late tonight"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-shift-weather-to-work-2",
+   "scenario": "shift-weather-to-work",
+   "shape": "topic-shift",
+   "lines": [
+    "the weather is lovely today",
+    "i hope it does not rain tomorrow",
+    "it feels like spring already",
+    "what is the wifi password at work",
+    "the game made us all cheer",
+    "my website got a lot of visitors yesterday",
+    "i have too many emails"
+   ],
+   "point": {
+    "topic": "work_talk",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-shift-concurrency-to-datastructures-0",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what does a goroutine mean in go",
+    "how do channels carry values",
+    "what does a goroutine help with",
+    "what does a slice look like",
+    "how do arrays store values in go",
+    "what is the point of a slice",
+    "what are the basics of a map",
+    "what is a nil slice in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-concurrency-to-datastructures-1",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "when should i start a goroutine",
+    "how do channels carry values",
+    "how do goroutines work",
+    "how do i remove an item from a list",
+    "how do i read a value from an array",
+    "why would i use a slice in go",
+    "how does a map work",
+    "what makes a slice flexible in go"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-shift-concurrency-to-datastructures-2",
+   "scenario": "shift-concurrency-to-datastructures",
+   "shape": "topic-shift",
+   "lines": [
+    "what does a goroutine mean in go",
+    "what is a channel in plain words",
+    "how does a goroutine work",
+    "what is a nil slice in go",
+    "how do you use an array",
+    "what does an index do",
+    "how do i write a map literal",
+    "what three things does a slice hold"
+   ],
+   "point": {
+    "topic": "explain_slice",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-coding-general-qa-0",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "tell me about the go language",
+    "how does a program remember things",
+    "how do i start coding in go",
+    "what does a function return in go",
+    "what is go programming"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-coding-general-qa-1",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how can i run a go program",
+    "what does declaring a variable mean",
+    "what does the code do here",
+    "why do we use functions in code",
+    "how do i execute a go program"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-coding-general-qa-2",
+   "scenario": "coding-general-qa",
+   "shape": "single-topic",
+   "lines": [
+    "how do i start coding in go",
+    "what is the zero value in go",
+    "how can i run a go program",
+    "how do i call a function in go",
+    "what does code mean in go"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-deploy-site-0",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "how does go serve web pages",
+    "put the site on the production server",
+    "what does a web server do in go",
+    "put the site live please",
+    "explain an http server to me"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-deploy-site-1",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "how do http servers work in go",
+    "move the site onto the production box",
+    "what does an http server mean in go",
+    "put the site on the production server",
+    "how does a handler get registered"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-deploy-site-2",
+   "scenario": "deploy-site",
+   "shape": "single-topic",
+   "lines": [
+    "how does a handler get registered",
+    "put the site live please",
+    "how does go serve web pages",
+    "put the site on the production server",
+    "hey, what is the point of an http server"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "deploy_site",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "holdout-frustrated-coding-0",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i feel cheerful for no reason",
+    "what does the code do here",
+    "explain an error value to me",
+    "i found an old coin in the field",
+    "what is a go program made of"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-frustrated-coding-1",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i am missing my family",
+    "hey, explain this piece of code",
+    "i do not understand an error value",
+    "i am frustrated with my computer",
+    "tell me about the go language"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-frustrated-coding-2",
+   "scenario": "frustrated-coding",
+   "shape": "statement-led",
+   "lines": [
+    "i am feeling much better now",
+    "hey, explain this piece of code",
+    "tell me about an error in go",
+    "i have been feeling sleepy lately",
+    "what does go run do"
+   ],
+   "point": {
+    "topic": "explain_code",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-johns-arc",
+   "scenario": "johns-arc",
+   "shape": "statement-led",
+   "lines": [
+    "i am writing code in go today",
+    "i am building a web server in go",
+    "the server will not start",
+    "what is a port",
+    "what is an http server",
+    "i feel frustrated with coding today",
+    "it still won't start",
+    "what is a goroutine"
+   ],
+   "point": {
+    "topic": "explain_http_server",
+    "want": "start-dev-server",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "holdout-demo2-shift",
+   "scenario": "demo2-shift",
+   "shape": "topic-shift",
+   "lines": [
+    "what is an http server",
+    "what is a goroutine",
+    "what is a channel",
+    "what is a slice",
+    "what is an array",
+    "what is a pointer",
+    "what is a map"
+   ],
+   "point": {
+    "topic": "explain_map",
+    "want": "none",
+    "tone": "none"
+   }
+  }
+ ]
+}
