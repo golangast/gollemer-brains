@@ -3,7 +3,10 @@ package brain
 // The trainer. Its loop discipline:
 //
 //   - batch 32, Adam at lr 1e-3, gradient clip 1.0, LR halved
-//     every 40 epochs;
+//     every 40 epochs; size and recipe default to embed 128 /
+//     hidden 256 / lr 1e-3 / clip 1.0 / no warmup, and
+//     TrainOptions can override each (a wider model wants a
+//     gentler recipe — see the pointread bigger round);
 //   - divergence rollback: a NaN/Inf epoch, or an epoch after
 //     epoch 5 landing above 3x the best loss, restores the best
 //     weights and halves the LR; more than 5 rollbacks stops
@@ -96,6 +99,22 @@ type TrainOptions struct {
 	// The best checkpoint (<out>.ckpt) is not affected — it
 	// is already gated on improvement.
 	CheckpointEvery int
+	// EmbedDim and HiddenDim size the model. 0 (the
+	// default) keeps the shipped 128/256. A wider model
+	// is a different checkpoint configuration: resume
+	// refuses to cross sizes, as it should.
+	EmbedDim  int
+	HiddenDim int
+	// LR is Adam's starting learning rate; 0 keeps 1e-3.
+	// The 40-epoch halving and the divergence rollback
+	// scale from whatever start is given.
+	LR float64
+	// GradClip is the gradient clip norm; 0 keeps 1.0.
+	GradClip float64
+	// WarmupEpochs ramps the effective LR linearly from
+	// LR/WarmupEpochs at epoch 1 to the full scheduled LR
+	// at epoch WarmupEpochs. 0 (the default) is no warmup.
+	WarmupEpochs int
 }
 
 // Train trains a brain on pairs and writes it to outPath.
@@ -137,6 +156,39 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	if epochs <= 0 {
 		epochs = 200
 	}
+	eDim, hDim := opts.EmbedDim, opts.HiddenDim
+	if eDim == 0 {
+		eDim = embedDim
+	}
+	if hDim == 0 {
+		hDim = hiddenDim
+	}
+	if eDim < 0 || hDim < 0 {
+		return fmt.Errorf("embed/hidden dims must be positive (got %d/%d; 0 keeps the %d/%d default)", opts.EmbedDim, opts.HiddenDim, embedDim, hiddenDim)
+	}
+	lr0 := opts.LR
+	if lr0 == 0 {
+		lr0 = baseLR
+	}
+	if lr0 < 0 {
+		return fmt.Errorf("learning rate %v is negative (0 keeps the %v default)", opts.LR, baseLR)
+	}
+	clip := opts.GradClip
+	if clip == 0 {
+		clip = gradClip
+	}
+	if clip < 0 {
+		return fmt.Errorf("gradient clip %v is negative (0 keeps the %v default)", opts.GradClip, gradClip)
+	}
+	if opts.WarmupEpochs < 0 {
+		return fmt.Errorf("warmup epochs %d is negative", opts.WarmupEpochs)
+	}
+	// CharDim is not a free choice (the char vector adds
+	// into token embeddings); the engine forces it to
+	// EmbedDim at construction and stores it in the model
+	// config, so set it here too or a wider model's
+	// checkpoint would refuse to resume against itself.
+	cfg.EmbedDim, cfg.HiddenDim, cfg.CharDim = eDim, hDim, eDim
 
 	// Label-only rows (an intent, no output) are command
 	// examples, not chat pairs: there is no reply for the
@@ -219,7 +271,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 
 	startEpoch := 1
-	lr := float32(baseLR)
+	lr := float32(lr0)
 	best := float32(math.Inf(1))
 	epochsNoImprove := 0
 	lastCheckpointBest := float32(math.Inf(1))
@@ -278,8 +330,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		}
 	}
 	if model == nil {
-		cfg.EmbedDim, cfg.HiddenDim = embedDim, hiddenDim
-		base, err := seq2seq.NewSeq2Seq(v.Size(), v.Size(), embedDim, hiddenDim, tok, v)
+		base, err := seq2seq.NewSeq2Seq(v.Size(), v.Size(), eDim, hDim, tok, v)
 		if err != nil {
 			return err
 		}
@@ -290,7 +341,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	} else {
 		cfg = model.Config
 	}
-	opt := nn.NewOptimizer(model.Parameters(), baseLR, gradClip)
+	opt := nn.NewOptimizer(model.Parameters(), float32(lr0), float32(clip))
 	adam, ok := opt.(*nn.Adam)
 	if !ok {
 		return fmt.Errorf("optimizer is not *nn.Adam")
@@ -306,8 +357,19 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	rollbacks := 0
 
 	batches := makeBatches(encoded, batchSize, v.PaddingTokenID)
-	log.Printf("[train] %d encoded pairs, %d batches/epoch, lr=%.6f, layers=%v, epochs<=%d",
-		len(encoded), len(batches), lr, opts.Layers, epochs)
+	log.Printf("[train] %d encoded pairs, %d batches/epoch, embed=%d hidden=%d lr=%.6f clip=%.2f warmup=%d, layers=%v, epochs<=%d",
+		len(encoded), len(batches), eDim, hDim, lr, clip, opts.WarmupEpochs, opts.Layers, epochs)
+
+	// warmupFactor scales the scheduled LR during the
+	// opening epochs (1 when warmup is off or finished).
+	// The checkpoint sidecars store the scheduled LR, so a
+	// resumed run recomputes the factor from its epoch.
+	warmupFactor := func(epoch int) float32 {
+		if opts.WarmupEpochs <= 0 || epoch >= opts.WarmupEpochs {
+			return 1
+		}
+		return float32(epoch) / float32(opts.WarmupEpochs)
+	}
 
 	// The augmentation stream exists only when an
 	// augmentation is on; with both at 0 the loop below
@@ -326,8 +388,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	for epoch := startEpoch; epoch <= epochs; epoch++ {
 		if epoch > 1 && (epoch-1)%40 == 0 {
 			lr *= 0.5
-			adam.SetLearningRate(lr)
 		}
+		effLR := lr * warmupFactor(epoch)
+		adam.SetLearningRate(effLR)
 		epochBatches := batches
 		if augRng != nil {
 			epochBatches = makeBatches(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), batchSize, v.PaddingTokenID)
@@ -351,7 +414,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 				epoch, avg, best, lr, lr*0.5)
 			adam.RestoreParameters(bestParams)
 			lr *= 0.5
-			adam.SetLearningRate(lr)
+			adam.SetLearningRate(lr * warmupFactor(epoch))
 			if rollbacks > 5 {
 				log.Printf("[train] too many rollbacks; stopping")
 				break
@@ -366,7 +429,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		} else {
 			epochsNoImprove++
 		}
-		log.Printf("[train] epoch=%d avg_loss=%.6f best=%.6f lr=%.6f", epoch, avg, best, lr)
+		log.Printf("[train] epoch=%d avg_loss=%.6f best=%.6f lr=%.6f", epoch, avg, best, effLR)
 
 		if best < lastCheckpointBest && epoch-lastCheckpointEpoch >= 2 {
 			adam.RestoreParameters(bestParams)

@@ -283,8 +283,9 @@ func TestPointRead(t *testing.T) {
 	if mode != "emit" && mode != "score" && mode != "anchor" &&
 		mode != "anchor2-emit" && mode != "anchor2-score" &&
 		mode != "improve-emit" && mode != "improve-score" &&
-		mode != "copy-score" && mode != "expand-score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score|expand-score to run")
+		mode != "copy-score" && mode != "expand-score" &&
+		mode != "bigger-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score|expand-score|bigger-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -319,7 +320,29 @@ func TestPointRead(t *testing.T) {
 		return
 	}
 	if mode == "expand-score" {
-		runExpand(t, d, corpus.Holdout)
+		runExpand(t, d, corpus.Holdout,
+			"pointbrain-expand.gob", "pointbrain-copy2.gob",
+			"expand-results.json", "expand", "copy2")
+		return
+	}
+	if mode == "bigger-score" {
+		// Round 6: the bigger model (256/512, gentler
+		// recipe) against the expanded-round model as
+		// control, same frozen sets as expand-score.
+		// POINTREAD_BIGGER_MODEL / _RESULTS override the
+		// filenames (the fixed-engine rerun scores through
+		// the same mode under its own names).
+		modelFile := os.Getenv("POINTREAD_BIGGER_MODEL")
+		if modelFile == "" {
+			modelFile = "pointbrain-bigger.gob"
+		}
+		resultsFile := os.Getenv("POINTREAD_BIGGER_RESULTS")
+		if resultsFile == "" {
+			resultsFile = "bigger-results.json"
+		}
+		runExpand(t, d, corpus.Holdout,
+			modelFile, "pointbrain-expand.gob",
+			resultsFile, "bigger", "expand")
 		return
 	}
 
@@ -1404,7 +1427,8 @@ func runCopy(t *testing.T, d *demo, holdout []pointConv) {
 // both copy-round primaries. copyRow is reused: Copy is the
 // expand model, Control is copy2.
 
-func runExpand(t *testing.T, d *demo, holdout []pointConv) {
+func runExpand(t *testing.T, d *demo, holdout []pointConv,
+	newFile, ctrlFile, resultsFile, newName, ctrlName string) {
 	t.Helper()
 	_, dev := loadAnchorCorpus(t)
 	_, _, freshNew2 := loadImproveCorpus(t)
@@ -1449,13 +1473,13 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv) {
 		t.Fatalf("parse expand synth holdout: %v", err)
 	}
 
-	expandModel, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-expand.gob"))
+	expandModel, err := brain.LoadBrain(filepath.Join(pointreadRoot(), newFile))
 	if err != nil {
-		t.Fatalf("load pointbrain-expand: %v", err)
+		t.Fatalf("load %s: %v", newFile, err)
 	}
-	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-copy2.gob"))
+	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), ctrlFile))
 	if err != nil {
-		t.Fatalf("load pointbrain-copy2: %v", err)
+		t.Fatalf("load %s: %v", ctrlFile, err)
 	}
 
 	answerBoth := func(stream, kinds []string) (newPt [3]string, newRaw string, ctrlPt [3]string, ctrlRaw string) {
@@ -1500,8 +1524,8 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv) {
 			}
 			rows = append(rows, row)
 			if c.ID == "holdout-johns-arc" || c.ID == "holdout-demo2-shift" {
-				t.Logf("%s stream %v declared %v anchored %v expand %v raw %q copy2-raw %q",
-					c.ID, stream, row.Declared, ledger, np, nraw, ctraw)
+				t.Logf("%s stream %v declared %v anchored %v %s %v raw %q %s-raw %q",
+					c.ID, stream, row.Declared, ledger, newName, np, nraw, ctrlName, ctraw)
 			}
 		}
 	}
@@ -1572,11 +1596,11 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv) {
 		n := len(subset)
 		t.Logf("%s: %d conversations", name, n)
 		for s := 0; s < 3; s++ {
-			t.Logf("  %-6s anchored %d/%d   expand %d/%d   copy2 %d/%d",
-				slotNames[s], lHits[s], n, cHits[s], n, kHits[s], n)
+			t.Logf("  %-6s anchored %d/%d   %s %d/%d   %s %d/%d",
+				slotNames[s], lHits[s], n, newName, cHits[s], n, ctrlName, kHits[s], n)
 		}
-		t.Logf("  all-three  anchored %d/%d   expand %d/%d   copy2 %d/%d",
-			lAll, n, cAll, n, kAll, n)
+		t.Logf("  all-three  anchored %d/%d   %s %d/%d   %s %d/%d",
+			lAll, n, newName, cAll, n, ctrlName, kAll, n)
 	}
 	shapes := []string{"anchor", "shift", "gray", "plain", "compete",
 		"digression", "wantchange", "correction", "tonearc", "long"}
@@ -1616,12 +1640,12 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv) {
 	}
 	for _, r := range rows {
 		if r.Set == "expand-fresh" && r.Copy != r.Declared {
-			t.Logf("expand miss %s (%s): stream %v declared %v anchored %v expand %v raw %q copy2 %v",
-				r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, r.Copy, r.CopyRaw, r.Control)
+			t.Logf("%s miss %s (%s): stream %v declared %v anchored %v %s %v raw %q %s %v",
+				newName, r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, newName, r.Copy, r.CopyRaw, ctrlName, r.Control)
 		}
 	}
 	out, _ := json.MarshalIndent(rows, "", " ")
-	if err := os.WriteFile(filepath.Join(pointreadRoot(), "expand-results.json"), out, 0o644); err != nil {
-		t.Fatalf("write expand results: %v", err)
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), resultsFile), out, 0o644); err != nil {
+		t.Fatalf("write %s: %v", resultsFile, err)
 	}
 }

@@ -357,6 +357,67 @@ and known-vs-novel label asymmetry.
 
     POINTREAD_MODE=expand-score go test ./examples/customcmd/ -run TestPointRead -v
 
+## Bigger round — does width help, gently trained?
+
+October's 256/512 seq2seq diverged to NaN at epoch 24
+where 128/256 trained fine; the recorded diagnosis was
+LR/clip tuned for the smaller model being too aggressive
+at that width, and the gentler retry never ran. This
+round runs it on the point-read. cmd/train exposed no
+size or recipe knobs — embed 128 / hidden 256 / lr 1e-3 /
+clip 1.0 / no warmup were hardcoded in brain/train.go —
+so TrainOptions gained EmbedDim/HiddenDim/LR/GradClip/
+WarmupEpochs (0 keeps every shipped default; the
+19-line diff and frozen battery prove the default path
+unchanged) and cmd/train gained matching flags.
+
+Bigger config: embed 256 / hidden 512 (the October
+size; gob 18.4 MB vs the expand model's 4.7 MB), lr
+5e-4 (half), clip 0.5 (half), 2-epoch linear warmup.
+Same corpus (pointpairs-expand.jsonl, 12,272 pairs),
+same pinned gollemer-model v0.1.0, augmentation off,
+-layers copy, 20 epochs. No divergence, no rollback:
+loss 0.920 -> 0.301 -> 0.163 -> ... -> 0.072, still
+falling at epoch 20 and above the expand model's
+0.063 — half the LR buys stability with slower
+convergence, so at matched epochs the bigger model is
+the less-trained one. ~13-18 min/epoch (expand: ~3.9);
+three VM kills, all resumed from checkpoint.
+
+Judged on the expand round's frozen sets (relative
+deltas are the measurement), all-three anchored /
+bigger / expand:
+
+- primary: 16/42, 18/42, 19/42. Topic 27/30/30,
+  want 38/39/38, tone 28/28/29.
+- synthetic: 116/150, 126/150, 126/150; clean
+  64/70/70, noisy 52/56/56.
+- fresh-new2: 15/42, 12/42, 10/42. dev: 25/26/26.
+  holdout62: 60/62, 57/62, 55/62 (topic 61/62/61,
+  want 61/58/59, tone 62/61/58).
+- copy1-fresh: 25/42, 27/42, 26/42. copy2-fresh:
+  11/42, 15/42, 14/42.
+
+John's arc and demo2 fully correct under bigger (raw
+outputs identical to expand's).
+
+Verdict: the gentler recipe keeps 256/512 stable —
+October's divergence was the recipe, not the size —
+but width buys no clear win on the point-read at
+matched epochs: a wash on the primary and synthetic
+judges, small gains on the known-label regression sets
+where expand had regressed. Capacity was not the
+bottleneck; the remaining gaps are still stream-absent
+tone and known-vs-novel asymmetry. The optional
+fixed-engine rerun was skipped: at ~13-18 min/epoch it
+is another ~5 hours to preview re-pinning, and the
+size question is answered without it.
+
+    go run ./cmd/train -data examples/pointread/pointpairs-expand.jsonl \
+        -out examples/pointread/pointbrain-bigger.gob \
+        -epochs 20 -layers copy -embed-dim 256 -hidden-dim 512 \
+        -lr 0.0005 -grad-clip 0.5 -warmup-epochs 2
+    POINTREAD_MODE=bigger-score go test ./examples/customcmd/ -run TestPointRead -v
 
 ## Files
 
@@ -389,3 +450,5 @@ and known-vs-novel label asymmetry.
 - pointpairs-expand.jsonl — expanded training pairs
 - pointbrain-expand.gob — expanded trained read (gitignored)
 - expand-results.json — per-conversation scoring detail
+- pointbrain-bigger.gob — 256/512 trained read (gitignored)
+- bigger-results.json — per-conversation scoring detail

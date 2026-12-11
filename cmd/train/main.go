@@ -10,6 +10,11 @@
 // an input is swapped for a known synonym (like -> enjoy),
 // same correct reply.
 //
+// Model size and recipe default to the shipped 128/256,
+// lr 0.001, clip 1.0, no warmup; -embed-dim, -hidden-dim,
+// -lr, -grad-clip, and -warmup-epochs override them (a
+// wider model wants a gentler recipe).
+//
 // If the data carries "intent" fields, an intent classifier
 // is trained on those rows too (label-only rows — an intent
 // with no output — exist for exactly this) and written next
@@ -77,6 +82,11 @@ func main() {
 	tokenizerFlag := flag.String("tokenizer", "word", "text tokenizer: word (whole words, the original) or bpe (byte-pair pieces, no vocabulary wall)")
 	bpeMergesFlag := flag.Int("bpe-merges", 700, "maximum merges the BPE tokenizer learns (only with -tokenizer bpe)")
 	ckptEveryFlag := flag.Int("ckpt-every", 1, "epochs between <out>.latest checkpoint writes (1 = every epoch; higher trades a few replayed epochs on resume for less checkpoint I/O)")
+	embedDimFlag := flag.Int("embed-dim", 0, "embedding width (0 = shipped default 128)")
+	hiddenDimFlag := flag.Int("hidden-dim", 0, "hidden width (0 = shipped default 256)")
+	lrFlag := flag.Float64("lr", 0, "Adam starting learning rate (0 = shipped default 0.001)")
+	gradClipFlag := flag.Float64("grad-clip", 0, "gradient clip norm (0 = shipped default 1.0)")
+	warmupFlag := flag.Int("warmup-epochs", 0, "epochs of linear LR warmup at the start (0 = none)")
 	flag.Parse()
 
 	// -dir resolves the one-command defaults: the folder's
@@ -136,6 +146,11 @@ func main() {
 		Tokenizer:       *tokenizerFlag,
 		BPEMerges:       *bpeMergesFlag,
 		CheckpointEvery: *ckptEveryFlag,
+		EmbedDim:        *embedDimFlag,
+		HiddenDim:       *hiddenDimFlag,
+		LR:              *lrFlag,
+		GradClip:        *gradClipFlag,
+		WarmupEpochs:    *warmupFlag,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "train:", err)
 		os.Exit(1)
