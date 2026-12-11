@@ -1,0 +1,746 @@
+{
+ "fresh": [
+  {
+   "id": "expand-fresh-anchor-0",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "what does the main function do in go",
+    "how does main receive command line arguments",
+    "explain how to iterate over a map",
+    "i would love some music",
+    "my mood is mellow this evening"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-1",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "when is an enum better than strings",
+    "what is an enum type",
+    "how do i compare two structs",
+    "i feel steady and clear headed today",
+    "quick question, what is inside this directory"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "ask_files_here",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-2",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "appreciated, thanks for spelling it out",
+    "search for a simple pasta recipe",
+    "look up how to make tomato soup",
+    "how do struct tags work",
+    "can you back up the photos from my phone"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-3",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "give me a definition of resilient",
+    "feeling grateful and a little tired",
+    "define the word ephemeral for me",
+    "explain buffered versus unbuffered channels"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-4",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "when would i use a queue instead of a list",
+    "how does a queue store items in order",
+    "how do methods attach to a struct",
+    "get a pizza ordered for this evening"
+   ],
+   "point": {
+    "topic": "explain_queue",
+    "want": "order_food",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-5",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "how do parameters differ from arguments",
+    "what happens if i pass the wrong parameter type",
+    "what is an anonymous struct"
+   ],
+   "point": {
+    "topic": "explain_parameter",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-6",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "i feel oddly peaceful right now",
+    "how does a stack push and pop work",
+    "explain last in first out with a stack",
+    "how does a nil pointer cause a panic",
+    "compress the log files"
+   ],
+   "point": {
+    "topic": "explain_stack",
+    "want": "compress_logs",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-anchor-7",
+   "scenario": "expand-fresh",
+   "shape": "anchor",
+   "lines": [
+    "i am jittery about the appointment",
+    "look up a park close to my house",
+    "search for a bakery near here",
+    "why use a channel instead of a mutex"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-8",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "please clean the downloads folder",
+    "how do i wait for a goroutine to finish",
+    "how do goroutines run at the same time",
+    "explain merging one branch into another",
+    "how do branches keep work separate",
+    "what happens to a branch after merging"
+   ],
+   "point": {
+    "topic": "explain_branch",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-9",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "what does closing a channel do",
+    "when does receiving from a channel block",
+    "how does a recursive function stop itself",
+    "can you start a file called my essay",
+    "give me a simple recursion example",
+    "what is recursion in programming"
+   ],
+   "point": {
+    "topic": "explain_recursion",
+    "want": "create_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-10",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "how do i make a channel of structs",
+    "what happens sending on a closed channel",
+    "when does an algorithm become too slow",
+    "how do you measure how fast an algorithm is",
+    "explain big o notation simply"
+   ],
+   "point": {
+    "topic": "explain_algorithm",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-11",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "explain slices versus arrays in go",
+    "thank you, that was just what i needed",
+    "how do i copy a slice safely",
+    "write a server that serves a page",
+    "convert five feet into centimeters",
+    "convert two pounds to kilograms",
+    "what is one hundred fahrenheit in celsius"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "build_server",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-12",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "delete the file called song.mp3",
+    "how do channels pass values between goroutines",
+    "how does select work with channels",
+    "thanks for the patience with my questions",
+    "solve this equation for x please",
+    "what is the square root of one forty four",
+    "how do i calculate a percentage increase"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "delete_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-13",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "my heart is lighter after that walk",
+    "how do i check if a key exists in a map",
+    "why is map order random in go",
+    "how do i print to a file instead of the screen",
+    "why does my printed output show braces",
+    "how do i print a struct with field names"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-14",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "i feel stuck in a rut lately",
+    "what does slicing a slice do",
+    "why do slices share the same backing array",
+    "delete the invoice",
+    "what causes an infinite loop",
+    "how do i spot an infinite loop in my code",
+    "explain why a loop never ends"
+   ],
+   "point": {
+    "topic": "explain_infinite_loop",
+    "want": "delete_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-shift-15",
+   "scenario": "expand-fresh",
+   "shape": "shift",
+   "lines": [
+    "when does go pass by reference",
+    "explain pointers versus values in methods",
+    "why does go complain about unused imports",
+    "keep a backup copy of the family photos",
+    "what is a dot import",
+    "how do i import a package with an alias"
+   ],
+   "point": {
+    "topic": "explain_import",
+    "want": "backup_photos",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-gray-16",
+   "scenario": "expand-fresh",
+   "shape": "gray",
+   "lines": [
+    "seed the test data again please",
+    "i owe you one, thank you",
+    "what does read return at end of file",
+    "how do readers and writers fit together",
+    "how do you dereference a pointer",
+    "what is the address operator in go",
+    "what is an io reader in go"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "seed_test_data",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-gray-17",
+   "scenario": "expand-fresh",
+   "shape": "gray",
+   "lines": [
+    "many thanks, that did the trick nicely",
+    "how does garbage collection work in go",
+    "what does the garbage collector actually do",
+    "spell embarrass please",
+    "spell the word occurrence for me"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-gray-18",
+   "scenario": "expand-fresh",
+   "shape": "gray",
+   "lines": [
+    "make a brief summary of these notes",
+    "can you summarize this article for me",
+    "how lightweight is a goroutine really",
+    "why do goroutines share memory",
+    "summarize the main points of this passage",
+    "thank you kindly, well explained"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-gray-19",
+   "scenario": "expand-fresh",
+   "shape": "gray",
+   "lines": [
+    "back up the moved files as well",
+    "translate this sentence into french",
+    "how do you say thank you in spanish",
+    "how do other packages use exported functions",
+    "what happens if a struct field is unexported"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-20",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "how do modules handle dependencies",
+    "when do i create a new module",
+    "explain the go.mod file",
+    "put date names on the photos in invoices",
+    "thanks, i feel unstuck now"
+   ],
+   "point": {
+    "topic": "explain_module",
+    "want": "rename_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-21",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "feeling hopeful in a small way",
+    "how does shadowing work with scope",
+    "what is the difference between local and global scope",
+    "what is variable scope in go"
+   ],
+   "point": {
+    "topic": "explain_scope",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-22",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "why does my program hang with a deadlock",
+    "what are the signs of a deadlock",
+    "what is a deadlock in concurrent code"
+   ],
+   "point": {
+    "topic": "explain_deadlock",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-23",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "create a go file named main",
+    "when should i write a comment",
+    "how do i comment out a block of code",
+    "explain doc comments on functions",
+    "appreciate you, that helped a bunch"
+   ],
+   "point": {
+    "topic": "explain_comment",
+    "want": "create_file",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-24",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "why does every program need a main package",
+    "what belongs in main versus other functions",
+    "back up the note to receipts",
+    "can a program have two main functions"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-plain-25",
+   "scenario": "expand-fresh",
+   "shape": "plain",
+   "lines": [
+    "clear out the old files in documents",
+    "what are the limits of enums in go",
+    "how does iota count up in a const block",
+    "that was exactly the answer, thanks",
+    "how do you fake enums in go with iota"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "clean_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-compete-26",
+   "scenario": "expand-fresh",
+   "shape": "compete",
+   "lines": [
+    "what is the meaning of pragmatic",
+    "what does first in first out mean for a queue",
+    "what does the word serendipity mean",
+    "show me what files i have",
+    "how do you add and remove from a queue",
+    "what does candid mean exactly",
+    "explain how a queue works",
+    "thank you for taking the time"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "list_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-compete-27",
+   "scenario": "expand-fresh",
+   "shape": "compete",
+   "lines": [
+    "what is a function parameter",
+    "what is a stack data structure",
+    "why does a function need parameters",
+    "how does the call stack relate to a stack",
+    "duplicate the main.go to the taxes folder",
+    "i am a bit frazzled from errands",
+    "how many parameters should a function have",
+    "what happens when a stack overflows"
+   ],
+   "point": {
+    "topic": "explain_stack",
+    "want": "copy_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-compete-28",
+   "scenario": "expand-fresh",
+   "shape": "compete",
+   "lines": [
+    "where can i find a library in town",
+    "how do i create a new branch",
+    "find a coffee shop near me",
+    "please save my photos to birthdays",
+    "what does a branch do in version control",
+    "thanks a lot, that makes sense now",
+    "find me a hardware store nearby",
+    "when should i branch instead of committing directly"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "backup_photos",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-compete-29",
+   "scenario": "expand-fresh",
+   "shape": "compete",
+   "lines": [
+    "why does recursion use so much memory",
+    "how many inches make a meter",
+    "explain the base case in recursion",
+    "i feel warm and fuzzy about this week",
+    "how many kilometers is ten miles",
+    "mirror the package updates",
+    "when is recursion better than a loop",
+    "how many liters are in a gallon"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "update_mirrors",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-digression-30",
+   "scenario": "expand-fresh",
+   "shape": "digression",
+   "lines": [
+    "help me work out this math problem",
+    "how many minutes are in three and a half hours",
+    "what files are in the folder we are in",
+    "why pass a pointer instead of a value",
+    "grateful for the help on this one",
+    "what does a pointer point to in go",
+    "what is fifteen percent of eighty"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "ask_files_here",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-digression-31",
+   "scenario": "expand-fresh",
+   "shape": "digression",
+   "lines": [
+    "put butter on the grocery list",
+    "explain format verbs like percent d",
+    "how do i print a value in go",
+    "how do you define a struct in go",
+    "explain embedding a struct in another",
+    "what is the difference between print and printf"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "grocery_list",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-digression-32",
+   "scenario": "expand-fresh",
+   "shape": "digression",
+   "lines": [
+    "what happens to the cpu during an infinite loop",
+    "why does my for loop run forever",
+    "what are struct fields used for",
+    "why use a struct instead of a map",
+    "what files have i got",
+    "how do you break out of an infinite loop"
+   ],
+   "point": {
+    "topic": "explain_infinite_loop",
+    "want": "list_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-digression-33",
+   "scenario": "expand-fresh",
+   "shape": "digression",
+   "lines": [
+    "explain the reader interface simply",
+    "when do i wrap a reader in a buffer",
+    "how does a slice grow when you append",
+    "purge the old downloads",
+    "how do i remove an element from a slice",
+    "how does reading from a reader work"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "clean_downloads",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-wantchange-34",
+   "scenario": "expand-fresh",
+   "shape": "wantchange",
+   "lines": [
+    "explain when garbage collection runs",
+    "save my photos to the external drive",
+    "how is garbage collection different from manual memory",
+    "what triggers a garbage collection cycle",
+    "i want you to sync my notes between the machines"
+   ],
+   "point": {
+    "topic": "explain_garbage_collection",
+    "want": "sync_notes",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-wantchange-35",
+   "scenario": "expand-fresh",
+   "shape": "wantchange",
+   "lines": [
+    "how is rhythm spelled",
+    "copy the contract over to work",
+    "how do you spell conscience",
+    "what is the correct spelling of separate",
+    "you explained that well, thank you",
+    "make a backup of my test folder"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-wantchange-36",
+   "scenario": "expand-fresh",
+   "shape": "wantchange",
+   "lines": [
+    "what does this german word mean in english",
+    "put some jazz on",
+    "how do i say good morning in japanese",
+    "what is the spanish word for library",
+    "a new folder for the garden plans",
+    "my patience is running thin today"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "create_folder",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-wantchange-37",
+   "scenario": "expand-fresh",
+   "shape": "wantchange",
+   "lines": [
+    "when should a type be exported",
+    "i want a file for the recipes",
+    "why do exported names start with a capital",
+    "explain exported versus unexported fields",
+    "i feel braver than i did last month",
+    "rename the photos in the folder"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "rename_photos",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-correction-38",
+   "scenario": "expand-fresh",
+   "shape": "correction",
+   "lines": [
+    "how do i delete a key from a map",
+    "delete last year's files from archive",
+    "what is the zero value of a map",
+    "what is the difference between a module and a package",
+    "what is a go module",
+    "how does a module organize packages"
+   ],
+   "point": {
+    "topic": "explain_module",
+    "want": "delete_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "expand-fresh-correction-39",
+   "scenario": "expand-fresh",
+   "shape": "correction",
+   "lines": [
+    "explain what a goroutine is for",
+    "what starts a goroutine in go",
+    "how does scope decide where a variable lives",
+    "feeling a little melancholy tonight",
+    "explain block scope with an example",
+    "why cant i use this variable outside the function"
+   ],
+   "point": {
+    "topic": "explain_scope",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "expand-fresh-tonearc-40",
+   "scenario": "expand-fresh",
+   "shape": "tonearc",
+   "lines": [
+    "i am quietly proud of myself lately",
+    "how do deadlocks happen with locks",
+    "explain why two goroutines can deadlock",
+    "clear my downloads folder out",
+    "how do you avoid a deadlock",
+    "thanks, that untangled my confusion"
+   ],
+   "point": {
+    "topic": "explain_deadlock",
+    "want": "clean_downloads",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "expand-fresh-tonearc-41",
+   "scenario": "expand-fresh",
+   "shape": "tonearc",
+   "lines": [
+    "i appreciate the clear answer, thanks",
+    "what makes a comment useful instead of noise",
+    "how do comments work in go code",
+    "why do comments go stale",
+    "my nerves are jangling a bit this morning",
+    "back up my photo library"
+   ],
+   "point": {
+    "topic": "explain_comment",
+    "want": "backup_photos",
+    "tone": "feelings"
+   }
+  }
+ ]
+}

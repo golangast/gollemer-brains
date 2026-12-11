@@ -276,6 +276,88 @@ which no encoding repairs.
     POINTREAD_MODE=copy-score go test ./examples/customcmd/ -run TestPointRead -v
     POINTREAD_MODE=copy-score POINTREAD_COPY_SUFFIX=2 go test ./examples/customcmd/ -run TestPointRead -v
 
+## Expanded round — noise, harder shapes, scale
+
+The copy round tied the anchored ledger. This round asks
+whether scale plus the two things synthetic streams lacked
+— reader noise and harder conversation shapes — break
+the tie. gen_expand_conversations.py generates 10,800
+synthetic streams (anchor/shift/gray/plain 1600/1600/800/
+800, compete 1200, digression 1000, wantchange 1000,
+correction 700, tonearc 700, long 1400 at 15-30 reads;
+novel topic 65%, any novel label 91%) mixed with the
+improvement round's 368 real streams x4 — 12,272 pairs.
+~55% of synthetic streams are noise-corrupted at rates
+measured from prior rounds' result files (stream/line
+~0.91; declared topic present 95-98% normal, want
+86-100%, tone 57-64% on fresh sets): per-read drop 0.08,
+same-family substitution 0.07, spurious insertion 0.35
+(+0.10), tone reads lost at 0.30 total, declared topic/
+want keeping a surviving read in 95% of noisy streams.
+Harder-shape conventions, declared by scenario: compete
+point topic is the subject the want is tied to;
+digression returns to A; wantchange point want is the
+later want; correction is later-supersedes (no marker in
+the stream — the same signal as shift); tonearc point
+tone is the final tone. Augmentation/synonyms off,
+kind-carrying placeholders, 20 epochs (a first 12-epoch
+run's loss was still falling, 0.093; the 20-epoch rerun
+was decided before any scoring, was killed once by a VM
+restart at epoch 6 and resumed from checkpoint), best
+loss 0.063021.
+
+Judged on holdouts frozen before training: primary 42
+real conversations, every declared topic absent from all
+pointread training (md5 3cf87e93e8f7667f113a68a865ecb4b7).
+Pairs pools for unseen find labels are depleted (0-6
+unused lines each), so subject lines are hand-written
+fresh phrasings, never checked against the reader; want
+lines from unused pairs pools, tone hand-written, zero
+line overlap with prior corpora. Synthetic 150 all-novel
+streams incl. harder shapes/long, half noisy (md5
+2b6ccbc8d7f86020f6d9f82cdf381f3f). All-three, anchored /
+expand / copy2:
+
+- primary: 16/42, **19/42**, 14/42. Topic 27/30/22,
+  want 38/38/35, tone 28/29/27. The tie breaks on the
+  primary judge. Stream quality: declared topic present
+  35/42, want 30/32, tone only 14/28 (hand tone lines
+  read poorly, as in prior rounds).
+- synthetic: 116/150, **126/150**, 91/150; clean half
+  64/70/52, noisy half 52/56/39. Compete 11/17/9 and
+  long 14/18/7 are where training pulls ahead;
+  digression 14/12/14, wantchange 12/11/3 and
+  correction 8/7/6 still favor the tally slightly.
+- copy1-fresh: 25/26/26. copy2-fresh: 11/14/11
+  (topic 13/17/13 — reads through the depleted streams
+  better; want 39/31/35 pays for it).
+- dev: 25/26/25. fresh-new2: 15/10/14 and holdout62:
+  60/55/58 — known-label sets regress; tone on
+  holdout62 62/58/62 is the clearest cost.
+
+Primary subsets (all-three anchored/expand/copy2):
+anchor 3/1/1 of 8 — the weak spot: a known-label
+challenger singleton (explain_struct three times) steals
+the topic from a novel pile; shift 4/5/4, gray 0/1/1,
+plain 4/4/4, compete 1/2/1, digression 2/2/2,
+wantchange 1/2/1, correction 0/1/0, tonearc 1/1/0.
+John's arc and demo2 fully correct under expand (and
+copy2); the anchored ledger misses demo2's topic.
+
+Verdict: noise training + harder shapes + scale break
+the tie where the stream is the problem — primary,
+synthetic clean and noisy, both copy primaries — and
+the trained read now beats the anchored ledger on the
+primary judge. It does not dominate: known-label
+regression sets (fresh-new2, holdout62) still favor the
+tally, and the anchor shape against a known challenger
+is a named weakness. The remaining gap lives in tone
+reads absent from the stream (14/28 present on primary)
+and known-vs-novel label asymmetry.
+
+    POINTREAD_MODE=expand-score go test ./examples/customcmd/ -run TestPointRead -v
+
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -302,3 +384,8 @@ which no encoding repairs.
 - pointpairs-copy.jsonl / pointpairs-copy2.jsonl — training pairs
 - pointbrain-copy.gob / pointbrain-copy2.gob — trained reads (gitignored)
 - copy-results.json / copy2-results.json — per-conversation scoring detail
+- gen_expand_conversations.py — expanded-round generator
+- expand-fresh-holdout.json / expand-synth-holdout.json — judges
+- pointpairs-expand.jsonl — expanded training pairs
+- pointbrain-expand.gob — expanded trained read (gitignored)
+- expand-results.json — per-conversation scoring detail

@@ -283,8 +283,8 @@ func TestPointRead(t *testing.T) {
 	if mode != "emit" && mode != "score" && mode != "anchor" &&
 		mode != "anchor2-emit" && mode != "anchor2-score" &&
 		mode != "improve-emit" && mode != "improve-score" &&
-		mode != "copy-score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score to run")
+		mode != "copy-score" && mode != "expand-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score|expand-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -316,6 +316,10 @@ func TestPointRead(t *testing.T) {
 	}
 	if mode == "copy-score" {
 		runCopy(t, d, corpus.Holdout)
+		return
+	}
+	if mode == "expand-score" {
+		runExpand(t, d, corpus.Holdout)
 		return
 	}
 
@@ -1384,5 +1388,240 @@ func runCopy(t *testing.T, d *demo, holdout []pointConv) {
 	out, _ := json.MarshalIndent(rows, "", " ")
 	if err := os.WriteFile(filepath.Join(pointreadRoot(), "copy"+suffix+"-results.json"), out, 0o644); err != nil {
 		t.Fatalf("write copy results: %v", err)
+	}
+}
+
+// ---------- round 5: expanded corpus, noise, harder shapes ----------
+//
+// expand-score judges pointbrain-expand.gob (10,800 synthetic
+// streams: harder shapes, long conversations, ~55% corrupted
+// with measured reader noise; kind-carrying placeholders)
+// against the anchored ledger and the copy2 model (control).
+// Primary: expand-fresh-holdout.json (42 real conversations,
+// declared topics absent from all pointread training).
+// Synthetic: expand-synth-holdout.json (150 all-novel streams,
+// half noisy). Regression: fresh-new2, dev, holdout62, and
+// both copy-round primaries. copyRow is reused: Copy is the
+// expand model, Control is copy2.
+
+func runExpand(t *testing.T, d *demo, holdout []pointConv) {
+	t.Helper()
+	_, dev := loadAnchorCorpus(t)
+	_, _, freshNew2 := loadImproveCorpus(t)
+
+	loadConvs := func(name string) []pointConv {
+		raw, err := os.ReadFile(filepath.Join(pointreadRoot(), name))
+		if err != nil {
+			t.Fatalf("read %s: %v", name, err)
+		}
+		var corpus struct {
+			Fresh []pointConv `json:"fresh"`
+		}
+		if err := json.Unmarshal(raw, &corpus); err != nil {
+			t.Fatalf("parse %s: %v", name, err)
+		}
+		return corpus.Fresh
+	}
+	primary := loadConvs("expand-fresh-holdout.json")
+	copy1Fresh := loadConvs("copy-fresh-holdout.json")
+	copy2Fresh := loadConvs("copy2-fresh-holdout.json")
+
+	type synthConv struct {
+		ID       string            `json:"id"`
+		Scenario string            `json:"scenario"`
+		Shape    string            `json:"shape"`
+		Stream   []string          `json:"stream"`
+		Kinds    map[string]string `json:"kinds"`
+		Point    struct {
+			Topic string `json:"topic"`
+			Want  string `json:"want"`
+			Tone  string `json:"tone"`
+		} `json:"point"`
+	}
+	rawSynth, err := os.ReadFile(filepath.Join(pointreadRoot(), "expand-synth-holdout.json"))
+	if err != nil {
+		t.Fatalf("read expand synth holdout: %v", err)
+	}
+	var synthCorpus struct {
+		Fresh []synthConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(rawSynth, &synthCorpus); err != nil {
+		t.Fatalf("parse expand synth holdout: %v", err)
+	}
+
+	expandModel, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-expand.gob"))
+	if err != nil {
+		t.Fatalf("load pointbrain-expand: %v", err)
+	}
+	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-copy2.gob"))
+	if err != nil {
+		t.Fatalf("load pointbrain-copy2: %v", err)
+	}
+
+	answerBoth := func(stream, kinds []string) (newPt [3]string, newRaw string, ctrlPt [3]string, ctrlRaw string) {
+		enc, restore := indexedEncode(expandModel, stream, kinds)
+		newRaw = mustAnswer(t, expandModel, strings.Join(enc, " "))
+		newPt = indexedRestore(parsePoint(newRaw), restore)
+		enc2, restore2 := indexedEncode(control, stream, kinds)
+		ctrlRaw = mustAnswer(t, control, strings.Join(enc2, " "))
+		ctrlPt = indexedRestore(parsePoint(ctrlRaw), restore2)
+		return
+	}
+
+	var rows []copyRow
+	realSets := []struct {
+		name  string
+		convs []pointConv
+	}{
+		{"expand-fresh", primary},
+		{"fresh-new2", freshNew2},
+		{"dev", dev},
+		{"holdout62", holdout},
+		{"copy1-fresh", copy1Fresh},
+		{"copy2-fresh", copy2Fresh},
+	}
+	for _, set := range realSets {
+		for _, c := range set.convs {
+			reads, ledger := runConversationReads(d, c.Lines)
+			stream := make([]string, len(reads))
+			kinds := make([]string, len(reads))
+			for i, r := range reads {
+				stream[i] = r.label
+				kinds[i] = r.kind
+			}
+			np, nraw, ct, ctraw := answerBoth(stream, kinds)
+			row := copyRow{
+				Set: set.name, ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+				Stream:   stream,
+				Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+				Ledger:   ledger,
+				Copy:     np, CopyRaw: nraw,
+				Control: ct, CtrlRaw: ctraw,
+			}
+			rows = append(rows, row)
+			if c.ID == "holdout-johns-arc" || c.ID == "holdout-demo2-shift" {
+				t.Logf("%s stream %v declared %v anchored %v expand %v raw %q copy2-raw %q",
+					c.ID, stream, row.Declared, ledger, np, nraw, ctraw)
+			}
+		}
+	}
+	for _, c := range synthCorpus.Fresh {
+		l := &sessionLedger{
+			weights: map[string]float64{},
+			buckets: map[string]string{},
+			anchor:  topicAnchor,
+		}
+		for _, lab := range c.Stream {
+			l.note(intentRead{label: lab, conf: 1.0, kind: c.Kinds[lab]})
+		}
+		top := func(bucket string) string {
+			if s := l.standing(bucket, 1); len(s) > 0 {
+				return s[0]
+			}
+			return "none"
+		}
+		ledger := [3]string{top(bucketTopic), top(bucketWant), top(bucketTone)}
+		skinds := make([]string, len(c.Stream))
+		for i, lab := range c.Stream {
+			skinds[i] = c.Kinds[lab]
+		}
+		np, nraw, ct, ctraw := answerBoth(c.Stream, skinds)
+		rows = append(rows, copyRow{
+			Set: "expand-synth", ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+			Stream:   c.Stream,
+			Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+			Ledger:   ledger,
+			Copy:     np, CopyRaw: nraw,
+			Control: ct, CtrlRaw: ctraw,
+		})
+	}
+
+	slotNames := [3]string{"topic", "want", "tone"}
+	score := func(name string, subset []copyRow) {
+		var lHits, cHits, kHits [3]int
+		var lAll, cAll, kAll int
+		for _, r := range subset {
+			la, ca, ka := true, true, true
+			for s := 0; s < 3; s++ {
+				if r.Ledger[s] == r.Declared[s] {
+					lHits[s]++
+				} else {
+					la = false
+				}
+				if r.Copy[s] == r.Declared[s] {
+					cHits[s]++
+				} else {
+					ca = false
+				}
+				if r.Control[s] == r.Declared[s] {
+					kHits[s]++
+				} else {
+					ka = false
+				}
+			}
+			if la {
+				lAll++
+			}
+			if ca {
+				cAll++
+			}
+			if ka {
+				kAll++
+			}
+		}
+		n := len(subset)
+		t.Logf("%s: %d conversations", name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s anchored %d/%d   expand %d/%d   copy2 %d/%d",
+				slotNames[s], lHits[s], n, cHits[s], n, kHits[s], n)
+		}
+		t.Logf("  all-three  anchored %d/%d   expand %d/%d   copy2 %d/%d",
+			lAll, n, cAll, n, kAll, n)
+	}
+	shapes := []string{"anchor", "shift", "gray", "plain", "compete",
+		"digression", "wantchange", "correction", "tonearc", "long"}
+	for _, name := range []string{"expand-fresh", "expand-synth", "fresh-new2",
+		"dev", "holdout62", "copy1-fresh", "copy2-fresh"} {
+		var subset []copyRow
+		for _, r := range rows {
+			if r.Set == name {
+				subset = append(subset, r)
+			}
+		}
+		score(name, subset)
+		if name == "expand-fresh" || name == "expand-synth" {
+			for _, shape := range shapes {
+				var sub []copyRow
+				for _, r := range subset {
+					if r.Shape == shape {
+						sub = append(sub, r)
+					}
+				}
+				if len(sub) > 0 {
+					score(name+"/"+shape, sub)
+				}
+			}
+		}
+		if name == "expand-synth" {
+			for _, scen := range []string{"expand-synth", "expand-synth-noisy"} {
+				var sub []copyRow
+				for _, r := range subset {
+					if r.Scenario == scen {
+						sub = append(sub, r)
+					}
+				}
+				score(name+"/"+scen, sub)
+			}
+		}
+	}
+	for _, r := range rows {
+		if r.Set == "expand-fresh" && r.Copy != r.Declared {
+			t.Logf("expand miss %s (%s): stream %v declared %v anchored %v expand %v raw %q copy2 %v",
+				r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, r.Copy, r.CopyRaw, r.Control)
+		}
+	}
+	out, _ := json.MarshalIndent(rows, "", " ")
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), "expand-results.json"), out, 0o644); err != nil {
+		t.Fatalf("write expand results: %v", err)
 	}
 }
