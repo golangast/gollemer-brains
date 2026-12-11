@@ -1,0 +1,2746 @@
+{
+ "fresh": [
+  {
+   "id": "copy-synth-anchor-0",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_46243",
+    "explain_nonce1_46243",
+    "explain_nonce1_46243",
+    "explain_nonce2_364915"
+   ],
+   "kinds": {
+    "explain_nonce1_46243": "find",
+    "explain_nonce2_364915": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_46243",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-1",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_102640",
+    "feelings",
+    "explain_nonce1_102640",
+    "explain_nonce2_707161",
+    "explain_nonce1_102640"
+   ],
+   "kinds": {
+    "explain_nonce1_102640": "find",
+    "feelings": "talk",
+    "explain_nonce2_707161": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_102640",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-2",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_97650",
+    "explain_nonce1_97650",
+    "thanks",
+    "want_nonce3_14511",
+    "explain_nonce2_763533"
+   ],
+   "kinds": {
+    "explain_nonce1_97650": "find",
+    "thanks": "talk",
+    "want_nonce3_14511": "make",
+    "explain_nonce2_763533": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_97650",
+    "want": "want_nonce3_14511",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-3",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_836044",
+    "explain_nonce1_836044",
+    "explain_nonce2_692620",
+    "want_nonce3_19089"
+   ],
+   "kinds": {
+    "explain_nonce1_836044": "find",
+    "explain_nonce2_692620": "find",
+    "want_nonce3_19089": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_836044",
+    "want": "want_nonce3_19089",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-4",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_744416",
+    "explain_nonce1_744416",
+    "explain_nonce2_338914"
+   ],
+   "kinds": {
+    "explain_nonce1_744416": "find",
+    "explain_nonce2_338914": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_744416",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-5",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "want_nonce3_70418",
+    "feelings",
+    "explain_nonce1_534040",
+    "explain_nonce1_534040",
+    "explain_nonce2_697782",
+    "explain_nonce1_534040"
+   ],
+   "kinds": {
+    "want_nonce3_70418": "make",
+    "feelings": "talk",
+    "explain_nonce1_534040": "find",
+    "explain_nonce2_697782": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_534040",
+    "want": "want_nonce3_70418",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-6",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_157509",
+    "explain_nonce1_157509",
+    "explain_nonce1_157509",
+    "feelings",
+    "explain_nonce1_157509",
+    "want_nonce3_190024",
+    "explain_nonce2_532968"
+   ],
+   "kinds": {
+    "explain_nonce1_157509": "find",
+    "feelings": "talk",
+    "want_nonce3_190024": "make",
+    "explain_nonce2_532968": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_157509",
+    "want": "want_nonce3_190024",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-7",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_309305",
+    "explain_nonce1_309305",
+    "thanks",
+    "explain_nonce1_309305",
+    "explain_nonce2_638166"
+   ],
+   "kinds": {
+    "explain_nonce1_309305": "find",
+    "thanks": "talk",
+    "explain_nonce2_638166": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_309305",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-8",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_686330",
+    "explain_nonce1_686330",
+    "explain_nonce2_389947",
+    "want_nonce3_266298",
+    "thanks",
+    "cancel_stop"
+   ],
+   "kinds": {
+    "explain_nonce1_686330": "find",
+    "explain_nonce2_389947": "find",
+    "want_nonce3_266298": "make",
+    "thanks": "talk",
+    "cancel_stop": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_686330",
+    "want": "want_nonce3_266298",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-9",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_256375",
+    "explain_nonce1_256375",
+    "explain_nonce2_232647",
+    "want_nonce3_817978",
+    "explain_nonce1_256375",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_256375": "find",
+    "explain_nonce2_232647": "find",
+    "want_nonce3_817978": "make",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_256375",
+    "want": "want_nonce3_817978",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-10",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_578863",
+    "explain_nonce1_578863",
+    "want_nonce3_56913",
+    "explain_nonce2_448447",
+    "feelings",
+    "explain_nonce1_578863"
+   ],
+   "kinds": {
+    "explain_nonce1_578863": "find",
+    "want_nonce3_56913": "make",
+    "explain_nonce2_448447": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_578863",
+    "want": "want_nonce3_56913",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-11",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_742154",
+    "explain_nonce1_742154",
+    "feelings",
+    "explain_nonce1_742154",
+    "feelings",
+    "explain_nonce1_742154",
+    "explain_nonce2_982414"
+   ],
+   "kinds": {
+    "explain_nonce1_742154": "find",
+    "feelings": "talk",
+    "explain_nonce2_982414": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_742154",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-12",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_570328",
+    "thanks",
+    "thanks",
+    "explain_nonce1_570328",
+    "explain_nonce1_570328",
+    "explain_nonce2_961439",
+    "want_nonce3_684883"
+   ],
+   "kinds": {
+    "explain_nonce1_570328": "find",
+    "thanks": "talk",
+    "explain_nonce2_961439": "find",
+    "want_nonce3_684883": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_570328",
+    "want": "want_nonce3_684883",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-13",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "feelings",
+    "explain_nonce1_761872",
+    "explain_nonce1_761872",
+    "explain_nonce1_761872",
+    "explain_nonce1_761872",
+    "want_nonce3_673765",
+    "explain_nonce2_555146"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_761872": "find",
+    "want_nonce3_673765": "make",
+    "explain_nonce2_555146": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_761872",
+    "want": "want_nonce3_673765",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-14",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_198675",
+    "explain_nonce1_198675",
+    "explain_nonce1_198675",
+    "explain_nonce1_198675",
+    "explain_nonce2_574489",
+    "want_nonce3_241869"
+   ],
+   "kinds": {
+    "explain_nonce1_198675": "find",
+    "explain_nonce2_574489": "find",
+    "want_nonce3_241869": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_198675",
+    "want": "want_nonce3_241869",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-15",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_263580",
+    "feelings",
+    "explain_nonce1_263580",
+    "explain_nonce1_263580",
+    "explain_nonce2_769444"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_263580": "find",
+    "feelings": "talk",
+    "explain_nonce2_769444": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_263580",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-16",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_949928",
+    "explain_nonce1_949928",
+    "want_nonce3_173953",
+    "explain_nonce1_949928",
+    "explain_nonce2_536191",
+    "explain_nonce1_949928"
+   ],
+   "kinds": {
+    "explain_nonce1_949928": "find",
+    "want_nonce3_173953": "make",
+    "explain_nonce2_536191": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_949928",
+    "want": "want_nonce3_173953",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-17",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "cancel_stop",
+    "feelings",
+    "explain_nonce1_630217",
+    "explain_nonce1_630217",
+    "explain_nonce2_447511"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "feelings": "talk",
+    "explain_nonce1_630217": "find",
+    "explain_nonce2_447511": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_630217",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-18",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "want_nonce3_545353",
+    "thanks",
+    "explain_nonce1_827084",
+    "explain_nonce1_827084",
+    "explain_nonce1_827084",
+    "explain_nonce1_827084",
+    "explain_nonce2_539281",
+    "cancel_stop"
+   ],
+   "kinds": {
+    "want_nonce3_545353": "make",
+    "thanks": "talk",
+    "explain_nonce1_827084": "find",
+    "explain_nonce2_539281": "find",
+    "cancel_stop": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_827084",
+    "want": "want_nonce3_545353",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-19",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_170410",
+    "cancel_stop",
+    "explain_nonce1_170410",
+    "explain_nonce1_170410",
+    "explain_nonce2_480035",
+    "explain_nonce1_170410"
+   ],
+   "kinds": {
+    "explain_nonce1_170410": "find",
+    "cancel_stop": "talk",
+    "explain_nonce2_480035": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_170410",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-20",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_611502",
+    "explain_nonce1_611502",
+    "explain_nonce2_343514",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_611502": "find",
+    "explain_nonce2_343514": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_611502",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-21",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_182993",
+    "explain_nonce1_182993",
+    "feelings",
+    "want_nonce3_67389",
+    "explain_nonce1_182993",
+    "explain_nonce2_969931"
+   ],
+   "kinds": {
+    "explain_nonce1_182993": "find",
+    "feelings": "talk",
+    "want_nonce3_67389": "make",
+    "explain_nonce2_969931": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_182993",
+    "want": "want_nonce3_67389",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-22",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_247277",
+    "explain_nonce1_247277",
+    "explain_nonce2_938605",
+    "explain_nonce1_247277"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_247277": "find",
+    "explain_nonce2_938605": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_247277",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-23",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_628310",
+    "explain_nonce1_628310",
+    "want_nonce3_992832",
+    "explain_nonce2_806882",
+    "explain_nonce1_628310",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_628310": "find",
+    "want_nonce3_992832": "make",
+    "explain_nonce2_806882": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_628310",
+    "want": "want_nonce3_992832",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-24",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_872480",
+    "thanks",
+    "explain_nonce1_872480",
+    "explain_nonce2_729890"
+   ],
+   "kinds": {
+    "explain_nonce1_872480": "find",
+    "thanks": "talk",
+    "explain_nonce2_729890": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_872480",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-25",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_914865",
+    "explain_nonce1_914865",
+    "explain_nonce1_914865",
+    "want_nonce3_725927",
+    "explain_nonce2_205507",
+    "thanks",
+    "explain_nonce1_914865"
+   ],
+   "kinds": {
+    "explain_nonce1_914865": "find",
+    "want_nonce3_725927": "make",
+    "explain_nonce2_205507": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_914865",
+    "want": "want_nonce3_725927",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-26",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "thanks",
+    "explain_nonce1_754964",
+    "explain_nonce1_754964",
+    "explain_nonce1_754964",
+    "explain_nonce2_767147",
+    "explain_nonce1_754964",
+    "thanks"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_754964": "find",
+    "explain_nonce2_767147": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_754964",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-27",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_744320",
+    "explain_nonce1_744320",
+    "explain_nonce1_744320",
+    "explain_nonce2_967243",
+    "explain_nonce1_744320",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_744320": "find",
+    "explain_nonce2_967243": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_744320",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-28",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_732178",
+    "explain_nonce1_732178",
+    "explain_nonce1_732178",
+    "explain_nonce2_20999",
+    "want_nonce3_830801",
+    "feelings"
+   ],
+   "kinds": {
+    "explain_nonce1_732178": "find",
+    "explain_nonce2_20999": "find",
+    "want_nonce3_830801": "make",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_732178",
+    "want": "want_nonce3_830801",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-29",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "want_nonce3_224547",
+    "explain_nonce1_18264",
+    "feelings",
+    "explain_nonce1_18264",
+    "feelings",
+    "explain_nonce1_18264",
+    "explain_nonce2_759767"
+   ],
+   "kinds": {
+    "want_nonce3_224547": "make",
+    "explain_nonce1_18264": "find",
+    "feelings": "talk",
+    "explain_nonce2_759767": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_18264",
+    "want": "want_nonce3_224547",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-30",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_537511",
+    "thanks",
+    "explain_nonce1_537511",
+    "explain_nonce1_537511",
+    "want_nonce3_901299",
+    "explain_nonce1_537511",
+    "explain_nonce2_158201"
+   ],
+   "kinds": {
+    "explain_nonce1_537511": "find",
+    "thanks": "talk",
+    "want_nonce3_901299": "make",
+    "explain_nonce2_158201": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_537511",
+    "want": "want_nonce3_901299",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-31",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_790416",
+    "explain_nonce1_790416",
+    "explain_nonce2_782109",
+    "explain_nonce1_790416",
+    "want_nonce3_908523"
+   ],
+   "kinds": {
+    "explain_nonce1_790416": "find",
+    "explain_nonce2_782109": "find",
+    "want_nonce3_908523": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_790416",
+    "want": "want_nonce3_908523",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-32",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_397597",
+    "want_nonce3_786520",
+    "explain_nonce1_397597",
+    "explain_nonce1_397597",
+    "explain_nonce1_397597",
+    "explain_nonce2_847223"
+   ],
+   "kinds": {
+    "explain_nonce1_397597": "find",
+    "want_nonce3_786520": "make",
+    "explain_nonce2_847223": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_397597",
+    "want": "want_nonce3_786520",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-33",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_509430",
+    "explain_nonce1_509430",
+    "want_nonce3_269554",
+    "explain_nonce2_537883",
+    "feelings"
+   ],
+   "kinds": {
+    "explain_nonce1_509430": "find",
+    "want_nonce3_269554": "make",
+    "explain_nonce2_537883": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_509430",
+    "want": "want_nonce3_269554",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-34",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_820513",
+    "feelings",
+    "feelings",
+    "explain_nonce1_820513",
+    "explain_nonce2_51560"
+   ],
+   "kinds": {
+    "explain_nonce1_820513": "find",
+    "feelings": "talk",
+    "explain_nonce2_51560": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_820513",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-35",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "want_nonce3_199473",
+    "thanks",
+    "explain_nonce1_747622",
+    "explain_nonce1_747622",
+    "explain_nonce1_747622",
+    "explain_nonce1_747622",
+    "explain_nonce2_230662"
+   ],
+   "kinds": {
+    "want_nonce3_199473": "make",
+    "thanks": "talk",
+    "explain_nonce1_747622": "find",
+    "explain_nonce2_230662": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_747622",
+    "want": "want_nonce3_199473",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-36",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_44527",
+    "explain_nonce1_44527",
+    "explain_nonce1_44527",
+    "explain_nonce2_593816",
+    "explain_nonce1_44527",
+    "feelings"
+   ],
+   "kinds": {
+    "explain_nonce1_44527": "find",
+    "explain_nonce2_593816": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_44527",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-37",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_607560",
+    "explain_nonce1_607560",
+    "feelings",
+    "explain_nonce1_607560",
+    "explain_nonce2_621568"
+   ],
+   "kinds": {
+    "explain_nonce1_607560": "find",
+    "feelings": "talk",
+    "explain_nonce2_621568": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_607560",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-38",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_589591",
+    "explain_nonce1_589591",
+    "want_nonce3_317580",
+    "explain_nonce1_589591",
+    "explain_nonce1_589591",
+    "explain_nonce2_19"
+   ],
+   "kinds": {
+    "explain_nonce1_589591": "find",
+    "want_nonce3_317580": "make",
+    "explain_nonce2_19": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_589591",
+    "want": "want_nonce3_317580",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-anchor-39",
+   "scenario": "copy-synth",
+   "shape": "anchor",
+   "stream": [
+    "explain_nonce1_174198",
+    "thanks",
+    "explain_nonce1_174198",
+    "explain_nonce2_164610"
+   ],
+   "kinds": {
+    "explain_nonce1_174198": "find",
+    "thanks": "talk",
+    "explain_nonce2_164610": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_174198",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-40",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_650074",
+    "explain_nonce2_660340",
+    "thanks",
+    "explain_nonce2_660340",
+    "explain_nonce2_660340"
+   ],
+   "kinds": {
+    "explain_nonce1_650074": "find",
+    "explain_nonce2_660340": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_660340",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-41",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "want_nonce3_978868",
+    "explain_nonce1_230270",
+    "explain_nonce2_264731",
+    "explain_nonce2_264731",
+    "feelings",
+    "explain_nonce2_264731"
+   ],
+   "kinds": {
+    "want_nonce3_978868": "make",
+    "explain_nonce1_230270": "find",
+    "explain_nonce2_264731": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_264731",
+    "want": "want_nonce3_978868",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-42",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_216183",
+    "explain_nonce1_216183",
+    "explain_nonce2_704082",
+    "explain_nonce2_704082",
+    "explain_nonce2_704082"
+   ],
+   "kinds": {
+    "explain_nonce1_216183": "find",
+    "explain_nonce2_704082": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_704082",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-43",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_318136",
+    "want_nonce3_813577",
+    "explain_nonce2_491901",
+    "explain_nonce2_491901",
+    "explain_nonce2_491901",
+    "explain_nonce2_491901"
+   ],
+   "kinds": {
+    "explain_nonce1_318136": "find",
+    "want_nonce3_813577": "make",
+    "explain_nonce2_491901": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_491901",
+    "want": "want_nonce3_813577",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-44",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "feelings",
+    "explain_nonce1_550509",
+    "explain_nonce2_907372",
+    "explain_nonce2_907372",
+    "cancel_stop",
+    "feelings",
+    "explain_nonce2_907372",
+    "explain_nonce2_907372"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_550509": "find",
+    "explain_nonce2_907372": "find",
+    "cancel_stop": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_907372",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-45",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_835136",
+    "explain_nonce2_29564",
+    "explain_nonce2_29564",
+    "feelings",
+    "want_nonce3_544082",
+    "explain_nonce2_29564"
+   ],
+   "kinds": {
+    "explain_nonce1_835136": "find",
+    "explain_nonce2_29564": "find",
+    "feelings": "talk",
+    "want_nonce3_544082": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_29564",
+    "want": "want_nonce3_544082",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-46",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_366975",
+    "explain_nonce2_513570",
+    "explain_nonce2_513570",
+    "thanks",
+    "explain_nonce2_513570"
+   ],
+   "kinds": {
+    "explain_nonce1_366975": "find",
+    "explain_nonce2_513570": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_513570",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-47",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_940611",
+    "explain_nonce1_940611",
+    "explain_nonce2_304134",
+    "explain_nonce2_304134",
+    "thanks",
+    "explain_nonce2_304134",
+    "want_nonce3_795765"
+   ],
+   "kinds": {
+    "explain_nonce1_940611": "find",
+    "explain_nonce2_304134": "find",
+    "thanks": "talk",
+    "want_nonce3_795765": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_304134",
+    "want": "want_nonce3_795765",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-48",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "want_nonce3_50092",
+    "explain_nonce1_138508",
+    "explain_nonce1_138508",
+    "feelings",
+    "explain_nonce2_890751",
+    "explain_nonce2_890751",
+    "explain_nonce2_890751"
+   ],
+   "kinds": {
+    "want_nonce3_50092": "make",
+    "explain_nonce1_138508": "find",
+    "feelings": "talk",
+    "explain_nonce2_890751": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_890751",
+    "want": "want_nonce3_50092",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-49",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_434229",
+    "explain_nonce2_880016",
+    "explain_nonce2_880016",
+    "feelings",
+    "explain_nonce2_880016"
+   ],
+   "kinds": {
+    "explain_nonce1_434229": "find",
+    "explain_nonce2_880016": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_880016",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-50",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_265814",
+    "explain_nonce2_894748",
+    "explain_nonce2_894748",
+    "explain_nonce2_894748",
+    "explain_nonce2_894748"
+   ],
+   "kinds": {
+    "explain_nonce1_265814": "find",
+    "explain_nonce2_894748": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_894748",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-51",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_733916",
+    "explain_nonce2_8024",
+    "thanks",
+    "explain_nonce2_8024",
+    "explain_nonce2_8024"
+   ],
+   "kinds": {
+    "explain_nonce1_733916": "find",
+    "explain_nonce2_8024": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_8024",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-52",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_616879",
+    "explain_nonce2_632077",
+    "want_nonce3_816500",
+    "explain_nonce2_632077",
+    "explain_nonce2_632077"
+   ],
+   "kinds": {
+    "explain_nonce1_616879": "find",
+    "explain_nonce2_632077": "find",
+    "want_nonce3_816500": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_632077",
+    "want": "want_nonce3_816500",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-53",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_600077",
+    "explain_nonce2_927415",
+    "explain_nonce2_927415",
+    "explain_nonce2_927415",
+    "want_nonce3_77953",
+    "feelings"
+   ],
+   "kinds": {
+    "explain_nonce1_600077": "find",
+    "explain_nonce2_927415": "find",
+    "want_nonce3_77953": "make",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_927415",
+    "want": "want_nonce3_77953",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-54",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_525260",
+    "explain_nonce2_957872",
+    "want_nonce3_340367",
+    "explain_nonce2_957872",
+    "explain_nonce2_957872",
+    "explain_nonce2_957872"
+   ],
+   "kinds": {
+    "explain_nonce1_525260": "find",
+    "explain_nonce2_957872": "find",
+    "want_nonce3_340367": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_957872",
+    "want": "want_nonce3_340367",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-55",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "thanks",
+    "explain_nonce1_134239",
+    "explain_nonce1_134239",
+    "explain_nonce2_734265",
+    "explain_nonce2_734265",
+    "want_nonce3_793826",
+    "explain_nonce2_734265",
+    "thanks"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_134239": "find",
+    "explain_nonce2_734265": "find",
+    "want_nonce3_793826": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_734265",
+    "want": "want_nonce3_793826",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-56",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_25079",
+    "explain_nonce2_44649",
+    "cancel_stop",
+    "explain_nonce2_44649",
+    "want_nonce3_155618",
+    "explain_nonce2_44649"
+   ],
+   "kinds": {
+    "explain_nonce1_25079": "find",
+    "explain_nonce2_44649": "find",
+    "cancel_stop": "talk",
+    "want_nonce3_155618": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_44649",
+    "want": "want_nonce3_155618",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-57",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_198948",
+    "cancel_stop",
+    "explain_nonce2_902188",
+    "explain_nonce2_902188",
+    "feelings",
+    "explain_nonce2_902188"
+   ],
+   "kinds": {
+    "explain_nonce1_198948": "find",
+    "cancel_stop": "talk",
+    "explain_nonce2_902188": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_902188",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-58",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "want_nonce3_587067",
+    "explain_nonce1_71182",
+    "explain_nonce2_175222",
+    "explain_nonce2_175222",
+    "thanks",
+    "explain_nonce2_175222"
+   ],
+   "kinds": {
+    "want_nonce3_587067": "make",
+    "explain_nonce1_71182": "find",
+    "explain_nonce2_175222": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_175222",
+    "want": "want_nonce3_587067",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-59",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_39381",
+    "explain_nonce2_855367",
+    "feelings",
+    "explain_nonce2_855367",
+    "explain_nonce2_855367"
+   ],
+   "kinds": {
+    "explain_nonce1_39381": "find",
+    "explain_nonce2_855367": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_855367",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-60",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_947856",
+    "explain_nonce2_418070",
+    "explain_nonce2_418070",
+    "want_nonce3_201500",
+    "thanks",
+    "explain_nonce2_418070"
+   ],
+   "kinds": {
+    "explain_nonce1_947856": "find",
+    "explain_nonce2_418070": "find",
+    "want_nonce3_201500": "make",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_418070",
+    "want": "want_nonce3_201500",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-61",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_277181",
+    "explain_nonce1_277181",
+    "feelings",
+    "explain_nonce2_788715",
+    "explain_nonce2_788715",
+    "want_nonce3_153942",
+    "explain_nonce2_788715",
+    "explain_nonce2_788715"
+   ],
+   "kinds": {
+    "explain_nonce1_277181": "find",
+    "feelings": "talk",
+    "explain_nonce2_788715": "find",
+    "want_nonce3_153942": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_788715",
+    "want": "want_nonce3_153942",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-62",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "thanks",
+    "explain_nonce1_721809",
+    "want_nonce3_402957",
+    "explain_nonce2_50137",
+    "explain_nonce2_50137",
+    "explain_nonce2_50137"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_721809": "find",
+    "want_nonce3_402957": "make",
+    "explain_nonce2_50137": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_50137",
+    "want": "want_nonce3_402957",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-63",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_29018",
+    "explain_nonce2_265776",
+    "explain_nonce2_265776",
+    "explain_nonce2_265776"
+   ],
+   "kinds": {
+    "explain_nonce1_29018": "find",
+    "explain_nonce2_265776": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_265776",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-64",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_662651",
+    "explain_nonce1_662651",
+    "explain_nonce2_807788",
+    "want_nonce3_491804",
+    "thanks",
+    "explain_nonce2_807788",
+    "explain_nonce2_807788"
+   ],
+   "kinds": {
+    "explain_nonce1_662651": "find",
+    "explain_nonce2_807788": "find",
+    "want_nonce3_491804": "make",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_807788",
+    "want": "want_nonce3_491804",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-65",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_320913",
+    "want_nonce3_295266",
+    "explain_nonce1_320913",
+    "explain_nonce2_402903",
+    "explain_nonce2_402903",
+    "thanks",
+    "explain_nonce2_402903"
+   ],
+   "kinds": {
+    "explain_nonce1_320913": "find",
+    "want_nonce3_295266": "make",
+    "explain_nonce2_402903": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_402903",
+    "want": "want_nonce3_295266",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-66",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_600481",
+    "thanks",
+    "explain_nonce2_877250",
+    "explain_nonce2_877250",
+    "thanks",
+    "explain_nonce2_877250"
+   ],
+   "kinds": {
+    "explain_nonce1_600481": "find",
+    "thanks": "talk",
+    "explain_nonce2_877250": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_877250",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-67",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_329744",
+    "explain_nonce2_234537",
+    "explain_nonce2_234537",
+    "explain_nonce2_234537",
+    "want_nonce3_17474"
+   ],
+   "kinds": {
+    "explain_nonce1_329744": "find",
+    "explain_nonce2_234537": "find",
+    "want_nonce3_17474": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_234537",
+    "want": "want_nonce3_17474",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-68",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_655507",
+    "explain_nonce1_655507",
+    "explain_nonce2_780344",
+    "feelings",
+    "explain_nonce2_780344",
+    "want_nonce3_181061",
+    "explain_nonce2_780344"
+   ],
+   "kinds": {
+    "explain_nonce1_655507": "find",
+    "explain_nonce2_780344": "find",
+    "feelings": "talk",
+    "want_nonce3_181061": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_780344",
+    "want": "want_nonce3_181061",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-69",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_570212",
+    "explain_nonce2_204995",
+    "explain_nonce2_204995",
+    "explain_nonce2_204995",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_570212": "find",
+    "explain_nonce2_204995": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_204995",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-70",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_95525",
+    "explain_nonce2_920418",
+    "explain_nonce2_920418",
+    "want_nonce3_909431",
+    "explain_nonce2_920418"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_95525": "find",
+    "explain_nonce2_920418": "find",
+    "want_nonce3_909431": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_920418",
+    "want": "want_nonce3_909431",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-71",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_968104",
+    "explain_nonce2_23920",
+    "explain_nonce2_23920",
+    "explain_nonce2_23920"
+   ],
+   "kinds": {
+    "explain_nonce1_968104": "find",
+    "explain_nonce2_23920": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_23920",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-72",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_989729",
+    "explain_nonce2_395316",
+    "explain_nonce2_395316",
+    "cancel_stop",
+    "explain_nonce2_395316",
+    "want_nonce3_466730",
+    "thanks",
+    "explain_nonce2_395316"
+   ],
+   "kinds": {
+    "explain_nonce1_989729": "find",
+    "explain_nonce2_395316": "find",
+    "cancel_stop": "talk",
+    "want_nonce3_466730": "make",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_395316",
+    "want": "want_nonce3_466730",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-73",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "want_nonce3_725382",
+    "explain_nonce1_794281",
+    "feelings",
+    "explain_nonce2_851953",
+    "explain_nonce2_851953",
+    "explain_nonce2_851953"
+   ],
+   "kinds": {
+    "want_nonce3_725382": "make",
+    "explain_nonce1_794281": "find",
+    "feelings": "talk",
+    "explain_nonce2_851953": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_851953",
+    "want": "want_nonce3_725382",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-shift-74",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_98729",
+    "explain_nonce2_788459",
+    "explain_nonce2_788459",
+    "explain_nonce2_788459"
+   ],
+   "kinds": {
+    "explain_nonce1_98729": "find",
+    "explain_nonce2_788459": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_788459",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-75",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_253818",
+    "explain_nonce1_253818",
+    "explain_nonce2_70147",
+    "want_nonce3_634935",
+    "explain_nonce2_70147",
+    "explain_nonce2_70147"
+   ],
+   "kinds": {
+    "explain_nonce1_253818": "find",
+    "explain_nonce2_70147": "find",
+    "want_nonce3_634935": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_70147",
+    "want": "want_nonce3_634935",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-76",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_205254",
+    "explain_nonce2_325841",
+    "explain_nonce2_325841",
+    "explain_nonce2_325841",
+    "thanks"
+   ],
+   "kinds": {
+    "explain_nonce1_205254": "find",
+    "explain_nonce2_325841": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_325841",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-77",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_311412",
+    "explain_nonce2_713024",
+    "thanks",
+    "explain_nonce2_713024",
+    "explain_nonce2_713024"
+   ],
+   "kinds": {
+    "explain_nonce1_311412": "find",
+    "explain_nonce2_713024": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_713024",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-shift-78",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "explain_nonce1_474566",
+    "explain_nonce2_29196",
+    "explain_nonce2_29196",
+    "explain_nonce2_29196",
+    "explain_nonce2_29196",
+    "want_nonce3_637380"
+   ],
+   "kinds": {
+    "explain_nonce1_474566": "find",
+    "explain_nonce2_29196": "find",
+    "want_nonce3_637380": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_29196",
+    "want": "want_nonce3_637380",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-shift-79",
+   "scenario": "copy-synth",
+   "shape": "shift",
+   "stream": [
+    "thanks",
+    "explain_nonce1_562090",
+    "explain_nonce2_858220",
+    "explain_nonce2_858220",
+    "explain_nonce2_858220"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_562090": "find",
+    "explain_nonce2_858220": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_858220",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-gray-80",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_104691",
+    "explain_nonce1_104691",
+    "cancel_stop",
+    "explain_nonce2_848508",
+    "explain_nonce2_848508"
+   ],
+   "kinds": {
+    "explain_nonce1_104691": "find",
+    "cancel_stop": "talk",
+    "explain_nonce2_848508": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_848508",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-81",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "feelings",
+    "explain_nonce1_409730",
+    "explain_nonce1_409730",
+    "want_nonce3_321343",
+    "cancel_stop",
+    "explain_nonce2_335526",
+    "explain_nonce2_335526",
+    "explain_nonce1_409730"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_409730": "find",
+    "want_nonce3_321343": "make",
+    "cancel_stop": "talk",
+    "explain_nonce2_335526": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_409730",
+    "want": "want_nonce3_321343",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-82",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "feelings",
+    "explain_nonce1_871160",
+    "explain_nonce1_871160",
+    "explain_nonce2_246104",
+    "cancel_stop",
+    "explain_nonce2_246104",
+    "explain_nonce1_871160"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_871160": "find",
+    "explain_nonce2_246104": "find",
+    "cancel_stop": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_871160",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-83",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_884913",
+    "explain_nonce1_884913",
+    "explain_nonce1_884913",
+    "want_nonce3_56995",
+    "explain_nonce2_126886",
+    "feelings",
+    "explain_nonce2_126886"
+   ],
+   "kinds": {
+    "explain_nonce1_884913": "find",
+    "want_nonce3_56995": "make",
+    "explain_nonce2_126886": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_126886",
+    "want": "want_nonce3_56995",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-84",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_57664",
+    "thanks",
+    "explain_nonce1_57664",
+    "thanks",
+    "explain_nonce2_342383",
+    "explain_nonce2_342383"
+   ],
+   "kinds": {
+    "explain_nonce1_57664": "find",
+    "thanks": "talk",
+    "explain_nonce2_342383": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_342383",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-gray-85",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_486531",
+    "want_nonce3_571345",
+    "explain_nonce1_486531",
+    "explain_nonce2_15704",
+    "explain_nonce2_15704"
+   ],
+   "kinds": {
+    "explain_nonce1_486531": "find",
+    "want_nonce3_571345": "make",
+    "explain_nonce2_15704": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_15704",
+    "want": "want_nonce3_571345",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-86",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_731851",
+    "explain_nonce1_731851",
+    "explain_nonce2_488883",
+    "explain_nonce2_488883",
+    "want_nonce3_699087",
+    "explain_nonce1_731851"
+   ],
+   "kinds": {
+    "explain_nonce1_731851": "find",
+    "explain_nonce2_488883": "find",
+    "want_nonce3_699087": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_731851",
+    "want": "want_nonce3_699087",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-87",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_660188",
+    "cancel_stop",
+    "explain_nonce1_660188",
+    "thanks",
+    "explain_nonce2_422595",
+    "explain_nonce2_422595",
+    "explain_nonce1_660188"
+   ],
+   "kinds": {
+    "explain_nonce1_660188": "find",
+    "cancel_stop": "talk",
+    "thanks": "talk",
+    "explain_nonce2_422595": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_660188",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-gray-88",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_886306",
+    "explain_nonce1_886306",
+    "explain_nonce2_802859",
+    "explain_nonce2_802859",
+    "explain_nonce1_886306"
+   ],
+   "kinds": {
+    "explain_nonce1_886306": "find",
+    "explain_nonce2_802859": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_886306",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-89",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_722904",
+    "explain_nonce1_722904",
+    "explain_nonce2_914608",
+    "explain_nonce2_914608"
+   ],
+   "kinds": {
+    "explain_nonce1_722904": "find",
+    "explain_nonce2_914608": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_914608",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-90",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_592317",
+    "explain_nonce1_592317",
+    "want_nonce3_825091",
+    "feelings",
+    "explain_nonce2_263903",
+    "explain_nonce2_263903",
+    "explain_nonce1_592317"
+   ],
+   "kinds": {
+    "explain_nonce1_592317": "find",
+    "want_nonce3_825091": "make",
+    "feelings": "talk",
+    "explain_nonce2_263903": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_592317",
+    "want": "want_nonce3_825091",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-91",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_467961",
+    "explain_nonce1_467961",
+    "explain_nonce2_157545",
+    "want_nonce3_413945",
+    "explain_nonce2_157545"
+   ],
+   "kinds": {
+    "explain_nonce1_467961": "find",
+    "explain_nonce2_157545": "find",
+    "want_nonce3_413945": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_157545",
+    "want": "want_nonce3_413945",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-92",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_807161",
+    "explain_nonce1_807161",
+    "want_nonce3_829799",
+    "explain_nonce2_394150",
+    "thanks",
+    "explain_nonce2_394150"
+   ],
+   "kinds": {
+    "explain_nonce1_807161": "find",
+    "want_nonce3_829799": "make",
+    "explain_nonce2_394150": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_394150",
+    "want": "want_nonce3_829799",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-gray-93",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_827164",
+    "explain_nonce1_827164",
+    "explain_nonce2_325227",
+    "explain_nonce2_325227"
+   ],
+   "kinds": {
+    "explain_nonce1_827164": "find",
+    "explain_nonce2_325227": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_325227",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-94",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_958810",
+    "explain_nonce1_958810",
+    "explain_nonce1_958810",
+    "explain_nonce2_241045",
+    "want_nonce3_824054",
+    "explain_nonce2_241045"
+   ],
+   "kinds": {
+    "explain_nonce1_958810": "find",
+    "explain_nonce2_241045": "find",
+    "want_nonce3_824054": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_241045",
+    "want": "want_nonce3_824054",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-95",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_874212",
+    "explain_nonce1_874212",
+    "explain_nonce2_337389",
+    "feelings",
+    "explain_nonce2_337389",
+    "want_nonce3_735793"
+   ],
+   "kinds": {
+    "explain_nonce1_874212": "find",
+    "explain_nonce2_337389": "find",
+    "feelings": "talk",
+    "want_nonce3_735793": "make"
+   },
+   "point": {
+    "topic": "explain_nonce2_337389",
+    "want": "want_nonce3_735793",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-96",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_319040",
+    "want_nonce3_897114",
+    "explain_nonce1_319040",
+    "explain_nonce2_130083",
+    "feelings",
+    "explain_nonce2_130083"
+   ],
+   "kinds": {
+    "explain_nonce1_319040": "find",
+    "want_nonce3_897114": "make",
+    "explain_nonce2_130083": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce2_130083",
+    "want": "want_nonce3_897114",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-gray-97",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_529365",
+    "want_nonce3_127030",
+    "explain_nonce1_529365",
+    "explain_nonce2_35468",
+    "explain_nonce2_35468",
+    "explain_nonce1_529365"
+   ],
+   "kinds": {
+    "explain_nonce1_529365": "find",
+    "want_nonce3_127030": "make",
+    "explain_nonce2_35468": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_529365",
+    "want": "want_nonce3_127030",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-98",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "explain_nonce1_486588",
+    "explain_nonce1_486588",
+    "want_nonce3_805006",
+    "explain_nonce1_486588",
+    "explain_nonce2_161110",
+    "explain_nonce2_161110"
+   ],
+   "kinds": {
+    "explain_nonce1_486588": "find",
+    "want_nonce3_805006": "make",
+    "explain_nonce2_161110": "find"
+   },
+   "point": {
+    "topic": "explain_nonce2_161110",
+    "want": "want_nonce3_805006",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-gray-99",
+   "scenario": "copy-synth",
+   "shape": "gray",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_826144",
+    "want_nonce3_807515",
+    "explain_nonce1_826144",
+    "feelings",
+    "explain_nonce2_610597",
+    "explain_nonce2_610597",
+    "explain_nonce1_826144"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_826144": "find",
+    "want_nonce3_807515": "make",
+    "feelings": "talk",
+    "explain_nonce2_610597": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_826144",
+    "want": "want_nonce3_807515",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-100",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_902778",
+    "explain_nonce1_902778",
+    "explain_nonce1_902778",
+    "want_nonce3_149019",
+    "explain_nonce1_902778"
+   ],
+   "kinds": {
+    "explain_nonce1_902778": "find",
+    "want_nonce3_149019": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_902778",
+    "want": "want_nonce3_149019",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-101",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "thanks",
+    "explain_nonce1_702839",
+    "explain_nonce1_702839",
+    "want_nonce3_795490"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_702839": "find",
+    "want_nonce3_795490": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_702839",
+    "want": "want_nonce3_795490",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-102",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_821140",
+    "explain_nonce1_821140"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_821140": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_821140",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-103",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_971511",
+    "thanks",
+    "explain_nonce1_971511",
+    "cancel_stop",
+    "want_nonce3_147258",
+    "explain_nonce1_971511"
+   ],
+   "kinds": {
+    "explain_nonce1_971511": "find",
+    "thanks": "talk",
+    "cancel_stop": "talk",
+    "want_nonce3_147258": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_971511",
+    "want": "want_nonce3_147258",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-104",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "want_nonce3_369945",
+    "explain_nonce1_865756",
+    "explain_nonce1_865756"
+   ],
+   "kinds": {
+    "want_nonce3_369945": "make",
+    "explain_nonce1_865756": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_865756",
+    "want": "want_nonce3_369945",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-105",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_594896",
+    "explain_nonce1_594896"
+   ],
+   "kinds": {
+    "explain_nonce1_594896": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_594896",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-106",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_279493",
+    "explain_nonce1_279493",
+    "explain_nonce1_279493",
+    "feelings",
+    "want_nonce3_645733",
+    "explain_nonce1_279493"
+   ],
+   "kinds": {
+    "explain_nonce1_279493": "find",
+    "feelings": "talk",
+    "want_nonce3_645733": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_279493",
+    "want": "want_nonce3_645733",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-107",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_272208",
+    "explain_nonce1_272208",
+    "explain_nonce1_272208"
+   ],
+   "kinds": {
+    "explain_nonce1_272208": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_272208",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-108",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_754511",
+    "explain_nonce1_754511",
+    "explain_nonce1_754511",
+    "explain_nonce1_754511"
+   ],
+   "kinds": {
+    "explain_nonce1_754511": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_754511",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-109",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "want_nonce3_216212",
+    "explain_nonce1_850018",
+    "feelings",
+    "explain_nonce1_850018",
+    "explain_nonce1_850018"
+   ],
+   "kinds": {
+    "want_nonce3_216212": "make",
+    "explain_nonce1_850018": "find",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_850018",
+    "want": "want_nonce3_216212",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-110",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_945502",
+    "thanks",
+    "thanks",
+    "cancel_stop",
+    "want_nonce3_170813",
+    "explain_nonce1_945502",
+    "explain_nonce1_945502"
+   ],
+   "kinds": {
+    "explain_nonce1_945502": "find",
+    "thanks": "talk",
+    "cancel_stop": "talk",
+    "want_nonce3_170813": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_945502",
+    "want": "want_nonce3_170813",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-111",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "thanks",
+    "explain_nonce1_539695",
+    "explain_nonce1_539695",
+    "explain_nonce1_539695",
+    "explain_nonce1_539695",
+    "thanks"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_539695": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_539695",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-112",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "want_nonce3_106288",
+    "explain_nonce1_466096",
+    "explain_nonce1_466096",
+    "thanks",
+    "cancel_stop",
+    "explain_nonce1_466096"
+   ],
+   "kinds": {
+    "want_nonce3_106288": "make",
+    "explain_nonce1_466096": "find",
+    "thanks": "talk",
+    "cancel_stop": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_466096",
+    "want": "want_nonce3_106288",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-113",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "feelings",
+    "want_nonce3_834485",
+    "explain_nonce1_373227",
+    "explain_nonce1_373227"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "want_nonce3_834485": "make",
+    "explain_nonce1_373227": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_373227",
+    "want": "want_nonce3_834485",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-114",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_839597",
+    "thanks",
+    "explain_nonce1_839597"
+   ],
+   "kinds": {
+    "explain_nonce1_839597": "find",
+    "thanks": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_839597",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-115",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "cancel_stop",
+    "explain_nonce1_509890",
+    "explain_nonce1_509890"
+   ],
+   "kinds": {
+    "cancel_stop": "talk",
+    "explain_nonce1_509890": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_509890",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy-synth-plain-116",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "thanks",
+    "explain_nonce1_842989",
+    "explain_nonce1_842989"
+   ],
+   "kinds": {
+    "thanks": "talk",
+    "explain_nonce1_842989": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_842989",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy-synth-plain-117",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "feelings",
+    "explain_nonce1_616736",
+    "explain_nonce1_616736"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_616736": "find"
+   },
+   "point": {
+    "topic": "explain_nonce1_616736",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-118",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "feelings",
+    "explain_nonce1_50780",
+    "explain_nonce1_50780",
+    "feelings",
+    "want_nonce3_598046",
+    "explain_nonce1_50780"
+   ],
+   "kinds": {
+    "feelings": "talk",
+    "explain_nonce1_50780": "find",
+    "want_nonce3_598046": "make"
+   },
+   "point": {
+    "topic": "explain_nonce1_50780",
+    "want": "want_nonce3_598046",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy-synth-plain-119",
+   "scenario": "copy-synth",
+   "shape": "plain",
+   "stream": [
+    "explain_nonce1_282243",
+    "explain_nonce1_282243",
+    "want_nonce3_234275",
+    "feelings",
+    "explain_nonce1_282243",
+    "explain_nonce1_282243"
+   ],
+   "kinds": {
+    "explain_nonce1_282243": "find",
+    "want_nonce3_234275": "make",
+    "feelings": "talk"
+   },
+   "point": {
+    "topic": "explain_nonce1_282243",
+    "want": "want_nonce3_234275",
+    "tone": "feelings"
+   }
+  }
+ ]
+}

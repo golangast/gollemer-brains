@@ -33,6 +33,7 @@ import (
 //	POINTREAD_MODE=anchor2-score go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=improve-emit  go test ./examples/customcmd/ -run TestPointRead -v
 //	POINTREAD_MODE=improve-score go test ./examples/customcmd/ -run TestPointRead -v
+//	POINTREAD_MODE=copy-score    go test ./examples/customcmd/ -run TestPointRead -v
 //
 // improve is round 3: stepwise training levers (augment
 // off, tone-balanced data, confidence-bucketed streams,
@@ -281,8 +282,9 @@ func TestPointRead(t *testing.T) {
 	mode := os.Getenv("POINTREAD_MODE")
 	if mode != "emit" && mode != "score" && mode != "anchor" &&
 		mode != "anchor2-emit" && mode != "anchor2-score" &&
-		mode != "improve-emit" && mode != "improve-score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score to run")
+		mode != "improve-emit" && mode != "improve-score" &&
+		mode != "copy-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -310,6 +312,10 @@ func TestPointRead(t *testing.T) {
 	}
 	if mode == "improve-emit" || mode == "improve-score" {
 		runImprove(t, d, mode, corpus.Train, corpus.Holdout)
+		return
+	}
+	if mode == "copy-score" {
+		runCopy(t, d, corpus.Holdout)
 		return
 	}
 
@@ -1095,4 +1101,288 @@ func runImprove(t *testing.T, d *demo, mode string, train, holdout []pointConv) 
 	}
 	t.Logf("improve-score: model=%s stream=%s cuts=%v constrain=%v sets=%s results=%s",
 		modelName, stream, cuts, constrain, setNames, resultsName)
+}
+
+// ---------- round 4: copy + novel-label training ----------
+//
+// The improvement round's wall: a label absent from training
+// encodes to the UNK id, the pointer-generator's copy mass
+// lands on that id, and renderReply breaks on UNK — the raw
+// output truncates to "topic". The engine's own answer is the
+// indexed-UNK discipline (seq2seq PredictPtrGenVerbatimIndexed):
+// each distinct unknown becomes unk1..unk8 by first appearance,
+// the model learns "copy the k-th unknown", and decoding
+// substitutes the surface word back. That decoder exists on the
+// base Seq2Seq only, not on the LayersModel brains answer
+// through, so this harness applies the same encoding/restore
+// around the brain — the read's input/output encoding, like
+// round 3's bucket tokens. Training pairs carry the placeholders
+// as ordinary tokens (gen_copy_conversations.py), so emitting
+// unk<k> is a practiced act, not a decode-time trick.
+
+type copyRow struct {
+	Set      string    `json:"set"`
+	ID       string    `json:"id"`
+	Scenario string    `json:"scenario"`
+	Shape    string    `json:"shape"`
+	Stream   []string  `json:"stream"`
+	Declared [3]string `json:"declared"`
+	Ledger   [3]string `json:"ledger"`
+	Copy     [3]string `json:"copy"`
+	CopyRaw  string    `json:"copy_raw"`
+	Control  [3]string `json:"control"`
+	CtrlRaw  string    `json:"control_raw"`
+}
+
+// indexedEncode renders a stream for the copy model: labels in
+// the model's vocabulary stay, each distinct label outside it
+// becomes unk1..unk8 by first appearance. Returns the encoded
+// stream and the placeholder->surface restore map.
+func indexedEncode(b *brain.Brain, stream, kinds []string) ([]string, map[string]string) {
+	vocab := b.Model.Base.OutputVocab.WordToToken
+	restore := map[string]string{}
+	seen := map[string]string{}
+	out := make([]string, 0, len(stream))
+	for i, lab := range stream {
+		if _, ok := vocab[lab]; ok {
+			out = append(out, lab)
+			continue
+		}
+		if ph, ok := seen[lab]; ok {
+			out = append(out, ph)
+			continue
+		}
+		if len(seen) >= 8 {
+			out = append(out, lab) // beyond the indexed discipline: plain UNK
+			continue
+		}
+		ph := fmt.Sprintf("unk%d", len(seen)+1)
+		if kinds != nil && i < len(kinds) && kinds[i] != "" {
+			ph += "_" + kinds[i]
+		}
+		seen[lab] = ph
+		restore[ph] = lab
+		out = append(out, ph)
+	}
+	return out, restore
+}
+
+// indexedRestore substitutes surface labels back into a parsed
+// point; a placeholder the stream never carried stays as-is
+// (it matches nothing, which is the honest score).
+func indexedRestore(p [3]string, restore map[string]string) [3]string {
+	out := p
+	for i, s := range out {
+		if surf, ok := restore[s]; ok {
+			out[i] = surf
+		}
+	}
+	return out
+}
+
+func runCopy(t *testing.T, d *demo, holdout []pointConv) {
+	t.Helper()
+	_, dev := loadAnchorCorpus(t)
+	_, _, freshNew2 := loadImproveCorpus(t)
+
+	loadConvs := func(name string) []pointConv {
+		raw, err := os.ReadFile(filepath.Join(pointreadRoot(), name))
+		if err != nil {
+			t.Fatalf("read %s: %v", name, err)
+		}
+		var corpus struct {
+			Fresh []pointConv `json:"fresh"`
+		}
+		if err := json.Unmarshal(raw, &corpus); err != nil {
+			t.Fatalf("parse %s: %v", name, err)
+		}
+		return corpus.Fresh
+	}
+	suffix := os.Getenv("POINTREAD_COPY_SUFFIX")
+	primary := loadConvs("copy" + suffix + "-fresh-holdout.json")
+
+	type synthConv struct {
+		ID       string            `json:"id"`
+		Scenario string            `json:"scenario"`
+		Shape    string            `json:"shape"`
+		Stream   []string          `json:"stream"`
+		Kinds    map[string]string `json:"kinds"`
+		Point    struct {
+			Topic string `json:"topic"`
+			Want  string `json:"want"`
+			Tone  string `json:"tone"`
+		} `json:"point"`
+	}
+	rawSynth, err := os.ReadFile(filepath.Join(pointreadRoot(), "copy"+suffix+"-synth-holdout.json"))
+	if err != nil {
+		t.Fatalf("read synth holdout: %v", err)
+	}
+	var synthCorpus struct {
+		Fresh []synthConv `json:"fresh"`
+	}
+	if err := json.Unmarshal(rawSynth, &synthCorpus); err != nil {
+		t.Fatalf("parse synth holdout: %v", err)
+	}
+
+	copyModel, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-copy"+suffix+".gob"))
+	if err != nil {
+		t.Fatalf("load pointbrain-copy: %v", err)
+	}
+	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-improve-a.gob"))
+	if err != nil {
+		t.Fatalf("load pointbrain-improve-a: %v", err)
+	}
+
+	answerBoth := func(stream, kinds []string) (copyPt [3]string, copyRaw string, ctrlPt [3]string, ctrlRaw string) {
+		enc, restore := indexedEncode(copyModel, stream, kinds)
+		copyRaw = mustAnswer(t, copyModel, strings.Join(enc, " "))
+		copyPt = indexedRestore(parsePoint(copyRaw), restore)
+		ctrlRaw = mustAnswer(t, control, strings.Join(stream, " "))
+		ctrlPt = parsePoint(ctrlRaw)
+		return
+	}
+
+	var rows []copyRow
+	realSets := []struct {
+		name  string
+		convs []pointConv
+	}{
+		{"copy-fresh", primary},
+		{"fresh-new2", freshNew2},
+		{"dev", dev},
+		{"holdout62", holdout},
+	}
+	for _, set := range realSets {
+		for _, c := range set.convs {
+			reads, ledger := runConversationReads(d, c.Lines)
+			stream := make([]string, len(reads))
+			kinds := make([]string, len(reads))
+			for i, r := range reads {
+				stream[i] = r.label
+				kinds[i] = r.kind
+			}
+			cp, craw, ct, ctraw := answerBoth(stream, kinds)
+			row := copyRow{
+				Set: set.name, ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+				Stream:   stream,
+				Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+				Ledger:   ledger,
+				Copy:     cp, CopyRaw: craw,
+				Control: ct, CtrlRaw: ctraw,
+			}
+			rows = append(rows, row)
+			if c.ID == "holdout-johns-arc" || c.ID == "holdout-demo2-shift" {
+				t.Logf("%s stream %v declared %v anchored %v copy %v raw %q control-raw %q",
+					c.ID, stream, row.Declared, ledger, cp, craw, ctraw)
+			}
+		}
+	}
+	// Synthetic streams: the ledger is simulated directly on the
+	// declared kinds at full confidence — the clean copy-skill
+	// measurement, no reader in the loop.
+	for _, c := range synthCorpus.Fresh {
+		l := &sessionLedger{
+			weights: map[string]float64{},
+			buckets: map[string]string{},
+			anchor:  topicAnchor,
+		}
+		for _, lab := range c.Stream {
+			l.note(intentRead{label: lab, conf: 1.0, kind: c.Kinds[lab]})
+		}
+		top := func(bucket string) string {
+			if s := l.standing(bucket, 1); len(s) > 0 {
+				return s[0]
+			}
+			return "none"
+		}
+		ledger := [3]string{top(bucketTopic), top(bucketWant), top(bucketTone)}
+		skinds := make([]string, len(c.Stream))
+		for i, lab := range c.Stream {
+			skinds[i] = c.Kinds[lab]
+		}
+		cp, craw, ct, ctraw := answerBoth(c.Stream, skinds)
+		rows = append(rows, copyRow{
+			Set: "copy-synth", ID: c.ID, Scenario: c.Scenario, Shape: c.Shape,
+			Stream:   c.Stream,
+			Declared: [3]string{c.Point.Topic, c.Point.Want, c.Point.Tone},
+			Ledger:   ledger,
+			Copy:     cp, CopyRaw: craw,
+			Control: ct, CtrlRaw: ctraw,
+		})
+	}
+
+	slotNames := [3]string{"topic", "want", "tone"}
+	score := func(name string, subset []copyRow) {
+		var lHits, cHits, kHits [3]int
+		var lAll, cAll, kAll int
+		for _, r := range subset {
+			la, ca, ka := true, true, true
+			for s := 0; s < 3; s++ {
+				if r.Ledger[s] == r.Declared[s] {
+					lHits[s]++
+				} else {
+					la = false
+				}
+				if r.Copy[s] == r.Declared[s] {
+					cHits[s]++
+				} else {
+					ca = false
+				}
+				if r.Control[s] == r.Declared[s] {
+					kHits[s]++
+				} else {
+					ka = false
+				}
+			}
+			if la {
+				lAll++
+			}
+			if ca {
+				cAll++
+			}
+			if ka {
+				kAll++
+			}
+		}
+		n := len(subset)
+		t.Logf("%s: %d conversations", name, n)
+		for s := 0; s < 3; s++ {
+			t.Logf("  %-6s anchored %d/%d   copy %d/%d   control %d/%d",
+				slotNames[s], lHits[s], n, cHits[s], n, kHits[s], n)
+		}
+		t.Logf("  all-three  anchored %d/%d   copy %d/%d   control %d/%d",
+			lAll, n, cAll, n, kAll, n)
+	}
+	for _, name := range []string{"copy-fresh", "copy-synth", "fresh-new2", "dev", "holdout62"} {
+		var subset []copyRow
+		for _, r := range rows {
+			if r.Set == name {
+				subset = append(subset, r)
+			}
+		}
+		score(name, subset)
+		if name == "copy-fresh" || name == "copy-synth" {
+			for _, shape := range []string{"anchor", "shift", "gray", "plain"} {
+				var sub []copyRow
+				for _, r := range subset {
+					if r.Shape == shape {
+						sub = append(sub, r)
+					}
+				}
+				if len(sub) > 0 {
+					score(name+"/"+shape, sub)
+				}
+			}
+		}
+	}
+	for _, r := range rows {
+		if r.Set == "copy-fresh" && r.Copy != r.Declared {
+			t.Logf("copy miss %s (%s): stream %v declared %v anchored %v copy %v raw %q control %v",
+				r.ID, r.Shape, r.Stream, r.Declared, r.Ledger, r.Copy, r.CopyRaw, r.Control)
+		}
+	}
+	out, _ := json.MarshalIndent(rows, "", " ")
+	if err := os.WriteFile(filepath.Join(pointreadRoot(), "copy"+suffix+"-results.json"), out, 0o644); err != nil {
+		t.Fatalf("write copy results: %v", err)
+	}
 }

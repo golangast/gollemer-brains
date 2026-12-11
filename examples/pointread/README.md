@@ -195,6 +195,87 @@ John's arc raw output:
 Demo2 raw output:
 `topic explain_map want none tone none`
 
+## Copy round — teaching the read to copy unseen labels
+
+The improvement round's wall, precisely: `-layers copy` is the
+pointer-generator (gollemer-model seq2seq/ptrgen.go) — a learned
+mixture of vocabulary generation and attention over encoder
+positions, scattered onto input token ids. It was trained all
+along. But the vocabulary is built from the training split only,
+so a label training never saw encodes to the UNK id, the copy
+mass lands on UNK, and the LayersModel render loop
+(seq2seq/predict_render.go) breaks on UNK — the raw output
+truncates to `topic`. The engine's verbatim/indexed-UNK decoders
+(seq2seq/ptrgen_verbatim*.go) exist on the base Seq2Seq only;
+brains answer through PredictLayers, which has no substitution.
+
+The data-side path is the engine's own indexed-UNK discipline,
+applied as the read's input/output encoding in the harness
+(copy-score mode): each distinct stream label outside the
+model's vocabulary becomes unk1..unk8 by first appearance, the
+model emits the placeholder, the harness substitutes the surface
+label back. Training makes emitting unk<k> a practiced act:
+gen_copy_conversations.py generates 3,600 synthetic label
+streams (anchor/shift/gray/plain 1200/1200/600/600; novel
+subject in 62% of conversations, any novel label in 88%),
+rendered with placeholders, mixed with the improvement round's
+368 real streams x2 — 4,336 pairs. Augmentation/synonyms off
+(the kept lever), 24 epochs (compute-bound: ~2.5 min/epoch at
+this corpus size), best loss 0.051507.
+
+Judged against the anchored ledger and the improvement model
+(control), on holdouts frozen before training (primary 42 real
+conversations, every declared topic a label absent from all
+pointread training, md5 7d4440878a2efcce0e90cd9e89b6181f;
+synthetic 120 all-novel streams, md5
+d931a1f0c1f10b78561edd69d098fbeb), all-three:
+
+- primary: anchored 25/42, copy 18/42, control 0/42.
+  Topic: anchored 35, copy 35, control 0 — the wall is broken.
+  Want: anchored 38, copy 31, control 8. Tone 32/32/21.
+- synthetic: anchored 117/120, copy 74/120, control 0/120.
+  Topic copy 118/120; want copy only 76/120.
+- fresh-new2 (the 4/42 set): anchored 15, copy 10, control 4.
+- dev: anchored 25, copy 25, control 26. holdout62: anchored
+  60, copy 58, control 60 (copy topic/want 62/62, tone 58).
+
+The want gap is an encoding flaw, measured: a bare placeholder
+erases the label's KIND, and kind is what tells a want from a
+challenger — both are singletons in an anchor stream. The model
+picked the challenger as want, or a known want label over the
+novel one. Round 4b carries the kind in the placeholder
+(unk1_find, unk2_make — the read's declared kind, the same data
+the ledger buckets by), retrained identically (best loss
+0.035421; one VM-restart kill, resumed from checkpoint), judged
+on NEW frozen holdouts (primary md5
+346d0429c021d5299c3a91292aaec638, synthetic md5
+8f12d2c59a9910df547efdcc636042b1):
+
+- synthetic: anchored 118/120, copy 118/120, control 0/120;
+  want 120/120. The kind placeholder closes the want gap
+  where the stream is clean.
+- primary: anchored 11/42, copy 11/42, control 0/42; topic
+  13/13/0, want 39/35/8, tone 30/29/13. This primary's lines
+  read far worse than round 4's (declared topic present in
+  the stream 17/42 vs 40/42 — the unseen labels' line pools
+  are depleted to their weakest phrasings); both systems face
+  the same stream and tie.
+- fresh-new2: anchored 15, copy 14, control 4. dev: 25/25/26.
+  holdout62: anchored 60, copy 58, control 60.
+
+John's arc and demo2 are fully correct under both copy models.
+Verdict: copy + novel-label training breaks the unseen-label
+wall — topic matches the anchored ledger on unseen labels
+where the control scores zero — and kind-carrying placeholders
+make the synthetic copy skill exact. On real streams the
+trained read now ties the anchored ledger rather than losing
+to it; it does not beat it. The remaining real-stream gap is
+want reads that are absent or ambiguous in the stream itself,
+which no encoding repairs.
+
+    POINTREAD_MODE=copy-score go test ./examples/customcmd/ -run TestPointRead -v
+    POINTREAD_MODE=copy-score POINTREAD_COPY_SUFFIX=2 go test ./examples/customcmd/ -run TestPointRead -v
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -215,3 +296,9 @@ Demo2 raw output:
 - pointbrain-improve-*.gob — lever models (gitignored)
 - improve-*-dev.json — per-lever dev scoring detail
 - improve-final-results.json — final scoring detail
+- gen_copy_conversations.py — copy-round generator (argv: suffix, "kind")
+- copy-fresh-holdout.json / copy2-fresh-holdout.json — primary judges
+- copy-synth-holdout.json / copy2-synth-holdout.json — synthetic judges
+- pointpairs-copy.jsonl / pointpairs-copy2.jsonl — training pairs
+- pointbrain-copy.gob / pointbrain-copy2.gob — trained reads (gitignored)
+- copy-results.json / copy2-results.json — per-conversation scoring detail

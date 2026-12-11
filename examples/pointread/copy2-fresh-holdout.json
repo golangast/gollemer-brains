@@ -1,0 +1,630 @@
+{
+ "fresh": [
+  {
+   "id": "copy2-fresh-anchor-0",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "how do templates work in go"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-1",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "can you fetch the file from the server",
+    "show me the branch we are working on at the moment"
+   ],
+   "point": {
+    "topic": "explain_import",
+    "want": "download_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-2",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "why does my program hang and never finish",
+    "how do i make a channel with a buffer"
+   ],
+   "point": {
+    "topic": "explain_deadlock",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-3",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "what are the basics of recursion",
+    "tell me about recursion in go",
+    "how do we get to the city from here",
+    "thanks, that untangled it for me"
+   ],
+   "point": {
+    "topic": "explain_recursion",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-4",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "quick question, are all the changes committed",
+    "i am a little homesick tonight",
+    "play a classical song"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "play_music",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-5",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "what does frugal mean",
+    "move the database to camera",
+    "i feel lucky more often than not"
+   ],
+   "point": {
+    "topic": "explain_garbage_collection",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-6",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "feeling worn thin by the commute",
+    "let us play a game",
+    "tell me what a waitgroup is"
+   ],
+   "point": {
+    "topic": "explain_parameter",
+    "want": "play_game",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-7",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "back up the whole folder to the cloud",
+    "i am itching to start something new",
+    "summarize this letter please",
+    "tell me, how is a branch different from the main line in git"
+   ],
+   "point": {
+    "topic": "summarize_text",
+    "want": "backup_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-8",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "thank you kindly, as always"
+   ],
+   "point": {
+    "topic": "explain_stack",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-9",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "transfer my documents to the external drive",
+    "explain an exported name to me",
+    "i feel tender thinking about family"
+   ],
+   "point": {
+    "topic": "explain_infinite_loop",
+    "want": "move_file",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-10",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "how do i cook lentils",
+    "what is the recipe for dumplings please",
+    "how do i cook mushroom risotto",
+    "migrate my database from the old folder",
+    "show me what state the project is in",
+    "that means a lot, thank you"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "migrate_database",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-11",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "thanks for the example, it helped",
+    "what is the module cache",
+    "back up the data before the update",
+    "what is the gopath",
+    "what does vendoring mean"
+   ],
+   "point": {
+    "topic": "explain_module",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-12",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "calculate 42 plus 7",
+    "tidy up my home folder",
+    "hey, i do not understand embedding",
+    "my mood lifted after lunch"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "clean_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-anchor-13",
+   "scenario": "copy-fresh",
+   "shape": "anchor",
+   "lines": [
+    "i am thankful you stuck with me"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-14",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "i finished a puzzle with a thousand pieces",
+    "how do i spell the word separate",
+    "thank you, that is clearer now",
+    "spell the word beautiful for me",
+    "spell really for me"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-15",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "you have my thanks for that answer"
+   ],
+   "point": {
+    "topic": "explain_scope",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-16",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "do not forget to renew the library books",
+    "how many minutes are in four hours"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "set_reminder",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-17",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "does the compiler read comments",
+    "why do programmers write comments",
+    "what is printing output in plain words",
+    "i feel shy about asking this",
+    "what is the point of printing output",
+    "how do you use printing output",
+    "sync the document to the cloud"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "sync_data",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-18",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "play hangman with me",
+    "how is a queue different from a stack",
+    "what is a queue in programming"
+   ],
+   "point": {
+    "topic": "explain_queue",
+    "want": "play_game",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-19",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "thanks, i can take it from here"
+   ],
+   "point": {
+    "topic": "translate_text",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-20",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "duplicate the spreadsheet to test"
+   ],
+   "point": {
+    "topic": "ask_branch",
+    "want": "copy_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-21",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "what is recursion used for",
+    "how does recursion work",
+    "appreciated, that landed perfectly"
+   ],
+   "point": {
+    "topic": "explain_deadlock",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-22",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "directions to the park",
+    "today i feel unstoppable",
+    "show me the way to the valley",
+    "how do i reach the harbour"
+   ],
+   "point": {
+    "topic": "find_directions",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-23",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "i am overwhelmed by everything lately",
+    "order a pizza"
+   ],
+   "point": {
+    "topic": "find_place",
+    "want": "order_food",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-24",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "what are the basics of a for loop",
+    "what does serene mean",
+    "define the word sturdy",
+    "what does the word brisk mean",
+    "thank you for not rushing me",
+    "keep a backup of the shared folder"
+   ],
+   "point": {
+    "topic": "define_word",
+    "want": "backup_files",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-25",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "would you back up my live folder"
+   ],
+   "point": {
+    "topic": "explain_parameter",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-26",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [],
+   "point": {
+    "topic": "explain_branch",
+    "want": "none",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-shift-27",
+   "scenario": "copy-fresh",
+   "shape": "shift",
+   "lines": [
+    "that is generous of you, thank you"
+   ],
+   "point": {
+    "topic": "explain_stack",
+    "want": "none",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-28",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "what does private mean for a name in go",
+    "tell me what exported means in go",
+    "when do you use go testing",
+    "i feel content just sitting here",
+    "what does it mean when tests pass locally but fail later",
+    "how do unexported fields behave"
+   ],
+   "point": {
+    "topic": "explain_exported",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-29",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "what is the difference between pointer and value receivers",
+    "explain a method in simple words",
+    "which methods belong to a type in go",
+    "back up my music folder",
+    "how do i make tacos"
+   ],
+   "point": {
+    "topic": "find_recipe",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-30",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "download the report from the website",
+    "what does go mod tidy do",
+    "what is a module path",
+    "what does debugging mean",
+    "how do you find a bug"
+   ],
+   "point": {
+    "topic": "explain_module",
+    "want": "download_file",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-31",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "set a timer for the backup to finish",
+    "thanks, you saved me a headache",
+    "help me understand embedding",
+    "what is composition in go"
+   ],
+   "point": {
+    "topic": "explain_enum",
+    "want": "set_timer",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-32",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "feeling a bit blue for no reason"
+   ],
+   "point": {
+    "topic": "math_help",
+    "want": "none",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-gray-33",
+   "scenario": "copy-fresh",
+   "shape": "gray",
+   "lines": [
+    "what is memory in simple words",
+    "why does a program need memory",
+    "list the files in the work folder",
+    "what does out of memory mean",
+    "i am buzzing with energy right now"
+   ],
+   "point": {
+    "topic": "explain_main",
+    "want": "list_files",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-34",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "can you empty the downloads folder",
+    "my heart feels heavy this morning"
+   ],
+   "point": {
+    "topic": "explain_reader",
+    "want": "empty_trash",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-35",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "put the database in the other folder",
+    "i feel like celebrating a little today",
+    "can you spell beautiful for me"
+   ],
+   "point": {
+    "topic": "spell_word",
+    "want": "migrate_database",
+    "tone": "feelings"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-36",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "back up the photos to the external drive"
+   ],
+   "point": {
+    "topic": "explain_scope",
+    "want": "backup_files",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-37",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "can you write a server that serves a page"
+   ],
+   "point": {
+    "topic": "explain_algorithm",
+    "want": "build_server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-38",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "i need an api server for my app"
+   ],
+   "point": {
+    "topic": "convert_units",
+    "want": "build_server",
+    "tone": "none"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-39",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "when do you use printing output",
+    "how do i format a number into text in go",
+    "how do i print something to the screen in go",
+    "timer for three minutes please",
+    "explain printing output in simple words",
+    "i really appreciate the detail there"
+   ],
+   "point": {
+    "topic": "explain_printing",
+    "want": "set_timer",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-40",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "could you reserve a table for tonight",
+    "what is a comment in simple words",
+    "thank you, that was beautifully explained"
+   ],
+   "point": {
+    "topic": "explain_comment",
+    "want": "reserve_table",
+    "tone": "thanks"
+   }
+  },
+  {
+   "id": "copy2-fresh-plain-41",
+   "scenario": "copy-fresh",
+   "shape": "plain",
+   "lines": [
+    "reserve a table for three this friday"
+   ],
+   "point": {
+    "topic": "explain_queue",
+    "want": "reserve_table",
+    "tone": "none"
+   }
+  }
+ ]
+}
