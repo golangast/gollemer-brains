@@ -544,6 +544,38 @@ is John's pending decision. Per-conversation detail
 (huge-results.json) was written on John's desktop by
 the harness and is not in this repo.
 
+### Full-data run (queued 2026-12-12, John's word)
+
+The held-out 20% is never scored during training
+(checkpoint selection is training loss; five held-out
+pairs print at the end as a spot check), so for a model
+judged on these frozen sets that fifth of the corpus is
+wasted data. The trainer now takes `-train-frac`
+(TrainOptions.TrainFrac): 0 keeps the historical 80/20
+split byte-identically; a set fraction splits with the
+same seed and shuffle, so 0.8 partitions identically to
+the default and 0.95 trains on a superset of it,
+holding back only the tail for the spot check. The
+fraction is recorded in checkpoint sidecars and resume
+refuses to cross fractions. John's fresh run, same
+recipe as the 12-epoch champion, separate output so
+the champion gob is not overwritten:
+
+    git pull
+    GOGC=200 go run ./cmd/train -data examples/pointread/pointpairs-expand48k.jsonl -out examples/pointread/pointbrain-huge-full.gob -epochs 12 -layers copy -augment 0 -synonyms 0 -embed-dim 512 -hidden-dim 1024 -lr 0.00025 -grad-clip 0.5 -warmup-epochs 3 -ckpt-every 1 -train-frac 0.95
+
+Epochs scale with the training share: ~44 min/epoch at
+95% on his desktop (vs ~37 at 80%), ~8.8h for 12.
+Judge it without touching the champion file or its
+results detail:
+
+    POINTREAD_HUGE_MODEL=pointbrain-huge-full.gob POINTREAD_HUGE_RESULTS=huge-full-results.json POINTREAD_MODE=huge-score go test ./examples/customcmd/ -run TestPointRead -v
+
+The number to beat is the champion's primary 22/42
+(topic 34, want 38, tone 28); synthetic/fresh-new2/dev
+for the champion were not captured, so this run's
+judging also completes that table for the full model.
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -583,3 +615,5 @@ the harness and is not in this repo.
 - pointbrain-huge.gob — 512/1024 trained read (gitignored, trained on John's desktop)
 - huge-results.json — per-conversation scoring detail
   (huge-score; written on John's desktop, not in repo)
+- pointbrain-huge-full.gob — 512/1024 on 95% of the 48k
+  corpus (gitignored; John's queued full-data run)

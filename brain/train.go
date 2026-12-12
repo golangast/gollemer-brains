@@ -115,13 +115,27 @@ type TrainOptions struct {
 	// LR/WarmupEpochs at epoch 1 to the full scheduled LR
 	// at epoch WarmupEpochs. 0 (the default) is no warmup.
 	WarmupEpochs int
+	// TrainFrac is the fraction of pairs that train; the
+	// rest are held out. 0 (the default) keeps the
+	// historical 80/20 split (data.Split) exactly. The
+	// held-out pairs are never scored during training —
+	// checkpoint selection is training loss, and five of
+	// them are only printed at the end as a spot check —
+	// so a run judged on external frozen sets can raise
+	// this (e.g. 0.95) and train on nearly everything.
+	// 1.0 trains on all of it and skips the spot check.
+	// The split shuffles with data.Split's seed, so 0.8
+	// here partitions identically to the default. The
+	// fraction is recorded in checkpoint sidecars and
+	// resume refuses to cross fractions.
+	TrainFrac float64
 }
 
 // Train trains a brain on pairs and writes it to outPath.
 // pairs is the FULL dataset: Train applies the deterministic
-// 80/20 split itself (data.Split), builds the vocabulary from
-// the training split, and prints a few held-out predictions at
-// the end.
+// split itself (80/20 via data.Split, or TrainOptions.
+// TrainFrac of it), builds the vocabulary from the training
+// split, and prints a few held-out predictions at the end.
 func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	cfg := seq2seq.DefaultLayersConfig()
 	for _, name := range opts.Layers {
@@ -183,6 +197,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	if opts.WarmupEpochs < 0 {
 		return fmt.Errorf("warmup epochs %d is negative", opts.WarmupEpochs)
 	}
+	if opts.TrainFrac < 0 || opts.TrainFrac > 1 {
+		return fmt.Errorf("train fraction %v is outside [0, 1] (0 keeps the default 80/20 split)", opts.TrainFrac)
+	}
 	// CharDim is not a free choice (the char vector adds
 	// into token embeddings); the engine forces it to
 	// EmbedDim at construction and stores it in the model
@@ -206,7 +223,16 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		return fmt.Errorf("need at least 10 pairs with outputs to train, have %d (label-only intent rows do not count)", len(chatPairs))
 	}
 
-	trainPairs, heldPairs := data.Split(chatPairs)
+	var trainPairs, heldPairs []data.Pair
+	if opts.TrainFrac == 0 {
+		trainPairs, heldPairs = data.Split(chatPairs)
+	} else {
+		trainPairs, heldPairs = splitFrac(chatPairs, opts.TrainFrac)
+		if len(trainPairs) == 0 {
+			return fmt.Errorf("train fraction %v of %d pairs leaves nothing to train on", opts.TrainFrac, len(chatPairs))
+		}
+		log.Printf("[train] train fraction %.2f: training on nearly all of it, %d held out for the end-of-training spot check", opts.TrainFrac, len(heldPairs))
+	}
 	var v *vocab.Vocabulary
 	var tok *tokenizer.Tokenizer
 	var bpeTok *bpe.Tokenizer
@@ -287,8 +313,8 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 
 	if opts.Resume {
-		bm, bmeta, berr := loadCheckpoint(tok, curFP, ckptPath, metaPath)
-		lm, lmeta, lerr := loadCheckpoint(tok, curFP, latestPath, latestMetaPath)
+		bm, bmeta, berr := loadCheckpoint(tok, curFP, opts.TrainFrac, ckptPath, metaPath)
+		lm, lmeta, lerr := loadCheckpoint(tok, curFP, opts.TrainFrac, latestPath, latestMetaPath)
 		if berr == nil {
 			berr = checkCfg(bm)
 		}
@@ -440,6 +466,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 				LR:                 lr,
 				EpochsNoImprove:    epochsNoImprove,
 				VocabFP:            curFP,
+				TrainFrac:          opts.TrainFrac,
 			}
 			if err := saveCheckpoint(model, meta, ckptPath, metaPath); err != nil {
 				return err
@@ -460,6 +487,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 				LR:                 lr,
 				EpochsNoImprove:    epochsNoImprove,
 				VocabFP:            curFP,
+				TrainFrac:          opts.TrainFrac,
 			}
 			if err := saveCheckpoint(model, latestMeta, latestPath, latestMetaPath); err != nil {
 				return err
@@ -500,6 +528,27 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		log.Printf("[train] held-out Q: %s\n[train] held-out A: %s (reference: %s)", heldPairs[i].Input, ans, heldPairs[i].Output)
 	}
 	return trainIntents(pairs, outPath)
+}
+
+// splitFrac is data.Split with a chosen training fraction:
+// same fixed seed, same shuffled order, so frac 0.8 gives
+// exactly the default partition and a higher fraction's
+// training set is a superset of it (the held-out remainder
+// shrinks from the same tail). frac 1.0 holds nothing out.
+func splitFrac(pairs []data.Pair, frac float64) (train, held []data.Pair) {
+	rng := rand.New(rand.NewSource(20260926))
+	order := rng.Perm(len(pairs))
+	nTrain := int(frac * float64(len(pairs)))
+	train = make([]data.Pair, 0, nTrain)
+	held = make([]data.Pair, 0, len(pairs)-nTrain)
+	for i, idx := range order {
+		if i < nTrain {
+			train = append(train, pairs[idx])
+		} else {
+			held = append(held, pairs[idx])
+		}
+	}
+	return train, held
 }
 
 func contains(xs []string, x string) bool {

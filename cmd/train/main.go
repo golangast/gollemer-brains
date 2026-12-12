@@ -15,6 +15,12 @@
 // -lr, -grad-clip, and -warmup-epochs override them (a
 // wider model wants a gentler recipe).
 //
+// The split defaults to 80% train / 20% held out. The
+// held-out pairs are never scored during training (five
+// are printed at the end as a spot check), so a run judged
+// on external sets can pass -train-frac 0.95 to train on
+// nearly everything instead.
+//
 // If the data carries "intent" fields, an intent classifier
 // is trained on those rows too (label-only rows — an intent
 // with no output — exist for exactly this) and written next
@@ -87,6 +93,7 @@ func main() {
 	lrFlag := flag.Float64("lr", 0, "Adam starting learning rate (0 = shipped default 0.001)")
 	gradClipFlag := flag.Float64("grad-clip", 0, "gradient clip norm (0 = shipped default 1.0)")
 	warmupFlag := flag.Int("warmup-epochs", 0, "epochs of linear LR warmup at the start (0 = none)")
+	trainFracFlag := flag.Float64("train-frac", 0, "fraction of pairs that train (0 = default 80/20 split; 0.95 trains on nearly all of it)")
 	flag.Parse()
 
 	// -dir resolves the one-command defaults: the folder's
@@ -151,6 +158,7 @@ func main() {
 		LR:              *lrFlag,
 		GradClip:        *gradClipFlag,
 		WarmupEpochs:    *warmupFlag,
+		TrainFrac:       *trainFracFlag,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "train:", err)
 		os.Exit(1)

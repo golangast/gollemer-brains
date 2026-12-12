@@ -21,6 +21,12 @@ type ckptMeta struct {
 	LR                 float32 `json:"lr"`
 	EpochsNoImprove    int     `json:"epochs_no_improve"`
 	VocabFP            uint64  `json:"vocab_fp"`
+	// TrainFrac is the split fraction the run trained
+	// with (0 = default 80/20; omitted then, so default
+	// sidecars are unchanged). Resume refuses to cross
+	// fractions: a different split is a different run,
+	// even where the vocabulary happens to match.
+	TrainFrac float64 `json:"train_frac,omitempty"`
 }
 
 // ckptPathsFor returns the checkpoint paths living next to the
@@ -61,7 +67,7 @@ func saveCheckpoint(model *seq2seq.LayersModel, meta ckptMeta, ckptPath, metaPat
 	return os.WriteFile(metaPath, data, 0o644)
 }
 
-func loadCheckpoint(tok *tokenizer.Tokenizer, curFP uint64, ckptPath, metaPath string) (*seq2seq.LayersModel, ckptMeta, error) {
+func loadCheckpoint(tok *tokenizer.Tokenizer, curFP uint64, trainFrac float64, ckptPath, metaPath string) (*seq2seq.LayersModel, ckptMeta, error) {
 	var meta ckptMeta
 	raw, err := os.ReadFile(metaPath)
 	if err != nil {
@@ -72,6 +78,9 @@ func loadCheckpoint(tok *tokenizer.Tokenizer, curFP uint64, ckptPath, metaPath s
 	}
 	if meta.VocabFP != curFP {
 		return nil, meta, fmt.Errorf("checkpoint vocab fingerprint %d != current %d; refusing to resume across data changes", meta.VocabFP, curFP)
+	}
+	if meta.TrainFrac != trainFrac {
+		return nil, meta, fmt.Errorf("checkpoint train fraction %v != requested %v; refusing to resume across split changes", meta.TrainFrac, trainFrac)
 	}
 	model, err := seq2seq.LoadLayers(ckptPath, tok)
 	if err != nil {
