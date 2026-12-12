@@ -464,6 +464,86 @@ Attribution: this measures "512/1024 fed properly"
 against the ladder, not size alone — data and epochs
 changed with size.
 
+### Results (John's desktop, 2026-12-12)
+
+John trained it himself from a fresh clone: i5 desktop,
+Linux Mint, ~37 min/epoch. The 6-epoch model: loss
+0.440 -> 0.165 -> 0.138 -> 0.129 -> 0.116 -> 0.112,
+still falling when it stopped. Judged on the expand
+round's frozen sets (huge vs anchored ledger,
+all-three):
+
+- primary: 17/42 vs 16/42. Topic 30/42 (anchored 27,
+  best measured), want 30/42 (anchored 38), tone
+  28/42 (anchored 28). The want misses are invented
+  wants where the declared want is none.
+- synthetic: 108/150 vs 116/150; long streams 19/20
+  vs 14/20.
+- fresh-new2: 12/42 vs 15/42. dev: 19/42 vs 25/42.
+  holdout62: 35/62 vs 60/62 (want 38/62 vs 61/62).
+- copy1-fresh: 17/42 vs 25/42. copy2-fresh: 11/42
+  vs 11/42 (want 26/42 vs 39/42).
+
+Data and width bought topic, especially long/contested
+streams; want discipline was the whole gap. Two
+candidate causes were checked. Corpus mix ruled out:
+the 48k corpus is 35.7% want-none vs the 12k corpus's
+36.1% — the mix is not teaching "a want is usually
+present" any more than the corpus the smaller models
+learned discipline on. (dev is 67% want-none and
+holdout62 50%, far above the training mix, which is
+why those sets punished invented wants hardest.) That
+left undertraining: half the 6-epoch run was warmup,
+so full learning rate only applied to epochs 4-6.
+
+Two trainer lessons recorded from the attempt to
+resume. First, a completed run deletes its
+checkpoints, so `-resume` after completion silently
+restarts from epoch 1 (it logs "starting fresh"); it
+only continues a killed run. John's resume did exactly
+that, and he let the fresh continuous run finish.
+Second, held-out pairs are never scored during
+training — checkpoint selection is training avg_loss
+only, with five held-out pairs printed at the end as a
+spot check — so the held-back 20% currently buys
+almost nothing; training on a bigger share is a future
+lever.
+
+The continuous 12-epoch model: loss 0.413 -> 0.161 ->
+0.137 -> 0.125 -> 0.112 -> 0.107 -> 0.100 -> 0.097 ->
+0.092 -> 0.091 -> 0.087 -> 0.0848 best. Judged
+(all-three, anchored / huge; expand and bigger where
+they differ):
+
+- primary: 16/42, **22/42** (expand 19/42, bigger
+  18/42) — best measured on the primary judge. Topic
+  27/34, want 38/38 (recovered from 30), tone 28/28.
+- holdout62: 60/62, 60/62 (was 35/62 at 6 epochs) —
+  topic 61/61, want 61/61, tone 62/62.
+- copy1-fresh: 25/42, 26/42. copy2-fresh: 11/42,
+  13/42 (want 39/35, tone 30/23 — a tone dip).
+- synthetic, fresh-new2 and dev for the 12-epoch
+  model were not captured in John's screenshots and
+  are not recorded here rather than reconstructed.
+
+John's arc and demo2 are fully correct under the
+12-epoch model; demo2's invented want from the
+6-epoch model is gone.
+
+Verdict: undertraining was the want-discipline cause.
+Data + width + enough epochs and the trained read
+ties or beats the anchored tally on every captured
+set — primary, holdout62, both copy primaries — where
+every smaller or shorter-trained model traded wins
+with it. Tone is the remaining weak slot (28/42 on
+primary, level with the tally; the copy2 dip), and
+part of that is still signal the stream never carries.
+Nothing is wired into any live answer path; whether
+the `topic` command should ever speak for this model
+is John's pending decision. Per-conversation detail
+(huge-results.json) was written on John's desktop by
+the harness and is not in this repo.
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -501,4 +581,5 @@ changed with size.
 - gen_expand48k_conversations.py — 48k corpus generator
 - pointpairs-expand48k.jsonl — 49,088 training pairs for the 512/1024 desktop run
 - pointbrain-huge.gob — 512/1024 trained read (gitignored, trained on John's desktop)
-- huge-results.json — per-conversation scoring detail (huge-score)
+- huge-results.json — per-conversation scoring detail
+  (huge-score; written on John's desktop, not in repo)
