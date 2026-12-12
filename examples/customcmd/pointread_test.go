@@ -349,8 +349,12 @@ func TestPointRead(t *testing.T) {
 		// Round 7: the huge model (512/1024, gentler
 		// recipe still) against the bigger model
 		// (256/512) as control, same frozen sets as
-		// expand-score. POINTREAD_HUGE_MODEL / _RESULTS
-		// override the filenames.
+		// expand-score. The control is optional: where
+		// pointbrain-bigger.gob does not exist (it is
+		// gitignored; John's desktop trained huge without
+		// it), huge scores against the anchored ledger
+		// only. POINTREAD_HUGE_MODEL / _RESULTS override
+		// the filenames.
 		modelFile := os.Getenv("POINTREAD_HUGE_MODEL")
 		if modelFile == "" {
 			modelFile = "pointbrain-huge.gob"
@@ -1274,17 +1278,26 @@ func runCopy(t *testing.T, d *demo, holdout []pointConv) {
 	if err != nil {
 		t.Fatalf("load pointbrain-copy: %v", err)
 	}
-	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-improve-a.gob"))
-	if err != nil {
-		t.Fatalf("load pointbrain-improve-a: %v", err)
+	// Same tolerance as runExpand: the control gob is
+	// gitignored and may not exist on this machine.
+	var control *brain.Brain
+	if _, err := os.Stat(filepath.Join(pointreadRoot(), "pointbrain-improve-a.gob")); os.IsNotExist(err) {
+		t.Logf("control model pointbrain-improve-a.gob not present — skipping control comparison, scoring copy against the anchored ledger only")
+	} else {
+		control, err = brain.LoadBrain(filepath.Join(pointreadRoot(), "pointbrain-improve-a.gob"))
+		if err != nil {
+			t.Fatalf("load pointbrain-improve-a: %v", err)
+		}
 	}
 
 	answerBoth := func(stream, kinds []string) (copyPt [3]string, copyRaw string, ctrlPt [3]string, ctrlRaw string) {
 		enc, restore := indexedEncode(copyModel, stream, kinds)
 		copyRaw = mustAnswer(t, copyModel, strings.Join(enc, " "))
 		copyPt = indexedRestore(parsePoint(copyRaw), restore)
-		ctrlRaw = mustAnswer(t, control, strings.Join(stream, " "))
-		ctrlPt = parsePoint(ctrlRaw)
+		if control != nil {
+			ctrlRaw = mustAnswer(t, control, strings.Join(stream, " "))
+			ctrlPt = parsePoint(ctrlRaw)
+		}
 		return
 	}
 
@@ -1393,11 +1406,21 @@ func runCopy(t *testing.T, d *demo, holdout []pointConv) {
 		n := len(subset)
 		t.Logf("%s: %d conversations", name, n)
 		for s := 0; s < 3; s++ {
-			t.Logf("  %-6s anchored %d/%d   copy %d/%d   control %d/%d",
-				slotNames[s], lHits[s], n, cHits[s], n, kHits[s], n)
+			if control != nil {
+				t.Logf("  %-6s anchored %d/%d   copy %d/%d   control %d/%d",
+					slotNames[s], lHits[s], n, cHits[s], n, kHits[s], n)
+			} else {
+				t.Logf("  %-6s anchored %d/%d   copy %d/%d",
+					slotNames[s], lHits[s], n, cHits[s], n)
+			}
 		}
-		t.Logf("  all-three  anchored %d/%d   copy %d/%d   control %d/%d",
-			lAll, n, cAll, n, kAll, n)
+		if control != nil {
+			t.Logf("  all-three  anchored %d/%d   copy %d/%d   control %d/%d",
+				lAll, n, cAll, n, kAll, n)
+		} else {
+			t.Logf("  all-three  anchored %d/%d   copy %d/%d",
+				lAll, n, cAll, n)
+		}
 	}
 	for _, name := range []string{"copy-fresh", "copy-synth", "fresh-new2", "dev", "holdout62"} {
 		var subset []copyRow
@@ -1494,20 +1517,39 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv,
 
 	expandModel, err := brain.LoadBrain(filepath.Join(pointreadRoot(), newFile))
 	if err != nil {
+		if os.IsNotExist(err) {
+			t.Fatalf("model to score %s not present under %s — train it first: %v",
+				newFile, pointreadRoot(), err)
+		}
 		t.Fatalf("load %s: %v", newFile, err)
 	}
-	control, err := brain.LoadBrain(filepath.Join(pointreadRoot(), ctrlFile))
-	if err != nil {
-		t.Fatalf("load %s: %v", ctrlFile, err)
+	// The control gob is gitignored and may exist only on
+	// the machine that trained it (e.g. pointbrain-bigger
+	// .gob lives on the VM, not on John's desktop). A
+	// missing control skips the control comparison; the
+	// new model still scores against the anchored ledger
+	// on every frozen set. A present-but-unloadable
+	// control stays fatal.
+	var control *brain.Brain
+	if _, err := os.Stat(filepath.Join(pointreadRoot(), ctrlFile)); os.IsNotExist(err) {
+		t.Logf("control model %s not present — skipping %s comparison, scoring %s against the anchored ledger only",
+			ctrlFile, ctrlName, newName)
+	} else {
+		control, err = brain.LoadBrain(filepath.Join(pointreadRoot(), ctrlFile))
+		if err != nil {
+			t.Fatalf("load %s: %v", ctrlFile, err)
+		}
 	}
 
 	answerBoth := func(stream, kinds []string) (newPt [3]string, newRaw string, ctrlPt [3]string, ctrlRaw string) {
 		enc, restore := indexedEncode(expandModel, stream, kinds)
 		newRaw = mustAnswer(t, expandModel, strings.Join(enc, " "))
 		newPt = indexedRestore(parsePoint(newRaw), restore)
-		enc2, restore2 := indexedEncode(control, stream, kinds)
-		ctrlRaw = mustAnswer(t, control, strings.Join(enc2, " "))
-		ctrlPt = indexedRestore(parsePoint(ctrlRaw), restore2)
+		if control != nil {
+			enc2, restore2 := indexedEncode(control, stream, kinds)
+			ctrlRaw = mustAnswer(t, control, strings.Join(enc2, " "))
+			ctrlPt = indexedRestore(parsePoint(ctrlRaw), restore2)
+		}
 		return
 	}
 
@@ -1615,11 +1657,21 @@ func runExpand(t *testing.T, d *demo, holdout []pointConv,
 		n := len(subset)
 		t.Logf("%s: %d conversations", name, n)
 		for s := 0; s < 3; s++ {
-			t.Logf("  %-6s anchored %d/%d   %s %d/%d   %s %d/%d",
-				slotNames[s], lHits[s], n, newName, cHits[s], n, ctrlName, kHits[s], n)
+			if control != nil {
+				t.Logf("  %-6s anchored %d/%d   %s %d/%d   %s %d/%d",
+					slotNames[s], lHits[s], n, newName, cHits[s], n, ctrlName, kHits[s], n)
+			} else {
+				t.Logf("  %-6s anchored %d/%d   %s %d/%d",
+					slotNames[s], lHits[s], n, newName, cHits[s], n)
+			}
 		}
-		t.Logf("  all-three  anchored %d/%d   %s %d/%d   %s %d/%d",
-			lAll, n, newName, cAll, n, ctrlName, kAll, n)
+		if control != nil {
+			t.Logf("  all-three  anchored %d/%d   %s %d/%d   %s %d/%d",
+				lAll, n, newName, cAll, n, ctrlName, kAll, n)
+		} else {
+			t.Logf("  all-three  anchored %d/%d   %s %d/%d",
+				lAll, n, newName, cAll, n)
+		}
 	}
 	shapes := []string{"anchor", "shift", "gray", "plain", "compete",
 		"digression", "wantchange", "correction", "tonearc", "long"}
