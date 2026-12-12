@@ -284,8 +284,8 @@ func TestPointRead(t *testing.T) {
 		mode != "anchor2-emit" && mode != "anchor2-score" &&
 		mode != "improve-emit" && mode != "improve-score" &&
 		mode != "copy-score" && mode != "expand-score" &&
-		mode != "bigger-score" {
-		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score|expand-score|bigger-score to run")
+		mode != "bigger-score" && mode != "huge-score" {
+		t.Skip("pointread harness: set POINTREAD_MODE=emit|score|anchor|anchor2-emit|anchor2-score|improve-emit|improve-score|copy-score|expand-score|bigger-score|huge-score to run")
 	}
 	raw, err := os.ReadFile(filepath.Join(pointreadRoot(), "conversations.json"))
 	if err != nil {
@@ -343,6 +343,25 @@ func TestPointRead(t *testing.T) {
 		runExpand(t, d, corpus.Holdout,
 			modelFile, "pointbrain-expand.gob",
 			resultsFile, "bigger", "expand")
+		return
+	}
+	if mode == "huge-score" {
+		// Round 7: the huge model (512/1024, gentler
+		// recipe still) against the bigger model
+		// (256/512) as control, same frozen sets as
+		// expand-score. POINTREAD_HUGE_MODEL / _RESULTS
+		// override the filenames.
+		modelFile := os.Getenv("POINTREAD_HUGE_MODEL")
+		if modelFile == "" {
+			modelFile = "pointbrain-huge.gob"
+		}
+		resultsFile := os.Getenv("POINTREAD_HUGE_RESULTS")
+		if resultsFile == "" {
+			resultsFile = "huge-results.json"
+		}
+		runExpand(t, d, corpus.Holdout,
+			modelFile, "pointbrain-bigger.gob",
+			resultsFile, "huge", "bigger")
 		return
 	}
 

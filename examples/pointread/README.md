@@ -419,6 +419,51 @@ size question is answered without it.
         -lr 0.0005 -grad-clip 0.5 -warmup-epochs 2
     POINTREAD_MODE=bigger-score go test ./examples/customcmd/ -run TestPointRead -v
 
+## Huge round — 512/1024 fed properly, trained on John's desktop
+
+John's direction (2026-12-11): make it bigger, then
+"give it more data", then train the 48k himself on his
+desktop. Two VM runs were started and stopped for the
+redirects; their partial curves are data: on the expand
+corpus (12,272 pairs, lr 2.5e-4, clip 0.5, warmup 3)
+512/1024 ran 44-45 min/epoch, loss 0.962 -> 0.539 ->
+0.195 over epochs 1-3, no divergence; on a doubled
+corpus (24,544 pairs, warmup 2) epoch 1 finished at
+0.585 in ~89 minutes. Checkpoint files are ~70 MB.
+
+The corpus is pointpairs-expand48k.jsonl
+(gen_expand48k_conversations.py): 43,200 synthetic
+streams — every expand shape count x4 (anchor/shift
+6400, gray/plain 3200, compete 4800,
+digression/wantchange 4000, correction/tonearc 2800,
+long 5600 at ~21 reads), same proportions, same
+measured noise model (~55% corrupted), novel topic
+65.4%, any novel label 90.2%, kind-carrying
+placeholders — plus the improvement round's 368 real
+streams x16 (the same 12% real fraction as expand):
+49,088 pairs. Novel labels are nonce names from a 10^9
+space rendering to unk<k>_<kind> placeholders (max
+unk4 in this corpus), so variety scales combinatorially.
+Known-label pools are unchanged and an assertion guards
+it: no primary-holdout declared topic appears as a
+training token, and no frozen synthetic-holdout stream
+appears verbatim. The judges stay the expand round's
+frozen sets.
+
+Desktop training command (from the repo root; add
+-resume to continue a killed run):
+
+    GOGC=200 go run ./cmd/train -data examples/pointread/pointpairs-expand48k.jsonl -out examples/pointread/pointbrain-huge.gob -epochs 6 -layers copy -augment 0 -synonyms 0 -embed-dim 512 -hidden-dim 1024 -lr 0.00025 -grad-clip 0.5 -warmup-epochs 3 -ckpt-every 1
+
+Judge it against the bigger model (256/512) as control
+on the same frozen sets:
+
+    POINTREAD_MODE=huge-score go test ./examples/customcmd/ -run TestPointRead -v
+
+Attribution: this measures "512/1024 fed properly"
+against the ladder, not size alone — data and epochs
+changed with size.
+
 ## Files
 
 - gen_conversations.py — scenario declarations + generator
@@ -452,3 +497,8 @@ size question is answered without it.
 - expand-results.json — per-conversation scoring detail
 - pointbrain-bigger.gob — 256/512 trained read (gitignored)
 - bigger-results.json — per-conversation scoring detail
+- gen_huge_conversations.py — doubled-corpus generator (24,544 pairs; the stopped VM run)
+- gen_expand48k_conversations.py — 48k corpus generator
+- pointpairs-expand48k.jsonl — 49,088 training pairs for the 512/1024 desktop run
+- pointbrain-huge.gob — 512/1024 trained read (gitignored, trained on John's desktop)
+- huge-results.json — per-conversation scoring detail (huge-score)
