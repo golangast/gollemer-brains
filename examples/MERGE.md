@@ -110,3 +110,72 @@ the shipped brains, and extra values still reported. Any
 moved fence is John's call. Declared retry levers, one at a
 time: fewer epochs, file×2 balancing, more generated data.
 Two failed retries → measured negative, brains stay separate.
+
+## 12-epoch verdict (2026-12-13) and continuing training
+
+John trained the recipe above on his desktop: 12 epochs,
+loss 1.366 → 0.112629, ~45 min/epoch, held-out spot check
+correct. Probes against the ship bar: **cross-talk 8/12
+clean wrong-shape (bar 0) — fail; extra-value fail**
+("podcasts" heard as "podas"); **unseen-name verbatim
+5/10 vs shipped brains' 0/10 — pass**. The model answers
+by content and largely ignores the job tag, with mangled
+spellings. Read: undertraining, same shape as pointread's
+6-epoch want gap. Dose math: the shipped brains got 300
+epochs over ~4k combined rows (~1.2M row-passes); the
+merge got 12 over 26,595 train pairs (~319k). Matching
+the shipped dose is ~45 epochs total. John: "just do all
+epochs" — continue in +12 stages, judging probes after
+each, rather than one blind run to 45 (best-by-training-
+loss picks the saved gob; only the probes say whether
+more epochs helped).
+
+A completed run deletes its checkpoints, so `-resume`
+alone restarts fresh. Reconstruction from the finished
+gob works, with one trap: `commandbrain.gob` is a
+BPE-wrapped brain file (magic line + JSON header + model
+gob, brain/brainfile.go), while checkpoints are the bare
+model gob (brain/checkpoint.go loads them with
+LoadLayers directly). A plain `cp` to `.latest` does not
+load; resume silently falls back to fresh epoch 1 (and
+the log blames the missing `.ckpt.json`, masking the real
+failure). Strip the two header lines instead. Verified
+end-to-end on a small BPE model 2026-12-13: plain copy →
+fresh restart; stripped copy + sidecar → RESUMED at the
+right epoch, full LR, no re-warmup.
+
+Continuation, stage by stage (back up each stage's gob
+first; the run overwrites `commandbrain.gob` at the end):
+
+`cp commandbrain.gob commandbrain-12ep.gob`
+
+`tail -n +3 commandbrain.gob > commandbrain.gob.latest`
+
+`printf '{"epoch":12,"best":0.112629,"last_checkpoint_best":0.112629,"lr":0.0002,"epochs_no_improve":0,"vocab_fp":15294858242864842924,"train_frac":0.95}' > commandbrain.gob.latest.json`
+
+`GOGC=200 go run ./cmd/train -data examples/mergedcommands.jsonl -out commandbrain.gob -epochs 24 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0002 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1 -resume`
+
+Semantics, verified in brain/train.go: `-epochs` is the
+total to reach, not additional (24 = 12 more); the
+sidecar's epoch/best/lr are restored, warmup is computed
+from the absolute epoch so epoch 13 runs at full lr (no
+re-warmup), and the 40-epoch LR halving lands at epoch
+41. Adam moments are not checkpointed, so the optimizer
+restarts fresh around the restored weights — clip 0.5
+bounds the first steps. If no epoch beats the sidecar
+best, the saved gob is the restored weights, so a stage
+cannot regress by training loss. `vocab_fp` is
+brain.VocabFingerprint over the vocab this corpus +
+train-frac 0.95 + 700 merges builds (26,595 train /
+1,400 held out, vocab 1,492 — matches the training log);
+it changes if the corpus or split changes, and resume
+refuses a mismatch. First log lines must show RESUMED
+completed epoch=12 continuing at epoch 13; "starting
+fresh" means reconstruction failed — stop and fix, do
+not let it retrain from scratch. After each stage, judge
+with the probe line above, back the gob up
+(`commandbrain-24ep.gob`, …), and repeat reconstruction
+with the new epoch and best (from the final "saved best
+model" line) for the next +12. Epochs 13–24 ≈ 9 hours
+at the measured pace; reaching ~45 total is ~25 more
+hours across stages.
