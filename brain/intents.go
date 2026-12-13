@@ -19,6 +19,17 @@ import (
 // at this path is removed: a stale classifier must never be
 // mistaken for this brain's.
 func trainIntents(pairs []data.Pair, outPath string) error {
+	// Merged-corpus rows carry a declared job tag (jobtag.go).
+	// The classifier sidecar must train on the untagged rows,
+	// byte-identical to the unmerged brain's, so strip one
+	// leading tag before fitting. Untagged corpora are
+	// unaffected: StripJobTag is the identity there.
+	stripped := make([]data.Pair, len(pairs))
+	for i, p := range pairs {
+		p.Input = StripJobTag(p.Input)
+		stripped[i] = p
+	}
+	pairs = stripped
 	sidecar := intentsPathFor(outPath)
 	counts := intent.CountByLabel(pairs)
 	if len(counts) == 0 {

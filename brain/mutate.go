@@ -137,7 +137,11 @@ func mutateSwapAdjacent(toks []string, rng *rand.Rand) ([]string, bool) {
 func mutateTypoWord(toks []string, rng *rand.Rand) ([]string, bool) {
 	var cand []int
 	for i, w := range toks {
-		if len([]rune(w)) >= 4 && allLetters(w) {
+		// Never the first token: it may be a declared job tag
+		// (jobtag.go), and the tag must reach the model intact.
+		// This also matches the other mutations, which already
+		// protect word one.
+		if i > 0 && len([]rune(w)) >= 4 && allLetters(w) {
 			cand = append(cand, i)
 		}
 	}

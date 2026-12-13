@@ -746,6 +746,7 @@ func main() {
 	registryFlag := flag.String("registry", "examples/commands.json", "path to the registry of your described scripts")
 	chatFlag := flag.String("chat", "brain.gob", "path to the trained chat brain (.gob trained on examples/pairs.jsonl)")
 	fileFlag := flag.String("filebrain", "filebrain.gob", "path to the trained file brain (.gob trained on examples/filecommands.jsonl)")
+	commandFlag := flag.String("commandbrain", "", "path to a merged file+extractor brain (.gob trained on examples/mergedcommands.jsonl); empty, the separate filebrain and extractor brains are used exactly as before")
 	pairsFlag := flag.String("pairs", "examples/pairs.jsonl", "path to the labeled pairs the intent classifier trains on, in memory")
 	framesFlag := flag.String("frames", "examples/replyframes.jsonl", "path to the response ladder's declared reply frames (round 14); absent, the ladder's rungs do not fire")
 	policyFlag := flag.String("policy", "examples/policy.json", "path to the declared routing policy (round 15): the reader chain's order, the talk guard's bar, the arbitration's rules; absent, the built-in policy — the shipped values — applies")
@@ -870,10 +871,46 @@ func main() {
 		}
 	}
 
+	// The merged command brain (merge stage 1): one model
+	// doing the file and extractor jobs, told which job by a
+	// declared tag the router prepends (brain/jobtag.go).
+	// Only when -commandbrain names one; absent, the two
+	// separate brains below wire exactly as before. A named
+	// merged brain that will not load is an error, not a
+	// silent fallback — judging must never measure the wrong
+	// model.
+	var merged *brain.Brain
+	if *commandFlag != "" {
+		mb, err := brain.LoadBrain(*commandFlag)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "customcmd: commandbrain:", err)
+			os.Exit(1)
+		}
+		if mb.Intents == nil {
+			fmt.Fprintln(os.Stderr, "customcmd: commandbrain: no intent sidecar; filePredict cannot ride it")
+			os.Exit(1)
+		}
+		merged = mb
+	}
 	// The file brain: it reads file wants and reports
 	// what it understood — it never acts here. Its
-	// classifier rides in its sidecar, as in filecmd.
-	if fb, err := brain.LoadBrain(*fileFlag); err == nil && fb.Intents != nil {
+	// classifier rides in its sidecar, as in filecmd. With a
+	// merged brain, the sidecar is the same classifier (it
+	// trained on untagged rows) and extraction carries the
+	// filetask tag.
+	if merged != nil {
+		d.filePredict = merged.Intents.Predict
+		d.fileExtract = func(line string) (string, error) {
+			tagged := brain.FileTaskTag + " " + line
+			checked, err := merged.AnswerChecked(tagged, rng)
+			if err == nil {
+				if _, ok := cleanFileName(checked); ok {
+					return checked, nil
+				}
+			}
+			return merged.Answer(tagged)
+		}
+	} else if fb, err := brain.LoadBrain(*fileFlag); err == nil && fb.Intents != nil {
 		d.filePredict = fb.Intents.Predict
 		d.fileExtract = func(line string) (string, error) {
 			checked, err := fb.AnswerChecked(line, rng)
@@ -891,13 +928,22 @@ func main() {
 	// standard decode policy, which prefers a reply that
 	// carries a word from your line, as the right value
 	// does. Greedy is the fallback when the checked answer
-	// is not a clean value list. (Wired as in filecmd.)
+	// is not a clean value list. (Wired as in filecmd.) With
+	// a merged brain, the same call carries the slotstask
+	// tag; guards and extra-value reporting are unchanged.
+	extractor := b
+	extractTag := ""
+	if merged != nil {
+		extractor = merged
+		extractTag = brain.SlotsTaskTag + " "
+	}
 	d.extract = func(line string) (string, error) {
-		checked, err := b.AnswerChecked(line, rng)
+		tagged := extractTag + line
+		checked, err := extractor.AnswerChecked(tagged, rng)
 		if err == nil && cleanValues(checked) {
 			return checked, nil
 		}
-		return b.Answer(line)
+		return extractor.Answer(tagged)
 	}
 	d.nextLine = func(prompt string) (string, bool) {
 		fmt.Fprint(os.Stdout, prompt)
