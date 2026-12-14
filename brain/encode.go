@@ -118,14 +118,28 @@ func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
 	return ep, true
 }
 
+// batchTokenBudget caps one batch's padded input cells
+// (rows x longest input). Short command rows batch exactly
+// as before (32 rows of <=12 tokens); long rows — pointtask
+// conversations run past 100 BPE pieces — batch fewer at a
+// time, because activation memory grows with rows x length
+// at 1024 wide and a flat 32 OOM-killed the pointtask smoke
+// on the VM (and would threaten a 16 GB desktop).
+const batchTokenBudget = 384
+
 // makeBatches pads a length-sorted slice of encoded pairs
 // into batches.
 func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
 	var out []seq2seq.LayersBatch
-	for i := 0; i < len(enc); i += size {
-		end := i + size
-		if end > len(enc) {
-			end = len(enc)
+	for i := 0; i < len(enc); {
+		end := i
+		for end < len(enc) && end-i < size {
+			// Sorted ascending: the next row is the longest
+			// in the group so far.
+			if end > i && (end-i+1)*len(enc[end].input) > batchTokenBudget {
+				break
+			}
+			end++
 		}
 		grp := enc[i:end]
 		maxIn, maxTg := 0, 0
@@ -165,6 +179,7 @@ func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
 			b.PrevTop = append(b.PrevTop, -1)
 		}
 		out = append(out, b)
+		i = end
 	}
 	return out
 }

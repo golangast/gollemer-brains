@@ -150,6 +150,21 @@ func rerollEncoded(enc []encodedPair, rng *rand.Rand, augP, synP float64, e *enc
 	}
 	for i := range out {
 		text := out[i].srcInput
+		// Pointtask rows train clean (per-task augment 0):
+		// sequence rows' few load-bearing tone/want words
+		// and declared separator must not be mangled —
+		// pointread's history says augment off was the
+		// lever for sequence rows. Rolls are still drawn
+		// so the stream stays reproducible.
+		if strings.HasPrefix(text, PointTaskTag+" ") {
+			if synP > 0 {
+				rng.Float64()
+			}
+			if augP > 0 {
+				rng.Float64()
+			}
+			continue
+		}
 		if synP > 0 && rng.Float64() < synP {
 			text = SwapSynonym(text, rng, guard)
 		}

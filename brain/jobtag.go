@@ -11,13 +11,29 @@ import "strings"
 const (
 	FileTaskTag  = "filetask"
 	SlotsTaskTag = "slotstask"
+	// PointTaskTag is the third job: read a short
+	// conversation (lines joined by LineSeparator) and
+	// answer with its point, in pointread's format:
+	// topic <label> want <label|none> tone <label|none>.
+	PointTaskTag = "pointtask"
+	// LineSeparator joins conversation lines inside a
+	// pointtask input. Declared invented token, no other
+	// use in any corpus, never typed or seen by the user.
+	LineSeparator = "nextline"
 )
 
 // JobTags is every declared job tag. trainIntents strips a
 // leading tag before fitting the classifier sidecar, so the
 // sidecar trains on byte-identical rows to the unmerged file
 // brain and filePredict cannot drift.
-var JobTags = []string{FileTaskTag, SlotsTaskTag}
+var JobTags = []string{FileTaskTag, SlotsTaskTag, PointTaskTag}
+
+// DeclaredTokens are the invented tokens augmentation must
+// never mangle: job tags and the pointtask line separator.
+var DeclaredTokens = map[string]bool{
+	FileTaskTag: true, SlotsTaskTag: true,
+	PointTaskTag: true, LineSeparator: true,
+}
 
 // StripJobTag removes one declared leading job tag from a line,
 // returning the line unchanged when it carries none.

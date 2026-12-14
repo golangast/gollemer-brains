@@ -94,7 +94,7 @@ func mutateTokens(toks []string, rng *rand.Rand) ([]string, bool) {
 func mutateDropNonContent(toks []string, rng *rand.Rand) ([]string, bool) {
 	var cand []int
 	for i, w := range toks {
-		if i > 0 && hasLetter(w) && !seq2seq.IsContentWord(w) {
+		if i > 0 && hasLetter(w) && !DeclaredTokens[w] && !seq2seq.IsContentWord(w) {
 			cand = append(cand, i)
 		}
 	}
@@ -114,7 +114,8 @@ func mutateDropNonContent(toks []string, rng *rand.Rand) ([]string, bool) {
 func mutateSwapAdjacent(toks []string, rng *rand.Rand) ([]string, bool) {
 	var cand []int
 	for i := 1; i+1 < len(toks); i++ {
-		if hasLetter(toks[i]) && hasLetter(toks[i+1]) && toks[i] != toks[i+1] {
+		if hasLetter(toks[i]) && hasLetter(toks[i+1]) && toks[i] != toks[i+1] &&
+			!DeclaredTokens[toks[i]] && !DeclaredTokens[toks[i+1]] {
 			cand = append(cand, i)
 		}
 	}
@@ -141,7 +142,7 @@ func mutateTypoWord(toks []string, rng *rand.Rand) ([]string, bool) {
 		// (jobtag.go), and the tag must reach the model intact.
 		// This also matches the other mutations, which already
 		// protect word one.
-		if i > 0 && len([]rune(w)) >= 4 && allLetters(w) {
+		if i > 0 && !DeclaredTokens[w] && len([]rune(w)) >= 4 && allLetters(w) {
 			cand = append(cand, i)
 		}
 	}
@@ -269,6 +270,9 @@ func mutateEncoded(enc []encodedPair, rng *rand.Rand, p float64, e *encoder) []e
 	for i := range out {
 		if rng.Float64() >= p {
 			continue
+		}
+		if strings.HasPrefix(out[i].srcInput, PointTaskTag+" ") {
+			continue // pointtask rows train clean; see synonyms.go
 		}
 		mut := MutateInput(out[i].srcInput, rng)
 		if mut == out[i].srcInput {

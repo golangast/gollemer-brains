@@ -8,11 +8,12 @@ import (
 
 func TestStripJobTag(t *testing.T) {
 	cases := map[string]string{
-		"filetask delete draft.md":       "delete draft.md",
-		"slotstask copy from adam to bo": "copy from adam to bo",
-		"delete draft.md":                "delete draft.md",
-		"filetask":                       "",
-		"filetaskish delete draft.md":    "filetaskish delete draft.md",
+		"filetask delete draft.md":                "delete draft.md",
+		"slotstask copy from adam to bo":          "copy from adam to bo",
+		"pointtask what is a map nextline thanks": "what is a map nextline thanks",
+		"delete draft.md":                         "delete draft.md",
+		"filetask":                                "",
+		"filetaskish delete draft.md":             "filetaskish delete draft.md",
 	}
 	for in, want := range cases {
 		if got := StripJobTag(in); got != want {
@@ -28,6 +29,7 @@ func TestMutateKeepsJobTag(t *testing.T) {
 	lines := []string{
 		"filetask delete the file named cooking.md",
 		"slotstask can you copy the archive from adam to winter",
+		"pointtask what does the main function do nextline i would love some music nextline my mood is mellow",
 	}
 	for _, line := range lines {
 		tag := strings.SplitN(line, " ", 2)[0]
@@ -36,6 +38,19 @@ func TestMutateKeepsJobTag(t *testing.T) {
 			if !strings.HasPrefix(out, tag+" ") {
 				t.Fatalf("mutation mangled tag: %q -> %q", line, out)
 			}
+		}
+	}
+}
+
+// The pointtask separator is a declared token: mutation
+// must never mangle, drop, or swap it.
+func TestMutateKeepsSeparator(t *testing.T) {
+	rng := rand.New(rand.NewSource(2))
+	line := "pointtask what does the main function do in go nextline how does main receive arguments nextline thanks for spelling it out"
+	for i := 0; i < 2000; i++ {
+		out := MutateInput(line, rng)
+		if n := strings.Count(out, " "+LineSeparator+" "); n != 2 {
+			t.Fatalf("mutation touched separator (%d left): %q", n, out)
 		}
 	}
 }

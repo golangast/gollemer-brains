@@ -179,3 +179,106 @@ with the new epoch and best (from the final "saved best
 model" line) for the next +12. Epochs 13–24 ≈ 9 hours
 at the measured pace; reaching ~45 total is ~25 more
 hours across stages.
+
+## Pointtask: knowing the point of the conversation (2026-12-13)
+
+John's direction, same day: "i just want the bigger model to
+know the point of multiconversation like nora ai does", then
+"run it your self and give me the command for me to run it" —
+so this prep did not wait for epoch-24 merge judging.
+Design: `ledger-verify/multiturn-design.md` (revised).
+
+A third job tag, `pointtask` (brain/jobtag.go): input is the
+last up-to-8 user lines, talk and commands mixed, joined by
+the declared separator `nextline`; output is the point in
+pointread's format, `topic <label> want <label|none> tone
+<label|none>`, so it judges head-to-head against the
+pointread champion (primary 22/42, topic 34, want 38, tone
+28) and the tally ledger (16/42). Nothing is wired into the
+`topic` answer; the ledger still answers it until John rules
+on wiring after judging.
+
+Corpus `examples/mergedcommands2.jsonl` — 40,208 rows: the
+28,208 merged rows verbatim plus 12,000 generated pointtask
+conversations (talk-run 2,400, anchor 1,800, shift 1,800,
+digression 1,500, command-run 1,800, talk+command 1,500,
+correction 600, tone-arc 600; want-none 34%, tone-none 51%).
+Scenarios declare the point; lines are sampled only from the
+train halves of pairs.jsonl (per-intent split) and merged
+command shapes. Every line in any pointread judging set
+(primary 42, holdout62, copy/synthetic holdouts, dev sets),
+every merge-probe line, and fence lines found in the pools
+are excluded — verified programmatically in the generator,
+along with zero overlap against the fresh holdout's lines.
+Generated rows carry no intent/kind, so the sidecar is
+unchanged. Regenerate: `python3 examples/gen_mergedcommands2.py`
+(also rewrites the holdout below; both are committed).
+
+Fresh sentence holdout `examples/pointtask-holdout.json`:
+150 conversations written before training — 120 from the
+reserved halves of pairs.jsonl (disjoint lines by
+construction) plus 30 novel-topic conversations whose
+subjects have no declared label. The novel subset measures
+the unseen-label wall; it is reported, not gated. If the
+wall is where pointtask loses, copied topic words are the
+declared next experiment.
+
+Trainer changes, both declared-token discipline: mutation
+augmentation never mangles job tags or the `nextline`
+separator (brain/mutate.go), and pointtask rows train at
+augment 0 — per-task rate in rerollEncoded
+(brain/synonyms.go), because sequence rows' few load-bearing
+tone/want words must survive (pointread's augment-off
+lesson). Command rows keep augment 0.5. Default behavior
+without `-commandbrain` is byte-identical (19-line diff and
+frozen battery at prep).
+
+Train (fresh run — new tag, separator, and talk vocabulary
+change the vocab, so resume from commandbrain.gob rightly
+refuses; new gob name, incumbent and shipped brains
+untouched). Stop-judge point is epoch 12; continuing to 24
+uses the reconstruction procedure above with the new epoch
+and best:
+
+`GOGC=200 go run ./cmd/train -data examples/mergedcommands2.jsonl -out commandbrain2.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0002 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1`
+
+First log lines should show about 38k train pairs.
+
+Smoke (2026-12-13, VM, subset train-frac 0.02 = 799 pairs,
+2 epochs): the bug hunt found a real one — flat batches of
+32 long pointtask rows OOM-killed the VM twice (activation
+memory grows with rows x input length at 1024 wide; it
+would threaten a 16 GB desktop too). Fix in brain/encode.go:
+length-aware batching caps one batch at 384 padded input
+cells, so long rows batch 3–6 at a time and short command
+rows batch exactly as before. With the cap the smoke
+trained clean: loss 5.742 -> 4.113, no divergence,
+checkpoint written epoch 1 (110 MB), resume from it after a
+VM restart verified, spot check shows the pointtask shape,
+sidecar 4 labels / 1,677 rows unchanged, judging harness
+runs against the smoke gob (scores 0/42 primary, as
+expected after 2 subset epochs). Smoke gob not committed.
+
+Wall time, revised from the smoke: a subset epoch (799
+pairs) took about 16 min on the VM. Scaling to the full
+~38k train pairs and by the merge VM->desktop ratio
+(~4.75x) gives roughly 2.5 hours/epoch on the desktop —
+far above the design's 70–85 min estimate; long rows cost
+more than the design allowed for. Epoch 12 is therefore
+about 30 hours. The first epoch line replaces the
+estimate; stopping at epoch 6 to judge (then reconstruct
+and continue to 12) is the declared lever if that is too
+long, not a smaller corpus. Watch RAM the first epoch.
+
+Judge:
+
+`MERGE_GOB=../../commandbrain2.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
+
+Ship bar, declared before training: primary all-three
+>= 22/42 with tone >= 28 (champion 22/42, tally 16/42),
+holdout62 and fresh holdout reported, every round-15 fence
+at baseline or better, and merge probes no worse than the
+incumbent gob's judged numbers. Any moved fence is John's
+call. Retry levers, one at a time: point-row share, epochs,
+merges, augment. Two failed retries -> measured negative,
+recorded.
