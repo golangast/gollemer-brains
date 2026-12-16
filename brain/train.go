@@ -223,42 +223,22 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		return fmt.Errorf("need at least 10 pairs with outputs to train, have %d (label-only intent rows do not count)", len(chatPairs))
 	}
 
-	var trainPairs, heldPairs []data.Pair
-	if opts.TrainFrac == 0 {
-		trainPairs, heldPairs = data.Split(chatPairs)
-	} else {
-		trainPairs, heldPairs = splitFrac(chatPairs, opts.TrainFrac)
-		if len(trainPairs) == 0 {
-			return fmt.Errorf("train fraction %v of %d pairs leaves nothing to train on", opts.TrainFrac, len(chatPairs))
-		}
+	// trainingSplit re-applies the label-only filter above;
+	// sharing it (and buildBPEVocab below) with
+	// WrapCheckpoint is what guarantees a wrapped checkpoint
+	// gets the merges its own run learned.
+	trainPairs, heldPairs, err := trainingSplit(pairs, opts.TrainFrac)
+	if err != nil {
+		return err
+	}
+	if opts.TrainFrac != 0 {
 		log.Printf("[train] train fraction %.2f: training on nearly all of it, %d held out for the end-of-training spot check", opts.TrainFrac, len(heldPairs))
 	}
 	var v *vocab.Vocabulary
 	var tok *tokenizer.Tokenizer
 	var bpeTok *bpe.Tokenizer
-	var err error
 	if kind == "bpe" {
-		// BPE learns its merges from the training split's
-		// own word stream (inputs and outputs, duplicates
-		// kept: frequency is the signal), and the
-		// vocabulary is built from the pieces it can
-		// produce — each in a bare and a "##" continuation
-		// form.
-		merges := opts.BPEMerges
-		if merges == 0 {
-			merges = 700
-		}
-		var words []string
-		for _, p := range trainPairs {
-			words = append(words, TokenizeLower(p.Input)...)
-			words = append(words, TokenizeLower(p.Output)...)
-		}
-		bpeTok = bpe.Train(words, merges)
-		v = vocab.NewVocabulary()
-		for _, piece := range bpeTok.Pieces() {
-			v.AddToken(piece)
-			v.AddToken("##" + piece)
-		}
+		v, bpeTok = buildBPEVocab(trainPairs, opts.BPEMerges)
 		tok, err = tokenizer.NewTokenizer(v)
 		if err != nil {
 			return err
