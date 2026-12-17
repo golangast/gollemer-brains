@@ -282,3 +282,61 @@ incumbent gob's judged numbers. Any moved fence is John's
 call. Retry levers, one at a time: point-row share, epochs,
 merges, augment. Two failed retries -> measured negative,
 recorded.
+
+## Pointtask epoch-8 verdict and corpus 3 (2026-12-16)
+
+John stopped corpus 2 at epoch 8 (loss 0.078) and judged the
+checkpoint. First judging was void: the checkpoint was wrapped
+with `commandbrain.gob`'s BPE header, but merges are learned
+per corpus (1/700 shared at the same position), so every input
+was garbled. `cmd/wrapckpt` (384375a) regenerates a checkpoint's
+own header deterministically and refuses on sidecar fingerprint
+mismatch; never borrow a header across corpora again.
+
+Correctly wrapped epoch 8: **primary 2/42 all-three (topic 14,
+want 18, tone 18; bar 22/28)**, holdout62 25/62, fresh 84/120
+(topic 103, want 106, tone 105), novel 0/30, cross-talk 8/12,
+unseen verbatim 3/10, extra-value fail. Read: the model learned
+corpus 2's generator templates, not the point. Diagnosis:
+corpus 2 topic evidence was 3-5 same-topic pool lines, tone-none
+51% with tone at the end, want-none 34%; thin-pool topics
+starved (explain_module/queue/algorithm 1 usable pool line,
+explain_parameter 0, comment/stack/deadlock/gc 2 each after
+judging-line exclusion; 0-34 rows vs explain_file_io's 906).
+John chose harder data over resuming epochs 9-12.
+
+Corpus `examples/mergedcommands3.jsonl` — 42,208 rows: the
+28,208 merged rows verbatim plus 14,000 pointtask rows
+(`examples/gen_mergedcommands3.py`): 10,000 hard conversations
+(~2 topic lines, challengers, compete/gray/wantchange/
+correction/tonearc/short/long shapes, want and tone at varied
+positions, newly written subject lines in many sentence shapes
+so every topic gets 87+ rows, thin topics included:
+module 106, queue 113, parameter 96, algorithm 111) plus 4,000
+corpus-2-style rows for distribution retention. Tone-none 36%
+(feelings/thanks ~21% each), want-none 28%, unique lines
+11,187 vs corpus 2's 2,591. Leak discipline stricter than
+corpus 2: every generated line rejected on exact match, shared
+5-word run, or word-set Jaccard >= 0.7 against all
+judging/probe/fence/holdout lines (31,999 candidate lines
+rejected; 0 exact, 0 shared 5-grams in the shipped corpus).
+Cross-talk and extra-value are merge-job tag-steering problems;
+this data does not claim to fix them. Pointtask share rises
+12k/40k -> 14k/42k; command rows unchanged verbatim.
+
+Train (fresh run, new gob; first lines should show 39,895
+train / 2,100 held out, vocab 1,494; ~5% more rows than
+corpus 2, so roughly 3 hours/epoch at the measured pace —
+judge the epoch-6 checkpoint with wrapckpt before committing
+to 12):
+
+`GOGC=200 go run ./cmd/train -data examples/mergedcommands3.jsonl -out commandbrain3.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0002 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1`
+
+Judge a mid-run checkpoint (training stopped or in a second
+terminal):
+
+`go run ./cmd/wrapckpt -data examples/mergedcommands3.jsonl -ckpt commandbrain3.gob.ckpt -out testbrain3.gob -train-frac 0.95 -bpe-merges 700`
+
+`MERGE_GOB=../../testbrain3.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
+
+Ship bar unchanged: primary all-three >= 22/42, tone >= 28.
