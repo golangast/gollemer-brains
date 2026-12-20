@@ -432,9 +432,12 @@ of the command rows (9,403 of 28,208, by task/intent) =
 23,403 rows. Honest cost: pointtask rows are the long ones
 (72% of corpus characters), so batches only drop 3,366 ->
 2,625 and desktop epoch time only ~4h05m -> ~3h10m, not a
-third. Optional faster lever emitted alongside:
+third. Optional lever emitted alongside:
 `examples/pointtaskonly4.jsonl` (14,000 pointtask rows
-only, one job, no crowding). Read: fast corpus peaks near
+only, one job, no crowding) — measured first lines
+13,300 train / 700 held out, vocab 1,490, 2,240
+batches/epoch, so ~2h43m/epoch at corpus 4's pace, not
+the hoped-for under-2h. Read: fast corpus peaks near
 corpus 3's 18/42 => structure/crowding is the limit, not
 volume; peaks much lower => volume was doing real work.
 
@@ -449,6 +452,44 @@ epochs 4/8/12 via wrapckpt (never borrow a BPE header):
 `go run ./cmd/wrapckpt -data examples/mergedcommands4fast.jsonl -ckpt commandbrain4fast.gob.ckpt -out testbrain4fast.gob -train-frac 0.95 -bpe-merges 700`
 
 `MERGE_GOB=../../testbrain4fast.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
+
+Bar unchanged: primary >= 22/42, tone >= 28; comparison
+point is corpus 3's peak 18/42 (tone 36).
+
+True-third experiment (John's choice, 2026-12-20, after
+stopping the full corpus-4 run at epoch 1 banked, loss
+1.362): `examples/mergedcommands4third.jsonl`
+(`examples/gen_thirdcorpus4.py`, seed 20261221) — a
+stratified third of EVERYTHING in corpus 4, pointtask
+rows included, same ratio: 14,069 rows (pointtask 4,667,
+filetask 3,559, slotstask 5,843), command rows stratified
+by (job tag, intent), pointtask rows by (topic, tone),
+largest-remainder allocation, rows byte-identical to
+corpus 4. All 96 topics represented (min 34 rows, max 93);
+tone mix and want-none share preserved proportionally.
+Measured first lines: 13,298 train / 700 held out, vocab
+1,494, 1,128 batches/epoch — at corpus 4's pace (3,366
+batches = ~4h05m) about 1h20m/epoch on the desktop.
+
+Dose caveat, declared before training: 12 epochs here
+sees only ~4 full-data epochs' worth of pointtask rows.
+This tests trajectory / speed / structure, not the full
+dose. Climbing per-epoch like corpus 3/4 did means data
+volume was not the wall; stalling early means dose
+matters and the full corpus-4 run (resumable from its
+epoch-1 checkpoint, `-resume` at the end) is the road.
+
+Train (same recipe, tighter GC from the corpus-4 OOM):
+
+`GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands4third.jsonl -out commandbrain4third.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1`
+
+Expected first lines: 13,298 train / 700 held out, vocab
+1,494, 1,128 batches/epoch, lr=0.000100. Judge at epochs
+4/8/12 via wrapckpt (never borrow a BPE header):
+
+`go run ./cmd/wrapckpt -data examples/mergedcommands4third.jsonl -ckpt commandbrain4third.gob.ckpt -out testbrain4third.gob -train-frac 0.95 -bpe-merges 700`
+
+`MERGE_GOB=../../testbrain4third.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
 
 Bar unchanged: primary >= 22/42, tone >= 28; comparison
 point is corpus 3's peak 18/42 (tone 36).
