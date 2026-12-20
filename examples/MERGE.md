@@ -415,3 +415,40 @@ or novel topics. Ship bar unchanged: primary all-three
 worse. If corpus 4 also peaks below 22, the measured
 read is that the shared notebook is the ceiling and the
 separate pointread champion is the topic reader.
+
+Corpus 4 start (2026-12-19/20): first start killed seconds
+in (OOM, before epoch 1) at GOGC=200 — longest rows 635
+chars vs corpus 3's 495, worst batches need ~65% more
+attention memory. Retry with GOGC=50 GOMEMLIMIT=12GiB
+survived; epoch 1 banked 2026-12-20 09:34, loss 1.362,
+~4h05m/epoch measured (3,366 batches).
+
+Fast-corpus experiment (John, 2026-12-20: "cant we just
+have less data and try it so its not 4 hours a epoch" —
+failure may not be data volume). `examples/mergedcommands4fast.jsonl`
+(`examples/gen_fastcorpus4.py`, seed 20261220): all 14,000
+corpus-4 pointtask rows byte-identical + a stratified third
+of the command rows (9,403 of 28,208, by task/intent) =
+23,403 rows. Honest cost: pointtask rows are the long ones
+(72% of corpus characters), so batches only drop 3,366 ->
+2,625 and desktop epoch time only ~4h05m -> ~3h10m, not a
+third. Optional faster lever emitted alongside:
+`examples/pointtaskonly4.jsonl` (14,000 pointtask rows
+only, one job, no crowding). Read: fast corpus peaks near
+corpus 3's 18/42 => structure/crowding is the limit, not
+volume; peaks much lower => volume was doing real work.
+
+Train fast (same recipe, tighter GC from the corpus-4 OOM):
+
+`GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands4fast.jsonl -out commandbrain4fast.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1`
+
+Expected first lines: 22,165 train / 1,167 held out,
+vocab 1,494, 2,625 batches/epoch, lr=0.000100. Judge at
+epochs 4/8/12 via wrapckpt (never borrow a BPE header):
+
+`go run ./cmd/wrapckpt -data examples/mergedcommands4fast.jsonl -ckpt commandbrain4fast.gob.ckpt -out testbrain4fast.gob -train-frac 0.95 -bpe-merges 700`
+
+`MERGE_GOB=../../testbrain4fast.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
+
+Bar unchanged: primary >= 22/42, tone >= 28; comparison
+point is corpus 3's peak 18/42 (tone 36).
