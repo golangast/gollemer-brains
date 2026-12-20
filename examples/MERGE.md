@@ -340,3 +340,78 @@ terminal):
 `MERGE_GOB=../../testbrain3.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
 
 Ship bar unchanged: primary all-three >= 22/42, tone >= 28.
+
+## Pointtask corpus-3 final verdict and corpus 4 (2026-12-19)
+
+Corpus 3 finished 12 epochs on John's desktop 2026-12-19
+(~3h20m/epoch). Losses: epoch 4 = 0.257, 6 = 0.117,
+8 = 0.074, 9 = 0.0736 (best, saved), 10 = 0.079,
+11 = 0.101, 12 = 0.096 — peaked at epoch 9, loss rose
+after, so more epochs on that recipe would not help.
+Judged along the way: epoch 4 primary 9/42, epoch 8
+17/42 (topic 27, want 30, tone 37), epoch-9 best
+**primary 18/42 all-three, tone 36** (bar 22/28; champion
+22, tally 16), fresh 56/120 (91/90/99), novel 0/30,
+cross-talk 6/12, unseen verbatim 3/10, extra-value still
+failing ("cloud" at least heard). The direction proved
+out (2 -> 9 -> 17 -> 18) but four short, and cross-talk /
+unseen regressed as pointtask improved — shared-notebook
+crowding. John chose harder data + lower LR over wiring
+the pointread champion into `topic`.
+
+Diagnosis: topic is the weak slot (27/42 at epoch 8),
+misses are near-neighbor labels; want errors split
+none-vs-action and near-neighbor wants; novel topics
+remain the unseen-label wall (0/30, not chased by
+leaking novel subjects).
+
+Corpus `examples/mergedcommands4.jsonl` — 42,208 rows:
+the 28,208 merged rows verbatim (byte-identical prefix)
+plus 14,000 pointtask rows (`examples/gen_mergedcommands4.py`,
+deterministic seed 20261219): 12,000 hard + 2,000
+corpus-2-style (was 10,000 + 4,000). New shapes anchor1
+(thinnest topic evidence vs a confusable challenger),
+nearduel (equal evidence, declared confusable pair,
+topic closes), wantnone (talk only, no action requested),
+wantduel (confusable want pair, second want wins);
+challengers in the new shapes and in comparison
+templates come from declared confusable topic pairs
+(slice/struct, queue/stack, exported/parameter, ...).
+More sentence shapes, subject synonyms, and context
+openers/closers: **31,930 unique lines** (corpus 3:
+11,187). Every topic >= 105 rows (thin explain_* topics
+112-138; explain_file_io 278). Want-none 30.9%,
+tone-none 37.0% (feelings 20.5%, thanks 20.3%, apology
+11.0%, compliment 11.3%). Leak discipline identical to
+corpus 3: 20,256 candidate lines rejected (111 exact,
+12,669 shared 5-gram, 7,476 Jaccard >= 0.7); shipped
+corpus verified 0 exact, 0 shared 5-grams against all
+judging/probe/fence/fresh+novel lines. Command rows
+unchanged verbatim and pointtask share unchanged, so
+crowding is not claimed fixed by data alone.
+
+Train (fresh run, new gob; lower LR because corpus 3
+peaked at epoch 9 and destabilized after at lr 0.0002 —
+halving to 0.0001 with the same warmup trades slower
+early climb for a later, cleaner peak; judge at epochs
+4/8/12 with wrapckpt so the peak is measured, not
+assumed). Same row count as corpus 3, so ~3h45m/epoch (3,366 batches vs corpus 3's 2,999 — longer rows)
+on the desktop, ~45 hours for 12 around work pauses:
+
+`GOGC=200 go run ./cmd/train -data examples/mergedcommands4.jsonl -out commandbrain4.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1`
+
+Judge a mid-run checkpoint (training stopped or in a
+second terminal; never borrow a BPE header):
+
+`go run ./cmd/wrapckpt -data examples/mergedcommands4.jsonl -ckpt commandbrain4.gob.ckpt -out testbrain4.gob -train-frac 0.95 -bpe-merges 700`
+
+`MERGE_GOB=../../testbrain4.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTask' -v`
+
+Honest expectation: harder data + gentler LR should
+push primary past 18 toward the 22 bar and hold the peak
+later; it does not promise cross-talk (bar 0, last 6/12)
+or novel topics. Ship bar unchanged: primary all-three
+>= 22/42, tone >= 28, fences at baseline, probes no
+worse. If corpus 4 also peaks below 22, the measured
+read is that the shared notebook is the ceiling and the
+separate pointread champion is the topic reader.
