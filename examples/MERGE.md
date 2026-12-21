@@ -493,3 +493,23 @@ Expected first lines: 13,298 train / 700 held out, vocab
 
 Bar unchanged: primary >= 22/42, tone >= 28; comparison
 point is corpus 3's peak 18/42 (tone 36).
+
+## Build the label: corpus 5 (2026-12-21)
+
+John: novel topics are 0/30 in every run because the topic
+slot is a memorized label — "why not update it to do the
+build the label", "lets do primary as well". Corpus 5
+(`examples/mergedcommands5.jsonl`, generator
+`examples/gen_mergedcommands5.py`) makes the topic slot
+copied subject words (`topic slice`, `topic volcanoes`);
+want/tone stay closed-set labels. 42,208 rows: 28,208
+command rows verbatim + 10,000 transformed corpus-4
+pointtask rows (canonical subject words present in the
+conversation) + 4,000 invented-subject rows (100 subjects
+disjoint from the novel judging set) teaching the copy
+skill. Primary levers: full dose, lr 0.0001, want-change
+duels, tone arcs, per-slot judging. Judging is opt-in
+(`BUILDLABEL=1`, `TestPointTaskBuildLabel`); old label
+scoring untouched. Bar: primary >= 22/42, tone >= 28,
+novel all-three > 0. Full design, match rule, risks, and
+recipe: `examples/BUILDLABEL.md`.
