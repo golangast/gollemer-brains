@@ -15,24 +15,64 @@ const (
 	// conversation (lines joined by LineSeparator) and
 	// answer with its point, in pointread's format:
 	// topic <label> want <label|none> tone <label|none>.
+	// Corpus 5 keeps the tag and changes the topic slot
+	// to copied subject words (examples/BUILDLABEL.md).
 	PointTaskTag = "pointtask"
+	// Abstract point jobs (2026-12-21, John's "do all
+	// three"; design examples/ABSTRACTPOINT.md). Same
+	// conversation input, three other ways of showing
+	// the point was understood, all learned:
+	//   gisttask: say the point in one plain sentence.
+	//   nexttask: predict the conversation's next line.
+	//   sametask: two conversations joined by
+	//     ConvSeparator; answer "same point" or
+	//     "different point" (the seq2seq-shaped proxy
+	//     for meaning-as-distance; see the design doc
+	//     for what it does and does not prove).
+	GistTaskTag = "gisttask"
+	NextTaskTag = "nexttask"
+	SameTaskTag = "sametask"
 	// LineSeparator joins conversation lines inside a
 	// pointtask input. Declared invented token, no other
 	// use in any corpus, never typed or seen by the user.
 	LineSeparator = "nextline"
+	// ConvSeparator joins the two conversations inside a
+	// sametask input. Same declared-token discipline.
+	ConvSeparator = "otherconv"
 )
 
 // JobTags is every declared job tag. trainIntents strips a
 // leading tag before fitting the classifier sidecar, so the
 // sidecar trains on byte-identical rows to the unmerged file
 // brain and filePredict cannot drift.
-var JobTags = []string{FileTaskTag, SlotsTaskTag, PointTaskTag}
+var JobTags = []string{FileTaskTag, SlotsTaskTag, PointTaskTag,
+	GistTaskTag, NextTaskTag, SameTaskTag}
+
+// ConversationTags are the jobs whose input is a whole
+// conversation: their rows train clean (augment 0), because
+// sequence rows' few load-bearing tone/want/subject words
+// and the declared separators must not be mangled.
+var ConversationTags = []string{PointTaskTag, GistTaskTag,
+	NextTaskTag, SameTaskTag}
 
 // DeclaredTokens are the invented tokens augmentation must
-// never mangle: job tags and the pointtask line separator.
+// never mangle: job tags and the conversation separators.
 var DeclaredTokens = map[string]bool{
 	FileTaskTag: true, SlotsTaskTag: true,
-	PointTaskTag: true, LineSeparator: true,
+	PointTaskTag: true, GistTaskTag: true,
+	NextTaskTag: true, SameTaskTag: true,
+	LineSeparator: true, ConvSeparator: true,
+}
+
+// HasConversationTag reports whether a training input is a
+// conversation row (any of ConversationTags at the head).
+func HasConversationTag(line string) bool {
+	for _, tag := range ConversationTags {
+		if strings.HasPrefix(line, tag+" ") {
+			return true
+		}
+	}
+	return false
 }
 
 // StripJobTag removes one declared leading job tag from a line,

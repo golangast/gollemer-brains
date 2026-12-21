@@ -11,6 +11,9 @@ func TestStripJobTag(t *testing.T) {
 		"filetask delete draft.md":                "delete draft.md",
 		"slotstask copy from adam to bo":          "copy from adam to bo",
 		"pointtask what is a map nextline thanks": "what is a map nextline thanks",
+		"gisttask what is a map nextline thanks":  "what is a map nextline thanks",
+		"nexttask what is a map":                  "what is a map",
+		"sametask what is a map otherconv thanks": "what is a map otherconv thanks",
 		"delete draft.md":                         "delete draft.md",
 		"filetask":                                "",
 		"filetaskish delete draft.md":             "filetaskish delete draft.md",
@@ -30,6 +33,9 @@ func TestMutateKeepsJobTag(t *testing.T) {
 		"filetask delete the file named cooking.md",
 		"slotstask can you copy the archive from adam to winter",
 		"pointtask what does the main function do nextline i would love some music nextline my mood is mellow",
+		"gisttask what does the main function do nextline thanks",
+		"nexttask what does the main function do nextline thanks",
+		"sametask what does the main function do otherconv how does main receive arguments",
 	}
 	for _, line := range lines {
 		tag := strings.SplitN(line, " ", 2)[0]
@@ -52,5 +58,27 @@ func TestMutateKeepsSeparator(t *testing.T) {
 		if n := strings.Count(out, " "+LineSeparator+" "); n != 2 {
 			t.Fatalf("mutation touched separator (%d left): %q", n, out)
 		}
+	}
+}
+
+// The sametask conversation separator is a declared token:
+// mutation must never mangle, drop, or swap it, and every
+// conversation tag is recognized for the augment exemption.
+func TestMutateKeepsConvSeparator(t *testing.T) {
+	rng := rand.New(rand.NewSource(3))
+	line := "sametask what does the main function do in go otherconv how does main receive arguments in go"
+	for i := 0; i < 2000; i++ {
+		out := MutateInput(line, rng)
+		if n := strings.Count(out, " "+ConvSeparator+" "); n != 1 {
+			t.Fatalf("mutation touched conv separator (%d left): %q", n, out)
+		}
+	}
+	for _, tag := range ConversationTags {
+		if !HasConversationTag(tag + " some words") {
+			t.Errorf("HasConversationTag missed %q", tag)
+		}
+	}
+	if HasConversationTag("filetask delete draft.md") {
+		t.Error("filetask is not a conversation tag")
 	}
 }

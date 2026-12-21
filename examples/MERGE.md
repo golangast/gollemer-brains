@@ -513,3 +513,26 @@ duels, tone arcs, per-slot judging. Judging is opt-in
 scoring untouched. Bar: primary >= 22/42, tone >= 28,
 novel all-three > 0. Full design, match rule, risks, and
 recipe: `examples/BUILDLABEL.md`.
+
+## Abstract point learning: corpus 6 (2026-12-21)
+
+John approved corpus 5, asked for other abstract ways to
+learn the point of a conversation, and said "Do all three":
+gist sentence, predict-what-comes-next, and
+same-point-different-words, in one model with copied topic
+words kept. Corpus 6 (`examples/mergedcommands6.jsonl`,
+generator `examples/gen_mergedcommands6.py`) adds learned
+job tags `gisttask` / `nexttask` / `sametask` (two
+conversations joined by `otherconv`, answer "same point" /
+"different point" -- the seq2seq-shaped proxy for
+meaning-as-distance; true contrastive distance learning
+needs engine work, designed not built). 42,208 rows:
+28,208 command rows verbatim + 14,000 conversation rows
+derived from corpus 5 (4,000 copied-topic, 4,000 gist,
+3,000 next-line, 3,000 same/different), leak-clean, novel
+subjects never trained. Judging opt-in (`ABSTRACT=1`,
+`TestPointTaskAbstract`); bar: primary >= 22/42 tone >= 28
+plus novel gist subject > 0 and novel same/different above
+chance. Recommendation: corpus 6 supersedes corpus 5.
+Full design, engine assessment, risks, recipe:
+`examples/ABSTRACTPOINT.md`.

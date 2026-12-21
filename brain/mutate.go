@@ -271,8 +271,8 @@ func mutateEncoded(enc []encodedPair, rng *rand.Rand, p float64, e *encoder) []e
 		if rng.Float64() >= p {
 			continue
 		}
-		if strings.HasPrefix(out[i].srcInput, PointTaskTag+" ") {
-			continue // pointtask rows train clean; see synonyms.go
+		if HasConversationTag(out[i].srcInput) {
+			continue // conversation rows train clean; see synonyms.go
 		}
 		mut := MutateInput(out[i].srcInput, rng)
 		if mut == out[i].srcInput {
