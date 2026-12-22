@@ -17,8 +17,12 @@ import (
 //	pointtask  topic <subject words> want Y tone Z
 //	gisttask   one plain sentence saying the point
 //	nexttask   predict the conversation's next line
-//	sametask   "same point" / "different point" for two
-//	           conversations (same = same subject)
+//	sametask   "same point <subject>" / "different point
+//	           <subject> <subject>" for two conversations
+//	           (same = same subject; corpus 7 answer carries
+//	           subject words after corpus 6's bare "same
+//	           point" became an always-answer shortcut;
+//	           bare answers still parse for corpus 6)
 //
 // Opt-in, old tests untouched:
 //
@@ -274,10 +278,26 @@ func buildSamePairs(convs []pointTaskConv, cap int) []samePair {
 	return pairs
 }
 
+// parseSameVerdict reads same/different from a sametask
+// answer, subject-carrying (corpus 7) or bare (corpus 6).
+func parseSameVerdict(raw string) (same, ok bool) {
+	f := strings.Fields(raw)
+	if len(f) >= 2 && f[1] == "point" {
+		if f[0] == "same" {
+			return true, true
+		}
+		if f[0] == "different" {
+			return false, true
+		}
+	}
+	return false, false
+}
+
 func scoreSame(t *testing.T, b *brain.Brain,
 	pairs []samePair) (acc, novelAcc float64, novelN int) {
 	t.Helper()
 	correct, novelCorrect := 0, 0
+	subjectHit, novelSubjectHit := 0, 0
 	for _, p := range pairs {
 		lines := func(c pointTaskConv) []string {
 			if len(c.Lines) > 5 {
@@ -290,9 +310,20 @@ func scoreSame(t *testing.T, b *brain.Brain,
 			" " + brain.ConvSeparator + " " +
 			strings.Join(lines(p.b), " "+brain.LineSeparator+" ")
 		raw := answer(t, b, inp)
-		gotSame := strings.Contains(raw, "same point") &&
-			!strings.Contains(raw, "different")
-		if gotSame == p.same {
+		gotSame, parsed := parseSameVerdict(raw)
+		// Subject hit: same pairs must name the shared
+		// subject; different pairs must name both.
+		toks := strings.Fields(raw)
+		aOK, _ := topicMatches(p.a.Point.Topic, toks)
+		bOK, _ := topicMatches(p.b.Point.Topic, toks)
+		subjOK := aOK && (p.same || bOK)
+		if subjOK {
+			subjectHit++
+			if p.novel {
+				novelSubjectHit++
+			}
+		}
+		if parsed && gotSame == p.same {
 			correct++
 			if p.novel {
 				novelCorrect++
@@ -312,8 +343,10 @@ func scoreSame(t *testing.T, b *brain.Brain,
 	if novelN > 0 {
 		novelAcc = float64(novelCorrect) / float64(novelN)
 	}
-	t.Logf("same: %d pairs accuracy %.3f; novel-involved "+
-		"%d pairs accuracy %.3f", len(pairs), acc, novelN, novelAcc)
+	t.Logf("same: %d pairs accuracy %.3f subject-hit %d; "+
+		"novel-involved %d pairs accuracy %.3f subject-hit %d",
+		len(pairs), acc, subjectHit, novelN, novelAcc,
+		novelSubjectHit)
 	return acc, novelAcc, novelN
 }
 
@@ -405,6 +438,19 @@ func TestAbstractScoringHelpers(t *testing.T) {
 		if p.novel {
 			novel++
 		}
+	}
+	for raw, want := range map[string]bool{
+		"same point": true, "same point beekeeping": true,
+		"different point":                    false,
+		"different point beekeeping pottery": false,
+	} {
+		got, ok := parseSameVerdict(raw)
+		if !ok || got != want {
+			t.Errorf("parseSameVerdict(%q) = %v,%v", raw, got, ok)
+		}
+	}
+	if _, ok := parseSameVerdict("topic slice want none"); ok {
+		t.Error("parseSameVerdict accepted non-verdict")
 	}
 	if same != 1 || novel == 0 {
 		t.Errorf("pairs same=%d novel=%d of %d", same, novel,

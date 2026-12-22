@@ -321,3 +321,70 @@ scoring helpers and job-tag tests green;
 `go test ./brain/` has one pre-existing flake
 (TestTrainSaveLoadGenerate, also fails on the clean tree).
 Generator deterministic (rerun md5 identical).
+
+## Corpus 6 epoch ~5 verdict and corpus 7 (2026-12-22)
+
+Corpus 6 started 2026-12-21 19:05 CST on engine v0.1.1
+(speed-only; measured ~1h52m/epoch, epoch 1 loss 1.805,
+epoch 5 loss 0.601). Judged at epoch ~5: **primary 0/42,
+tone 13/42, gist novel subject 0/30, next subject-word 0,
+cross-talk 5/12, unseen verbatim 0/10, extra-value
+failing.** The model answered bare "same point" to gist,
+next, filetask, and extra-value lines; same accuracy
+0.646 / novel 0.967 was an always-same artifact, not
+separation. Diagnosis: a two-word answer right half the
+time on 3,000 rows is the cheapest loss in the corpus, so
+it ate the notebook where the job tag did not steer.
+Copied topics were often right (`topic goroutine`,
+`topic json`); want was garbled (`update_mir...`,
+`compress_files` everywhere). A judge panic in
+buildSamePairs (slice past end) was fixed in ddd3308.
+
+John chose "Build corpus 7 with sametask fixed."
+`examples/mergedcommands7.jsonl`
+(`examples/gen_mergedcommands7.py`, seed 20261223,
+deterministic, rerun md5 identical), 42,208 rows:
+
+- 28,208 merged rows verbatim (byte-identical prefix).
+- 14,000 conversation rows: pointtask 5,200 (extra 1,200
+  all want-bearing; want-none 1,308/5,200), gist 4,500,
+  next 3,300, sametask 1,000 (500 same / 500 different,
+  375 of the different hard: same want and tone).
+- Sametask answer carries copied subject words:
+  `same point <subject>` /
+  `different point <subject> <subject>` — it cannot answer
+  without reading both conversations, and the answer
+  teaches subject-copying instead of a free two words.
+  Invented-subject rows: copied 1,560, gist 1,350, next
+  990, same 420. Novel judging subjects/aliases excluded
+  (inherited). Leak check 0 exact, 0 shared 5-grams;
+  18,398 unique input lines.
+- Judge parses subject-carrying and bare verdicts and
+  reports sametask subject-hit (same: shared subject
+  named; different: both named), overall and novel.
+- First lines measured: 39,895 train / 2,100 held out,
+  vocab 1,494, 745 pieces, 3,295 batches/epoch,
+  lr=0.000100. At corpus 6's measured pace scaled by
+  batches (3,295/3,529), ~1h45m/epoch desktop estimate.
+- Bar unchanged: primary >= 22/42, tone >= 28, novel gist
+  subject > 0/30, novel same/different above chance with
+  subject-hit reported (accuracy alone no longer trusted
+  after the always-same artifact).
+
+Run (John's call; corpus 6 still training when built):
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands7.jsonl -out commandbrain7.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+Judge in a second terminal without stopping training:
+
+    cd ~/a/gollemer-brains
+    go run ./cmd/wrapckpt -data examples/mergedcommands7.jsonl -ckpt commandbrain7.gob.ckpt -out testbrain7.gob -train-frac 0.95 -bpe-merges 700
+    ABSTRACT=1 MERGE_GOB=../../testbrain7.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract' -v
+- Smoke: subset train at full 1024/1024 (train-frac
+  0.005, 2 epochs, GOGC=20 GOMEMLIMIT=5GiB) completed and
+  saved a loadable-size gob (~110 MB); pipeline proof
+  only, no learning claim at that dose. `go vet` clean;
+  abstract scoring helpers pass (incl. subject-carrying
+  and bare verdict parsing).
