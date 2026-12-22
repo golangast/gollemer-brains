@@ -263,9 +263,13 @@ func buildSamePairs(convs []pointTaskConv, cap int) []samePair {
 	}
 	if len(pairs) > 2*cap {
 		// Keep all same pairs (the scarce side) and cap
-		// different pairs to match.
+		// different pairs to match, never past what exists.
+		diff := len(pairs) - sameCount
+		if diff > sameCount {
+			diff = sameCount
+		}
 		pairs = append(pairs[:sameCount],
-			pairs[sameCount:sameCount+sameCount]...)
+			pairs[sameCount:sameCount+diff]...)
 	}
 	return pairs
 }
