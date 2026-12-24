@@ -1,0 +1,116 @@
+# Multi-turn synthesis, data only (2026-12-24)
+
+John's spec, as corrected by him the same morning: stop
+relying only on single-line input/output pairs for
+Nora-style multi-turn synthesis, but **keep the existing
+schema and do the shift strictly in data**. No loader
+change, no new job tag in code, one model naturally
+learned, nothing hardcoded, no loading a bunch of models.
+
+## Representation (existing schema, unchanged)
+
+Every row is still `{"input", "output"}` (plus the existing
+optional `intent`/`kind` on command rows), so
+`data.LoadPairs` and every old corpus load byte-identically.
+Multi-turn state is packed into the input string:
+
+    nexttask userturn <line> userturn <line> userturn <line>
+
+- `nexttask` is the existing learned job tag; synthesis is
+  its tying-reply shape, so conversation-row augment
+  exemption already applies and no code learns a new tag.
+- `userturn` is a plain data token marking each packed
+  user line (2-3 short lines, <=12 words, filler stripped:
+  compact state). The model learns the marker from data.
+- Optional intent/domain stay where they already live:
+  `intent`/`kind` fields on command rows, ignored by the
+  seq2seq trainer, used by the classifier sidecar. No new
+  fields were added; synthesis rows carry none, because a
+  declared intent handed in would be the hardcoding John
+  rejected — the point must be guessed from the lines.
+
+## Brain/router handoff: decided
+
+Synthesis is a **learned job shape inside the one merged
+model** (nexttask + packed turns), not a dedicated
+conversational/composer brain and not a routing rule
+before per-command brains. Reasons: John's one-model
+constraint; a second brain is the "load a bunch of models"
+shape he rejected 2026-12-20; a hardcoded router deciding
+"this is synthesis, not a command" would be meaning
+routing by rule and would drag unseen-command intent.
+What remains outside the model is only session
+bookkeeping: accumulating the user's recent lines and
+choosing when to present them packed under `nexttask`
+instead of singly — the same kind of tag presentation
+every job already uses, carrying no meaning decision.
+Intent accuracy is protected by dose (below) and by the
+strict gate (below), not by routing.
+
+## Corpus 9 mix (small, surgical; corpus 8 untouched)
+
+42,208 rows = 28,208 command verbatim + 14,000
+conversation: gist 5,800, pointtask 4,500 (1,000 extra
+want-bearing), next 1,500, **synthesis 1,200** (800 tying
+sentence + follow-up question, 200 revision — user
+corrects an earlier line, reply names the corrected point,
+200 ambiguity — vague lines, reply is a tying clarifying
+question), sametask 1,000 balanced. Synthesis dose is
+carved from gist/next, never from command or pointtask
+dose, so unseen-command intent dose does not drop.
+50% of synthesis subjects are invented, so naming a new
+point is practiced. 28 tying templates, each capped at
+8% of synthesis rows (asserted in the generator; worst
+actual share 4.8%) — anti-boilerplate for epochs 8-12.
+
+Negatives: `mergedcommands9-contrast.jsonl` holds 1,200
+`{input, chosen, rejected}` pairs, rejected = 1-word /
+per-line ping-pong replies. They are **not** in the
+training corpus, honestly: plain seq2seq has no penalty
+term, so training on a bad output teaches it. The
+contrast file is for preference/contrastive/filtering
+splits if such a trainer is ever built; in-corpus, the
+penalty is implicit — every packed-turn input's only
+target is the full tying reply.
+
+Generator: `examples/gen_mergedcommands9.py`, seed
+20261225, deterministic, leak check 0 exact / 0 shared
+5-grams vs judging sets. Corpus 8 is not overwritten;
+John may still train it, and corpus 9 must beat it on the
+held-out multi-line slice before promotion.
+
+## Regression eval + judge cadence
+
+`examples/customcmd/multiturn_eval_test.go`, opt-in:
+
+    MULTITURN=1 MERGE_GOB=../../commandbrain9.gob \
+      go test ./examples/customcmd/ -run TestMultiTurnEval -v
+
+(a) Tying: 30 held-out multi-line setups (12 novel
+subjects), subject-hit >=10/30, full tying sentence
+>=20/30. (b) **Strict unseen-intent gate**: hard-fail if
+any of primary 8/42, tone 38/42, fresh want 71/120,
+unseen-name 7/10, cross-talk 4/12 (corpus 7 epoch 12)
+drops — corpus 9 cannot ship on a regression. (c)
+Template collapse: gist boilerplate share <=0.5 over the
+42 primary conversations, distinct-template count logged.
+
+Judge cadence, early and often: wrapckpt + run ABSTRACT
+and MULTITURN suites at **epochs 2, 4, 8, 12**. At each:
+tying diversity (template share) and unseen intent
+(gate). If boilerplate climbs or intent slides at any
+checkpoint, stop and re-weight (cut synthesis share /
+raise template variety) before template lock-in — do not
+let epochs 8-12 bake a collapse that epoch 4 announced.
+
+## Train line (fresh, never resume corpus 7/8)
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands9.jsonl -out commandbrain9.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+Mid-run judge (second terminal, epochs 2/4/8):
+
+    go run ./cmd/wrapckpt -data examples/mergedcommands9.jsonl -ckpt commandbrain9.gob.ckpt -out testbrain9.gob -train-frac 0.95 -bpe-merges 700
+    ABSTRACT=1 MERGE_GOB=../../testbrain9.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract' -v
+    MULTITURN=1 MERGE_GOB=../../testbrain9.gob go test ./examples/customcmd/ -run TestMultiTurnEval -v
