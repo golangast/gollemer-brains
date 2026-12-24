@@ -388,3 +388,70 @@ Judge in a second terminal without stopping training:
   only, no learning claim at that dose. `go vet` clean;
   abstract scoring helpers pass (incl. subject-carrying
   and bare verdict parsing).
+
+## Corpus 7 epoch 12 verdict and corpus 8 (2026-12-24)
+
+Corpus 7 finished epoch 12 (loss 0.267, still falling;
+held-out pointtask exact on untrained "blacksmithing").
+Judged: **primary 8/42, tone 38/42** (tone clears bar;
+epoch 2->8->12 primary 0->1->8, tone 14->18->38),
+fresh all-three 39/120 (topic 70, want 71, tone 90),
+gist novel subject 6/30 at epoch 8 (first above 0 in
+any run: clay, sparrow, stitch, moon, sailboat),
+cross-talk 4/12, unseen verbatim 7/10, extra-value
+hears "owen"/"cloud". Sametask inverted: novel
+accuracy 0.133 -- novel same pairs got "different
+point", fresh different pairs "same point". Diagnosis:
+hard different pairs shared want/tone while same pairs
+mismatched, so want/tone matching was learned backwards;
+subject was never the cue.
+
+John clarified the goal: Nora-AI-style
+multi-conversation -- after describing multiple things,
+respond with a sentence/question tying them together as
+the point; generic idea of the point, not just
+same/different.
+
+Corpus 8 (`examples/mergedcommands8.jsonl`,
+`examples/gen_mergedcommands8.py`, seed 20261224,
+deterministic, rerun md5 identical), 42,208 rows:
+
+- 28,208 merged rows verbatim.
+- 14,000 conversation: gist 6,000 (50% invented
+  subjects, 3,008 rows; 32 varied plain/conversational
+  templates (acknowledgments naming the point);
+  2,000 conversations repeated with a different gist
+  wording), pointtask 4,500 (extra 1,000 want-bearing),
+  next 2,500 (half tying-together sentence/question
+  summing prior lines, half real last line), sametask
+  1,000 balanced (want+tone match in exactly 250/500
+  same and 250/500 different pairs; subject-carrying
+  answers kept).
+- Invented-subject rows: gist 3,008, copied 1,350,
+  next 750, same 440. Conversational openers on ~25%
+  of gist/next inputs (intent emerges across chatter +
+  content lines); next tying answers include follow-up
+  questions and acknowledgments. Novel judging subjects/aliases
+  excluded (inherited). Leak check 0 exact, 0 shared
+  5-grams; 16,479 unique input lines.
+- Bar: primary >= 22/42, tone >= 28, novel gist
+  subject > 0/30 and growing past corpus 7's 6,
+  sametask novel above chance with subject-hit.
+
+Run fresh (never resume corpus 7):
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands8.jsonl -out commandbrain8.gob -epochs 12 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+First lines measured: 39,895 train / 2,100 held out,
+vocab 1,494, 745 pieces, ~3,281 batches/epoch (pre-opener measure),
+lr=0.000100. Smoke subset (209 pairs, 2 epochs,
+1024/1024): loss 6.410 -> 5.931, saved 106 MB gob;
+pipeline proof only.
+
+Judge in a second terminal without stopping training:
+
+    cd ~/a/gollemer-brains
+    go run ./cmd/wrapckpt -data examples/mergedcommands8.jsonl -ckpt commandbrain8.gob.ckpt -out testbrain8.gob -train-frac 0.95 -bpe-merges 700
+    ABSTRACT=1 MERGE_GOB=../../testbrain8.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract' -v
