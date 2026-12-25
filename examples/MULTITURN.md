@@ -114,3 +114,23 @@ Mid-run judge (second terminal, epochs 2/4/8):
     go run ./cmd/wrapckpt -data examples/mergedcommands9.jsonl -ckpt commandbrain9.gob.ckpt -out testbrain9.gob -train-frac 0.95 -bpe-merges 700
     ABSTRACT=1 MERGE_GOB=../../testbrain9.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract' -v
     MULTITURN=1 MERGE_GOB=../../testbrain9.gob go test ./examples/customcmd/ -run TestMultiTurnEval -v
+
+## Corpus 10 prep (2026-12-25, train after corpus 9 epoch-24 verdict)
+
+John: more conversational, get the point, reply in a
+sentence getting the point. Corpus 9 epoch 14: primary
+4/42, tone 36/42, unseen 10/10, extra-value pass, tying
+pass. Corpus 10, data-only, same schema/total 42,208,
+command 28,208 verbatim: synthesis 2,400 (1,600 tying /
+400 revision / 400 ambiguity, 40 templates worst share
+4.4% cap 8%, 50% invented), pointtask 5,000 (1,500
+want-bearing extra; want is the primary drag), gist
+4,600 varied, next 1,000, sametask 1,000 balanced.
+Contrast file 2,400 pairs, not trained. Generator
+`gen_mergedcommands10.py` seed 20261226 deterministic,
+leak 0 exact / 0 shared 5-grams. Gate unchanged vs
+corpus 7, plus tying must hold/improve vs corpus 9.
+
+Train fresh (never resume 9):
+
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands10.jsonl -out commandbrain10.gob -epochs 24 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
