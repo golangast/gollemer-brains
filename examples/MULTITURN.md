@@ -134,3 +134,50 @@ corpus 7, plus tying must hold/improve vs corpus 9.
 Train fresh (never resume 9):
 
     GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands10.jsonl -out commandbrain10.gob -epochs 24 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+## Corpus 11: EVERYTHING (2026-12-25)
+
+John: "yeah i thought that was what we were doing" --
+the merged corpora left social/chat in the shipped chat
+brain, so it was never truly one big brain. "add it and
+ill pull it down and restart i guess. just make sure its
+everything."
+
+Corpus 11 = corpus 10 verbatim (42,208: filetask 10,677,
+slotstask 17,531, pointtask 5,000 want-heavy, gisttask
+4,600, nexttask 3,400 incl. 2,400 synthesis tying,
+sametask 1,000 balanced) + ALL of `examples/pairs.jsonl`
+as `chattask` rows (7,866: 6,657 reply-bearing, 1,209
+label-only for the intent sidecar). Total **50,074**.
+Shares: command 56%, conversation jobs 28%, chat 16% --
+chat dilutes command from two-thirds to just over half;
+no job eats the notebook. Chat replies keep the shipped
+shape: small talk answered, action lines answered as
+understanding not acting, code explained never fixed.
+`chattask` is a declared job tag (`brain.ChatTaskTag`,
+protected from augment, user never sees it); single-line
+so augment applies as in the shipped chat recipe.
+intent/kind ride along, so the sidecar trains on chat +
+command labels together (140 labels). Generator
+`gen_mergedcommands11.py` seed 20261227 deterministic.
+Leak: conversation rows strict 0 exact / 0 shared
+5-grams as corpus 10; no full judging conversation in
+training; 1,630 generic chat lines ("thanks a lot") also
+appear inside judging conversations -- disclosed, kept,
+because a chat reply carries no topic/want/tone/gist
+and dropping them would gut social by 29%.
+
+Epoch cost, honest: corpus 9 measured ~1h44m/epoch at
+42,208 rows; corpus 11 is +19% rows but chat rows are
+short, so estimate **~2h/epoch** on John's desktop;
+36 epochs ~3 days uninterrupted. Judge at 8/16/24/36
+(ABSTRACT + MULTITURN + merge probes, plus askbrain
+`chat <line>` for social); gate vs corpus 9 epoch 22
+(primary 9/42, tone 39/42, tying subject 15) -- chat
+must not cost the point.
+
+Train fresh, never resume 9/10:
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands11.jsonl -out commandbrain11.gob -epochs 36 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1

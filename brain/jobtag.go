@@ -32,6 +32,14 @@ const (
 	GistTaskTag = "gisttask"
 	NextTaskTag = "nexttask"
 	SameTaskTag = "sametask"
+	// ChatTaskTag is the social job (corpus 11,
+	// 2026-12-25, John's "make sure its everything"):
+	// one user line, the shipped chat brain's reply --
+	// small talk answered, action lines answered as
+	// understanding (not acting), code explained only.
+	// Single line, so not a ConversationTag: augment
+	// applies, as in the shipped chat recipe.
+	ChatTaskTag = "chattask"
 	// LineSeparator joins conversation lines inside a
 	// pointtask input. Declared invented token, no other
 	// use in any corpus, never typed or seen by the user.
@@ -46,7 +54,7 @@ const (
 // sidecar trains on byte-identical rows to the unmerged file
 // brain and filePredict cannot drift.
 var JobTags = []string{FileTaskTag, SlotsTaskTag, PointTaskTag,
-	GistTaskTag, NextTaskTag, SameTaskTag}
+	GistTaskTag, NextTaskTag, SameTaskTag, ChatTaskTag}
 
 // ConversationTags are the jobs whose input is a whole
 // conversation: their rows train clean (augment 0), because
@@ -61,6 +69,7 @@ var DeclaredTokens = map[string]bool{
 	FileTaskTag: true, SlotsTaskTag: true,
 	PointTaskTag: true, GistTaskTag: true,
 	NextTaskTag: true, SameTaskTag: true,
+	ChatTaskTag: true,
 	LineSeparator: true, ConvSeparator: true,
 }
 

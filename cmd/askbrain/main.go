@@ -8,10 +8,12 @@
 //
 // and the model's tying reply is printed. Bare commands:
 //
-//	topic  pointtask read of the session so far
-//	gist   gisttask sentence for the session so far
-//	reset  forget the session lines
-//	quit   exit (EOF also exits)
+//	topic       pointtask read of the session so far
+//	gist        gisttask sentence for the session so far
+//	chat <line> chattask social reply to one line
+//	            (corpus 11+; older gobs never learned it)
+//	reset       forget the session lines
+//	quit        exit (EOF also exits)
 //
 // Usage:
 //
@@ -39,7 +41,7 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Printf("loaded %s — type lines, it replies with the point. "+
-		"Commands: topic, gist, reset, quit\n", *gobPath)
+		"Commands: topic, gist, chat <line>, reset, quit\n", *gobPath)
 
 	var session []string
 	sc := bufio.NewScanner(os.Stdin)
@@ -64,6 +66,11 @@ func main() {
 			continue
 		case "gist":
 			ask(b, convInput(brain.GistTaskTag, session))
+			continue
+		}
+		if len(line) > 5 && strings.EqualFold(line[:5], "chat ") {
+			ask(b, brain.ChatTaskTag+" "+
+				strings.TrimSpace(line[5:]))
 			continue
 		}
 		session = append(session, line)

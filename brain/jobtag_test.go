@@ -14,6 +14,7 @@ func TestStripJobTag(t *testing.T) {
 		"gisttask what is a map nextline thanks":  "what is a map nextline thanks",
 		"nexttask what is a map":                  "what is a map",
 		"sametask what is a map otherconv thanks": "what is a map otherconv thanks",
+		"chattask how are you today":              "how are you today",
 		"delete draft.md":                         "delete draft.md",
 		"filetask":                                "",
 		"filetaskish delete draft.md":             "filetaskish delete draft.md",
@@ -36,6 +37,7 @@ func TestMutateKeepsJobTag(t *testing.T) {
 		"gisttask what does the main function do nextline thanks",
 		"nexttask what does the main function do nextline thanks",
 		"sametask what does the main function do otherconv how does main receive arguments",
+		"chattask what do you think of cooking and long walks",
 	}
 	for _, line := range lines {
 		tag := strings.SplitN(line, " ", 2)[0]
