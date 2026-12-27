@@ -1,23 +1,36 @@
 // askbrain is a small probe for talking to a merged
-// pointtask gob (corpus 9+) before the tying reply is
-// wired into the one prompt. Type lines; each turn the
-// last 2-3 session lines are packed exactly as corpus 9
-// synthesis rows serialize them:
+// gob (corpus 11+) the way the real brain will be used:
+// just type. The job tags are training labels inside the
+// model; the user never types one. The surface picks the
+// job from the shape of the conversation, not from the
+// words in a line:
 //
-//	nexttask userturn <line> userturn <line> ...
+//   - first plain line of a session: chattask, the social
+//     reply to that line
 //
-// and the model's tying reply is printed. Bare commands:
+//   - each plain line after that: nexttask, the tying
+//     reply over the last 2-3 session lines, packed
+//     exactly as corpus 9 synthesis rows serialize them:
 //
-//	topic       pointtask read of the session so far
-//	gist        gisttask sentence for the session so far
-//	chat <line> chattask social reply to one line
-//	            (corpus 11+; older gobs never learned it)
-//	reset       forget the session lines
-//	quit        exit (EOF also exits)
+//     nexttask userturn <line> userturn <line> ...
+//
+// Bare commands, for looking at the point directly:
+//
+//	topic  pointtask read of the session so far
+//	gist   gisttask sentence for the session so far
+//	reset  forget the session lines (next line is a
+//	       fresh first line, so it gets a social reply)
+//	quit   exit (EOF also exits)
+//
+// The other trained jobs are not typed at either:
+// filetask and slotstask feed the acting side (customcmd)
+// and sametask is a training proxy, so none of them is a
+// reply surface here. A legacy "chat <line>" still works
+// and means the same as typing the line plain.
 //
 // Usage:
 //
-//	go run ./cmd/askbrain -gob testbrain9.gob
+//	go run ./cmd/askbrain -gob testbrain11.gob
 package main
 
 import (
@@ -31,8 +44,8 @@ import (
 )
 
 func main() {
-	gobPath := flag.String("gob", "testbrain9.gob",
-		"path to a merged pointtask brain (.gob, e.g. wrapckpt output)")
+	gobPath := flag.String("gob", "testbrain11.gob",
+		"path to a merged brain (.gob, e.g. wrapckpt output)")
 	flag.Parse()
 
 	b, err := brain.LoadBrain(*gobPath)
@@ -40,8 +53,10 @@ func main() {
 		fmt.Fprintln(os.Stderr, "askbrain:", err)
 		os.Exit(1)
 	}
-	fmt.Printf("loaded %s — type lines, it replies with the point. "+
-		"Commands: topic, gist, chat <line>, reset, quit\n", *gobPath)
+	fmt.Printf("loaded %s — just type. First line gets a "+
+		"reply, more lines get the point tying them "+
+		"together. Commands: topic, gist, reset, quit\n",
+		*gobPath)
 
 	var session []string
 	sc := bufio.NewScanner(os.Stdin)
@@ -68,18 +83,31 @@ func main() {
 			ask(b, convInput(brain.GistTaskTag, session))
 			continue
 		}
-		if len(line) > 5 && strings.EqualFold(line[:5], "chat ") {
-			ask(b, brain.ChatTaskTag+" "+
-				strings.TrimSpace(line[5:]))
-			continue
-		}
-		session = append(session, line)
-		ask(b, synthesisInput(last(session, 3)))
+		var input string
+		session, input = plainTurn(session, line)
+		ask(b, input)
 	}
 	if err := sc.Err(); err != nil {
 		fmt.Fprintln(os.Stderr, "askbrain:", err)
 		os.Exit(1)
 	}
+}
+
+// plainTurn records one plain typed line in the session
+// and returns the model input for its reply. No tag is
+// typed by the user: a session's first line is answered
+// socially (chattask), later lines get the tying reply
+// over the session so far (nexttask). A legacy leading
+// "chat " is stripped and treated as a plain line.
+func plainTurn(session []string, line string) ([]string, string) {
+	if len(line) > 5 && strings.EqualFold(line[:5], "chat ") {
+		line = strings.TrimSpace(line[5:])
+	}
+	session = append(session, line)
+	if len(session) == 1 {
+		return session, brain.ChatTaskTag + " " + line
+	}
+	return session, synthesisInput(last(session, 3))
 }
 
 func ask(b *brain.Brain, input string) {
