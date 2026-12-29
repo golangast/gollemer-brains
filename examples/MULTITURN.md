@@ -181,3 +181,44 @@ Train fresh, never resume 9/10:
     cd ~/a/gollemer-brains
     git pull
     GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands11.jsonl -out commandbrain11.gob -epochs 36 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+## Corpus 12: contrast pairs for tag steering (2026-12-29)
+
+Epoch 26 answered a plain first line ("how are you") with a
+tying reply instead of social; cross-talk worsened to 7/12.
+The social data is in corpus 11 ("chattask how are you"
+twice, social answer) and askbrain tags the first plain line
+chattask internally, so the job tag is not steering yet --
+content shape is. Corpus 12 = corpus 11 verbatim (50,074) +
+3,500 contrast rows where the SAME line appears under two
+tags with each job's own answer shape, so the tag is the
+only cue: 750 social pairs (chattask -> social reply,
+nexttask userturn <same line> -> tying sentence), 500
+file-line pairs (filetask -> lone dotted filename,
+slotstask -> "<name> <ext>" values), 500 slots-line pairs
+(slotstask -> "<from> <to>", filetask -> lone "<from>").
+Total **53,574**; contrast is 6.5% dose. Probe lines/names
+excluded; contrast lines 0 exact / 0 shared 5-grams vs
+judging sets. Generator `gen_mergedcommands12.py` seed
+20261229, deterministic md5 038e8319...
+
+Gate: epoch 36 of corpus 11 first -- if its first plain
+line answers social again and cross-talk recovers, corpus
+12 may not be needed. If corpus 12 trains, judge at
+8/16/24/36 against corpus 11's best (primary 14/42 epoch
+16, tone 40/42, tying subject 17/30, fresh want 97/120)
+plus the two steering checks: first plain line social in
+askbrain, cross-talk below 7/12 toward the 4/12 floor.
+Epoch cost ~7% over corpus 11 (~2h28m at its pace).
+
+Train fresh, never resume 11:
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands12.jsonl -out commandbrain12.gob -epochs 36 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+Mid-run judge (second terminal):
+
+    go run ./cmd/wrapckpt -data examples/mergedcommands12.jsonl -ckpt commandbrain12.gob.ckpt -out testbrain12.gob -train-frac 0.95 -bpe-merges 700
+    ABSTRACT=1 MULTITURN=1 MERGE_GOB=../../testbrain12.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract|TestMultiTurn' -v
+    go run ./cmd/askbrain -gob testbrain12.gob
