@@ -9,7 +9,7 @@
 // against the checkpoint's JSON sidecar when one is present,
 // and writes header + checkpoint to -out.
 //
-//	go run ./cmd/wrapckpt -data examples/mergedcommands2.jsonl -ckpt commandbrain2.gob.ckpt -out testbrain2.gob -train-frac 0.95 -bpe-merges 700
+//	go run ./cmd/wrapckpt -data examples/mergedcommands13.jsonl -ckpt commandbrain13.gob.ckpt -out testbrain13.gob -train-frac 0.95 -bpe-merges 700
 //
 // -data, -train-frac, and -bpe-merges must match the run
 // that produced the checkpoint. Never borrow the header

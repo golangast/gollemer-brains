@@ -271,7 +271,7 @@ func mutateEncoded(enc []encodedPair, rng *rand.Rand, p float64, e *encoder) []e
 		if rng.Float64() >= p {
 			continue
 		}
-		if HasConversationTag(out[i].srcInput) {
+		if IsConversationInput(out[i].srcInput) {
 			continue // conversation rows train clean; see synonyms.go
 		}
 		mut := MutateInput(out[i].srcInput, rng)

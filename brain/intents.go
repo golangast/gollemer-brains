@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/golangast/gollemer-model/data"
 	"github.com/golangast/gollemer-brains/intent"
+	"github.com/golangast/gollemer-model/data"
 )
 
 // trainIntents fits the intent classifier on every row that
@@ -19,11 +19,11 @@ import (
 // at this path is removed: a stale classifier must never be
 // mistaken for this brain's.
 func trainIntents(pairs []data.Pair, outPath string) error {
-	// Merged-corpus rows carry a declared job tag (jobtag.go).
-	// The classifier sidecar must train on the untagged rows,
-	// byte-identical to the unmerged brain's, so strip one
-	// leading tag before fitting. Untagged corpora are
-	// unaffected: StripJobTag is the identity there.
+	// Pre-corpus-13 merged rows carry a declared job tag
+	// (jobtag.go); corpus 13 inputs are already plain. The
+	// classifier sidecar trains on plain lines either way,
+	// so strip one leading tag before fitting -- the
+	// identity on corpus 13 and untagged corpora.
 	stripped := make([]data.Pair, len(pairs))
 	for i, p := range pairs {
 		p.Input = StripJobTag(p.Input)

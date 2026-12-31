@@ -2,12 +2,17 @@ package brain
 
 import "strings"
 
-// Job tags for the brain-merge experiment (stage 1: file +
-// extractor in one model). A tag is declared data: the merged
-// corpus generator prepends it to every training input and the
-// router prepends the same tag at inference, so the model is
-// told which job it is doing instead of guessing from the line.
-// The user never types or sees a tag.
+// Job words for the merged brain. Corpora up to 12 carried
+// the job as a declared tag prepended to every training
+// input, and the surface prepended the same tag at inference
+// -- which meant code, not the brain, chose the job. Corpus
+// 13 (2026-12-31, John's "nothing hard coded... brain picks
+// the job itself") moves the job word to the head of the
+// OUTPUT: plain input in, the model generates its job word
+// first, then the answer, and code only strips the generated
+// word before printing. The user never types or sees it.
+// The constants stay declared data either way: augmentation
+// must never mangle them, and stripping must know the set.
 const (
 	FileTaskTag  = "filetask"
 	SlotsTaskTag = "slotstask"
@@ -47,12 +52,18 @@ const (
 	// ConvSeparator joins the two conversations inside a
 	// sametask input. Same declared-token discipline.
 	ConvSeparator = "otherconv"
+	// UserTurnToken marks each packed session line inside a
+	// conversation input (corpus 9 synthesis onward; corpus
+	// 13 packs every conversation job this way). Plain data
+	// token, never typed or seen by the user.
+	UserTurnToken = "userturn"
 )
 
-// JobTags is every declared job tag. trainIntents strips a
-// leading tag before fitting the classifier sidecar, so the
-// sidecar trains on byte-identical rows to the unmerged file
-// brain and filePredict cannot drift.
+// JobTags is every declared job word. trainIntents strips a
+// leading tag before fitting the classifier sidecar (corpus
+// 13 inputs are already plain, so stripping is the identity
+// there), and askbrain strips the job word the model
+// generated at the head of its reply.
 var JobTags = []string{FileTaskTag, SlotsTaskTag, PointTaskTag,
 	GistTaskTag, NextTaskTag, SameTaskTag, ChatTaskTag}
 
@@ -69,15 +80,38 @@ var DeclaredTokens = map[string]bool{
 	FileTaskTag: true, SlotsTaskTag: true,
 	PointTaskTag: true, GistTaskTag: true,
 	NextTaskTag: true, SameTaskTag: true,
-	ChatTaskTag: true,
+	ChatTaskTag:   true,
 	LineSeparator: true, ConvSeparator: true,
+	UserTurnToken: true,
 }
 
 // HasConversationTag reports whether a training input is a
-// conversation row (any of ConversationTags at the head).
+// conversation row in the pre-corpus-13 shape (any of
+// ConversationTags at the head).
 func HasConversationTag(line string) bool {
 	for _, tag := range ConversationTags {
 		if strings.HasPrefix(line, tag+" ") {
+			return true
+		}
+	}
+	return false
+}
+
+// IsConversationInput reports whether a training input is a
+// conversation row, in either shape: a legacy conversation
+// tag at the head (corpora up to 12), or corpus 13's plain
+// packing -- session lines marked with UserTurnToken (the
+// topic/gist forms carry the user's typed word before the
+// packing), or two packed conversations joined by
+// ConvSeparator. Conversation rows train clean (augment 0);
+// single chat/file/slots lines augment as before.
+func IsConversationInput(line string) bool {
+	if HasConversationTag(line) {
+		return true
+	}
+	fields := strings.Fields(line)
+	for _, w := range fields {
+		if w == UserTurnToken || w == ConvSeparator {
 			return true
 		}
 	}

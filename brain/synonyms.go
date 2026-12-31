@@ -156,7 +156,7 @@ func rerollEncoded(enc []encodedPair, rng *rand.Rand, augP, synP float64, e *enc
 		// pointread's history says augment off was the
 		// lever for sequence rows. Rolls are still drawn
 		// so the stream stays reproducible.
-		if HasConversationTag(text) {
+		if IsConversationInput(text) {
 			if synP > 0 {
 				rng.Float64()
 			}

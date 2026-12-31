@@ -1,5 +1,12 @@
 # Abstract point learning: all three (2026-12-21)
 
+> Note (2026-12-31): the old merged corpora named below
+> (mergedcommands*.jsonl up to 12) were removed at John's
+> word; corpus 13 (`examples/mergedcommands13.jsonl`, see
+> MULTITURN.md) is the one big-brain training file. Old
+> corpora are recoverable from git history. This document
+> stays as the historical record.
+
 John's direction: one model, no hardcoding, no declared
 meanings handed in as input, no loading a bunch of models
 to get the point of a conversation — it must naturally

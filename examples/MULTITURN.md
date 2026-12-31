@@ -222,3 +222,117 @@ Mid-run judge (second terminal):
     go run ./cmd/wrapckpt -data examples/mergedcommands12.jsonl -ckpt commandbrain12.gob.ckpt -out testbrain12.gob -train-frac 0.95 -bpe-merges 700
     ABSTRACT=1 MULTITURN=1 MERGE_GOB=../../testbrain12.gob go test ./examples/customcmd/ -run 'TestMergeProbes|TestPointTaskAbstract|TestMultiTurn' -v
     go run ./cmd/askbrain -gob testbrain12.gob
+
+## Corpus 13: the brain picks the job itself (2026-12-31)
+
+John: "Can you make sure nothing is hard coded and that it
+is learning by training", then "Build corpus 13 today --
+brain picks the job itself", "Add router-only training
+rows to corpus 13", and "make sure it just uses one
+training file which has all that so it trains to learn
+routing, slots, kinds, types, unseen, everything". The
+audit: replies were learned, but WHICH job ran was hard
+coded in `cmd/askbrain` (first plain line -> chattask tag,
+later lines -> nexttask, topic/gist -> pointtask/
+gisttask). Corpus 12 teaches obeying a supplied tag, not
+choosing it, and its swapped-tag rows would be
+contradictory once the tag is gone, so they are excluded;
+corpus 11 stopped at epoch 33 (epoch 32 judged: primary
+16/42, tone 39/42, tying subject 18/30, fresh want
+94/120, unseen-name 5/10, cross-talk 9/12) and that is
+the baseline corpus 13 must beat.
+
+Design: no input starts with a job tag. Every full output
+starts with the job word the model generates itself, then
+the answer ("how are you" -> "chattask <reply>"). All
+conversation jobs share one packing, `userturn <line>
+userturn <line> ...`: plain packed session -> nexttask
+tying; the user's typed `topic`/`gist` word before the
+packing -> pointtask/gisttask. Sametask: two packed
+conversations joined by `otherconv`. askbrain sends plain
+lines as-is (packed once the session has several lines),
+never supplies a job, and strips the generated job word
+before printing. Conversation rows still train clean
+(augment 0) via the packing; single lines augment.
+
+### One file, everything in it: inventory
+
+`examples/mergedcommands13.jsonl`, **54,644 rows**, one
+`-data` flag. cmd/train reads intent/kind from this same
+file and trains the sidecar from it; no second file.
+
+- Routing: 3,910 router-only rows (input -> only the job
+  word; 3,250 derived from corpus 11 inputs, 500 each
+  chattask/nexttask/filetask/slotstask/pointtask/gisttask
+  + 250 sametask, plus 660 near-miss router rows; 7.2% of
+  the corpus) plus every full row teaching choice+reply.
+- Near-miss: 300 authored sets (60 each file-vs-slots,
+  file-vs-chat, social-vs-tying, slots-vs-chat,
+  topic-vs-gist-vs-tying on one session), 660 examples as
+  full + router rows; overlapping vocabulary, invented
+  names mixed with ordinary words, probe/holdout lines
+  and names excluded, 0 identical-input job conflicts.
+- By output job word: slotstask 18,271 (slots values),
+  filetask 11,417, chattask 8,726 (social/chat),
+  pointtask 5,620 (topic word), gisttask 5,220, nexttask
+  4,140 (tying), sametask 1,250 (same/different proxy).
+  Corpus 11's 50,074 rows are all in, transformed, none
+  dropped; additions are the disclosed router/near-miss
+  rows only.
+- Kinds/types: intent + kind preserved on all 7,001 rows
+  that carried them in corpus 11 -- 140 distinct intents,
+  9 kinds (communicate, find, make, play, remove,
+  schedule, show, talk, travel), identical to corpus 11,
+  none dropped. Label-only rows kept: 1,209 chattask +
+  213 filetask.
+- Unseen practice: invented names/subjects throughout the
+  command and conversation rows (3,388 rows carry a digit
+  in the input, the invented-name proxy), augmentation on
+  single lines, build-the-label copied subject words in
+  pointtask (topic is guessed subject words, not a
+  memorized label).
+- Leak: conversation rows 0 exact / 0 shared 5-grams vs
+  judging sets, no full judging conversation in training;
+  1,720 generic chat rows also appear inside judging
+  conversations (disclosed, as corpus 11; chat replies
+  carry no topic/want/tone/gist).
+
+Generator `gen_mergedcommands13.py` seed 20261231,
+deterministic md5 ec9b5879... Epoch cost estimate: 54,644
+rows is +9% over corpus 11's measured ~2h18m/epoch, so
+**~2h31m/epoch estimated** (router rows are short; label
+it an estimate until measured), 36 epochs ~3.8 days
+uninterrupted. Judge at 8/16/24/36 with the plain judge
+(`examples/customcmd/plainjudge_test.go`): plain inputs
+exactly as askbrain sends them, job-choice accuracy per
+job with confusion pairs, gate vs epoch 32 above;
+cross-talk now wrong job/shape on plain lines, baseline
+9/12 to beat.
+
+Train fresh, never resume 11/12, one file:
+
+    cd ~/a/gollemer-brains
+    git pull
+    GOGC=50 GOMEMLIMIT=12GiB go run ./cmd/train -data examples/mergedcommands13.jsonl -out commandbrain13.gob -epochs 36 -layers char,copy -augment 0.5 -tokenizer bpe -bpe-merges 700 -embed-dim 1024 -hidden-dim 1024 -lr 0.0001 -grad-clip 0.5 -warmup-epochs 3 -train-frac 0.95 -ckpt-every 1
+
+Mid-run judge (second terminal, note which epoch wrapckpt
+matched; if it refuses on fingerprint mismatch, stop and
+send the error):
+
+    cd ~/a/gollemer-brains
+    go run ./cmd/wrapckpt -data examples/mergedcommands13.jsonl -ckpt commandbrain13.gob.ckpt -out testbrain13.gob -train-frac 0.95 -bpe-merges 700
+    PLAIN=1 MERGE_GOB=../../testbrain13.gob go test ./examples/customcmd/ -run TestPlainJudge -v
+    go run ./cmd/askbrain -gob testbrain13.gob
+
+Old merged corpora (mergedcommands*.jsonl up to 12, plus
+the 9/10 contrast files) were removed 2026-12-31 at
+John's word ("Remove old merged corpora only, keep source
++ holdout files"); corpus 13 is the one big-brain training
+file. They are recoverable from git history, and
+regenerating corpus 13 requires restoring
+`examples/mergedcommands11.jsonl` from git history first
+(the generator says so if it is missing). Source and
+holdout files stay: pairs, filecommands, genericcommands,
+commands, pointread, holdouts/probes, and
+pointtaskonly4.jsonl (an old pointtask-only corpus, kept
+per John's scope).

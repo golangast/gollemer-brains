@@ -84,3 +84,47 @@ func TestMutateKeepsConvSeparator(t *testing.T) {
 		t.Error("filetask is not a conversation tag")
 	}
 }
+
+// Corpus 13 conversation rows carry no job tag: the plain
+// userturn packing (and topic/gist + packing, and otherconv)
+// is what marks them for the augment exemption, while single
+// chat/file/slots lines still augment.
+func TestIsConversationInputPlainPacking(t *testing.T) {
+	conversation := []string{
+		"userturn how are you userturn i feel tired",
+		"topic userturn what is a map userturn thanks",
+		"gist userturn what is a map userturn thanks",
+		"userturn what is a map otherconv userturn thanks",
+		"pointtask what is a map nextline thanks", // legacy
+		"nexttask userturn one line userturn two line",
+	}
+	for _, line := range conversation {
+		if !IsConversationInput(line) {
+			t.Errorf("IsConversationInput(%q) = false", line)
+		}
+	}
+	single := []string{
+		"how are you",
+		"delete the file named cooking.md",
+		"can you copy the archive from adam to winter",
+		"what is the topic of this gist",
+	}
+	for _, line := range single {
+		if IsConversationInput(line) {
+			t.Errorf("IsConversationInput(%q) = true", line)
+		}
+	}
+	// The userturn token itself is declared: mutation must
+	// never mangle it on rows that do augment.
+	if !DeclaredTokens[UserTurnToken] {
+		t.Error("userturn missing from DeclaredTokens")
+	}
+	rng := rand.New(rand.NewSource(4))
+	line := "userturn what does the main function do in go userturn thanks for spelling it out"
+	for i := 0; i < 2000; i++ {
+		out := MutateInput(line, rng)
+		if n := strings.Count(out, UserTurnToken); n != 2 {
+			t.Fatalf("mutation touched userturn (%d left): %q", n, out)
+		}
+	}
+}

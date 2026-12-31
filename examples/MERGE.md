@@ -1,5 +1,12 @@
 # Brain merge: file + extractor in one 1024/1024 model
 
+> Note (2026-12-31): the old merged corpora named below
+> (mergedcommands*.jsonl up to 12) were removed at John's
+> word; corpus 13 (`examples/mergedcommands13.jsonl`, see
+> MULTITURN.md) is the one big-brain training file. Old
+> corpora are recoverable from git history. This document
+> stays as the historical record.
+
 One trained reader doing two jobs, told which job by a declared
 tag at the head of the line (`filetask` / `slotstask`,
 brain/jobtag.go). The router prepends the tag; the user never
