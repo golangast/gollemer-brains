@@ -118,25 +118,30 @@ func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
 	return ep, true
 }
 
-// batchTokenBudget caps one batch's padded input cells
-// (rows x longest input). Short command rows batch exactly
-// as before (32 rows of <=12 tokens); long rows — pointtask
-// conversations run past 100 BPE pieces — batch fewer at a
-// time, because activation memory grows with rows x length
-// at 1024 wide and a flat 32 OOM-killed the pointtask smoke
-// on the VM (and would threaten a 16 GB desktop).
+// batchTokenBudget is the default cap on one batch's padded
+// input cells (rows x longest input); TrainOptions.
+// BatchTokenBudget overrides it. Short command rows batch
+// exactly as before (32 rows of <=12 tokens); long rows —
+// pointtask conversations run past 100 BPE pieces — batch
+// fewer at a time, because activation memory grows with
+// rows x length at 1024 wide and a flat 32 OOM-killed the
+// pointtask smoke on the VM. On a desktop with RAM to
+// spare, a larger budget batches more rows per step and
+// feeds the matmul workers (corpus 13 measured 13.5
+// rows/batch at 384, ~455% CPU on 12 threads).
 const batchTokenBudget = 384
 
 // makeBatches pads a length-sorted slice of encoded pairs
-// into batches.
-func makeBatches(enc []encodedPair, size, padID int) []seq2seq.LayersBatch {
+// into batches of at most size rows and budget padded
+// input cells.
+func makeBatches(enc []encodedPair, size, budget, padID int) []seq2seq.LayersBatch {
 	var out []seq2seq.LayersBatch
 	for i := 0; i < len(enc); {
 		end := i
 		for end < len(enc) && end-i < size {
 			// Sorted ascending: the next row is the longest
 			// in the group so far.
-			if end > i && (end-i+1)*len(enc[end].input) > batchTokenBudget {
+			if end > i && (end-i+1)*len(enc[end].input) > budget {
 				break
 			}
 			end++

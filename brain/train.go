@@ -129,6 +129,19 @@ type TrainOptions struct {
 	// fraction is recorded in checkpoint sidecars and
 	// resume refuses to cross fractions.
 	TrainFrac float64
+	// BatchSize caps rows per batch; 0 keeps 32. A larger
+	// batch means fewer optimizer steps per epoch (and a
+	// different loss averaging), so it is a recipe change,
+	// not just a speed knob — see BatchTokenBudget.
+	BatchSize int
+	// BatchTokenBudget caps one batch's padded input cells
+	// (rows x longest input); 0 keeps 384. The 384 default
+	// was sized for VM memory at 1024 wide: long
+	// conversation rows batch only 3-8 at a time, which
+	// starves the matmul workers on a many-thread desktop.
+	// Raising it (with BatchSize) batches more rows per
+	// step; activation memory grows with the budget.
+	BatchTokenBudget int
 }
 
 // Train trains a brain on pairs and writes it to outPath.
@@ -196,6 +209,20 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 	if opts.WarmupEpochs < 0 {
 		return fmt.Errorf("warmup epochs %d is negative", opts.WarmupEpochs)
+	}
+	bSize := opts.BatchSize
+	if bSize == 0 {
+		bSize = batchSize
+	}
+	if bSize < 0 {
+		return fmt.Errorf("batch size %d is negative (0 keeps the %d default)", opts.BatchSize, batchSize)
+	}
+	bBudget := opts.BatchTokenBudget
+	if bBudget == 0 {
+		bBudget = batchTokenBudget
+	}
+	if bBudget < 0 {
+		return fmt.Errorf("batch token budget %d is negative (0 keeps the %d default)", opts.BatchTokenBudget, batchTokenBudget)
 	}
 	if opts.TrainFrac < 0 || opts.TrainFrac > 1 {
 		return fmt.Errorf("train fraction %v is outside [0, 1] (0 keeps the default 80/20 split)", opts.TrainFrac)
@@ -362,9 +389,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 	rollbacks := 0
 
-	batches := makeBatches(encoded, batchSize, v.PaddingTokenID)
-	log.Printf("[train] %d encoded pairs, %d batches/epoch, embed=%d hidden=%d lr=%.6f clip=%.2f warmup=%d, layers=%v, epochs<=%d",
-		len(encoded), len(batches), eDim, hDim, lr, clip, opts.WarmupEpochs, opts.Layers, epochs)
+	batches := makeBatches(encoded, bSize, bBudget, v.PaddingTokenID)
+	log.Printf("[train] %d encoded pairs, %d batches/epoch, embed=%d hidden=%d lr=%.6f clip=%.2f warmup=%d, layers=%v, epochs<=%d, batch=%d token-budget=%d",
+		len(encoded), len(batches), eDim, hDim, lr, clip, opts.WarmupEpochs, opts.Layers, epochs, bSize, bBudget)
 
 	// warmupFactor scales the scheduled LR during the
 	// opening epochs (1 when warmup is off or finished).
@@ -399,7 +426,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		adam.SetLearningRate(effLR)
 		epochBatches := batches
 		if augRng != nil {
-			epochBatches = makeBatches(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), batchSize, v.PaddingTokenID)
+			epochBatches = makeBatches(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), bSize, bBudget, v.PaddingTokenID)
 		}
 		var epochLoss float64
 		for _, b := range epochBatches {

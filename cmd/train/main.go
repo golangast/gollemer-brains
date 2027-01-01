@@ -94,6 +94,8 @@ func main() {
 	gradClipFlag := flag.Float64("grad-clip", 0, "gradient clip norm (0 = shipped default 1.0)")
 	warmupFlag := flag.Int("warmup-epochs", 0, "epochs of linear LR warmup at the start (0 = none)")
 	trainFracFlag := flag.Float64("train-frac", 0, "fraction of pairs that train (0 = default 80/20 split; 0.95 trains on nearly all of it)")
+	batchSizeFlag := flag.Int("batch-size", 0, "max rows per batch (0 = default 32; larger = fewer optimizer steps per epoch, a recipe change)")
+	batchBudgetFlag := flag.Int("batch-token-budget", 0, "max padded input cells per batch, rows x longest input (0 = default 384; raise on a many-thread desktop so long rows batch more at a time)")
 	flag.Parse()
 
 	// -dir resolves the one-command defaults: the folder's
@@ -145,20 +147,22 @@ func main() {
 		}
 	}
 	if err := brain.Train(pairs, *outFlag, brain.TrainOptions{
-		Layers:          layers,
-		Epochs:          *epochsFlag,
-		Resume:          *resumeFlag,
-		Augment:         *augmentFlag,
-		Synonyms:        *synonymsFlag,
-		Tokenizer:       *tokenizerFlag,
-		BPEMerges:       *bpeMergesFlag,
-		CheckpointEvery: *ckptEveryFlag,
-		EmbedDim:        *embedDimFlag,
-		HiddenDim:       *hiddenDimFlag,
-		LR:              *lrFlag,
-		GradClip:        *gradClipFlag,
-		WarmupEpochs:    *warmupFlag,
-		TrainFrac:       *trainFracFlag,
+		Layers:           layers,
+		Epochs:           *epochsFlag,
+		Resume:           *resumeFlag,
+		Augment:          *augmentFlag,
+		Synonyms:         *synonymsFlag,
+		Tokenizer:        *tokenizerFlag,
+		BPEMerges:        *bpeMergesFlag,
+		CheckpointEvery:  *ckptEveryFlag,
+		EmbedDim:         *embedDimFlag,
+		HiddenDim:        *hiddenDimFlag,
+		LR:               *lrFlag,
+		GradClip:         *gradClipFlag,
+		WarmupEpochs:     *warmupFlag,
+		TrainFrac:        *trainFracFlag,
+		BatchSize:        *batchSizeFlag,
+		BatchTokenBudget: *batchBudgetFlag,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "train:", err)
 		os.Exit(1)
