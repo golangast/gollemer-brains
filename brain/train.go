@@ -142,6 +142,15 @@ type TrainOptions struct {
 	// Raising it (with BatchSize) batches more rows per
 	// step; activation memory grows with the budget.
 	BatchTokenBudget int
+	// FirstTokenWeight weights the first output token's loss
+	// relative to every other token (weighted mean). 0 or 1
+	// keeps plain mean loss, bit-identical. In corpus 13 the
+	// first token is the job word the model chooses itself;
+	// weighting it counters routing collapse, where one job's
+	// shape crowds out the rest while average loss falls.
+	// Implemented brains-side via an auxiliary first-token
+	// batch (see firsttoken.go); no engine change.
+	FirstTokenWeight float64
 }
 
 // Train trains a brain on pairs and writes it to outPath.
@@ -223,6 +232,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 	if bBudget < 0 {
 		return fmt.Errorf("batch token budget %d is negative (0 keeps the %d default)", opts.BatchTokenBudget, batchTokenBudget)
+	}
+	if opts.FirstTokenWeight < 0 {
+		return fmt.Errorf("first-token weight %v is negative (0 or 1 keeps plain mean loss)", opts.FirstTokenWeight)
 	}
 	if opts.TrainFrac < 0 || opts.TrainFrac > 1 {
 		return fmt.Errorf("train fraction %v is outside [0, 1] (0 keeps the default 80/20 split)", opts.TrainFrac)
@@ -362,6 +374,13 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 			log.Printf("[train] -resume given but checkpoint unusable (%v); starting fresh from epoch 1", berr)
 		}
 	}
+	if opts.Resume && opts.LR > 0 && model != nil && float32(opts.LR) != lr {
+		// An explicit -lr on resume is a recipe change the
+		// caller asked for (e.g. batch-size step correction);
+		// the sidecar LR would otherwise silently win.
+		log.Printf("[train] resume LR override: sidecar %.6f -> flag %.6f", lr, opts.LR)
+		lr = float32(opts.LR)
+	}
 	if model == nil {
 		base, err := seq2seq.NewSeq2Seq(v.Size(), v.Size(), eDim, hDim, tok, v)
 		if err != nil {
@@ -389,7 +408,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 	rollbacks := 0
 
-	batches := makeBatches(encoded, bSize, bBudget, v.PaddingTokenID)
+	batches, batchMetas := makeBatchesWithMeta(encoded, bSize, bBudget, v.PaddingTokenID)
 	log.Printf("[train] %d encoded pairs, %d batches/epoch, embed=%d hidden=%d lr=%.6f clip=%.2f warmup=%d, layers=%v, epochs<=%d, batch=%d token-budget=%d",
 		len(encoded), len(batches), eDim, hDim, lr, clip, opts.WarmupEpochs, opts.Layers, epochs, bSize, bBudget)
 
@@ -418,6 +437,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		log.Printf("[train] synonym augmentation on: each pair's input may swap one word for a known synonym every epoch with probability %.2f", opts.Synonyms)
 	}
 
+	var snap gradSnapshot
 	for epoch := startEpoch; epoch <= epochs; epoch++ {
 		if epoch > 1 && (epoch-1)%40 == 0 {
 			lr *= 0.5
@@ -425,17 +445,32 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		effLR := lr * warmupFactor(epoch)
 		adam.SetLearningRate(effLR)
 		epochBatches := batches
+		epochMetas := batchMetas
 		if augRng != nil {
-			epochBatches = makeBatches(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), bSize, bBudget, v.PaddingTokenID)
+			epochBatches, epochMetas = makeBatchesWithMeta(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), bSize, bBudget, v.PaddingTokenID)
 		}
 		var epochLoss float64
-		for _, b := range epochBatches {
+		stats := newJobStats()
+		for bi, b := range epochBatches {
 			adam.ZeroGrad()
 			loss, err := model.TrainBatchLayers(b)
 			if err != nil {
 				return fmt.Errorf("epoch %d: %w", epoch, err)
 			}
+			if opts.FirstTokenWeight > 1 {
+				count := batchTokenCount(b)
+				rows := len(b.TargetIDs)
+				snap.take(model.Parameters())
+				auxLoss, err := model.TrainBatchLayers(firstTokenBatch(b))
+				if err != nil {
+					return fmt.Errorf("epoch %d first-token aux: %w", epoch, err)
+				}
+				alpha, beta := firstTokenCoeffs(count, rows, opts.FirstTokenWeight)
+				snap.recombine(model.Parameters(), alpha, beta)
+				loss = weightedFirstTokenLoss(loss, auxLoss, count, rows, opts.FirstTokenWeight)
+			}
 			epochLoss += float64(loss)
+			stats.add(epochMetas[bi], loss)
 			adam.ClipGradients()
 			adam.Step()
 		}
@@ -463,6 +498,7 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 			epochsNoImprove++
 		}
 		log.Printf("[train] epoch=%d avg_loss=%.6f best=%.6f lr=%.6f", epoch, avg, best, effLR)
+		log.Printf("[train] epoch=%d per-job rows/attributed-loss~ %s", epoch, stats.summary())
 
 		if best < lastCheckpointBest && epoch-lastCheckpointEpoch >= 2 {
 			adam.RestoreParameters(bestParams)

@@ -96,6 +96,7 @@ func main() {
 	trainFracFlag := flag.Float64("train-frac", 0, "fraction of pairs that train (0 = default 80/20 split; 0.95 trains on nearly all of it)")
 	batchSizeFlag := flag.Int("batch-size", 0, "max rows per batch (0 = default 32; larger = fewer optimizer steps per epoch, a recipe change)")
 	batchBudgetFlag := flag.Int("batch-token-budget", 0, "max padded input cells per batch, rows x longest input (0 = default 384; raise on a many-thread desktop so long rows batch more at a time)")
+	firstTokenFlag := flag.Float64("first-token-weight", 0, "weight of the first output token's loss vs other tokens (0 or 1 = plain mean loss; >1 counters job-routing collapse when the first token is a job word)")
 	flag.Parse()
 
 	// -dir resolves the one-command defaults: the folder's
@@ -163,6 +164,7 @@ func main() {
 		TrainFrac:        *trainFracFlag,
 		BatchSize:        *batchSizeFlag,
 		BatchTokenBudget: *batchBudgetFlag,
+		FirstTokenWeight: *firstTokenFlag,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "train:", err)
 		os.Exit(1)

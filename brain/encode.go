@@ -21,6 +21,10 @@ type encodedPair struct {
 	// mutation augmentation can re-roll a mangled variant of
 	// it each epoch (mutate.go). Unused when Augment is 0.
 	srcInput string
+	// job is the first word of the output (in corpus 13 the
+	// job word the model chooses itself), for per-job loss
+	// logging. Empty when the output has no words.
+	job string
 }
 
 // encodeInputSide encodes an input line into the ids and
@@ -109,6 +113,9 @@ func encodePair(p data.Pair, e *encoder) (encodedPair, bool) {
 		return encodedPair{}, false
 	}
 	ep := encodedPair{target: tg, srcInput: p.Input}
+	if fields := strings.Fields(p.Output); len(fields) > 0 {
+		ep.job = strings.ToLower(fields[0])
+	}
 	ep.inputSurfs = surfs
 	ep.input = ids
 	ep.targetSurfs = make([]string, len(tg))
@@ -134,8 +141,21 @@ const batchTokenBudget = 384
 // makeBatches pads a length-sorted slice of encoded pairs
 // into batches of at most size rows and budget padded
 // input cells.
+// batchMeta is per-batch job composition for per-job loss
+// logging: rows and non-pad target tokens per job word.
+type batchMeta struct {
+	jobRows   map[string]int
+	jobTokens map[string]int
+}
+
 func makeBatches(enc []encodedPair, size, budget, padID int) []seq2seq.LayersBatch {
+	batches, _ := makeBatchesWithMeta(enc, size, budget, padID)
+	return batches
+}
+
+func makeBatchesWithMeta(enc []encodedPair, size, budget, padID int) ([]seq2seq.LayersBatch, []batchMeta) {
 	var out []seq2seq.LayersBatch
+	var metas []batchMeta
 	for i := 0; i < len(enc); {
 		end := i
 		for end < len(enc) && end-i < size {
@@ -157,7 +177,12 @@ func makeBatches(enc []encodedPair, size, budget, padID int) []seq2seq.LayersBat
 			}
 		}
 		b := seq2seq.LayersBatch{PadID: padID}
+		meta := batchMeta{jobRows: map[string]int{}, jobTokens: map[string]int{}}
 		for _, p := range grp {
+			if p.job != "" {
+				meta.jobRows[p.job]++
+				meta.jobTokens[p.job] += len(p.target) - 1
+			}
 			in := make([]int, maxIn)
 			copy(in, p.input)
 			inS := make([]string, maxIn)
@@ -184,7 +209,8 @@ func makeBatches(enc []encodedPair, size, budget, padID int) []seq2seq.LayersBat
 			b.PrevTop = append(b.PrevTop, -1)
 		}
 		out = append(out, b)
+		metas = append(metas, meta)
 		i = end
 	}
-	return out
+	return out, metas
 }
