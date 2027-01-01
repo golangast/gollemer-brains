@@ -14,14 +14,13 @@ import (
 // model must choose itself (chattask/filetask/...), but it is
 // 1 token in an output averaging many, so plain mean loss
 // dilutes the routing signal — epoch 8 routing collapsed to
-// pointtask while average loss fell. The engine's
-// TrainBatchLayers owns the loss reduction and has no
-// per-position weights, so instead of forking the engine we
-// run an auxiliary batch whose targets are truncated to
-// [BOS, first, pad]: its loss is exactly the mean first-token
-// loss, and its gradient is exactly that loss's gradient.
-// The full and auxiliary gradients recombine into the exact
-// weighted-mean gradient:
+// pointtask while average loss fell. Weighting now lives in
+// the engine's loss reduction (TrainBatchLayersWeighted,
+// gollemer-model v0.1.2): one forward/backward, no auxiliary
+// pass. The helpers below remain for the equivalence test
+// against the original brains-side auxiliary method, whose
+// targets truncated to [BOS, first, pad] give exactly the
+// mean first-token loss and gradient, recombined as:
 //
 //	weighted loss = (sum_all + (w-1)*sum_first)
 //	                / (count + (w-1)*rows)
@@ -33,10 +32,8 @@ import (
 // first tokens. w=1 is bit-identical to no weighting (the
 // auxiliary pass is skipped entirely).
 //
-// Cost: one extra forward/backward per batch with a 2-step
-// decoder (encoder forward dominates), plus a gradient
-// snapshot copy. Measured in the corpus 13 A/B; see
-// examples/MULTITURN.md.
+// The auxiliary method cost +39% epoch time (extra encoder
+// forward per batch); engine weighting removes that.
 
 // firstTokenCoeffs returns alpha, beta for recombining the
 // full-batch and auxiliary gradients, and the weighted loss

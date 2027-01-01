@@ -437,7 +437,6 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		log.Printf("[train] synonym augmentation on: each pair's input may swap one word for a known synonym every epoch with probability %.2f", opts.Synonyms)
 	}
 
-	var snap gradSnapshot
 	for epoch := startEpoch; epoch <= epochs; epoch++ {
 		if epoch > 1 && (epoch-1)%40 == 0 {
 			lr *= 0.5
@@ -453,21 +452,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		stats := newJobStats()
 		for bi, b := range epochBatches {
 			adam.ZeroGrad()
-			loss, err := model.TrainBatchLayers(b)
+			loss, err := model.TrainBatchLayersWeighted(b, opts.FirstTokenWeight)
 			if err != nil {
 				return fmt.Errorf("epoch %d: %w", epoch, err)
-			}
-			if opts.FirstTokenWeight > 1 {
-				count := batchTokenCount(b)
-				rows := len(b.TargetIDs)
-				snap.take(model.Parameters())
-				auxLoss, err := model.TrainBatchLayers(firstTokenBatch(b))
-				if err != nil {
-					return fmt.Errorf("epoch %d first-token aux: %w", epoch, err)
-				}
-				alpha, beta := firstTokenCoeffs(count, rows, opts.FirstTokenWeight)
-				snap.recombine(model.Parameters(), alpha, beta)
-				loss = weightedFirstTokenLoss(loss, auxLoss, count, rows, opts.FirstTokenWeight)
 			}
 			epochLoss += float64(loss)
 			stats.add(epochMetas[bi], loss)
