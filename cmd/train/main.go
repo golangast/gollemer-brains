@@ -97,6 +97,7 @@ func main() {
 	batchSizeFlag := flag.Int("batch-size", 0, "max rows per batch (0 = default 32; larger = fewer optimizer steps per epoch, a recipe change)")
 	batchBudgetFlag := flag.Int("batch-token-budget", 0, "max padded input cells per batch, rows x longest input (0 = default 384; raise on a many-thread desktop so long rows batch more at a time)")
 	firstTokenFlag := flag.Float64("first-token-weight", 0, "weight of the first output token's loss vs other tokens (0 or 1 = plain mean loss; >1 counters job-routing collapse when the first token is a job word)")
+	jobSamplingFlag := flag.Float64("adaptive-job-sampling", 0, "strength of per-job resampling by last epoch's per-job loss (0 = off; 1 = target weights proportional to relative job loss, capped [0.5, 2.5]; training-data weighting only)")
 	flag.Parse()
 
 	// -dir resolves the one-command defaults: the folder's
@@ -148,23 +149,24 @@ func main() {
 		}
 	}
 	if err := brain.Train(pairs, *outFlag, brain.TrainOptions{
-		Layers:           layers,
-		Epochs:           *epochsFlag,
-		Resume:           *resumeFlag,
-		Augment:          *augmentFlag,
-		Synonyms:         *synonymsFlag,
-		Tokenizer:        *tokenizerFlag,
-		BPEMerges:        *bpeMergesFlag,
-		CheckpointEvery:  *ckptEveryFlag,
-		EmbedDim:         *embedDimFlag,
-		HiddenDim:        *hiddenDimFlag,
-		LR:               *lrFlag,
-		GradClip:         *gradClipFlag,
-		WarmupEpochs:     *warmupFlag,
-		TrainFrac:        *trainFracFlag,
-		BatchSize:        *batchSizeFlag,
-		BatchTokenBudget: *batchBudgetFlag,
-		FirstTokenWeight: *firstTokenFlag,
+		Layers:              layers,
+		Epochs:              *epochsFlag,
+		Resume:              *resumeFlag,
+		Augment:             *augmentFlag,
+		Synonyms:            *synonymsFlag,
+		Tokenizer:           *tokenizerFlag,
+		BPEMerges:           *bpeMergesFlag,
+		CheckpointEvery:     *ckptEveryFlag,
+		EmbedDim:            *embedDimFlag,
+		HiddenDim:           *hiddenDimFlag,
+		LR:                  *lrFlag,
+		GradClip:            *gradClipFlag,
+		WarmupEpochs:        *warmupFlag,
+		TrainFrac:           *trainFracFlag,
+		BatchSize:           *batchSizeFlag,
+		BatchTokenBudget:    *batchBudgetFlag,
+		FirstTokenWeight:    *firstTokenFlag,
+		AdaptiveJobSampling: *jobSamplingFlag,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "train:", err)
 		os.Exit(1)

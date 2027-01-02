@@ -151,6 +151,16 @@ type TrainOptions struct {
 	// Implemented brains-side via an auxiliary first-token
 	// batch (see firsttoken.go); no engine change.
 	FirstTokenWeight float64
+	// AdaptiveJobSampling is the strength of per-job
+	// resampling by last epoch's per-job loss (see
+	// jobsample.go): rows of high-loss jobs are drawn
+	// more often, rows of learned jobs less, weights
+	// EMA-damped and capped [0.5, 2.5]. 0 (the default)
+	// is off and training is bit-identical to before.
+	// 1.0 makes target weights proportional to relative
+	// job loss. This is training-data weighting only;
+	// nothing at run time knows it exists.
+	AdaptiveJobSampling float64
 }
 
 // Train trains a brain on pairs and writes it to outPath.
@@ -235,6 +245,9 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	}
 	if opts.FirstTokenWeight < 0 {
 		return fmt.Errorf("first-token weight %v is negative (0 or 1 keeps plain mean loss)", opts.FirstTokenWeight)
+	}
+	if opts.AdaptiveJobSampling < 0 {
+		return fmt.Errorf("adaptive job sampling strength %v is negative (0 is off)", opts.AdaptiveJobSampling)
 	}
 	if opts.TrainFrac < 0 || opts.TrainFrac > 1 {
 		return fmt.Errorf("train fraction %v is outside [0, 1] (0 keeps the default 80/20 split)", opts.TrainFrac)
@@ -436,6 +449,20 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 	if opts.Synonyms > 0 {
 		log.Printf("[train] synonym augmentation on: each pair's input may swap one word for a known synonym every epoch with probability %.2f", opts.Synonyms)
 	}
+	// Adaptive job sampling (jobsample.go). Weights start
+	// at 1 even on resume and adapt from the first
+	// completed epoch, so it can deploy mid-run.
+	var sampler *jobSampler
+	jobRowCounts := map[string]int{}
+	if opts.AdaptiveJobSampling > 0 {
+		sampler = newJobSampler(opts.AdaptiveJobSampling, 20270101)
+		for _, p := range encoded {
+			if p.job != "" {
+				jobRowCounts[p.job]++
+			}
+		}
+		log.Printf("[train] adaptive job sampling on: strength %.2f, weights capped [%.1f, %.1f], updated per epoch from per-job loss", opts.AdaptiveJobSampling, jobWeightMin, jobWeightMax)
+	}
 
 	for epoch := startEpoch; epoch <= epochs; epoch++ {
 		if epoch > 1 && (epoch-1)%40 == 0 {
@@ -445,8 +472,14 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		adam.SetLearningRate(effLR)
 		epochBatches := batches
 		epochMetas := batchMetas
+		epochEncoded := encoded
+		if sampler != nil {
+			epochEncoded = sampler.draw(encoded)
+		}
 		if augRng != nil {
-			epochBatches, epochMetas = makeBatchesWithMeta(rerollEncoded(encoded, augRng, opts.Augment, opts.Synonyms, enc), bSize, bBudget, v.PaddingTokenID)
+			epochBatches, epochMetas = makeBatchesWithMeta(rerollEncoded(epochEncoded, augRng, opts.Augment, opts.Synonyms, enc), bSize, bBudget, v.PaddingTokenID)
+		} else if sampler != nil {
+			epochBatches, epochMetas = makeBatchesWithMeta(epochEncoded, bSize, bBudget, v.PaddingTokenID)
 		}
 		var epochLoss float64
 		stats := newJobStats()
@@ -486,6 +519,10 @@ func Train(pairs []data.Pair, outPath string, opts TrainOptions) error {
 		}
 		log.Printf("[train] epoch=%d avg_loss=%.6f best=%.6f lr=%.6f", epoch, avg, best, effLR)
 		log.Printf("[train] epoch=%d per-job rows/attributed-loss~ %s", epoch, stats.summary())
+		if sampler != nil {
+			sampler.update(stats.jobLosses(), jobRowCounts)
+			log.Printf("[train] epoch=%d job sampling weights for next epoch: %s", epoch, sampler.summary())
+		}
 
 		if best < lastCheckpointBest && epoch-lastCheckpointEpoch >= 2 {
 			adam.RestoreParameters(bestParams)

@@ -336,3 +336,56 @@ holdout files stay: pairs, filecommands, genericcommands,
 commands, pointread, holdouts/probes, and
 pointtaskonly4.jsonl (an old pointtask-only corpus, kept
 per John's scope).
+
+## Corpus 14 + adaptive job sampling (prepared 2027-01-01, not deployed)
+
+Epoch 9 judge: chat 3/6, next 30/30 recovered under
+first-token weighting, but filetask still chose pointtask
+12/12 and slotstask 7/10; per-job loss chat 0.873, file
+0.537, point 0.284, gist 0.296, slots 0.223. Two
+non-hardcoded fixes are built and ready; neither supplies
+a job word or a meaning at run time.
+
+1. **Adaptive job sampling** (`-adaptive-job-sampling 1`,
+   brain/jobsample.go): each epoch resamples rows by job
+   weight; weights move EMA-damped (0.3/epoch) toward
+   (jobLoss/meanLoss)^strength, capped [0.5, 2.5],
+   renormalized to row-weighted mean 1. Default 0 = off,
+   bit-identical. Deployable mid-run at a resume (weights
+   start at 1, adapt from the first completed epoch, no
+   checkpoint change). It is training-data weighting only:
+   hard jobs' rows are shown more often, learned jobs'
+   less; the model still learns the choice itself.
+   Caveat: epoch avg_loss is then over the sampled mix,
+   so best-loss comparisons across the deploy boundary
+   are approximate.
+2. **Corpus 14** (`gen_mergedcommands14.py`, seed
+   20270101, deterministic): corpus 13 verbatim (54,644)
+   + 3,000 contrast rows = 57,644. 500 file-vs-point and
+   500 slots-vs-point sets where the same ordinary
+   vocabulary appears as a plain file/slots line, a
+   topic-packed session, and a plain packed session, so
+   vocabulary cannot decide the job and only shape can.
+   Full rows only (no router duplicates). Probe words
+   excluded, session lines leak-checked (exact + 5-gram),
+   identical-input conflicts 0. Contrast point sessions
+   carry request/tone lines so want-none stays 24.4%
+   (corpus 13: 24.2%) and tone-none 43.0% (was 41.7%).
+
+Want audit (corpus 13 full point rows): 5,060 rows, 33
+wants, none 24.2%, top non-none order_food 232 /
+book_travel 225 / create_file 223 / play_music 223 /
+set_reminder 222, rarest clean_downloads 62 /
+create_folder 69 / play_game 69. No want is starved;
+want weakness is dose/discrimination, not a missing
+label. Tone: none 41.7%, feelings 20.1%, thanks 19.5%,
+apology 9.9%, compliment 8.8%.
+
+Deploy decision at epoch 12: file/slots recovered ->
+change nothing, keep training. Still collapsed ->
+resume corpus 13 with `-adaptive-job-sampling 1` added
+(cheap, mid-run) and judge epoch 16; if still collapsed
+at 16, fresh corpus 14 run with sampler + first-token
+weight 5 + batch 64/1024 recipe. Corpus 14 fresh start
+before epoch 12 evidence would throw away a run that is
+recovering job by job.
